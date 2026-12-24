@@ -256,8 +256,9 @@ echo tbRow('<span class="sub" id="tb_mqtt_said" role="status"></span>',
 </div>
 <details class="adv"><summary><?php echo t('Advanced'); ?></summary><div class="box">
 <?php
-echo tbSwitch('backup_berry', t('Include Berry scripts'), 'Y',
-    t('ESP32 devices only'));
+echo tbSwitch('backup_berry', t('Include device files'), 'Y',
+    t('Scripts, apps and display settings of Tasmota32, LED maps and '.
+        'palettes of WLED, files of OpenBeken.'));
 echo tbRow(t('Backup folder'), tbText('backup_folder'));
 echo tbRow(t('MQTT group topic'), tbText('mqtt_topic', 'tasmotas'), '', 'mq');
 echo tbRow(t('MQTT topic format'),

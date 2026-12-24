@@ -189,6 +189,8 @@ function () {
     dbDeviceUpdate($id, null, null, null, '-secret');
     $lines = explode("\n", trim(tb_web('export.php',
         array('export' => 'export'))));
+    assertSame('id,name,ip,mac,hostname,type,version,lastbackup,'.
+        'noofbackups,password', $lines[0]);
     assertCount(2, $lines);
     assertSame(0, strpos($lines[0], 'id,name,ip,'));
     assertTrue(strpos($lines[1], ",\"'=1+1,=2+2;x\",") !== false, $lines[1]);

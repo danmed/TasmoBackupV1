@@ -10,7 +10,7 @@ global $db_upgrade; // true: check every migration, whatever the version says
 global $db_wait;    // seconds to wait for a mysql server that is starting
 
 // The number of the newest migration in schema.inc.php.
-define('TB_SCHEMA_VERSION', 5);
+define('TB_SCHEMA_VERSION', 6);
 
 $DBType = empty($DBType) ? 'sqlite' : strtolower($DBType);
 $GLOBALS['DBType'] = $DBType;
@@ -582,6 +582,19 @@ function dbDeviceNewBoard($id, $mac, $hostname)
 
     $db_handle->prepare('update devices set mac = ?, hostname = ? where id = ?')
         ->execute(array(dbNormalizeMac($mac), dbNormalizeHostname($hostname), $id));
+}
+
+/*
+ * Whether a Tasmota opens its console and upgrade page from a link of ours,
+ * '1' or '0' as it says, and '' when it did not say.
+ */
+function dbDeviceHttpApi($id, $value)
+{
+    global $db_handle;
+
+    $db_handle->prepare('update devices set http_api = ? where id = ?')
+        ->execute(array($value === '' ? null : ($value === '0' ? 0 : 1),
+        $id));
 }
 
 function dbDeviceDelById($id)

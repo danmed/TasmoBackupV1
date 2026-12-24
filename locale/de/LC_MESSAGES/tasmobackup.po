@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-24 12:48+0000\n"
+"POT-Creation-Date: 2026-12-24 15:27+0000\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -96,7 +96,7 @@ msgstr "Nie gesichert %d"
 msgid "Back up all"
 msgstr "Alle sichern"
 
-#: index.php:169 listbackups.php:122
+#: index.php:169 listbackups.php:128
 msgid "Backing up..."
 msgstr "Wird gesichert..."
 
@@ -120,17 +120,17 @@ msgstr "Senden"
 msgid "Sending..."
 msgstr "Wird gesendet..."
 
-#: index.php:178 listbackups.php:147
+#: index.php:178 listbackups.php:153
 #, php-format
 msgid "%d selected"
 msgstr "%d ausgewählt"
 
-#: index.php:179 index.php:188 listbackups.php:148 listbackups.php:157
+#: index.php:179 index.php:188 listbackups.php:154 listbackups.php:163
 #: scan.php:128
 msgid "Select all"
 msgstr "Alle auswählen"
 
-#: index.php:180 listbackups.php:149 listbackups.php:173 listbackups.php:194
+#: index.php:180 listbackups.php:155 listbackups.php:180 listbackups.php:201
 msgid "Download"
 msgstr "Herunterladen"
 
@@ -142,8 +142,8 @@ msgstr "Letztes sperren"
 msgid "Command"
 msgstr "Befehl"
 
-#: index.php:183 lib/ui.inc.php:194 lib/ui.inc.php:199 listbackups.php:152
-#: listbackups.php:177 listbackups.php:182
+#: index.php:183 lib/ui.inc.php:226 lib/ui.inc.php:231 listbackups.php:158
+#: listbackups.php:184 listbackups.php:189
 msgid "Delete"
 msgstr "Löschen"
 
@@ -155,49 +155,49 @@ msgstr "Ausgewählte Geräte löschen?"
 msgid "This also deletes their backups."
 msgstr "Dabei werden auch ihre Backups gelöscht."
 
-#: index.php:184 listbackups.php:153
+#: index.php:184 listbackups.php:159
 msgid "Clear selection"
 msgstr "Auswahl aufheben"
 
-#: index.php:188 listbackups.php:204 scan.php:128 settings.php:211
+#: index.php:188 listbackups.php:211 scan.php:128 settings.php:211
 msgid "Name"
 msgstr "Name"
 
-#: index.php:189 listbackups.php:128 listbackups.php:205 scan.php:128
+#: index.php:189 listbackups.php:134 listbackups.php:212 scan.php:128
 #: settings.php:211
 msgid "IP address"
 msgstr "IP-Adresse"
 
-#: index.php:190 listbackups.php:132
+#: index.php:190 listbackups.php:138
 msgid "MAC address"
 msgstr "MAC-Adresse"
 
-#: index.php:191 listbackups.php:134 scan.php:128 settings.php:211
+#: index.php:191 listbackups.php:140 scan.php:128 settings.php:211
 msgid "Firmware"
 msgstr "Firmware"
 
-#: index.php:192 listbackups.php:97 listbackups.php:142 settings.php:217
+#: index.php:192 listbackups.php:101 listbackups.php:148 settings.php:217
 msgid "Backups"
 msgstr "Backups"
 
-#: index.php:192 listbackups.php:136 settings.php:212
+#: index.php:192 listbackups.php:142 settings.php:212
 msgid "Last backup"
 msgstr "Letztes Backup"
 
-#: index.php:199 listbackups.php:122
+#: index.php:199 listbackups.php:128
 msgid "Back up now"
 msgstr "Jetzt sichern"
 
-#: index.php:202 listbackups.php:121 listbackups.php:124
+#: index.php:202 listbackups.php:127 listbackups.php:130
 msgid "Edit"
 msgstr "Bearbeiten"
 
-#: index.php:205 lib/ui.inc.php:302 listbackups.php:191
+#: index.php:205 lib/ui.inc.php:334 listbackups.php:198
 #, php-format
 msgid "Select %s"
 msgstr "%s auswählen"
 
-#: index.php:213 listbackups.php:123 listbackups.php:194
+#: index.php:213 listbackups.php:129 listbackups.php:201
 #, php-format
 msgid "Actions for %s"
 msgstr "Aktionen für %s"
@@ -247,7 +247,7 @@ msgstr "Geräte suchen"
 msgid "Searching..."
 msgstr "Suche läuft..."
 
-#: lib/functions.inc.php:81
+#: lib/functions.inc.php:108
 msgid ""
 "This request did not come from a TasmoBackup page. Reload the page and try "
 "again."
@@ -255,239 +255,249 @@ msgstr ""
 "Diese Anfrage kam nicht von einer TasmoBackup-Seite. Lade die Seite neu und "
 "versuche es noch einmal."
 
-#: lib/functions.inc.php:1900 lib/functions.inc.php:1973
-#: lib/functions.inc.php:2015
+#: lib/functions.inc.php:2309 lib/functions.inc.php:2382
+#: lib/functions.inc.php:2424
 #, php-format
 msgid "%1$s: %2$s already exists in the database!"
 msgstr "%1$s: %2$s ist bereits in der Datenbank vorhanden!"
 
-#: lib/functions.inc.php:1906
+#: lib/functions.inc.php:2315
 #, php-format
 msgid "%s: Device not found."
 msgstr "%s: Gerät nicht gefunden."
 
-#: lib/functions.inc.php:1919 lib/functions.inc.php:1988
+#: lib/functions.inc.php:2328 lib/functions.inc.php:2397
 #, php-format
 msgid "%s: Device not responding to status request."
 msgstr "%s: Gerät antwortet nicht auf die Statusanfrage."
 
-#: lib/functions.inc.php:1947
+#: lib/functions.inc.php:2356
 #, php-format
 msgid "%s: Device not responding to status5 request."
 msgstr "%s: Gerät antwortet nicht auf die status5-Anfrage."
 
-#: lib/functions.inc.php:1956
+#: lib/functions.inc.php:2365
 #, php-format
 msgid "%s: Device not responding to status2 request."
 msgstr "%s: Gerät antwortet nicht auf die status2-Anfrage."
 
-#: lib/functions.inc.php:1970 lib/functions.inc.php:2012
+#: lib/functions.inc.php:2379 lib/functions.inc.php:2421
 #, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s: Informationen zu %2$s wurden aktualisiert!"
 
-#: lib/functions.inc.php:1981 lib/functions.inc.php:2025
+#: lib/functions.inc.php:2390 lib/functions.inc.php:2434
 #, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s: %2$s wurde hinzugefügt!"
 
-#: lib/functions.inc.php:1985
+#: lib/functions.inc.php:2394
 #, php-format
 msgid "%1$s: Error adding %2$s to the database."
 msgstr "%1$s: Fehler beim Hinzufügen von %2$s zur Datenbank."
 
-#: lib/functions.inc.php:2030
+#: lib/functions.inc.php:2439
 #, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s: Dieses Gerät ist bereits in der Datenbank vorhanden!"
 
-#: lib/ui.inc.php:58
+#: lib/ui.inc.php:65
 #, php-format
 msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
-#: lib/ui.inc.php:66 listbackups.php:100 listbackups.php:119 scan.php:57
+#: lib/ui.inc.php:73 listbackups.php:104 listbackups.php:125 scan.php:57
 #: settings.php:229
 msgid "Devices"
 msgstr "Geräte"
 
-#: lib/ui.inc.php:66 settings.php:196 settings.php:203
+#: lib/ui.inc.php:73 settings.php:196 settings.php:203
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: lib/ui.inc.php:77
+#: lib/ui.inc.php:84
 #, php-format
 msgid "TasmoBackup %s by Dan Medhurst"
 msgstr "TasmoBackup %s von Dan Medhurst"
 
-#: lib/ui.inc.php:78
+#: lib/ui.inc.php:85
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: lib/ui.inc.php:142
+#: lib/ui.inc.php:149
 msgid "No matching records found"
 msgstr "Keine passenden Einträge gefunden"
 
-#: lib/ui.inc.php:149
+#: lib/ui.inc.php:156
 msgid "Close"
 msgstr "Schließen"
 
-#: lib/ui.inc.php:182
+#: lib/ui.inc.php:181
+msgid ""
+"This backup is from before Tasmota 9.1. On 16.1 or newer its relays and "
+"buttons would be wrong. Restore it on Tasmota 9.1 to 16.0 and update after "
+"that."
+msgstr ""
+"Dieses Backup stammt aus der Zeit vor Tasmota 9.1. Ab 16.1 wären die Relais "
+"und Tasten falsch. Stelle es mit Tasmota 9.1 bis 16.0 wieder her und "
+"aktualisiere erst danach."
+
+#: lib/ui.inc.php:210
 msgid "Open device page"
 msgstr "Geräteseite öffnen"
 
-#: lib/ui.inc.php:185
+#: lib/ui.inc.php:217
 msgid "Open console"
 msgstr "Konsole öffnen"
 
-#: lib/ui.inc.php:187
+#: lib/ui.inc.php:219
 msgid "Firmware upgrade"
 msgstr "Firmware-Update"
 
-#: lib/ui.inc.php:197
+#: lib/ui.inc.php:229
 #, php-format
 msgid "Delete %s?"
 msgstr "%s löschen?"
 
-#: lib/ui.inc.php:198
+#: lib/ui.inc.php:230
 msgid "This also deletes its backups."
 msgstr "Dabei werden auch die Backups des Geräts gelöscht."
 
-#: lib/ui.inc.php:207
+#: lib/ui.inc.php:239
 msgid "Never"
 msgstr "Nie"
 
-#: lib/ui.inc.php:210
+#: lib/ui.inc.php:242
 msgid "Just now"
 msgstr "Gerade eben"
 
-#: lib/ui.inc.php:212
+#: lib/ui.inc.php:244
 #, php-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
 msgstr[0] "Vor %d Minute"
 msgstr[1] "Vor %d Minuten"
 
-#: lib/ui.inc.php:215
+#: lib/ui.inc.php:247
 #, php-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
 msgstr[0] "Vor %d Stunde"
 msgstr[1] "Vor %d Stunden"
 
-#: lib/ui.inc.php:217
+#: lib/ui.inc.php:249
 #, php-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "Vor %d Tag"
 msgstr[1] "Vor %d Tagen"
 
-#: lib/ui.inc.php:265 listbackups.php:198
+#: lib/ui.inc.php:297 listbackups.php:205
 #, php-format
 msgid "%d backup"
 msgid_plural "%d backups"
 msgstr[0] "%d Backup"
 msgstr[1] "%d Backups"
 
-#: lib/ui.inc.php:289
+#: lib/ui.inc.php:321
 msgid "Already in the list"
 msgstr "Bereits in der Liste"
 
-#: lib/ui.inc.php:293
+#: lib/ui.inc.php:325
 #, php-format
 msgid "In the list as %1$s at %2$s"
 msgstr "In der Liste als %1$s unter %2$s"
 
-#: lib/ui.inc.php:322
+#: lib/ui.inc.php:354
 msgid "Enter a broker first."
 msgstr "Gib zuerst einen Broker ein."
 
-#: lib/ui.inc.php:326
+#: lib/ui.inc.php:358
 #, php-format
 msgid "Cannot reach %1$s: %2$s"
 msgstr "%1$s ist nicht erreichbar: %2$s"
 
-#: lib/ui.inc.php:331
+#: lib/ui.inc.php:363
 msgid "The broker refused the username or password."
 msgstr "Der Broker hat den Benutzernamen oder das Passwort abgelehnt."
 
-#: lib/ui.inc.php:332 settings.php:253
+#: lib/ui.inc.php:364 settings.php:253
 msgid "The broker did not answer."
 msgstr "Der Broker hat nicht geantwortet."
 
-#: lib/ui.inc.php:334
+#: lib/ui.inc.php:366
 msgid "Connected."
 msgstr "Verbunden."
 
-#: lib/ui.inc.php:366
+#: lib/ui.inc.php:398
 #, php-format
 msgid "%1$s: a device that is not in the list answers at %2$s."
 msgstr "%1$s: Unter %2$s antwortet ein Gerät, das nicht in der Liste ist."
 
-#: lib/ui.inc.php:369
+#: lib/ui.inc.php:401
 #, php-format
 msgid "%s: backup failed"
 msgstr "%s: Backup fehlgeschlagen"
 
-#: lib/ui.inc.php:370
+#: lib/ui.inc.php:402
 #, php-format
 msgid "%s: backed up"
 msgstr "%s: gesichert"
 
-#: lib/ui.inc.php:373 lib/ui.inc.php:417 listbackups.php:98
+#: lib/ui.inc.php:405 lib/ui.inc.php:449 listbackups.php:102
 msgid "This device is not in the list."
 msgstr "Dieses Gerät ist nicht in der Liste."
 
-#: lib/ui.inc.php:378
+#: lib/ui.inc.php:410
 #, php-format
 msgid "%1$s now has the address %2$s, so nothing was done."
 msgstr "%1$s hat jetzt die Adresse %2$s, deshalb wurde nichts gemacht."
 
-#: lib/ui.inc.php:385
+#: lib/ui.inc.php:417
 msgid "All devices are already being backed up."
 msgstr "Alle Geräte werden bereits gesichert."
 
-#: lib/ui.inc.php:388
+#: lib/ui.inc.php:420
 msgid "All backups are up to date"
 msgstr "Alle Backups sind aktuell"
 
-#: lib/ui.inc.php:391
+#: lib/ui.inc.php:423
 #, php-format
 msgid "%d backup completed successfully!"
 msgid_plural "All %d backups completed successfully!"
 msgstr[0] "%d Backup erfolgreich abgeschlossen!"
 msgstr[1] "Alle %d Backups erfolgreich abgeschlossen!"
 
-#: lib/ui.inc.php:394
+#: lib/ui.inc.php:426
 #, php-format
 msgid "%1$d of %2$d backups failed."
 msgstr "%1$d von %2$d Backups fehlgeschlagen."
 
-#: lib/ui.inc.php:411
+#: lib/ui.inc.php:443
 #, php-format
 msgid "%s deleted successfully from the database."
 msgstr "%s wurde aus der Datenbank gelöscht."
 
-#: lib/ui.inc.php:413
+#: lib/ui.inc.php:445
 #, php-format
 msgid "%s has locked backups. Unlock them first."
 msgstr "%s hat gesperrte Backups. Entsperre sie zuerst."
 
-#: lib/ui.inc.php:414
+#: lib/ui.inc.php:446
 #, php-format
 msgid "Error deleting %s"
 msgstr "Fehler beim Löschen von %s"
 
-#: lib/ui.inc.php:429
+#: lib/ui.inc.php:461
 msgid "A device needs an address."
 msgstr "Ein Gerät braucht eine Adresse."
 
-#: lib/ui.inc.php:443
+#: lib/ui.inc.php:475
 #, php-format
 msgid "%s updated successfully"
 msgstr "%s wurde aktualisiert"
 
-#: lib/ui.inc.php:445
+#: lib/ui.inc.php:477
 #, php-format
 msgid "Error updating record for %1$s %2$s"
 msgstr "Fehler beim Aktualisieren des Eintrags für %1$s %2$s"
@@ -496,7 +506,7 @@ msgstr "Fehler beim Aktualisieren des Eintrags für %1$s %2$s"
 msgid "You didn't select any backups."
 msgstr "Du hast keine Backups ausgewählt."
 
-#: listbackups.php:38 listbackups.php:179
+#: listbackups.php:38 listbackups.php:186
 msgid "Locked backups cannot be deleted"
 msgstr "Gesperrte Backups können nicht gelöscht werden"
 
@@ -511,78 +521,83 @@ msgid_plural "%d locked backups were not deleted."
 msgstr[0] "%d gesperrtes Backup wurde nicht gelöscht."
 msgstr[1] "%d gesperrte Backups wurden nicht gelöscht."
 
-#: listbackups.php:85
-#, php-format
-msgid "Restore sent to %s and applied"
-msgstr "Wiederherstellung an %s gesendet und angewendet"
+#: listbackups.php:83
+msgid "Nothing was restored yet, choose Restore again to do it anyway."
+msgstr ""
+"Es wurde noch nichts wiederhergestellt, wähle noch einmal Wiederherstellen, "
+"um es trotzdem zu tun."
 
-#: listbackups.php:86
+#: listbackups.php:90
 #, php-format
 msgid "Restore sent to %s, the device reboots to apply it"
 msgstr ""
 "Wiederherstellung an %s gesendet, das Gerät startet neu, um sie anzuwenden"
 
-#: listbackups.php:89
+#: listbackups.php:93
 #, php-format
 msgid "Restore to %s failed, the device did not accept the upload"
 msgstr ""
 "Wiederherstellung auf %s fehlgeschlagen, das Gerät hat den Upload nicht "
 "angenommen"
 
-#: listbackups.php:130
-msgid "Hostname"
-msgstr "Hostname"
-
-#: listbackups.php:135
-msgid "None"
-msgstr "Keins"
-
-#: listbackups.php:135 listbackups.php:206 settings.php:250
+#: listbackups.php:119 settings.php:250
 msgid "Password"
 msgstr "Passwort"
 
-#: listbackups.php:135
+#: listbackups.php:119
+msgid "Settings PIN"
+msgstr "Einstellungs-PIN"
+
+#: listbackups.php:136
+msgid "Hostname"
+msgstr "Hostname"
+
+#: listbackups.php:141
+msgid "None"
+msgstr "Keins"
+
+#: listbackups.php:141
 msgid "Saved"
 msgstr "Gespeichert"
 
-#: listbackups.php:139
+#: listbackups.php:145
 msgid "Back up now to make the first one."
 msgstr "Jetzt sichern, um das erste Backup zu erstellen."
 
-#: listbackups.php:139
+#: listbackups.php:145
 msgid "No backups yet"
 msgstr "Noch keine Backups"
 
-#: listbackups.php:150 listbackups.php:176
+#: listbackups.php:156 listbackups.php:183
 msgid "Lock"
 msgstr "Sperren"
 
-#: listbackups.php:151 listbackups.php:175
+#: listbackups.php:157 listbackups.php:182
 msgid "Unlock"
 msgstr "Entsperren"
 
-#: listbackups.php:152
+#: listbackups.php:158
 msgid "Delete the selected backups?"
 msgstr "Ausgewählte Backups löschen?"
 
-#: listbackups.php:152
+#: listbackups.php:158
 msgid "Locked backups are kept."
 msgstr "Gesperrte Backups bleiben erhalten."
 
-#: listbackups.php:157
+#: listbackups.php:163
 msgid "Backup"
 msgstr "Backup"
 
-#: listbackups.php:157
+#: listbackups.php:163
 msgid "Version"
 msgstr "Version"
 
-#: listbackups.php:165
+#: listbackups.php:171
 #, php-format
 msgid "Restore this backup to %s?"
 msgstr "Dieses Backup auf %s wiederherstellen?"
 
-#: listbackups.php:166
+#: listbackups.php:172
 #, php-format
 msgid ""
 "The device gets the settings from the backup of %s. Its current settings are "
@@ -591,32 +606,32 @@ msgstr ""
 "Das Gerät erhält die Einstellungen vom %s. Seine aktuellen Einstellungen "
 "gehen verloren."
 
-#: listbackups.php:168 listbackups.php:172 listbackups.php:194
+#: listbackups.php:175 listbackups.php:179 listbackups.php:201
 msgid "Restore"
 msgstr "Wiederherstellen"
 
-#: listbackups.php:181
+#: listbackups.php:188
 msgid "Delete this backup?"
 msgstr "Dieses Backup löschen?"
 
-#: listbackups.php:192
+#: listbackups.php:199
 msgid "Locked"
 msgstr "Gesperrt"
 
-#: listbackups.php:194
+#: listbackups.php:201
 msgid "Restoring..."
 msgstr "Wiederherstellung..."
 
-#: listbackups.php:200
+#: listbackups.php:207
 #, php-format
 msgid "Edit %s"
 msgstr "%s bearbeiten"
 
-#: listbackups.php:207 settings.php:203
+#: listbackups.php:214 settings.php:203
 msgid "Save"
 msgstr "Speichern"
 
-#: listbackups.php:207
+#: listbackups.php:214
 msgid "Saving..."
 msgstr "Wird gespeichert..."
 
@@ -837,40 +852,44 @@ msgid "Advanced"
 msgstr "Erweitert"
 
 #: settings.php:259
-msgid "Include Berry scripts"
-msgstr "Berry-Skripte mitsichern"
+msgid "Include device files"
+msgstr "Dateien der Geräte mitsichern"
 
 #: settings.php:260
-msgid "ESP32 devices only"
-msgstr "Nur ESP32-Geräte"
+msgid ""
+"Scripts, apps and display settings of Tasmota32, LED maps and palettes of "
+"WLED, files of OpenBeken."
+msgstr ""
+"Skripte, Apps und Display-Einstellungen von Tasmota32, LED-Maps und Paletten "
+"von WLED, Dateien von OpenBeken."
 
-#: settings.php:261
+#: settings.php:262
 msgid "Backup folder"
 msgstr "Backup-Ordner"
 
-#: settings.php:262
+#: settings.php:263
 msgid "MQTT group topic"
 msgstr "MQTT-Group-Topic"
 
-#: settings.php:263
+#: settings.php:264
 msgid "MQTT topic format"
 msgstr "Format des MQTT-Topics"
 
-#: settings.php:265
+#: settings.php:266
 msgid "Allow public IP addresses"
 msgstr "Öffentliche IP-Adressen erlauben"
 
-#: settings.php:266
+#: settings.php:267
 msgid "When off, MQTT only finds devices on private and link-local addresses."
 msgstr ""
 "Wenn ausgeschaltet, findet MQTT nur Geräte mit privaten und Link-Local-"
 "Adressen."
 
-#: settings.php:268
+#: settings.php:269
 msgid "Debug log"
 msgstr "Debug-Protokoll"
 
-#: settings.php:269
+#: settings.php:270
 msgid "Written to the container log."
 msgstr "Wird in das Container-Protokoll geschrieben."
 

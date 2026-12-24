@@ -45,7 +45,26 @@
 * Fix a scripted edit without a password or a name clearing the saved one
 * Fix an empty Back up every turning the schedule off, and an empty folder making backups fail
 * Do not send device requests through a proxy from the environment
+* Fix a Tasmota 16.1 listed by its full DNS name counting as offline
+* Fix a WLED 16.1 listed by its full DNS name refusing a restore
+* Open console and Firmware upgrade are only in the menu when the Tasmota lets other pages link to them, before they opened an empty page
+* Fix an OpenBeken restore changing or dropping the startup command, the device reboots after a restore now
+* Fix restores to OpenBeken chips with 64 pins
+* Fix OpenBeken backups failing with a quote or a backslash in the startup command
+* Fix backups failing with a space in the name of a Berry script
+* Fix a script in a folder of a Tasmota32 replacing the one of the same name in the main folder, files in folders are left out now
+* Fix a config or a script that the Tasmota rejected counting as restored, in every language
+* Fix restored scripts landing in the folder somebody had opened on the device
+* Fix MQTT discovery skipping a Tasmota that has only a network cable
+* Back up the LED maps, palettes and remotes of a WLED
+* Back up the files, channel types, short name and flags of an OpenBeken
+* Back up apps, display settings, Matter and more files of a Tasmota32, Include Berry scripts is now Include device files
+* Save the settings PIN of a WLED on its page to restore while it is locked
+* A WLED without room for the restored config keeps its own
+* Show the version of an OpenBeken as 1.18.331(BK7231T) and not as its whole build text
+* Warn before a Tasmota backup from before 9.1 goes to 16.1 or newer, the pins would be wrong
 * The log of a scheduled run names the devices that failed
+* The log says what a backup had to leave out
 * Show a message when the database cannot be written
 
 ##v1.09.00

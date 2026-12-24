@@ -6,7 +6,7 @@ back when you need them.
 - Backs up every device once a day, or as often as you like
 - Restores, downloads or locks a backup
 - Marks devices that have no backup, few of them or a late one
-- Includes the Berry scripts of ESP32 devices
+- Includes the files on a device, such as Berry scripts, LED maps and palettes
 - Sends a console command to several devices at once
 - Follows your Home Assistant theme, in 28 languages
 

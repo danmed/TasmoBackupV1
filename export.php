@@ -8,6 +8,7 @@ if (isset($_POST["export"]) && $_POST["export"]!="") {
 
     $fp = fopen('php://output', 'w');
     foreach (dbDevices() as $i => $row) {
+        unset($row['http_api']); // only for our own menu
         if ($i === 0)
             fputcsv($fp, array_keys($row), ',', '"', '\\');
         fputcsv($fp, tbCsvRow($row), ',', '"', '\\');

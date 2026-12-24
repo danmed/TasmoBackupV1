@@ -17,6 +17,7 @@ function dbMigrations()
         3 => 'dbMigrateHostname',       // from before 1.07
         4 => 'dbMigrateMacSpelling',
         5 => 'dbMigrateLocked',         // from before 1.08
+        6 => 'dbMigrateHttpApi',        // from before 2.00
     );
 }
 
@@ -153,7 +154,8 @@ function dbMigrateTables($mysql)
         version varchar(128) not null,
         lastbackup datetime default null,
         noofbackups $int default null,
-        password varchar(128) default null )");
+        password varchar(128) default null,
+        http_api $int default null )");
     $db_handle->exec("create table if not exists backups (
         id $bigid,
         deviceid $int not null,
@@ -206,4 +208,9 @@ function dbMigrateMacSpelling($mysql)
 function dbMigrateLocked($mysql)
 {
     dbAddColumn($mysql, 'backups', 'locked', 'integer not null default 0');
+}
+
+function dbMigrateHttpApi($mysql)
+{
+    dbAddColumn($mysql, 'devices', 'http_api', 'integer default null');
 }

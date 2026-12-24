@@ -45,20 +45,17 @@ function tb_stub_times()
 }
 
 /*
- * The raw body of the most recent POST the stub received, decoded. For
- * checking exactly what a restore sent (roles/channels/deviceCommand
- * for OpenBeken), not just that a request happened.
+ * The raw bodies of the POSTs the stub received, without the empty ones.
+ * For checking exactly what a restore sent (roles/channels for OpenBeken),
+ * not just that a request happened.
  */
-function tb_stub_last_post_body()
+function tb_stub_post_bodies()
 {
     $log = TB_TMP.'/stub.postlog';
     if (!file_exists($log))
-        return null;
-    $lines = array_values(array_filter(
-        explode("\n", file_get_contents($log))));
-    if (!$lines)
-        return null;
-    return base64_decode(end($lines));
+        return array();
+    return array_map('base64_decode', array_values(array_filter(
+        explode("\n", file_get_contents($log)))));
 }
 
 function tb_stub_clear_post_bodies()

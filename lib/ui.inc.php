@@ -20,6 +20,13 @@ function tbInHomeAssistant()
  */
 define('TB_SAVED', 'tb:saved');
 
+/* The password of a device. What a WLED cannot take as PIN is none. */
+function tbDevicePassword($device)
+{
+    return intval($device['type']) === 1 && !tbIsPin($device['password'])
+        ? '' : (string)$device['password'];
+}
+
 function tbSavedPassword($password)
 {
     return (string)$password === '' ? '"' : TB_SAVED.'" data-saved';
@@ -168,6 +175,27 @@ function tbVersionParts($version)
         trim(substr($version, $pos), '()'));
 }
 
+/* The warning for a backup that tbWrongPins() is true for. */
+function tbWrongPinsText()
+{
+    return t('This backup is from before Tasmota 9.1. On 16.1 or newer its '.
+        'relays and buttons would be wrong. Restore it on Tasmota 9.1 to '.
+        '16.0 and update after that.');
+}
+
+/*
+ * Tasmota 16.1 takes a backup from before 9.1 but no longer converts the
+ * pins in it.
+ *   src: ConvertGpios(), support_tasmota.ino:2062 @v16.0.0, gone @v16.1.0
+ */
+function tbWrongPins($backup, $device)
+{
+    $from = preg_replace('/[^0-9.].*$/', '', $backup['version']);
+    return intval($device['type']) === 0 && intval($from) > 0 &&
+        version_compare($from, '9.1', '<') && version_compare(
+        preg_replace('/[^0-9.].*$/', '', $device['version']), '16.1', '>=');
+}
+
 /* The device's own pages. Tasmota, WLED and OpenBeken name them apart. */
 function tbDeviceLinks($device)
 {
@@ -181,6 +209,10 @@ function tbDeviceLinks($device)
     list($console, $upgrade) = isset($page[$type]) ? $page[$type] : $page[0];
     $items = array(tbItem('box-arrow-up-right', t('Open device page'),
         array('href' => $base.'/') + $new));
+    // Without SetOption128 a Tasmota answers the other two only from its
+    // own pages. Its main page has buttons for both.
+    if ($type === 0 && (string)$device['http_api'] === '0')
+        return $items;
     if ($console !== '')
         $items[] = tbItem('terminal', t('Open console'),
             array('href' => $base.$console) + $new);

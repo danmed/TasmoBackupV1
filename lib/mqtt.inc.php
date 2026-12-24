@@ -95,10 +95,13 @@ function mqttDeviceIdentity($found, $topic, &$status)
     $status = $status + jsonTasmotaDecode($found['status5']);
     $net = isset($status['StatusNET']) ? $status['StatusNET'] : null;
     // An ipv6 only esp32 reports IPAddress 0.0.0.0 and has its address
-    // in IP6Global.
+    // in IP6Global. One with only a cable has it in the Ethernet block.
     //   src: tasmota_support/support_command.ino:1053-1064 @v15.1.0
-    foreach (array(array('IPAddress','IP'), array('IP6Global')) as $keys) {
-        $v=tbStatusValue($net, $keys);
+    //        and :1111 @v16.1.0
+    $eth = isset($net['Ethernet']) ? $net['Ethernet'] : null;
+    foreach (array(tbStatusValue($net, array('IPAddress','IP')),
+            tbStatusValue($net, array('IP6Global')),
+            tbStatusValue($eth, array('IPAddress'))) as $v) {
         if (mqttAddressAllowed($v)) {
             $tmp['ip']=inet_ntop(inet_pton($v));
             break;

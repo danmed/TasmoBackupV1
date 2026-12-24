@@ -75,16 +75,20 @@ switch ($task) {
                 $who['other'] !== false) {
             $result = array(false,
                 tbMovedText($who['other']['id'], $device['ip']));
+        } else if ($who !== false && !tbWrongPins($backup, $device) &&
+                tbWrongPins($backup, $who + $device)) {
+            // It was updated after its last backup, so the question before
+            // this did not say it.
+            dbDeviceUpdate($id, NULL, NULL, $who['version']);
+            $result = array(false, tbWrongPinsText().' '.t('Nothing was '.
+                'restored yet, choose Restore again to do it anyway.'));
         } else if (sleep(1) === 0 && restoreTasmotaBackup($device['ip'], 'admin',
                 $device['password'], $backup['filename'], $device['type'])) {
             if ($who !== false && dbNormalizeMac($who['mac']) !== '' &&
                     dbNormalizeMac($who['mac']) !== $device['mac'])
                 dbDeviceNewBoard($id, $who['mac'], $who['hostname']);
-            // Tasmota reboots to apply a config, OpenBeken does not.
-            $result = array(true, sprintf(intval($device['type']) === 2
-                ? t('Restore sent to %s and applied')
-                : t('Restore sent to %s, the device reboots to apply it'),
-                $device['ip']));
+            $result = array(true, sprintf(t('Restore sent to %s, the '.
+                'device reboots to apply it'), $device['ip']));
         } else {
             $result = array(false, sprintf(t('Restore to %s failed, the '.
                 'device did not accept the upload'), $device['ip']));
@@ -111,6 +115,8 @@ foreach (getGithubTasmotaReleaseData() as $release) {
         $firmware = '<a href="'.tbHtml($release['html_url']).
             '" target="_blank" rel="noopener">'.$firmware.'</a>';
 }
+// A WLED has no password, but a PIN that locks its settings.
+$secret = intval($device['type']) === 1 ? t('Settings PIN') : t('Password');
 $backups = dbBackupList($id);
 TBHeader($device['name'], 'devices');
 if ($result !== null)
@@ -132,7 +138,7 @@ if ($result !== null)
 <div><span><?php echo t('MAC address'); ?></span><i class="num"><?php echo tbHtml($device['mac']); ?></i></div>
 <?php } ?>
 <div><span><?php echo t('Firmware'); ?></span><?php echo $firmware; ?></div>
-<div><span><?php echo t('Password'); ?></span><?php echo (string)$device['password'] !== '' ? t('Saved') : t('None'); ?></div>
+<div><span><?php echo $secret; ?></span><?php echo tbDevicePassword($device) !== '' ? t('Saved') : t('None'); ?></div>
 <div><span><?php echo t('Last backup'); ?></span><?php echo str_replace(array('<span', '</span>'), array('<i', '</i>'), tbLastBackup($device['lastbackup'])); ?></div>
 </div>
 <?php if (count($backups) === 0) { ?>
@@ -164,7 +170,8 @@ if ($result !== null)
         $restore = $by + array('data-task' => 'restorebackup',
             'data-confirm' => sprintf(t('Restore this backup to %s?'), $device['name']),
             'data-text' => sprintf(t('The device gets the settings from '.
-                'the backup of %s. Its current settings are lost.'), $when),
+                'the backup of %s. Its current settings are lost.'), $when).
+                (tbWrongPins($b, $device) ? ' '.tbWrongPinsText() : ''),
             'data-yes' => t('Restore'), 'data-busy' => true);
         $download = $by + array('data-task' => 'download',
             'data-action' => 'index.php');
@@ -203,7 +210,7 @@ if ($result !== null)
 <input type="hidden" name="task" value="edit"><input type="hidden" name="id" value="<?php echo $id; ?>">
 <label class="f"><?php echo t('Name'); ?><input class="in" name="name" required autofocus value="<?php echo tbHtml($device['name']); ?>"></label>
 <label class="f"><?php echo t('IP address'); ?><input class="in num" name="ip" required value="<?php echo tbHtml($device['ip']); ?>"></label>
-<label class="f"><?php echo t('Password'); ?><input class="in" type="password" name="password" autocomplete="new-password" value="<?php echo tbSavedPassword($device['password']); ?>></label>
+<label class="f"><?php echo $secret; ?><input class="in" type="password" name="password" autocomplete="new-password" value="<?php echo tbSavedPassword(tbDevicePassword($device)); ?>></label>
 <button class="b main" data-busy><?php echo tbIcon('check-lg').tbSwap(t('Save'), t('Saving...')); ?></button></form></dialog>
 <?php
 TBFooter();

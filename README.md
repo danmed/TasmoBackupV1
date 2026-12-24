@@ -7,6 +7,10 @@ Backup the configs of all your Tasmota devices
 * works with only ipv4, only ipv6 or both, as any user, read only, and in kubernetes
 * all 28 languages are on
 * add a device by its address or name, ipv6 too
+* back up the led maps and palettes of wled, the files, flags and channel types of openbeken, and more files of tasmota32
+* fix tasmota 16.1 and wled 16.1 refusing devices that are listed by a full dns name
+* an openbeken restore brings the startup command back and reboots the device
+* fix restores with berry scripts always failing on tasmota 9.3 to 13.3
 * the firmware upgrade link of a tasmota opens the upgrade page, it used to start the upgrade
 * fix saving and backing up while a run over all devices is going, it said database is locked
 * fix security problems reported by Michael Geiger, scripts in device names, backup files outside the backup folder, passwords sent to any address from mqtt
@@ -65,26 +69,61 @@ Backup the configs of all your Tasmota devices
 * Optional debug logging to the container log
 
 # WLED
-Backups of wled are done via downloading the cfg.json and presets.json and putting them in a zip file.
-the limited mqtt support in wled means there is no way to automatically scan, so only ip scanning is supported
+A backup of a WLED is a zip with its `cfg.json` and `presets.json`, its LED maps
+and palettes, and the files for infrared, ESP-NOW and 433 MHz remotes. Pictures
+stay out of it, they are large. A restore sends `cfg.json` last, because the
+device reboots after that one. When the other files leave no room for it, the
+restore fails and the device keeps its config.
+
+A WLED with a settings PIN refuses a restore. Save the PIN as Settings PIN on the
+page of the device, and TasmoBackup opens it with that. A backup locks it again
+at the end. Only four digits are ever sent as a PIN. Without it a backup of a
+locked WLED still has the config, the presets, the maps and the palettes. The log
+says what is missing.
+
+The limited mqtt support in wled means there is no way to automatically scan, so
+only ip scanning is supported.
 
 # OpenBeken
 OpenBeken has no settings dump to download, so the backup is built from its own
-api rather than anything Tasmota shaped. It records the gpio layout that makes
-the device work (`/api/pins` roles and channels) plus the startup command and
-the identity fields from `/api/info`, written out as json. A restore posts the
-roles, channels and startup command back to `/api/pins`, which OpenBeken applies
-immediately without a reboot. Discovery is by ip scan, the same as WLED.
+api. It has the roles and channels of the pins, the channel types, the startup
+command, the short name and the flags 0 to 31. With files on its LittleFS, such
+as `autoexec.bat`, the backup is a zip that holds all this as `backup.json` and
+the files under `files/`. Without them it is the json alone. The log says what
+had to stay out, such as a file with a space in its name.
 
-# Tasmota32 Berry scripts
-An esp32 running Tasmota has a filesystem, and anything on it (`autoexec.be` and
-whatever it pulls in) is part of how the device behaves but is not in the config
-dump. When a device has `.be` files the backup becomes a zip holding `config.dmp`
-plus a `files/` directory with the scripts, otherwise it stays a plain `.dmp`
-exactly as before, so esp8266 devices and every existing backup are unaffected.
-A restore uploads the scripts first and the config last, so the scripts are
-already in place when the device reboots and runs `autoexec.be`. Turn it off
-with Settings > Advanced > Include Berry scripts.
+A restore puts all this back and reboots the device, the startup command runs
+when it starts. The backup does not have
+
+* the Wi-Fi and MQTT setup, whose passwords no device gives away
+* the start values of the channels, which switch a relay on or off at power on
+* the long name, the flags from 32 on and the second channel of a pin
+
+Enter those again on a device that was reset. The device does not mark a
+backslash in its startup command, so `\n` typed as two characters comes back as a
+line break, and up to 1.18.10 `\"` comes back as a plain quote.
+
+Discovery is by ip scan, the same as WLED.
+
+# Files of a Tasmota32
+An esp32 running Tasmota has a filesystem, and what is on it is not in the config
+dump. When a device has any of these files, the backup is a zip with `config.dmp`
+and a `files/` directory. Otherwise it is a plain `.dmp`, as on most esp8266.
+
+* Berry scripts and apps, `.be`, `.bec` and `.tapp`
+* `autoexec.bat` and `config.sys`
+* `display.ini`, `display.bat` and `pages.jsonl`
+* `sml_meter.def` and `modbus.json`
+* `_persist.json`, `_matter_device.json` and `_matter_fabrics.json`
+
+Files in folders are left out, because a restore only writes to the main folder.
+Logs, the private key for TLS and the apps of the Extension Manager are left out.
+A restore uploads the files first and the config last, so they are in place when
+the device reboots. `_matter_fabrics.json` is who the device is in Matter. Restore
+such a backup to the same device and not to a second one.
+
+Settings > Advanced > Include device files turns the files off for all three
+kinds of devices.
 
 
 # Install via Hass.io aka HomeAssistant Supervisor

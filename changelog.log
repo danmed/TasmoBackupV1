@@ -1,4 +1,4 @@
-##v1.08.02
+##v1.09.00
 * Security, device names, versions, hostnames and addresses are escaped on every page, a device could put a script into the interface, found and patched by Michael Geiger
 * Security, the version a device reports can no longer place a backup file outside the backup folder, found and patched by Michael Geiger
 * Security, MQTT discovery sent the default password to any address named in a message, found by Michael Geiger, it now only contacts private and link-local addresses, IPv4 and IPv6

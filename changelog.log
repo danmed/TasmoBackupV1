@@ -1,3 +1,17 @@
+##v2.00.00
+* New interface, simpler and made for phones too, with new light and dark colors
+* Follow the Home Assistant theme when running as its app, custom themes included
+* One page per device with its details, backups, edit and restore
+* Find late backups with the Overdue and Never backed up filters
+* Back up all names the devices that failed
+* Scan results only list devices that are new or have a new address
+* Settings use switches and lists instead of typing Y or N
+* Fix console and upgrade links of WLED and OpenBeken devices
+* Send a Content-Security-Policy, scripts only run from our own files
+* The saved default password is no longer part of the device list page
+* Remove the Amount of Rows setting, the list shows every device
+* Only ask GitHub for Tasmota releases when a device page is opened
+
 ##v1.09.00
 * Security, device names, versions, hostnames and addresses are escaped on every page, a device could put a script into the interface, found and patched by Michael Geiger
 * Security, the version a device reports can no longer place a backup file outside the backup folder, found and patched by Michael Geiger

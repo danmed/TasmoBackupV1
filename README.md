@@ -78,7 +78,7 @@ plus a `files/` directory with the scripts, otherwise it stays a plain `.dmp`
 exactly as before, so esp8266 devices and every existing backup are unaffected.
 A restore uploads the scripts first and the config last, so the scripts are
 already in place when the device reboots and runs `autoexec.be`. Turn it off
-with Settings > Backup Tasmota32 Berry scripts.
+with Settings > Include Berry scripts.
 
 
 # Install via Hass.io aka HomeAssistant Supervisor
@@ -156,7 +156,7 @@ the device passwords and restore configs, so keep the port off the internet. In
 Home Assistant leave the port unset and open it from the sidebar.
 
 MQTT discovery trusts the broker. Anyone who can publish to it can name an
-address, and with Automatically Add New Devices on, TasmoBackup sends the default
+address, and with Add new devices automatically on, TasmoBackup sends the default
 Tasmota password there. Only private and link-local addresses are contacted
 unless you allow public ones in the settings. Give the broker a login, and TLS if
 your devices can do it.

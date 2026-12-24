@@ -93,6 +93,9 @@ function mqttDeviceIdentity($found, $topic, &$status)
     }
     if(isset($found['status2'])) {
         $status = $status + jsonTasmotaDecode($found['status2']);
+        if (($v=tbStatusValue(isset($status['StatusFWR'])?$status['StatusFWR']:null,
+                array('Version','Program','Versie','Wersja'))) !== '')
+            $tmp['version']=$v;
     }
     return $tmp;
 }

@@ -102,7 +102,7 @@ test('a backup that throws is counted and the run goes on', function () use (
     $keep = $settings['backup_folder'];
     $settings['backup_folder'] = TB_TMP.'/stub.json/'; // mkdir raises
     try {
-        assertSame(array(2, 2), backupAll());
+        assertSame(array(2, 2, array('A', 'B')), backupAll());
     } finally {
         $settings['backup_folder'] = $keep;
     }

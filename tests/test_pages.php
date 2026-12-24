@@ -27,21 +27,29 @@ test('every page renders without a warning', function () {
     $id = tb_add('Lamp', '192.0.2.5', 1);
     dbNewBackup($id, 'Lamp', '15.1.0(tasmota)', '2026-01-01 00:00:00', 1,
         TB_TMP.'/data/backups/lamp.dmp');
-    foreach (array('index.php', 'settings.php', 'scan.php', 'edit.php',
+    foreach (array('index.php', 'settings.php', 'scan.php',
             'listbackups.php', 'listbackups.php?id='.$id, 'upgrade.php',
-            'export.php') as $page) {
+            'backupall.php', 'export.php') as $page) {
         tb_web($page, null, array(), $code);
         assertSame(200, $code, $page);
     }
-    assertTrue(strpos(tb_web('edit.php', array('id' => $id)),
-        "value='Lamp'") !== false, 'the edit form is empty');
+    tb_web('edit.php', array('id' => $id), array(), $code);
+    assertSame(302, $code, 'an old link to the edit page');
+    assertTrue(strpos(tb_web('listbackups.php?edit=1&id='.$id),
+        'value="Lamp"') !== false, 'the edit form is empty');
 });
 
 test('no page loads anything from another host', function () {
-    foreach (array('index.php', 'settings.php', 'scan.php', 'edit.php',
-            'listbackups.php') as $page)
+    foreach (array('index.php', 'settings.php', 'scan.php',
+            'listbackups.php?id='.dbDevices()[0]['id']) as $page) {
+        $html = tb_web($page);
         assertSame(0, preg_match('#<(script|link|img|iframe)[^>]*'.
-            '(src|href)=["\']?(https?:)?//#i', tb_web($page)), $page);
+            '(src|href)=["\']?(https?:)?//#i', $html), $page);
+        // The policy refuses both, so neither may creep back in.
+        assertSame(0, preg_match('#<script(?![^>]*\ssrc=)|<style|'.
+            '\son[a-z]+\s*=\s*["\']|\sstyle\s*=\s*["\']#i', $html),
+            $page.' has a script or a style in the page');
+    }
 });
 
 // ---- forms ----------------------------------------------------------
@@ -58,15 +66,15 @@ test('a post from another site is refused', function () {
         assertSame(403, $code, $headers[0].' with a wrong token');
     }
     $html = tb_web('settings.php');
-    assertTrue(strpos($html, "name='mqtt_host' value=''") !== false,
+    assertTrue(preg_match('/name="mqtt_host"[^>]*value=""/', $html) === 1,
         'the refused post was stored');
 });
 
 test('every post form carries the token that lets it through',
 function () {
     $id = dbDevices()[0]['id'];
-    foreach (array('index.php', 'settings.php', 'scan.php', 'edit.php',
-            'listbackups.php') as $page) {
+    foreach (array('index.php', 'settings.php', 'listbackups.php')
+            as $page) {
         $html = tb_web($page, array('id' => $id));
         preg_match_all('#<form\b[^>]*method=.POST.[^>]*>(.*?)</form>#is',
             $html, $forms);
@@ -106,9 +114,9 @@ test('edit changes the row that was clicked', function () {
     tb_reset_devices();
     tb_add('Old', '192.0.2.5', 1);
     $new = tb_add('New', '192.0.2.5', 2);
-    $html = tb_web('edit.php', array('id' => $new, 'ip' => '192.0.2.5'));
-    assertTrue(strpos($html, "value='New'") !== false &&
-        strpos($html, "value='Old'") === false, 'the wrong row is shown');
+    $html = tb_web('listbackups.php?edit=1&id='.$new);
+    assertTrue(strpos($html, 'value="New"') !== false &&
+        strpos($html, 'value="Old"') === false, 'the wrong row is shown');
     tb_web('index.php', array('task' => 'edit', 'id' => $new,
         'oldip' => '192.0.2.5', 'ip' => '192.0.2.6', 'name' => 'Newer',
         'password' => ''));
@@ -129,21 +137,35 @@ test('an edit that matches nothing says so inside the page', function () {
 
 test('a version links to its own release or to nothing', function () {
     tb_reset_devices();
-    tb_add('Known', '192.0.2.5', 1, '14.0.0(tasmota)');
-    tb_add('Older', '192.0.2.6', 2, '9.4.0(tasmota)');
-    $html = tb_web('index.php');
-    assertTrue(strpos($html,
-        '<a href="https://example.test/v14.0.0">14.0.0') !== false);
-    assertSame(0, preg_match('#<a href="[^"]*">9\.4\.0#', $html),
+    $known = tb_add('Known', '192.0.2.5', 1, '14.0.0(tasmota)');
+    $older = tb_add('Older', '192.0.2.6', 2, '9.4.0(tasmota)');
+    assertTrue(strpos(tb_web('listbackups.php?id='.$known),
+        '<a href="https://example.test/v14.0.0"') !== false);
+    $html = tb_web('listbackups.php?id='.$older);
+    assertTrue(strpos($html, 'Tasmota 9.4.0') !== false);
+    assertTrue(strpos($html, 'example.test') === false,
         '9.4.0 was linked to another release');
+});
+
+test('each firmware gets its own console and upgrade page', function () {
+    // WLED has no console, wled00/wled_server.cpp has /update. OpenBeken
+    // has cmd_tool and ota, src/httpserver/new_http.c.
+    foreach (array(0 => array('/cs', '/u1'), 1 => array('/update'),
+            2 => array('/cmd_tool', '/ota')) as $type => $pages) {
+        tb_reset_devices();
+        $id = tb_add('D', '192.0.2.5', 1, '1.0', $type);
+        $html = tb_web('listbackups.php?id='.$id);
+        preg_match_all('#href="http://192\.0\.2\.5(/\w+)"#', $html, $m);
+        assertSame($pages, $m[1], 'type '.$type);
+    }
 });
 
 test('an ipv6 device gets links a browser can open', function () {
     tb_reset_devices();
     tb_add('Six', 'fd00::5', 1);
     $html = tb_web('index.php');
-    assertTrue(strpos($html, "href='http://[fd00::5]'") !== false);
-    assertTrue(strpos($html, "href='http://[fd00::5]/cs'") !== false);
+    assertTrue(strpos($html, 'href="http://[fd00::5]/"') !== false);
+    assertTrue(strpos($html, 'href="http://[fd00::5]/cs"') !== false);
     assertTrue(strpos($html, 'href="http://[fd00::5]/u1"') !== false);
 });
 
@@ -151,7 +173,7 @@ test('a release list that did not download is not an error', function () {
     $f = TB_TMP.'/data/backups/github-tasmota-release-data.json';
     $good = file_get_contents($f);
     file_put_contents($f, '');
-    tb_web('index.php');
+    tb_web('listbackups.php?id='.dbDevices()[0]['id']);
     file_put_contents($f, $good);
 });
 
@@ -180,6 +202,103 @@ test('a bad range is refused with a message', function () {
             'range' => $range));
         assertTrue(strpos($html, 'Enter an address range') !== false,
             'no message for "'.$range.'"');
+    }
+});
+
+test('a scan offers what it found, whatever the device calls itself',
+function () {
+    $evil = '<img src=x onerror=alert(1)>"\'';
+    $addr = tb_stub_start(array());
+    tb_stub_set(array('status' => 200, 'dl' => 200, 'body' => json_encode(
+        array('Status' => array('Topic' => 'x', 'DeviceName' => $evil),
+            'StatusFWR' => array('Version' => '9'.$evil.'('.$evil.')'),
+            'StatusNET' => array('Mac' => 'AA:BB:CC:DD:EE:0F',
+                'Hostname' => $evil)))));
+    tb_reset_devices();
+    // The scan form only takes ipv4 ranges, the stub sits on a port.
+    global $rows, $new;
+    $rows = '';
+    $new = 0;
+    $name = $version = $mac = $hostname = '';
+    statusIdentity(getTasmotaStatus($addr, 'admin', '', 0), 0, $name,
+        $version, $mac, $hostname);
+    assertSame($evil, $name, 'the stub did not send the name');
+    tbFound($addr, $name, 0, $version, $mac, $hostname);
+    assertSame(1, $new);
+    assertTrue(strpos($rows, '<img') === false, $rows);
+    assertSame(0, preg_match('/="[^"]*onerror=[^&"]*"[^ >\/]/', $rows), $rows);
+    assertTrue(strpos($rows, ' checked') !== false, 'a new one is not ticked');
+
+    dbDeviceAdd('Lamp', $addr, '9', '', 'AA:BB:CC:DD:EE:0F');
+    $rows = '';
+    tbFound($addr, $name, 0, $version, $mac, $hostname);
+    assertSame(1, $new, 'a known device counted as new');
+    assertTrue(strpos($rows, ' checked') === false &&
+        strpos($rows, 'Already in the list') !== false, $rows);
+
+    $rows = '';
+    tbFound('192.0.2.99', $name, 0, $version, $mac, $hostname);
+    assertSame(2, $new, 'a moved device has to be offered');
+    assertTrue(strpos($rows, 'In the list as Lamp at '.$addr) !== false, $rows);
+});
+
+test('adding a known device again stores its new password', function () {
+    $addr = tb_stub_start(array());
+    tb_stub_set(array('status' => 200, 'dl' => 200));
+    tb_reset_devices();
+    dbDeviceAdd('Lamp', $addr, '1', 'old', 'AA:BB:CC:DD:EE:FF');
+    tb_web('index.php', array('task' => 'discoverall', 'ip' => array($addr),
+        'password' => 'new'));
+    assertCount(1, dbDevices());
+    assertSame('new', dbDevices()[0]['password']);
+});
+
+test('a message is only green when it worked', function () {
+    $note = function ($post) {
+        preg_match('#class="note( bad)?"#', tb_web('index.php', $post), $m);
+        return isset($m[1]) ? 'bad' : ($m ? 'good' : 'none');
+    };
+    $addr = tb_stub_start(array());
+    tb_stub_set(array('status' => 200, 'dl' => 200));
+    tb_reset_devices();
+    assertSame('bad', $note(array('task' => 'discoverall',
+        'ip' => array('127.0.0.1:1'))));
+    assertSame('good', $note(array('task' => 'discoverall',
+        'ip' => array($addr))));
+    $id = dbDevices()[0]['id'];
+    assertSame('bad', $note(array('task' => 'lockselected',
+        'ids' => array($id))), 'there was no backup to lock');
+    assertSame('good', $note(array('task' => 'singlebackup', 'id' => $id)));
+    assertSame('good', $note(array('task' => 'lockselected',
+        'ids' => array($id))));
+    $wled = tb_add('Strip', '192.0.2.9', 1, '0.14.0', 1);
+    assertSame('bad', $note(array('task' => 'sendcommand',
+        'command' => 'x', 'ids' => array($wled))));
+    assertSame('bad', $note(array('task' => 'delete', 'id' => '9999')));
+    assertSame('none', $note(array()));
+});
+
+test('a scripted edit keeps what it does not send', function () {
+    tb_reset_devices();
+    $id = tb_add('Lamp', '192.0.2.5', 1);
+    tb_web('index.php', array('task' => 'edit', 'id' => $id,
+        'ip' => '192.0.2.6'));
+    assertSame('Lamp', dbDeviceId($id)['name']);
+    assertSame('192.0.2.6', dbDeviceId($id)['ip']);
+    tb_web('index.php', array('task' => 'edit', 'id' => $id,
+        'name' => 'Lamp 2'));
+    assertSame('192.0.2.6', dbDeviceId($id)['ip'], 'the address was cleared');
+});
+
+test('every dialog has a name', function () {
+    foreach (array('index.php', 'listbackups.php?id='.dbDevices()[0]['id'])
+            as $page) {
+        $html = tb_web($page);
+        preg_match_all('/<dialog id="(\w+)"[^>]*aria-labelledby="(\w+)"/',
+            $html, $m);
+        assertSame(substr_count($html, '<dialog'), count($m[0]), $page);
+        foreach ($m[2] as $label)
+            assertSame(1, substr_count($html, 'id="'.$label.'"'), $label);
     }
 });
 
@@ -216,6 +335,53 @@ test('backupall cannot be made to repeat backups', function () {
         date('Y-m-d H:i:s')."'");
     assertTrue(strpos(tb_web('backupall.php'),
         'All backups are up to date') !== false);
+});
+
+test('a failed run names the devices that failed', function () {
+    tb_reset_devices();
+    tb_add('Unplugged', '127.0.0.1:1', 1);
+    dbSettingsUpdate('backup_minhours', '23');
+    $html = tb_web('index.php', array('task' => 'backupall'));
+    assertTrue(preg_match('#class="note bad"[^>]*><div>[^<]*<br>Unplugged<#',
+        $html) === 1);
+});
+
+test('a late backup counts as overdue, a missing one as never',
+function () {
+    global $settings;
+    dbSettingsUpdate('backup_minhours', '10');
+    $at = function ($hours) {
+        return date('Y-m-d H:i:s', time() - $hours * 3600);
+    };
+    assertSame('', tbBackupState($at(21)));
+    assertSame('warn', tbBackupState($at(23)));
+    assertSame('bad', tbBackupState($at(81)));
+    assertSame('none', tbBackupState(null));
+    dbSettingsUpdate('backup_minhours', '0');
+    assertSame('', tbBackupState($at(900)), 'no schedule, never overdue');
+});
+
+test('the add form can use the saved password without printing it',
+function () {
+    $addr = tb_stub_start(array('status' => 200, 'dl' => 200));
+    tb_reset_devices();
+    dbSettingsUpdate('tasmota_password', 'saved-secret');
+    assertTrue(strpos(tb_web('index.php'), 'saved-secret') === false,
+        'the list page prints the saved password');
+    tb_web('index.php', array('task' => 'discoverall', 'ip' => array($addr),
+        'password' => '', 'usedefault' => '1'));
+    assertSame('saved-secret', dbDevices()[0]['password']);
+    tb_reset_devices();
+    tb_web('index.php', array('task' => 'discoverall', 'ip' => array($addr),
+        'password' => ''));
+    assertSame('', dbDevices()[0]['password'],
+        'a script that sent an empty password got the saved one');
+});
+
+test('home assistant mode follows its proxy header', function () {
+    assertTrue(strpos(tb_web('index.php'), ' data-ha>') === false);
+    assertTrue(strpos(tb_web('index.php', null,
+        array('X-Ingress-Path: /api/hassio_ingress/x')), ' data-ha>') !== false);
 });
 
 test('backupall prints what it did', function () {

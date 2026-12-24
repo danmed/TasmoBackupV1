@@ -1,6 +1,7 @@
 <?php
 require_once (__DIR__.'/db.inc.php');
 require_once (__DIR__.'/i18n.inc.php');
+require_once (__DIR__.'/ui.inc.php');
 
 $strJsonFileContents = file_get_contents(__DIR__.'/../HA_addon/config.json');
 $array = json_decode($strJsonFileContents, true);
@@ -31,17 +32,6 @@ function tbHtml($value)
 {
     return htmlspecialchars((string)$value, ENT_QUOTES|ENT_SUBSTITUTE,
         'UTF-8');
-}
-
-/*
- * A quoted javascript string for use inside an html attribute, for the
- * window.confirm() texts. Html escaping alone is not enough there, the
- * browser decodes the attribute before it runs it as javascript.
- */
-function tbJsString($value)
-{
-    return tbHtml(json_encode((string)$value, JSON_HEX_TAG|JSON_HEX_AMP|
-        JSON_HEX_APOS|JSON_HEX_QUOT|JSON_INVALID_UTF8_SUBSTITUTE));
 }
 
 /*
@@ -1585,6 +1575,7 @@ function backupAll($docker=false, $minage=0)
     $stm->execute(array(":date" => date('Y-m-d H:i:s',time()-max(3600*$hours,$minage))));
     $errorcount = 0;
     $totalcount = 0;
+    $failednames = array();
     while ($db_field = $stm->fetch(PDO::FETCH_ASSOC)) {
         $totalcount++;
         try {
@@ -1597,13 +1588,14 @@ function backupAll($docker=false, $minage=0)
         }
         if ($failed) {
             $errorcount++;
+            $failednames[] = $db_field['name'];
         } else {
             backupCleanup($db_field['id']);
         }
     }
     tbDebug('backupall', 'finished, '.$errorcount.' failed of '.
         $totalcount.' attempted');
-    return array($errorcount,$totalcount);
+    return array($errorcount,$totalcount,$failednames);
 }
 
 /*
@@ -1654,9 +1646,12 @@ function statusIdentity($status, $type, &$name, &$version, &$mac, &$hostname)
     }
 }
 
-function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false, $type=null)
+/* $ok tells whether the device is in the list now, the text is for people. */
+function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false, $type=null, &$ok=null)
 {
     global $settings;
+
+    $ok = false;
 
     if(!$verified || !isset($type)) {
         if (($type=getTasmotaScan($ip, $user, $password))===false) {
@@ -1727,7 +1722,7 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
                     $id.', updating it');
                 if (!isset($settings['autoupdate_name']) || (isset($settings['autoupdate_name']) && $settings['autoupdate_name']=='Y'))
                     $newname=$name;
-                if(dbDeviceUpdate($id,$newname,$ip,$version,$password,$mac,$type,$hostname))
+                if(($ok=dbDeviceUpdate($id,$newname,$ip,$version,$password,$mac,$type,$hostname)))
                     return sprintf(t('%1$s: %2$s information has been '.
                         'updated!'), $ip, $name);
                 else
@@ -1736,9 +1731,9 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
             } else {
                 tbDebug('discover', $ip.': no existing device matched, '.
                     'adding a new one');
-                if (dbDeviceAdd(isset($name)?$name:$ip, $ip,
+                if (($ok=dbDeviceAdd(isset($name)?$name:$ip, $ip,
                         isset($version)?$version:'', $password, $mac,
-                        $type, $hostname)) {
+                        $type, $hostname))) {
                     return sprintf(t('%1$s: %2$s Added Successfully!'),
                         $ip, $name);
                 }
@@ -1769,7 +1764,7 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
             if ($id>0) {
                 if (!isset($settings['autoupdate_name']) || (isset($settings['autoupdate_name']) && $settings['autoupdate_name']=='Y') && isset($name))
                     $newname=$name;
-                if(dbDeviceUpdate($id,isset($newname)?$newname:NULL,$ip,isset($version)?$version:NULL,$password,isset($mac)?$mac:NULL,$type,$hostname))
+                if(($ok=dbDeviceUpdate($id,isset($newname)?$newname:NULL,$ip,isset($version)?$version:NULL,$password,isset($mac)?$mac:NULL,$type,$hostname)))
                     return sprintf(t('%1$s: %2$s information has been '.
                         'updated!'), $ip, isset($name)?$name:'');
                 else
@@ -1780,9 +1775,9 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
             // that inherited the address, so it gets its own row.
             tbDebug('discover', $ip.': a different device now holds this '.
                 'address, adding it as a new device');
-            if (dbDeviceAdd(isset($name)?$name:$ip, $ip,
+            if (($ok=dbDeviceAdd(isset($name)?$name:$ip, $ip,
                     isset($version)?$version:'', $password, $mac,
-                    $type, $hostname)) {
+                    $type, $hostname))) {
                 return sprintf(t('%1$s: %2$s Added Successfully!'),
                     $ip, isset($name)?$name:'');
             }
@@ -1815,14 +1810,6 @@ function tbParseRange($text)
     return $range;
 }
 
-function tbScanRow($ip, $name)
-{
-    $host = tbHtml(tbUrlHost($ip));
-    echo "<tr valign='middle'><td><center><input type='checkbox' name='ip[]' value='" . tbHtml($ip) . "'></center></td>".
-         "<td>" . tbHtml($name) . "</td>".
-         "<td><center><a href='http://" . $host . "'>" . tbHtml($ip) . "</a></center></td></tr>";
-}
-
 /*
  * A spreadsheet runs a cell that starts with one of these as a formula.
  * The name, hostname and version come from the device.
@@ -1836,90 +1823,6 @@ function tbCsvRow($row)
             $row[$col] = "'".$row[$col];
     }
     return $row;
-}
-
-function TBHeader($name=false,$favicon=true,$init=false,$redirect=false)
-{
-    global $settings;
-
-    $colormode = 'auto';
-    if(isset($settings['theme']) && $settings['theme']=='light') { // Enforce Light mode
-        $colormode = 'light';
-    }
-    if(isset($settings['theme']) && $settings['theme']=='dark') { // Enforce Dark mode
-        $colormode = 'dark';
-    }
-
-    echo '<!DOCTYPE html><html lang="'.tbHtml(tbLang()).'"><head>';
-if($redirect!==false && $redirect>0) {
-    echo '<meta http-equiv="refresh" content="'.$redirect.';url=index.php" />';
-}
-if($favicon) {
-?>
-<link rel="shortcut icon" href="favicon.ico">
-<link rel="icon" sizes="16x16 32x32 64x64" href="favicon.ico">
-<link rel="icon" type="image/png" sizes="196x196" href="favicon/192.png">
-<link rel="icon" type="image/png" sizes="160x160" href="favicon/160.png">
-<link rel="icon" type="image/png" sizes="96x96" href="favicon/96.png">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon/64.png">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon/32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon/16.png">
-<link rel="apple-touch-icon" href="favicon/57.png">
-<link rel="apple-touch-icon" sizes="114x114" href="favicon/114.png">
-<link rel="apple-touch-icon" sizes="72x72" href="favicon/72.png">
-<link rel="apple-touch-icon" sizes="144x144" href="favicon/144.png">
-<link rel="apple-touch-icon" sizes="60x60" href="favicon/60.png">
-<link rel="apple-touch-icon" sizes="120x120" href="favicon/120.png">
-<link rel="apple-touch-icon" sizes="76x76" href="favicon/76.png">
-<link rel="apple-touch-icon" sizes="152x152" href="favicon/152.png">
-<link rel="apple-touch-icon" sizes="180x180" href="favicon/180.png">
-<?php } ?>
-<title><?php echo ($name!==false) ?
-    sprintf(t('TasmoBackup: %s'), $name) : 'TasmoBackup'; ?></title>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="resources/bootstrap.min.css">
-  <script src="resources/jquery.min.js"></script>
-  <script src="resources/bootstrap.min.js"></script>
-<?php if($init !== false) { ?>
-  <script src="resources/datatables.min.js"></script>
-  <script src="resources/sorting.min.js"></script>
-  <link rel="stylesheet" type="text/css" href="resources/datatables.min.css"/>
-    <script class="init">
-    // Table chrome comes from the same catalogue as everything else,
-    // set as a default so no page has to pass it.
-    $.extend(true, $.fn.dataTable.defaults, {
-        "language": <?php echo tbDataTablesLanguage(); ?>
-    });
-    <?php echo $init; ?>
-    </script>
-<?php } ?>
-  <script>
-    function updateColorScheme(mode) {
-      if(mode === 'light') {
-          document.documentElement.setAttribute('data-bs-theme', 'light');
-      } else if(mode === 'dark') {
-          document.documentElement.setAttribute('data-bs-theme', 'dark');
-      } else {
-          document.documentElement.setAttribute('data-bs-theme', window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      }
-    }
-    updateColorScheme('<?php echo $colormode; ?>');
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateColorScheme);
-  </script>
-</head>
-<?php
-}
-
-function TBFooter()
-{
-    global $VERSION;
-?>
-<br><br>
-<div style='text-align:right;font-size:11px;'><hr/><a href='https://github.com/danmed/TasmoBackupV1' target='_blank' style='color:#aaa;'><?php echo sprintf(
-    t('TasmoBackup %s by Dan Medhurst'),
-    $GLOBALS['VERSION']); ?></a></div>
-<?php
 }
 
 function getGithubTasmotaReleaseData()

@@ -1091,7 +1091,8 @@ function putTasmotaFile($ip, $user, $password, $name, $content)
     @unlink($tmp);
     tbDebugHttp('berry', $url, $statusCode, $err,
         'uploaded '.basename($name).' ('.strlen($content).' bytes)');
-    return (!$err && $statusCode == 200);
+    // Up to v13.3.0 the device answers a good upload with 303.
+    return (!$err && in_array($statusCode, array(200, 303)));
 }
 
 /*

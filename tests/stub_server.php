@@ -425,7 +425,7 @@ if ($path === '/ufsu') {
     if (empty($conf['ufs']))
         return tb_stub_fail(404);
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        if (isset($conf['ufsu_status']) && $conf['ufsu_status'] != 200)
+        if (isset($conf['ufsu_status']) && $conf['ufsu_status'] >= 400)
             return tb_stub_fail($conf['ufsu_status']);
         // Record what was uploaded so a test can assert on it.
         $log = getenv('TB_STUB_UPLOADLOG');
@@ -435,6 +435,11 @@ if ($path === '/ufsu') {
                 base64_encode(file_get_contents(
                     $_FILES['ufsu']['tmp_name']))."\n",
                 FILE_APPEND);
+        }
+        if (isset($conf['ufsu_status']) && $conf['ufsu_status'] == 303) {
+            // v9.3.0 to v13.3.0, with nothing after it
+            header('Location: /ufsu', true, 303);
+            return;
         }
         http_response_code(200);
         echo 'Upload Successful';

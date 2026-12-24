@@ -30,6 +30,7 @@ If your devices have public IP addresses and you find them over MQTT, turn on Se
 - Fix MQTT discovery never asking devices on a custom topic format
 - Fix MQTT login failing with a long username and password
 - Fix the scan page crashing when the MQTT broker is down
+- Fix backups with Berry scripts never restoring on Tasmota 9.3 to 13.3
 - Fix versions linking to the wrong Tasmota release
 - Fix the export of an empty device list, and formulas in device names running in a spreadsheet
 - Fix special characters in the MySQL password

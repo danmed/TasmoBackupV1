@@ -205,6 +205,23 @@ function () use ($addr) {
         'the config was restored before the scripts were in place');
 });
 
+test('a script upload that is answered with 303 went well', function () use (
+    $addr) {
+    // Tasmota v9.3.0 to v13.3.0. The config was never sent to those.
+    tb_stub_set(array('status' => 200, 'u2' => 200, 'ufs' => true,
+        'ufsu_status' => 303));
+    $bundle = TB_TMP.'/data/backups/old-bundle.zip';
+    $zip = new ZipArchive();
+    $zip->open($bundle, ZipArchive::CREATE|ZipArchive::OVERWRITE);
+    $zip->addFromString('config.dmp', str_repeat("\x01", 64));
+    $zip->addFromString('files/autoexec.be', "x\n");
+    $zip->close();
+
+    tb_stub_clear_requests();
+    assertTrue(restoreTasmotaBackup($addr, 'admin', '', $bundle, 0));
+    assertCount(1, preg_grep('#^POST /u2#', tb_stub_requests()));
+});
+
 test('a plain dmp backup still restores unchanged', function () use (
     $addr) {
     tb_stub_set(array('status' => 200, 'u2' => 200, 'ufs' => true));

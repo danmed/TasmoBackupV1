@@ -32,7 +32,7 @@ jQuery.extend( jQuery.fn.dataTableExt.oSort, {
 		//IPv4:Port
                 n = a.split(":");
                 if (n.length == 2){
-                        m = t[0].split(".");
+                        m = n[0].split(".");
                 }
                 else {
                         m = a.split(".");

@@ -145,6 +145,19 @@ test('a scan logs its verdict for an address', function () {
         'the scan logged nothing: '.$out);
 });
 
+test('a command is logged without its argument', function () {
+    // Password1, MqttPassword and WebPassword all take the secret here.
+    global $settings;
+    $settings['debug'] = 'Y';
+    $out = tb_capture_log(function () {
+        sendDeviceCommand('127.0.0.1:1', 'admin', 'topsecret',
+            'Password1 wifisecret');
+    });
+    assertTrue(strpos($out, 'cmnd=Password1') !== false, $out);
+    assertTrue(strpos($out, 'wifisecret') === false, $out);
+    assertTrue(strpos($out, 'topsecret') === false, $out);
+});
+
 test('a locked backup refusal is logged', function () {
     global $settings;
     $settings['debug'] = 'Y';

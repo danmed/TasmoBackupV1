@@ -66,6 +66,30 @@ test('the destination path keeps its leading slash', function () {
     }
 });
 
+test('the slash is in the request itself', function () {
+    $out = TB_TMP.'/wire.txt';
+    $srv = TB_TMP.'/wire.php';
+    file_put_contents($srv, '<?php
+        $s = stream_socket_server("tcp://127.0.0.1:0");
+        file_put_contents($argv[1].".port", stream_socket_get_name($s, false));
+        $c = stream_socket_accept($s, 20);
+        stream_set_timeout($c, 2);
+        for ($b = ""; !preg_match("/--\\r\\n$/", $b); $b .= $r)
+            if (($r = fread($c, 8192)) === "" || $r === false) break;
+        file_put_contents($argv[1], $b);
+        fwrite($c, "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok");');
+    $proc = proc_open(escapeshellarg(PHP_BINARY).' '.escapeshellarg($srv).
+        ' '.escapeshellarg($out), array(), $pipes);
+    for ($i = 0; $i < 100 && !file_exists($out.'.port'); $i++)
+        usleep(50000);
+    usleep(50000);
+    assertTrue(putWledFile(file_get_contents($out.'.port'), 'admin', '',
+        '/cfg.json', '{}'));
+    proc_close($proc);
+    assertTrue(strpos(file_get_contents($out),
+        'filename="/cfg.json"') !== false);
+});
+
 test('the upload goes to POST /upload', function () {
     $sawPost = false;
     foreach (tb_stub_requests() as $r) {

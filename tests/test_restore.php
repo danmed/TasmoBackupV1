@@ -99,7 +99,7 @@ use ($addr) {
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_exec($ch);
     $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
+    unset($ch);
     assertNotEquals(200, $code,
         'the stub should have refused a referer-less /rs');
 });

@@ -2,9 +2,11 @@
 
 require_once(__DIR__.'/lib/functions.inc.php');
 
-$errorcount=backupAll(isset($_REQUEST['docker']));
+// Any web page can make a browser open this url. Ten minutes between
+// two backups of a device keeps that from rotating the old ones out.
+$errorcount=backupAll(isset($_REQUEST['docker']), 600);
 
-TBHeader(false,false,false,false);
+TBHeader(false,false);
 ?>
   <body>
     <div class="container-fluid">
@@ -34,6 +36,9 @@ TBHeader(false,false,false,false);
                     "</b></font>";
             }
         }
+        // false means scheduled backups are switched off, nothing ran.
+        if($errorcount !== false)
+            echo $output;
 ?>
     </div>
 <?php

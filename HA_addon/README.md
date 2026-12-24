@@ -3,6 +3,14 @@ Backup the configs of all your Tasmota devices
 
 
 # Latest Changes
+* fix security problems reported by Michael Geiger, scripts in device names, backup files outside the backup folder, passwords sent to any address from mqtt
+* stop serving the data directory and block posts from other web sites
+* mqtt discovery only contacts private and link-local addresses, add a setting to allow public ones
+* add ipv6 device addresses
+* remove google analytics
+* fix delete, edit and backup acting on the wrong device when two share an ip
+* fix wled backups of 0.13.0 and 0.13.1, and empty answers stored as good backups
+* fix ip scan missing tasmota before 5.10.0
 * add openbeken support, discovered by scan and backed up via its own api
 * backup and restore tasmota32 berry scripts alongside the config
 * add checkboxes with select-all for bulk delete, download and send-command

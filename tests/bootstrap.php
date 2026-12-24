@@ -10,6 +10,15 @@
 
 define('TB_ROOT', dirname(__DIR__));
 
+// The suite runs on every supported php, so a warning or a deprecation
+// from the app is a failure, not noise. @ still silences.
+error_reporting(E_ALL);
+set_error_handler(function ($no, $msg, $file, $line) {
+    if (!(error_reporting() & $no))
+        return false;
+    throw new ErrorException($msg, 0, $no, $file, $line);
+});
+
 $tb_tmp = sys_get_temp_dir().'/tasmobackup-test-'.getmypid().'-'.mt_rand();
 define('TB_TMP', $tb_tmp);
 

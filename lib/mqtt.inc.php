@@ -6,7 +6,7 @@ require_once(__DIR__.'/phpMQTT2.php');
 GLOBAL $mqtt_found;
 $mqtt_found=[];
 
-function setupMQTT($server, $port=1883, $user, $password)
+function setupMQTT($server, $port, $user, $password)
 {
     $mqtt = new phpMQTT($server, $port, 'TasmoBackup');
     //$mqtt = new Bluerhinos\phpMQTT($server, $port, 'TasmoBackup');
@@ -18,6 +18,35 @@ function setupMQTT($server, $port=1883, $user, $password)
     }
     tbDebug('mqtt', 'connected to '.$server.':'.$port);
     return $mqtt;
+}
+
+/*
+ * An mqtt message names the address that gets contacted with the
+ * tasmota password, so by default it has to be a private or a link
+ * local one. The mqtt_public_ip setting lets public addresses in too.
+ * Host names, loopback, multicast and reserved addresses never pass.
+ */
+function mqttAddressAllowed($ip)
+{
+    global $settings;
+
+    if (filter_var($ip, FILTER_VALIDATE_IP) === false)
+        return false;
+    $bin = inet_pton($ip);
+    $first = ord($bin[0]);
+    $second = ord($bin[1]);
+    if (strlen($bin) === 4) {
+        $linklocal = ($first === 169 && $second === 254);
+        $public = ($first !== 0 && $first !== 127 && $first < 224);
+    } else {
+        $linklocal = ($first === 0xfe && ($second & 0xc0) === 0x80);
+        $public = (($first & 0xe0) === 0x20); // 2000::/3
+    }
+    if ($linklocal || filter_var($ip, FILTER_VALIDATE_IP,
+            FILTER_FLAG_NO_PRIV_RANGE) === false)
+        return true;
+    return $public && isset($settings['mqtt_public_ip']) &&
+        $settings['mqtt_public_ip']=='Y';
 }
 
 /*
@@ -41,32 +70,29 @@ function mqttDeviceIdentity($found, $topic, &$status)
     global $settings;
 
     $tmp = array();
-    $status = array_merge(jsonTasmotaDecode($found['status5']));
+    $status = $status + jsonTasmotaDecode($found['status5']);
     $net = isset($status['StatusNET']) ? $status['StatusNET'] : null;
-    // Whatever is in here gets contacted with the tasmota password, so
-    // only take a plain ip address, not a host name or part of a url.
-    if (($v=tbStatusValue($net, array('IPAddress','IP'))) !== '' &&
-            filter_var($v, FILTER_VALIDATE_IP) !== false)
-        $tmp['ip']=$v;
+    // An ipv6 only esp32 reports IPAddress 0.0.0.0 and has its address
+    // in IP6Global.
+    //   src: tasmota_support/support_command.ino:1053-1064 @v15.1.0
+    foreach (array(array('IPAddress','IP'), array('IP6Global')) as $keys) {
+        $v=tbStatusValue($net, $keys);
+        if (mqttAddressAllowed($v)) {
+            $tmp['ip']=inet_ntop(inet_pton($v));
+            break;
+        }
+    }
     if (($v=tbStatusValue($net, array('Mac'))) !== '')
         $tmp['mac']=$v;
     if(isset($found['status'])) {
-        $status=array_merge($status,jsonTasmotaDecode($found['status']));
+        $status = $status + jsonTasmotaDecode($found['status']);
         if(isset($settings['use_topic_as_name']) && $settings['use_topic_as_name']=='F')
             $tmp['name']=trim(str_replace(array('/stat','stat/'),array('',''),$topic)," \t\r\n\v\0/");
-        else {
-            if (isset($status['Status']['Topic']))
-                $tmp['name']=$status['Status']['Topic'];
-        }
-        if(!isset($settings['use_topic_as_name']) || $settings['use_topic_as_name']=='N') {
-            if (isset($status['Status']['DeviceName']) && strlen(preg_replace('/\s+/', '',$status['Status']['DeviceName']))>0)
-                $tmp['name']=$status['Status']['DeviceName'];
-            else if (tasmotaFriendlyName($status) !== '')
-                $tmp['name']=tasmotaFriendlyName($status);
-        }
+        else if (($v=tasmotaName($status, '')) !== '')
+            $tmp['name']=$v;
     }
     if(isset($found['status2'])) {
-        $status=array_merge($status,jsonTasmotaDecode($found['status2']));
+        $status = $status + jsonTasmotaDecode($found['status2']);
     }
     return $tmp;
 }
@@ -91,6 +117,11 @@ function getTasmotaMQTTScan($mqtt,$topic,$user=false,$password=false,$slim=false
     tbDebug('mqtt', 'subscribing to: '.implode(', ', array_keys($topics)));
     $mqtt->subscribe($topics);
 
+    // The two usual formats are asked below anyway.
+    $custom = isset($settings['mqtt_topic_format']) &&
+        !in_array($settings['mqtt_topic_format'],
+            array('%prefix%/%topic%', '%topic%/%prefix%'));
+
     $step1=$step2=$step3=$step4=$step5=$step6=true;
     $ts=time();
     while(($i=time()-$ts)<10) {
@@ -103,10 +134,10 @@ function getTasmotaMQTTScan($mqtt,$topic,$user=false,$password=false,$slim=false
         }
         if($step2 && $i>0.60 && !$slim) {
             $step2=false;
-            if(isset($settings['mqtt_topic_format'])) {
-                $mqtt->publish(str_replace(array('%prefix%','%topic%'),array('stat',$topic),$settings['mqtt_topic_format']).'/STATUS','0');
+            if($custom) {
+                $mqtt->publish(str_replace(array('%prefix%','%topic%'),array('cmnd',$topic),$settings['mqtt_topic_format']).'/STATUS','0');
                 if($topic=='tasmotas')
-                    $mqtt->publish(str_replace(array('%prefix%','%topic%'),array('stat','sonoffs'),$settings['mqtt_topic_format']).'/STATUS','0'); 
+                    $mqtt->publish(str_replace(array('%prefix%','%topic%'),array('cmnd','sonoffs'),$settings['mqtt_topic_format']).'/STATUS','0'); 
             }
         }
         if($step3 && $i>1.10 && !$slim) {
@@ -125,10 +156,10 @@ function getTasmotaMQTTScan($mqtt,$topic,$user=false,$password=false,$slim=false
         }
         if($step5 && $i>2.60) {
             $step5=false;
-            if(isset($settings['mqtt_topic_format'])) {
-                $mqtt->publish(str_replace(array('%prefix%','%topic%'),array('stat',$topic),$settings['mqtt_topic_format']).'/STATUS','5');
+            if($custom) {
+                $mqtt->publish(str_replace(array('%prefix%','%topic%'),array('cmnd',$topic),$settings['mqtt_topic_format']).'/STATUS','5');
                 if($topic=='tasmotas')
-                    $mqtt->publish(str_replace(array('%prefix%','%topic%'),array('stat','sonoffs'),$settings['mqtt_topic_format']).'/STATUS','5');
+                    $mqtt->publish(str_replace(array('%prefix%','%topic%'),array('cmnd','sonoffs'),$settings['mqtt_topic_format']).'/STATUS','5');
             }
         }
         if($step6 && $i>3.20) {
@@ -153,14 +184,20 @@ function getTasmotaMQTTScan($mqtt,$topic,$user=false,$password=false,$slim=false
             $tmp=mqttDeviceIdentity($found, $topic, $status);
             if (!isset($tmp['ip'])) {
                 tbDebug('mqtt', $topic.': replied to STATUS5 but reported '.
-                    'no ip address, cannot reach it, skipping');
+                    'no ip address that may be contacted, skipping');
                 continue;
             }
             tbDebug('mqtt', $topic.': usable, ip='.$tmp['ip'].' mac='.
                 (isset($tmp['mac'])?$tmp['mac']:'(none)').' name='.
                 (isset($tmp['name'])?$tmp['name']:'(none)'));
             if (isset($settings['autoadd_scan']) && $settings['autoadd_scan']=='Y') {
-                addTasmotaDevice($tmp['ip'], $user, $password,false,$status);
+                try {
+                    addTasmotaDevice($tmp['ip'], $user, $password,false,$status);
+                } catch (Throwable $e) {
+                    // One message must not end the scheduled run.
+                    error_log('TasmoBackup [mqtt] '.$tmp['ip'].': '.
+                        $e->getMessage());
+                }
             } else {
                 $results[]=$tmp;
             }

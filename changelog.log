@@ -1,3 +1,28 @@
+##v1.08.02
+* Security, device names, versions, hostnames and addresses are escaped on every page, a device could put a script into the interface, found and patched by Michael Geiger
+* Security, the version a device reports can no longer place a backup file outside the backup folder, found and patched by Michael Geiger
+* Security, MQTT discovery sent the default password to any address named in a message, found by Michael Geiger, it now only contacts private and link-local addresses, IPv4 and IPv6
+* Thanks to Michael Geiger for reporting these privately
+* Add Allow Public IP Addresses from MQTT Discovery setting, off by default, turn it on if your devices have public addresses
+* Security, the web server no longer serves the data directory, the database with the device and MQTT passwords could be downloaded from it
+* Security, other web sites can no longer post to TasmoBackup through your browser, curl and Node-RED work as before
+* Remove Google Analytics
+* Add IPv6 device addresses
+* Fix delete, edit and backup acting on the wrong device when two devices share an ip
+* Fix an empty or non json WLED answer being stored as a good backup and pushing out real ones
+* Fix backups of WLED 0.13.0 and 0.13.1, of WLED with no saved preset, and of WLED that is busy
+* Fix one device with a broken status ending the whole Backup All run
+* Fix ip scan missing Tasmota before 5.10.0, and naming 5.12.0 and older by their first letter
+* Fix auto add asking each device for its status several times and then reporting it as not found
+* Fix MQTT discovery never asking devices on a custom topic format
+* Fix MQTT login failing with a long username and password
+* Fix the scan page crashing when the MQTT broker is down
+* Fix versions linking to the wrong Tasmota release
+* Fix the export of an empty device list, and formulas in device names running in a spreadsheet
+* Fix special characters in the MySQL password
+* Fix console commands logging passwords with debug logging on
+* Runs without warnings on PHP 7.3 and 8.0 to 8.5
+
 ##v1.08.00
 * Add OpenBeken support, discovered by scan and backed up via its own api
 * Backup and restore Tasmota32 berry scripts alongside the config

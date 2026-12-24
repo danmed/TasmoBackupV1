@@ -59,7 +59,7 @@ function () {
     $ch = curl_init();
     // no real request made, just need a handle curl_getinfo accepts
     assertFalse(looksLikeOpenBeken($ch, '', 301));
-    curl_close($ch);
+    unset($ch);
 });
 
 // ---- discovery / identity -------------------------------------------

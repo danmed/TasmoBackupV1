@@ -62,11 +62,16 @@ test('the delete question stays one javascript string', function () {
 
 test('the messages after an action escape the name', function () {
     $id = dbDeviceFind(null, 'AA:BB:CC:DD:EE:01');
-    $html = tb_render('index', array('task' => 'lockselected',
-        'ids' => array($id)));
+    // The device list below shows the name too, so look at the message.
+    $message = function ($html) {
+        return substr($html, strpos($html, 'id="myModal"'));
+    };
+    $html = $message(tb_render('index', array('task' => 'lockselected',
+        'ids' => array($id))));
     tb_assert_escaped($html, 'lockselected');
-    $html = tb_render('index', array('task' => 'delete',
-        'ip' => '192.0.2.1', 'name' => TB_EVIL));
+    dbDeviceAdd('Other', '192.0.2.1', '1', '', 'AA:BB:CC:DD:EE:02');
+    $html = $message(tb_render('index', array('task' => 'delete',
+        'ip' => '192.0.2.1', 'name' => TB_EVIL)));
     tb_assert_escaped($html, 'delete');
 });
 

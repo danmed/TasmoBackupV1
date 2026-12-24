@@ -764,3 +764,21 @@ Full suite: 16 files, 249 tests, green.
   /cm, /ufsd, /ufsu and POST /u2 which are equally gated (finding 25).
 - The stub's referer check is still presence-only, so a wrong-value
   Referer cannot be caught (finding 26).
+
+## 2026-12-23, the WLED findings and the rest of 32
+
+| # | fix |
+|---|-----|
+| 1, 2, 12 | WLED always gets `/cfg.json?download` and `/presets.json?download`, no version check and no `/edit` |
+| 3 | both WLED files have to decode as json. A 404 for presets.json means the device has none |
+| 4, 10 | `$mac` and `$version` start out empty in backupSingle |
+| 5, 8 | the version is cleaned before it goes into the file name, patch by Michael Geiger |
+| 7 | the WLED zip opens with OVERWRITE |
+| 9 | a 503 from the status request gets one retry after a second |
+| 13 | `getTasmotaScan()` returns the type and leaves adding to its caller |
+| 14 | only a Tasmota gets the `/cm` status fallback |
+| 32 | `getTasmotaScanRange()` asks hosts with an unnamed page too, only getTasmotaScan did |
+| 42 | no `/ufsd` request below v9.3.0 |
+
+Covered by tests/test_wled_backup.php, test_tasmota_legacy.php and
+test_discovery.php.

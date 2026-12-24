@@ -7,9 +7,12 @@ if [ ! -e /var/www/html/data/config.inc.php ]; then
         else
             ln -s /data /var/www/html/data
         fi
-        for keyval in $(grep -E '": [^\{]' /data/options.json | sed -e 's/: /=/' -e "s/\(\,\)$//"); do
-            eval export $keyval
-        done
+        eval "$(/usr/bin/php -r '
+            $opt = json_decode(file_get_contents("/data/options.json"), true);
+            foreach ((array)$opt as $k => $v)
+                if (is_scalar($v) && preg_match("/^[A-Za-z_][A-Za-z0-9_]*$/", $k))
+                    echo "export ", $k, "=", escapeshellarg((string)$v), "\n";' |
+            grep '^export ')"
     else
         mkdir --mode=775 /var/www/html/data
         chown www-data:www-data /var/www/html/data
@@ -42,9 +45,13 @@ if [ ! -z "$TZ" ]; then
     done
 fi
 
-sed -i "s|mysqlserver|$MYSQL_SERVER|g" /var/www/html/data/config.inc.php
-sed -i "s|mysqlusername|$MYSQL_USERNAME|g" /var/www/html/data/config.inc.php
-sed -i "s|mysqlpassword|$MYSQL_PASSWORD|g" /var/www/html/data/config.inc.php
+# The values land in single quoted php strings, by way of sed.
+esc() {
+    printf '%s' "$1" | sed -e "s/[\\\\']/\\\\&/g" -e 's/[\\&|]/\\&/g'
+}
+sed -i "s|mysqlserver|$(esc "$MYSQL_SERVER")|g" /var/www/html/data/config.inc.php
+sed -i "s|mysqlusername|$(esc "$MYSQL_USERNAME")|g" /var/www/html/data/config.inc.php
+sed -i "s|mysqlpassword|$(esc "$MYSQL_PASSWORD")|g" /var/www/html/data/config.inc.php
 sed -i "s|sqlite|$DBTYPE|g" /var/www/html/data/config.inc.php
 sed -i "s|data/tasmobackup|$DBNAME|g" /var/www/html/data/config.inc.php
 

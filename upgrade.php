@@ -6,7 +6,7 @@ $db_upgrade = true;
 
 require_once(__DIR__.'/lib/functions.inc.php');
 
-TBHeader(t('Upgrade'),true,false,true,10);
+TBHeader(t('Upgrade'),true,false,10);
 
 ?>
   <body>

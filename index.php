@@ -23,6 +23,8 @@ if (isset($_POST["ip"])) {
 if (isset($_POST["name"])) {
     $name = $_POST["name"];
 }
+// Two rows can share an address, so the id decides when there is one.
+$id = isset($_POST["id"]) ? intval($_POST["id"]) : 0;
 
 switch(strtolower($task)) {
     case 'discover':
@@ -49,16 +51,21 @@ switch(strtolower($task)) {
             $old_name = $_POST['oldname'];
         }
         if (isset($old_ip) && isset($ip)) {
-            if (dbDeviceRename($old_ip, $name, $ip, $password)) {
+            if ($id > 0)
+                $done = dbDeviceId($id) !== false &&
+                    dbDeviceUpdate($id, $name, $ip, NULL, $password);
+            else
+                $done = dbDeviceRename($old_ip, $name, $ip, $password);
+            if ($done) {
                 $show_modal = true;
                 $output = '<center><b>'.
                     tbHtml(sprintf(t('%s updated successfully'), $name)).
                     '</b><br></center>';
             } else {
                 $show_modal = true;
-                echo '<center><b>'.
+                $output = '<center><b>'.
                     tbHtml(sprintf(t('Error updating record for %1$s %2$s'),
-                        $old_ip, $name)).' <br>';
+                        $old_ip, $name)).'</b><br></center>';
             }
         }
         break;
@@ -66,13 +73,17 @@ switch(strtolower($task)) {
         $device=dbDeviceId(intval($_POST["id"]));
         $backup=dbBackupId(intval($_POST["backupid"]));
         downloadTasmotaBackup($backup);
+        // Only a missing backup gets here, the download exits.
+        $show_modal = true;
+        $output = t('None of the selected backups could be found.');
         break;
     case 'singlebackup':
         $show_modal = true;
         $output = '<center><b>'.
             tbHtml(sprintf(t('Device not found: %s'), $ip)).'</b></center>';
 
-        $devices = dbDeviceIp($ip);
+        $devices = $id > 0 ? array_filter(array(dbDeviceId($id)))
+            : dbDeviceIp($ip);
         if ($devices!==false) {
             foreach ($devices as $db_field) {
                 if (backupSingle($db_field['id'], $db_field['name'], $db_field['ip'], 'admin', $db_field['password'], $db_field['type'])) {
@@ -116,7 +127,7 @@ switch(strtolower($task)) {
     case 'delete':
         $show_modal = true;
         try {
-            if (dbDeviceDel($ip)) {
+            if ($id > 0 ? dbDeviceDelById($id) : dbDeviceDel($ip)) {
                 $output = tbHtml(sprintf(
                     t('%s deleted successfully from the database.'), $name));
             } else {
@@ -220,20 +231,6 @@ switch(strtolower($task)) {
         }
         $output .= '</center>';
         break;
-    case 'noofbackups':
-        $findname = preg_replace('/\s+/', '_', $name);
-        $findname = preg_replace('/[^A-Za-z0-9\-]/', '', $findname);
-        $directory = $settings['backup_folder'] . $findname;
-        $scanned_directory = array_diff(scandir($directory), array('..','.'));
-        $out = array();
-        foreach ($scanned_directory as $value) {
-            $link = strtolower(implode("-", explode(" ", $value)));
-            $out[] = '<a href="' . tbHtml($settings['backup_folder'] . $findname . '/' . $link) . '">' . tbHtml($link) . '</a>';
-        }
-        $output = implode("<br>", $out);
-
-        $show_modal = true;
-        break;
     default:
         break;
 }
@@ -305,7 +302,7 @@ function tb_updateBulkToolbar() {
     $(\'#tb_selectall\').prop(\'checked\',
         n > 0 && n === $(\'.tb_rowcheck\').length);
 }
-',true);
+');
 ?>
   <body style="scrollbar-gutter: stable;overflow-y:scroll;">
     <div class="container-fluid">
@@ -322,7 +319,7 @@ function tb_updateBulkToolbar() {
 ?></a></h4></center>
     <table class="table table-striped table-bordered" id="status">
     <thead>
-      <tr><th><center><input type='checkbox' id='tb_selectall' title='<?php echo htmlspecialchars(t('Select all')); ?>'></center></th><th><b><?php echo t('NAME'); ?></th><th><center><?php echo t('IP'); ?></center></th><?php if($show_hostname) { echo '<th><center>'.t('HOSTNAME').'</center></th>'; } if($show_mac) { echo '<th><center>'.t('MAC').'</center></th>'; } ?><th><center><?php echo t('AUTH'); ?></center></th><th><center><b><?php echo t('VERSION'); ?></b></center></th><th><center><?php echo t('LAST BACKUP'); ?></center></th><th><center><b><?php echo t('FILES'); ?></b></center></th><th><center><b><?php echo t('ACTIONS'); ?></b></center></th></tr>
+      <tr><th><center><input type='checkbox' id='tb_selectall' title='<?php echo tbHtml(t('Select all')); ?>'></center></th><th><b><?php echo t('NAME'); ?></th><th><center><?php echo t('IP'); ?></center></th><?php if($show_hostname) { echo '<th><center>'.t('HOSTNAME').'</center></th>'; } if($show_mac) { echo '<th><center>'.t('MAC').'</center></th>'; } ?><th><center><?php echo t('AUTH'); ?></center></th><th><center><b><?php echo t('VERSION'); ?></b></center></th><th><center><?php echo t('LAST BACKUP'); ?></center></th><th><center><b><?php echo t('FILES'); ?></b></center></th><th><center><b><?php echo t('ACTIONS'); ?></b></center></th></tr>
     </thead>
     <tbody>
 <?php
@@ -343,6 +340,7 @@ function tb_updateBulkToolbar() {
         // Both are only printed below, so escape them once here.
         $name = tbHtml($db_field['name']);
         $ip = tbHtml($db_field['ip']);
+        $host = tbHtml(tbUrlHost($db_field['ip']));
         if(isset($db_field['mac'])) {
             $mac = tbHtml($db_field['mac']);
             $mac_display = $mac;
@@ -357,7 +355,7 @@ function tb_updateBulkToolbar() {
                 $h."</a>&nbsp&nbsp<a href='http://".$h.
                 "/cs' target='_blank'><img src='images/newtab.png' ".
                 "style='width:16px;' alt='".
-                t('Open console in new tab')."'></a>";
+                tbHtml(t('Open console in new tab'))."'></a>";
         } else {
             $hostname_display = '&nbsp;';
         }
@@ -393,13 +391,13 @@ function tb_updateBulkToolbar() {
         if(!$show_hostname)
             $hostname_display='';
 
-        echo "<tr valign='middle'><td><center><input type='checkbox' class='tb_rowcheck' name='ids[]' value='" . $id . "' form='tb_bulkform'></center></td><td onclick=\"deviceModal('#myModaldevice".$id."');\"><img src=\"" . $logo ."\" width=\"32\" height=\"32\" style=\"align:left\">&nbsp;" . $name . "</td><td><center><a href='http://" . $ip . "' target='_blank'>" . $ip . "</a>&nbsp&nbsp<a href='http://".$ip."/cs' target='_blank'><img src='images/newtab.png' style='width:16px;' alt='" . t('Open console in new tab') . "'></a></td>" . $hostname_display . $mac_display . "<td><center>";
+        echo "<tr valign='middle'><td><center><input type='checkbox' class='tb_rowcheck' name='ids[]' value='" . $id . "' form='tb_bulkform'></center></td><td onclick=\"deviceModal('#myModaldevice".$id."');\"><img src=\"" . $logo ."\" width=\"32\" height=\"32\" style=\"align:left\">&nbsp;" . $name . "</td><td><center><a href='http://" . $host . "' target='_blank'>" . $ip . "</a>&nbsp&nbsp<a href='http://".$host."/cs' target='_blank'><img src='images/newtab.png' style='width:16px;' alt='" . tbHtml(t('Open console in new tab')) . "'></a></td>" . $hostname_display . $mac_display . "<td><center>";
 	if(isset($settings['theme']) && $settings['theme']=='dark') { // Enforce Dark mode
-	    echo "<img src='" . (strlen($password) > 0 ? 'images/lock-dark.png' : 'images/lock-open-variant-dark.png') . "'>";
+	    echo "<img src='" . (strlen((string)$password) > 0 ? 'images/lock-dark.png' : 'images/lock-open-variant-dark.png') . "'>";
 	} else if(isset($settings['theme']) && $settings['theme']=='light') { // Enforce Light mode
-	    echo "<img src='" . (strlen($password) > 0 ? 'images/lock.png' : 'images/lock-open-variant.png') . "'>";
+	    echo "<img src='" . (strlen((string)$password) > 0 ? 'images/lock.png' : 'images/lock-open-variant.png') . "'>";
 	} else { // auto mode
-	    if(strlen($password) >0) {
+	    if(strlen((string)$password) >0) {
 		echo '<picture><source srcset="images/lock-dark.png" media="(prefers-color-scheme: dark)">';
 		echo '<source srcset="images/lock.png" media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)">';
 		echo '<img src="images/lock.png"></picture>';
@@ -418,10 +416,11 @@ function tb_updateBulkToolbar() {
             $version=tbHtml($ver).' <small>'.tbHtml($tag).'</small>';
 
             if ( in_array($tag,array('(tasmota)','(lite)','(sensors)','(display)','(ir)','(knx)','(zbbridge)','(webcam)','(bluetooth)','(core2)')) ) {
+                $url = '';
                 $github_tag_name = 'v' . $ver;
                 foreach ( $github_tasmota_release_data as $release => $values ) {
-                    $url = $values['html_url'];
                     if ( $values['tag_name'] == $github_tag_name ) {
+                        $url = $values['html_url'];
                         break;
                     }
                 }
@@ -429,21 +428,21 @@ function tb_updateBulkToolbar() {
                 // default to the Tasmota documentation if a custom "version" is in use
                 $url = "https://tasmota.github.io/docs/";
             }
-            if(isset($url) && strlen($url)>5)
+            if(strlen($url)>5)
                 $version='<a href="'.tbHtml($url).'">'.$version.'</a>';
         } else {
             $version=tbHtml($version);
         }
-	$upgrade = '&nbsp;&nbsp;<a href="http://'.$ip.'/u1" target="_blank"><img src="images/upgrade.png" style="width:16px;" alt="'.t('Open upgrade in new tab').'"></a>';
+	$upgrade = '&nbsp;&nbsp;<a href="http://'.$host.'/u1" target="_blank"><img src="images/upgrade.png" style="width:16px;" alt="'.tbHtml(t('Open upgrade in new tab')).'"></a>';
 	echo "</center></td><td><center>" . $version . $upgrade . "</center></td><td class='$color'><center>" . $lastbackup . "</center></td>";
-	echo "<td data-sort='" . $numberofbackups . "'><center><form method='POST' action='listbackups.php'><input type='hidden' value='" . $name . "' name='name'><input type='hidden' value='" . $id . "' name='id'><button type='submit' class='btn btn-sm btn-info' title='" . htmlspecialchars(t('List backups to download or restore')) . "'>" . $numberofbackups . "</button></form></center></td>";
+	echo "<td data-sort='" . $numberofbackups . "'><center><form method='POST' action='listbackups.php'>" . tbCsrfField() . "<input type='hidden' value='" . $name . "' name='name'><input type='hidden' value='" . $id . "' name='id'><button type='submit' class='btn btn-sm btn-info' title='" . tbHtml(t('List backups to download or restore')) . "'>" . $numberofbackups . "</button></form></center></td>";
 	echo "<td><center><div class='dropdown'>".
 	    "<button class='btn btn-sm btn-secondary dropdown-toggle' type='button' data-bs-toggle='dropdown' aria-expanded='false'>" . t('Actions') . "</button>".
 	    "<ul class='dropdown-menu dropdown-menu-end'>".
-	    "<li><form method='POST' action='index.php'><input type='hidden' value='" . $ip . "' name='ip'><input type='hidden' value='singlebackup' name='task'><button type='submit' class='dropdown-item'>" . t('Backup') . "</button></form></li>".
-	    "<li><form method='POST' action='edit.php'><input type='hidden' value='" . $ip . "' name='ip'><input type='hidden' value='" . $name . "' name='name'><input type='hidden' value='edit' name='task'><button type='submit' class='dropdown-item'>" . t('Edit') . "</button></form></li>".
+	    "<li><form method='POST' action='index.php'>" . tbCsrfField() . "<input type='hidden' value='" . $id . "' name='id'><input type='hidden' value='" . $ip . "' name='ip'><input type='hidden' value='singlebackup' name='task'><button type='submit' class='dropdown-item'>" . t('Backup') . "</button></form></li>".
+	    "<li><form method='POST' action='edit.php'>" . tbCsrfField() . "<input type='hidden' value='" . $id . "' name='id'><input type='hidden' value='" . $ip . "' name='ip'><input type='hidden' value='" . $name . "' name='name'><input type='hidden' value='edit' name='task'><button type='submit' class='dropdown-item'>" . t('Edit') . "</button></form></li>".
 	    "<li><hr class='dropdown-divider'></li>".
-	    "<li><form method='POST' action='index.php'><input type='hidden' value='" . $ip . "' name='ip'><input type='hidden' value='" . $name . "' name='name'><input type='hidden' value='delete' name='task'><button type='submit' onclick='return window.confirm(" . tbJsString(sprintf(t('Are you sure you want to delete %s'), $db_field['name'])) . ");' class='dropdown-item text-danger'>" . t('Delete') . "</button></form></li>".
+	    "<li><form method='POST' action='index.php'>" . tbCsrfField() . "<input type='hidden' value='" . $id . "' name='id'><input type='hidden' value='" . $ip . "' name='ip'><input type='hidden' value='" . $name . "' name='name'><input type='hidden' value='delete' name='task'><button type='submit' onclick='return window.confirm(" . tbJsString(sprintf(t('Are you sure you want to delete %s'), $db_field['name'])) . ");' class='dropdown-item text-danger'>" . t('Delete') . "</button></form></li>".
 	    "</ul></div></center></td></tr>\r\n";
 //        echo "<tr style='display:none'><td colspan='". ((isset($settings['hide_mac_column']) && $settings['hide_mac_column']=='Y')?'10':'11') ."'><iframe id='iframe".$id."' style='width:95vw;height:20vh' src=''></iframe></td></tr>";
 // http://".$ip."/cs
@@ -460,6 +459,8 @@ function tb_updateBulkToolbar() {
     </table>
 
     <form method='POST' action='index.php' id='tb_bulkform'>
+    <?php echo tbCsrfField(); ?>
+
     <!-- Bootstrap's d-flex is display:flex !important, which an inline
          display:none from jQuery .toggle() cannot override, so the gaps
          come from margin utilities on the children instead. -->
@@ -468,16 +469,16 @@ function tb_updateBulkToolbar() {
       <button type='submit' name='task' value='deleteselected' class='btn btn-sm btn-danger me-2 mb-2'><?php echo t('Delete Selected'); ?></button>
       <button type='submit' name='task' value='downloadselected' class='btn btn-sm btn-success me-2 mb-2'><?php echo t('Download Selected'); ?></button>
       <button type='submit' name='task' value='lockselected' class='btn btn-sm btn-secondary me-2 mb-2'><?php echo t('Lock Latest Backup'); ?></button>
-      <input type='text' id='tb_command' name='command' class='form-control form-control-sm me-2 mb-2' placeholder='<?php echo htmlspecialchars(t('Command (Tasmota/OpenBeken only)')); ?>' style='width:270px;display:inline-block;vertical-align:top;'>
+      <input type='text' id='tb_command' name='command' class='form-control form-control-sm me-2 mb-2' placeholder='<?php echo tbHtml(t('Command (Tasmota/OpenBeken only)')); ?>' style='width:270px;display:inline-block;vertical-align:top;'>
       <button type='submit' name='task' value='sendcommand' class='btn btn-sm btn-warning mb-2'><?php echo t('Send Command'); ?></button>
     </center>
     </form>
 
-<center class='my-3'><form method='POST' action='index.php'><input type='hidden' value='backupall' name='task'><button type='submit' class='btn btn-sm btn-success'><?php echo t('Backup All'); ?></button></form><br>
-<form method="POST" action="scan.php"><input type=text name=range placeholder="192.168.1.1-255"><input type="password" name="password" placeholder="<?php echo t('password'); ?>" <?php if(isset($settings['tasmota_password'])) { echo 'value="'.tbHtml($settings['tasmota_password']).'" '; } ?>><input type=hidden name=task value=scan><button style="min-width:200px" type=submit class='btn btn-sm btn-danger'><?php echo t('Discover'); ?></button></form>
+<center class='my-3'><form method='POST' action='index.php'><?php echo tbCsrfField(); ?><input type='hidden' value='backupall' name='task'><button type='submit' class='btn btn-sm btn-success'><?php echo t('Backup All'); ?></button></form><br>
+<form method="POST" action="scan.php"><?php echo tbCsrfField(); ?><input type=text name=range placeholder="192.168.1.1-255"><input type="password" name="password" placeholder="<?php echo tbHtml(t('password')); ?>" <?php if(isset($settings['tasmota_password'])) { echo 'value="'.tbHtml($settings['tasmota_password']).'" '; } ?>><input type=hidden name=task value=scan><button style="min-width:200px" type=submit class='btn btn-sm btn-danger'><?php echo t('Discover'); ?></button></form>
 <?php if(isset($settings['mqtt_host']) && isset($settings['mqtt_port']) && strlen($settings['mqtt_host'])>1) {
 ?>
-<form method="POST" action="scan.php"><input type=text name=mqtt_topic value='<?php echo tbHtml(isset($settings['mqtt_topic'])?$settings['mqtt_topic']:'tasmotas'); ?>'><input type="password" name="password" placeholder="<?php echo t('password'); ?>" <?php if(isset($settings['tasmota_password'])) { echo 'value="'.tbHtml($settings['tasmota_password']).'" '; } ?>><input type=hidden name=task value=mqtt><button style="min-width:200px" type=submit class='btn btn-sm btn-danger'><?php echo t('MQTT Discover'); ?></button></form>
+<form method="POST" action="scan.php"><?php echo tbCsrfField(); ?><input type=text name=mqtt_topic value='<?php echo tbHtml(isset($settings['mqtt_topic'])?$settings['mqtt_topic']:'tasmotas'); ?>'><input type="password" name="password" placeholder="<?php echo tbHtml(t('password')); ?>" <?php if(isset($settings['tasmota_password'])) { echo 'value="'.tbHtml($settings['tasmota_password']).'" '; } ?>><input type=hidden name=task value=mqtt><button style="min-width:200px" type=submit class='btn btn-sm btn-danger'><?php echo t('MQTT Discover'); ?></button></form>
 <?php
 }
 

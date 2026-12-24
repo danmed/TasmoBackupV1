@@ -57,6 +57,12 @@ if (isset($_POST['autoadd_scan'])) {
     else
         dbSettingsUpdate('autoadd_scan','N');
 }
+if (isset($_POST['mqtt_public_ip'])) {
+    if (in_array(strtolower($_POST['mqtt_public_ip']),array('y','yes','true','t')))
+        dbSettingsUpdate('mqtt_public_ip','Y');
+    else
+        dbSettingsUpdate('mqtt_public_ip','N');
+}
 if (isset($_POST['theme'])) {
     if (in_array(strtolower($_POST['theme']),array('light','dark','auto')))
         dbSettingsUpdate('theme',strtolower($_POST['theme']));
@@ -111,13 +117,15 @@ $(document).ready(function() {
         "autoWidth": false
 } );
 } );
-',true);
+');
 ?>
   <body>
 
     <div class="container-fluid">
         <center><h4><a href="index.php">TasmoBackup</a> - <?php echo t('Settings'); ?></h4></center>
         <form method='POST' action='settings.php'>
+            <?php echo tbCsrfField(); ?>
+
             <table class="table table-striped table-bordered" id="status" >
                 <thead>
                     <tr><th><?php echo t('Setting'); ?></th><th><?php echo t('Value'); ?></th></tr>
@@ -137,9 +145,9 @@ $(document).ready(function() {
     echo "<option value='auto'".($cur==='auto'?" selected='selected'":"").">".
         t('Automatic (browser)')."</option>";
     foreach (tbLanguages() as $code => $label) {
-        echo "<option value='".htmlspecialchars($code)."'".
+        echo "<option value='".tbHtml($code)."'".
             ($cur===strtolower($code)?" selected='selected'":"").">".
-            htmlspecialchars($label)."</option>";
+            tbHtml($label)."</option>";
     }
 ?>
                     </select></td></tr>
@@ -152,6 +160,7 @@ $(document).ready(function() {
                     <tr valign='middle'><td align="right"><?php echo t('MQTT Password'); ?></td><td><input type="password" name='mqtt_password' value='<?php if(isset($settings['mqtt_password'])) echo tbHtml($settings['mqtt_password']); ?>'></td></tr>
                     <tr valign='middle'><td align="right"><?php echo t('MQTT Topic'); ?></td><td><input type="text" name='mqtt_topic' value='<?php echo tbHtml(isset($settings['mqtt_topic'])?$settings['mqtt_topic']:'tasmotas'); ?>'></td></tr>
                     <tr valign='middle'><td align="right"><?php echo t('MQTT Topic Format'); ?></td><td><input type="text" name='mqtt_topic_format' value='<?php echo tbHtml(isset($settings['mqtt_topic_format'])?$settings['mqtt_topic_format']:'%prefix%/%topic%'); ?>'></td></tr>
+                    <tr valign='middle'><td align="right"><?php echo t('Allow Public IP Addresses from MQTT Discovery (Y or N)'); ?></td><td><input type="text" name='mqtt_public_ip' value='<?php echo isset($settings['mqtt_public_ip'])?$settings['mqtt_public_ip']:'N'; ?>'></td></tr>
                     <tr valign='middle'><td align="right"><?php echo t('Backup-All Min Hours between backups'); ?></td><td><input type="text" name='backup_minhours' value='<?php echo isset($settings['backup_minhours'])?$settings['backup_minhours']:'23'; ?>'></td></tr>
                     <tr valign='middle'><td align="right"><?php echo t('Backup Max Days Old to keep'); ?></td><td><input type="text" name='backup_maxdays' value='<?php echo isset($settings['backup_maxdays'])?$settings['backup_maxdays']:''; ?>'></td></tr>
                     <tr valign='middle'><td align="right"><?php echo t('Backup Max Count to keep'); ?></td><td><input type="text" name='backup_maxcount' value='<?php echo isset($settings['backup_maxcount'])?$settings['backup_maxcount']:''; ?>'></td></tr>
@@ -168,6 +177,8 @@ $(document).ready(function() {
                 <td><?php echo t('Export Devices'); ?></td>
                 <td style="padding-left:8px;">
                     <form method='POST' action='export.php'>
+                        <?php echo tbCsrfField(); ?>
+
                         <input type="hidden" name="export" value="export">
                         <select name ="sortoption">
                             <option value="0"><?php echo t('CSV'); ?></option>

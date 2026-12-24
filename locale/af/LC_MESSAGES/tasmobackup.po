@@ -6,353 +6,359 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-08-03 01:40+0000\n"
+"POT-Creation-Date: 2026-12-24 01:27+0000\n"
 "Language: af\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: backupall.php:14 index.php:95
+#: backupall.php:14 index.php:103
 #, fuzzy
 msgid "All backups are up to date"
 msgstr "Alle rugsteune is op datum"
 
-#: backupall.php:18 index.php:98
+#: backupall.php:18 index.php:106
 #, fuzzy, php-format
 msgid "All %d backup completed successfully!"
 msgid_plural "All %d backups completed successfully!"
 msgstr[0] "Al %d rugsteun is suksesvol voltooi!"
 msgstr[1] "Al %d rugsteune is suksesvol voltooi!"
 
-#: backupall.php:25 index.php:103
+#: backupall.php:25 index.php:111
 #, fuzzy, php-format
 msgid "%1$d backups failed out of %2$d backups attempted."
 msgstr "%1$d rugsteune het misluk uit %2$d rugsteune wat probeer is."
 
-#: backupall.php:30 index.php:108
+#: backupall.php:30 index.php:116
 #, fuzzy
 msgid "All backups completed successfully!"
 msgstr "Alle rugsteune is suksesvol voltooi!"
 
-#: backupall.php:33 index.php:111
+#: backupall.php:33 index.php:119
 #, fuzzy
 msgid "Not all backups completed successfully!"
 msgstr "Nie alle rugsteune is suksesvol voltooi nie!"
 
-#: edit.php:9
+#: edit.php:10
 #, fuzzy
 msgid "Edit Device"
 msgstr "Wysig Toestel"
 
-#: edit.php:22 index.php:441
+#: edit.php:23 index.php:440
 #, fuzzy
 msgid "Edit"
 msgstr "Wysig"
 
-#: edit.php:25 index.php:325
+#: edit.php:26 index.php:319
 #, fuzzy
 msgid "AUTH"
 msgstr "MAGTIGING"
 
-#: edit.php:25 index.php:325 index.php:448 scan.php:36 settings.php:126
+#: edit.php:26 index.php:319 index.php:447 scan.php:70 settings.php:134
 #, fuzzy
 msgid "IP"
 msgstr "IP"
 
-#: edit.php:25 index.php:325 listbackups.php:139 scan.php:36
+#: edit.php:26 index.php:319 listbackups.php:151 scan.php:70
 #, fuzzy
 msgid "NAME"
 msgstr "NAAM"
 
-#: edit.php:25
+#: edit.php:26
 #, fuzzy
 msgid "SUBMIT"
 msgstr "DIEN IN"
 
-#: edit.php:46 settings.php:175
+#: edit.php:48 settings.php:186
 #, fuzzy
 msgid "Submit"
 msgstr "Dien in"
 
-#: index.php:36 index.php:135 index.php:162 index.php:183 index.php:198
+#: index.php:38 index.php:143 index.php:170 index.php:191 index.php:206
 #, fuzzy
 msgid "You didn't select any devices."
 msgstr "Jy het geen toestelle gekies nie."
 
-#: index.php:55
+#: index.php:62
 #, fuzzy, php-format
 msgid "%s updated successfully"
 msgstr "%s is suksesvol opgedateer"
 
-#: index.php:60
+#: index.php:67
 #, fuzzy, php-format
 msgid "Error updating record for %1$s %2$s"
 msgstr "Fout met die opdatering van die rekord vir %1$s %2$s"
 
-#: index.php:73
+#: index.php:80
 #, fuzzy, php-format
 msgid "Device not found: %s"
 msgstr "Toestel nie gevind nie: %s"
 
-#: index.php:80
+#: index.php:88
 #, fuzzy
 msgid "Backup failed"
 msgstr "Rugsteun het misluk"
 
-#: index.php:84
+#: index.php:92
 #, fuzzy
 msgid "Backup completed successfully!"
 msgstr "Rugsteun suksesvol voltooi!"
 
-#: index.php:121 index.php:143
+#: index.php:129 index.php:151
 #, fuzzy, php-format
 msgid "%s deleted successfully from the database."
 msgstr "%s is suksesvol uit die databasis geskrap."
 
-#: index.php:123 index.php:146
+#: index.php:131 index.php:154
 #, fuzzy, php-format
 msgid "Error deleting %s"
 msgstr "Fout met die skrap van %s"
 
-#: index.php:126 index.php:150
+#: index.php:134 index.php:158
 #, fuzzy, php-format
 msgid "Error deleting %1$s : %2$s"
 msgstr "Fout met die skrap van %1$s : %2$s"
 
-#: index.php:169
+#: index.php:177
 #, php-format
 msgid "%s: latest backup locked"
 msgstr ""
 
-#: index.php:172
+#: index.php:180
 #, php-format
 msgid "%s: no backup to lock yet"
 msgstr ""
 
-#: index.php:188
+#: index.php:196
 msgid "No backups were available for the selected devices."
 msgstr ""
 
-#: index.php:200 index.php:295
+#: index.php:208 index.php:289
 msgid "Enter a command to send."
 msgstr ""
 
-#: index.php:207
+#: index.php:215
 #, php-format
 msgid "%s: WLED devices do not support console commands."
 msgstr ""
 
-#: index.php:213
+#: index.php:221
 #, php-format
 msgid "%s: command sent"
 msgstr ""
 
-#: index.php:216
+#: index.php:224
 #, php-format
 msgid "%s: command failed"
 msgstr ""
 
-#: index.php:289
+#: index.php:283
 #, fuzzy
 msgid "Are you sure you want to delete all selected devices"
 msgstr "Is jy seker jy wil %s skrap"
 
-#: index.php:325
+#: index.php:319
 msgid "ACTIONS"
 msgstr ""
 
-#: index.php:325
+#: index.php:319
 #, fuzzy
 msgid "FILES"
 msgstr "LÊERS"
 
-#: index.php:325
+#: index.php:319
 #, fuzzy
 msgid "HOSTNAME"
 msgstr "GASHEERNAAM"
 
-#: index.php:325
+#: index.php:319
 #, fuzzy
 msgid "LAST BACKUP"
 msgstr "LAASTE RUGSTEUN"
 
-#: index.php:325 index.php:448
+#: index.php:319 index.php:447
 #, fuzzy
 msgid "MAC"
 msgstr "MAC"
 
-#: index.php:325 listbackups.php:139
+#: index.php:319 listbackups.php:151
 #, fuzzy
 msgid "Select all"
 msgstr "Kies Alles"
 
-#: index.php:325 listbackups.php:139
+#: index.php:319 listbackups.php:151
 #, fuzzy
 msgid "VERSION"
 msgstr "WEERGAWE"
 
-#: index.php:359 index.php:395
+#: index.php:355 index.php:391
 #, fuzzy
 msgid "Open console in new tab"
 msgstr "Open konsole in nuwe oortjie"
 
-#: index.php:434
+#: index.php:433
 #, fuzzy
 msgid "Open upgrade in new tab"
 msgstr "Open opgradering in nuwe oortjie"
 
-#: index.php:436
+#: index.php:435
 #, fuzzy
 msgid "List backups to download or restore"
 msgstr "Lys rugsteune om af te laai of te herstel"
 
-#: index.php:438
+#: index.php:437
 msgid "Actions"
 msgstr ""
 
-#: index.php:440
+#: index.php:439
 #, fuzzy
 msgid "Backup"
 msgstr "Rugsteun"
 
-#: index.php:443 listbackups.php:186
+#: index.php:442 listbackups.php:201
 #, fuzzy, php-format
 msgid "Are you sure you want to delete %s"
 msgstr "Is jy seker jy wil %s skrap"
 
-#: index.php:443 listbackups.php:179 listbackups.php:186
+#: index.php:442 listbackups.php:192 listbackups.php:201
 #, fuzzy
 msgid "Delete"
 msgstr "Skrap"
 
-#: index.php:448 settings.php:126
+#: index.php:447 settings.php:134
 #, fuzzy
 msgid "Name"
 msgstr "Naam"
 
-#: index.php:448
+#: index.php:447
 #, fuzzy
 msgid "Type"
 msgstr "Tipe"
 
-#: index.php:448 settings.php:126
+#: index.php:447 settings.php:134
 #, fuzzy
 msgid "Version"
 msgstr "Weergawe"
 
-#: index.php:450
+#: index.php:449
 #, fuzzy
 msgid "BuildTag"
 msgstr "BouEtiket"
 
-#: index.php:451 settings.php:126
+#: index.php:450 settings.php:134
 #, fuzzy
 msgid "Last Backup"
 msgstr "Laaste Rugsteun"
 
-#: index.php:452 index.php:533
+#: index.php:451 index.php:537
 #, fuzzy
 msgid "Close"
 msgstr "Maak toe"
 
-#: index.php:461 listbackups.php:223
+#: index.php:465 listbackups.php:248
 msgid "selected"
 msgstr ""
 
-#: index.php:462 listbackups.php:224
+#: index.php:466 listbackups.php:249
 msgid "Delete Selected"
 msgstr ""
 
-#: index.php:463 listbackups.php:225
+#: index.php:467 listbackups.php:250
 #, fuzzy
 msgid "Download Selected"
 msgstr "Laai af"
 
-#: index.php:464
+#: index.php:468
 #, fuzzy
 msgid "Lock Latest Backup"
 msgstr "Laaste Rugsteun"
 
-#: index.php:465
+#: index.php:469
 msgid "Command (Tasmota/OpenBeken only)"
 msgstr ""
 
-#: index.php:466
+#: index.php:470
 msgid "Send Command"
 msgstr ""
 
-#: index.php:470
+#: index.php:474
 #, fuzzy
 msgid "Backup All"
 msgstr "Rugsteun Alles"
 
-#: index.php:471
+#: index.php:475
 #, fuzzy
 msgid "Discover"
 msgstr "Ontdek"
 
-#: index.php:471 index.php:474
+#: index.php:475 index.php:478
 #, fuzzy
 msgid "password"
 msgstr "wagwoord"
 
-#: index.php:474
+#: index.php:478
 #, fuzzy
 msgid "MQTT Discover"
 msgstr "MQTT-ontdekking"
 
-#: lib/functions.inc.php:1266
+#: lib/functions.inc.php:91
+msgid ""
+"This request did not come from a TasmoBackup page. Reload the page and try "
+"again."
+msgstr ""
+
+#: lib/functions.inc.php:1651
 #, fuzzy, php-format
 msgid "%s: Device not found."
 msgstr "%s: Toestel nie gevind nie."
 
-#: lib/functions.inc.php:1291
+#: lib/functions.inc.php:1676
 #, fuzzy, php-format
 msgid "%s: Device not responding to status5 request."
 msgstr "%s: Toestel reageer nie op die status5-versoek nie."
 
-#: lib/functions.inc.php:1300
+#: lib/functions.inc.php:1685
 #, fuzzy, php-format
 msgid "%s: Device not responding to status2 request."
 msgstr "%s: Toestel reageer nie op die status2-versoek nie."
 
-#: lib/functions.inc.php:1314 lib/functions.inc.php:1356
+#: lib/functions.inc.php:1699 lib/functions.inc.php:1741
 #, fuzzy, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s: %2$s se inligting is opgedateer!"
 
-#: lib/functions.inc.php:1317 lib/functions.inc.php:1359
+#: lib/functions.inc.php:1702 lib/functions.inc.php:1744
 #, fuzzy, php-format
 msgid "%1$s: %2$s already exists in the database!"
 msgstr "%1$s: %2$s bestaan reeds in die databasis!"
 
-#: lib/functions.inc.php:1325 lib/functions.inc.php:1369
+#: lib/functions.inc.php:1710 lib/functions.inc.php:1754
 #, fuzzy, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s: %2$s Suksesvol Bygevoeg!"
 
-#: lib/functions.inc.php:1329
+#: lib/functions.inc.php:1714
 #, fuzzy, php-format
 msgid "%1$s: %2$s Error adding device to database."
 msgstr "%1$s: %2$s Fout met die byvoeging van die toestel by die databasis."
 
-#: lib/functions.inc.php:1332
+#: lib/functions.inc.php:1717
 #, fuzzy, php-format
 msgid "%s: Device not responding to status request."
 msgstr "%s: Toestel reageer nie op die statusversoek nie."
 
-#: lib/functions.inc.php:1374
+#: lib/functions.inc.php:1759
 #, fuzzy, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s: Hierdie toestel bestaan reeds in die databasis!"
 
-#: lib/functions.inc.php:1428
+#: lib/functions.inc.php:1844
 #, fuzzy, php-format
 msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
-#: lib/functions.inc.php:1470
+#: lib/functions.inc.php:1886
 #, fuzzy, php-format
 msgid "TasmoBackup %s by Dan Medhurst"
 msgstr "TasmoBackup %s deur Dan Medhurst"
@@ -432,287 +438,301 @@ msgstr ": aktiveer om die kolom opgaande te sorteer"
 msgid ": activate to sort column descending"
 msgstr ": aktiveer om die kolom afgaande te sorteer"
 
-#: listbackups.php:29 listbackups.php:48
+#: listbackups.php:41 listbackups.php:60
 #, fuzzy
 msgid "You didn't select any backups."
 msgstr "Jy het geen toestelle gekies nie."
 
-#: listbackups.php:39
+#: listbackups.php:51
 #, php-format
 msgid "%d locked backup was not deleted."
 msgid_plural "%d locked backups were not deleted."
 msgstr[0] ""
 msgstr[1] ""
 
-#: listbackups.php:52
+#: listbackups.php:64
 msgid "None of the selected backups could be found."
 msgstr ""
 
-#: listbackups.php:76
+#: listbackups.php:88
 #, php-format
 msgid "Restore sent to %s and applied"
 msgstr ""
 
-#: listbackups.php:80
+#: listbackups.php:92
 #, php-format
 msgid "Restore sent to %s, the device reboots to apply it"
 msgstr ""
 
-#: listbackups.php:85
+#: listbackups.php:97
 #, php-format
 msgid "Restore to %s failed, the device did not accept the upload"
 msgstr ""
 
-#: listbackups.php:92
+#: listbackups.php:104
 #, fuzzy
 msgid "List Backups"
 msgstr "Lys Rugsteune"
 
-#: listbackups.php:116
+#: listbackups.php:128
 #, fuzzy
 msgid "Are you sure you want to delete all selected backups"
 msgstr "Is jy seker jy wil %s skrap"
 
-#: listbackups.php:135
+#: listbackups.php:147
 #, fuzzy, php-format
 msgid "Listing for %s"
 msgstr "Lys vir %s"
 
-#: listbackups.php:139
+#: listbackups.php:151
 #, fuzzy
 msgid "DATE"
 msgstr "DATUM"
 
-#: listbackups.php:139
+#: listbackups.php:151
 #, fuzzy
 msgid "DELETE"
 msgstr "SKRAP"
 
-#: listbackups.php:139
+#: listbackups.php:151
 #, fuzzy
 msgid "FILE"
 msgstr "LÊER"
 
-#: listbackups.php:139
+#: listbackups.php:151
 msgid "LOCK"
 msgstr ""
 
-#: listbackups.php:139
+#: listbackups.php:151
 #, fuzzy
 msgid "RESTORE"
 msgstr "HERSTEL"
 
-#: listbackups.php:174
+#: listbackups.php:187
 #, fuzzy
 msgid "Download"
 msgstr "Laai af"
 
-#: listbackups.php:179
+#: listbackups.php:192
 msgid "Locked backups cannot be deleted"
 msgstr ""
 
-#: listbackups.php:196
+#: listbackups.php:213
 msgid "Lock"
 msgstr ""
 
-#: listbackups.php:196
+#: listbackups.php:213
 msgid "Unlock"
 msgstr ""
 
-#: listbackups.php:207
+#: listbackups.php:228
 #, fuzzy, php-format
 msgid "Are you sure you want to restore %s to this device"
 msgstr "Is jy seker jy wil %s na hierdie toestel herstel"
 
-#: listbackups.php:207
+#: listbackups.php:228
 #, fuzzy
 msgid "Restore"
 msgstr "Herstel"
 
-#: listbackups.php:226
+#: listbackups.php:251
 #, fuzzy
 msgid "Lock Selected"
 msgstr "Laai af"
 
-#: listbackups.php:227
+#: listbackups.php:252
 #, fuzzy
 msgid "Unlock Selected"
 msgstr "Laai af"
 
-#: scan.php:7
+#: scan.php:26
+#, php-format
+msgid "Enter an address range like %s"
+msgstr ""
+
+#: scan.php:33
+#, php-format
+msgid "Could not connect to the MQTT broker %s"
+msgstr ""
+
+#: scan.php:37
 #, fuzzy
 msgid "Scan"
 msgstr "Skandeer"
 
-#: scan.php:29
+#: scan.php:59
 #, fuzzy
 msgid "Scan Results"
 msgstr "Skandeerresultate"
 
-#: scan.php:36
+#: scan.php:70
 #, fuzzy
 msgid "ADD"
 msgstr "VOEG BY"
 
-#: scan.php:114
+#: scan.php:90 scan.php:101
 #, fuzzy
 msgid "Unknown"
 msgstr "Onbekend"
 
-#: scan.php:126
+#: scan.php:106
 #, fuzzy
 msgid "Select All"
 msgstr "Kies Alles"
 
-#: scan.php:127
+#: scan.php:107
 #, fuzzy
 msgid "Add Devices"
 msgstr "Voeg Toestelle By"
 
-#: settings.php:105 settings.php:119
+#: settings.php:111 settings.php:125
 #, fuzzy
 msgid "Settings"
 msgstr "Instellings"
 
-#: settings.php:123
+#: settings.php:131
 #, fuzzy
 msgid "Setting"
 msgstr "Instelling"
 
-#: settings.php:123
+#: settings.php:131
 #, fuzzy
 msgid "Value"
 msgstr "Waarde"
 
-#: settings.php:126
+#: settings.php:134
 #, fuzzy
 msgid "Auth"
 msgstr "Magtiging"
 
-#: settings.php:126
+#: settings.php:134
 #, fuzzy
 msgid "Sort Column"
 msgstr "Sorteerkolom"
 
-#: settings.php:127
+#: settings.php:135
 #, fuzzy
 msgid "Amount of Rows"
 msgstr "Aantal Rye"
 
-#: settings.php:128
+#: settings.php:136
 #, fuzzy
 msgid "Theme (light or dark or auto)"
 msgstr "Tema (light of dark of auto)"
 
-#: settings.php:129
+#: settings.php:137
 #, fuzzy
 msgid "Tasmota Default Password for web login on devices"
 msgstr "Tasmota-verstekwagwoord vir webaanmelding op toestelle"
 
-#: settings.php:130
+#: settings.php:138
 #, fuzzy
 msgid "Update Device Name when doing Backups (Y or N)"
 msgstr "Dateer Toestelnaam op wanneer Rugsteune gedoen word (Y of N)"
 
-#: settings.php:131
+#: settings.php:139
 #, fuzzy
 msgid "Automatically Add New Devices (Y or N)"
 msgstr "Voeg Nuwe Toestelle Outomaties By (Y of N)"
 
-#: settings.php:132
+#: settings.php:140
 #, fuzzy
 msgid "Use MQTT Topic as Device Name (Y or N or F (Full))"
 msgstr "Gebruik MQTT-onderwerp as Toestelnaam (Y of N of F (Volledig))"
 
-#: settings.php:133
+#: settings.php:141
 #, fuzzy
 msgid "Hide MAC Address column on index page (Y or N)"
 msgstr "Versteek die MAC-adreskolom op die indeksblad (Y of N)"
 
-#: settings.php:134
+#: settings.php:142
 #, fuzzy
 msgid "Language"
 msgstr "Taal"
 
-#: settings.php:138
+#: settings.php:146
 #, fuzzy
 msgid "Automatic (browser)"
 msgstr "Outomaties (blaaier)"
 
-#: settings.php:146
+#: settings.php:154
 #, fuzzy
 msgid "Hide Hostname column on index page (Y or N)"
 msgstr "Versteek die Gasheernaamkolom op die indeksblad (Y of N)"
 
-#: settings.php:147
+#: settings.php:155
 msgid "Backup Tasmota32 Berry scripts (Y or N)"
 msgstr ""
 
-#: settings.php:148
+#: settings.php:156
 msgid "Debug Logging to the container log (Y or N)"
 msgstr ""
 
-#: settings.php:149
+#: settings.php:157
 #, fuzzy
 msgid "MQTT Host"
 msgstr "MQTT-gasheer"
 
-#: settings.php:150
+#: settings.php:158
 #, fuzzy
 msgid "MQTT Port"
 msgstr "MQTT-poort"
 
-#: settings.php:151
+#: settings.php:159
 #, fuzzy
 msgid "MQTT Username"
 msgstr "MQTT-gebruikersnaam"
 
-#: settings.php:152
+#: settings.php:160
 #, fuzzy
 msgid "MQTT Password"
 msgstr "MQTT-wagwoord"
 
-#: settings.php:153
+#: settings.php:161
 #, fuzzy
 msgid "MQTT Topic"
 msgstr "MQTT-onderwerp"
 
-#: settings.php:154
+#: settings.php:162
 #, fuzzy
 msgid "MQTT Topic Format"
 msgstr "MQTT-onderwerpformaat"
 
-#: settings.php:155
+#: settings.php:163
+msgid "Allow Public IP Addresses from MQTT Discovery (Y or N)"
+msgstr ""
+
+#: settings.php:164
 #, fuzzy
 msgid "Backup-All Min Hours between backups"
 msgstr "Rugsteun-Alles Min Ure tussen rugsteune"
 
-#: settings.php:156
+#: settings.php:165
 #, fuzzy
 msgid "Backup Max Days Old to keep"
 msgstr "Rugsteun Maks Dae Oud om te hou"
 
-#: settings.php:157
+#: settings.php:166
 #, fuzzy
 msgid "Backup Max Count to keep"
 msgstr "Rugsteun Maks Aantal om te hou"
 
-#: settings.php:158
+#: settings.php:167
 #, fuzzy
 msgid "Backup Data Directory"
 msgstr "Rugsteundatagids"
 
-#: settings.php:161
+#: settings.php:170
 #, fuzzy
 msgid "Save"
 msgstr "Stoor"
 
-#: settings.php:168
+#: settings.php:177
 #, fuzzy
 msgid "Export Devices"
 msgstr "Voer Toestelle Uit"
 
-#: settings.php:173
+#: settings.php:184
 #, fuzzy
 msgid "CSV"
 msgstr "CSV"

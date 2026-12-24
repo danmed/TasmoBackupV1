@@ -74,6 +74,68 @@ function () use ($addr) {
         'the ip fallback should have matched a row at this address');
 });
 
+test('auto add asks the device once and says it was added', function ()
+use ($addr) {
+    global $settings;
+    tb_reset_devices();
+    tb_stub_set(array('status' => 200, 'dl' => 200));
+    tb_stub_clear_requests();
+    $settings['autoadd_scan'] = 'Y';
+    $msg = addTasmotaDevice($addr, 'admin', '');
+    unset($settings['autoadd_scan']);
+    assertCount(1, dbDevices());
+    assertTrue(strpos($msg, 'Added Successfully') !== false, $msg);
+    assertCount(2, tb_stub_requests(), 'one page and one status request');
+});
+
+test('a device known only from STATUS5 is added under its name', function ()
+use ($addr) {
+    tb_reset_devices();
+    tb_stub_clear_requests();
+    addTasmotaDevice($addr, 'admin', '', false, array(
+        'Topic' => 'stat/kitchen', 'StatusNET' => array(
+            'Hostname' => 'kitchen-1234', 'Mac' => 'AA:BB:CC:DD:EE:FF')));
+    assertSame('Kitchen Light', dbDevices()[0]['name']);
+    assertCount(2, tb_stub_requests(), 'one page and one status request');
+});
+
+function tb_net_message($mac, $hostname)
+{
+    return array('Topic' => 'stat/x', 'Status' => array(
+        'DeviceName' => 'Forged'), 'StatusFWR' => array('Version' => '9'),
+        'StatusNET' => array('Mac' => $mac, 'Hostname' => $hostname));
+}
+
+test('a message cannot rename the device it is about', function () use (
+    $addr) {
+    tb_stub_clear_requests();
+    addTasmotaDevice($addr, 'admin', '', false,
+        tb_net_message('AA:BB:CC:DD:EE:FF', 'kitchen-1234'));
+    assertSame('Kitchen Light', dbDevices()[0]['name']);
+    assertCount(1, tb_stub_requests(), 'a known device was asked again');
+});
+
+test('a message cannot move another device to this address', function ()
+use ($addr) {
+    dbDeviceAdd('Bedroom', '192.0.2.9', '1', '', 'AA:BB:CC:DD:EE:02');
+    addTasmotaDevice($addr, 'admin', '', false,
+        tb_net_message('AA:BB:CC:DD:EE:02', 'bedroom'));
+    assertCount(2, dbDevices());
+    $id = dbDeviceFind(null, 'AA:BB:CC:DD:EE:02');
+    assertSame('192.0.2.9', dbDeviceId($id)['ip']);
+});
+
+test('a new device on a known address gets its own name', function () use (
+    $addr) {
+    tb_reset_devices();
+    dbDeviceAdd('Gone', $addr, '1', '', 'AA:BB:CC:DD:EE:02');
+    addTasmotaDevice($addr, 'admin', '', false, array('Topic' => 'stat/x',
+        'StatusNET' => array('Mac' => 'AA:BB:CC:DD:EE:FF')));
+    $id = dbDeviceFind(null, 'AA:BB:CC:DD:EE:FF');
+    assertSame('Kitchen Light', dbDeviceId($id)['name']);
+    assertCount(2, dbDevices());
+});
+
 test('an unreachable address is reported, not added', function () {
     $before = count(dbDevices());
     $msg = addTasmotaDevice('127.0.0.1:1', 'admin', '', false, false,

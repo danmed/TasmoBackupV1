@@ -232,10 +232,14 @@ class phpMQTT
 			$head .= chr($encodedByte);
 		}
 
-		fwrite($this->socket, $head, 2);
+		fwrite($this->socket, $head);
 		fwrite($this->socket, $buffer);
 
 		$string = $this->read(4);
+		if (strlen($string) < 4) {
+			$this->_errorMessage('Connection closed by the broker');
+			return false;
+		}
 
 		if (ord($string[0]) >> 4 === 2 && $string[3] === chr(0)) {
 			$this->_debugMessage('Connected to Broker');
@@ -340,6 +344,9 @@ class phpMQTT
 
 		$this->_fwrite($buffer);
 		$string = $this->read(2);
+		if (strlen($string) < 2) {
+			return;
+		}
 
 		$bytes = ord(substr($string, 1, 1));
 		$this->read($bytes);

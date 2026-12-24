@@ -5,6 +5,7 @@ $ip = '';
 if (isset($_POST['ip'])) {
     $ip = $_POST['ip'];
 }
+$id = isset($_POST['id']) ? intval($_POST['id']) : 0;
 
 TBHeader(t('Edit Device'),true,'
 $(document).ready(function() {
@@ -15,7 +16,7 @@ $(document).ready(function() {
         "autoWidth": false
 } );
 } );
-',true);
+');
 ?>
   <body>
     <div class="container-fluid">
@@ -27,18 +28,19 @@ $(document).ready(function() {
     <tbody>
 
 <?php
-$relcount = 1;
-
-    $devices = dbDeviceIp($ip);
+    $devices = $id > 0 ? array_filter(array(dbDeviceId($id)))
+        : dbDeviceIp($ip);
     foreach ($devices as $db_field) {
-        $id = $relcount;
         $name = tbHtml($db_field['name']);
         $ip = tbHtml($db_field['ip']);
         $password = tbHtml($db_field['password']);
 ?>
 <tr valign='middle'>
 <form method='POST' action='index.php'>
+<?php echo tbCsrfField(); ?>
+
 <input type='hidden' name='task' value='edit'>
+<input type='hidden' name='id' value='<?php echo $db_field['id']; ?>'>
 <input type='hidden' name='oldip' value='<?php echo $ip; ?>'>
   <td><center><input type='text' name='name' value='<?php echo $name; ?>'></center></td>
   <td><center><input type='text' name='ip' value='<?php echo $ip; ?>'></center></td>
@@ -47,7 +49,6 @@ $relcount = 1;
 </form>
 </tr>
 <?php
-        $relcount ++;
     }
 
 ?>

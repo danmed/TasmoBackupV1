@@ -2,6 +2,14 @@
 Backup the configs of all your Tasmota devices
 
 # Latest Changes
+* fix security problems reported by Michael Geiger, scripts in device names, backup files outside the backup folder, passwords sent to any address from mqtt
+* stop serving the data directory and block posts from other web sites
+* mqtt discovery only contacts private and link-local addresses, add a setting to allow public ones
+* add ipv6 device addresses
+* remove google analytics
+* fix delete, edit and backup acting on the wrong device when two share an ip
+* fix wled backups of 0.13.0 and 0.13.1, and empty answers stored as good backups
+* fix ip scan missing tasmota before 5.10.0
 * add openbeken support, discovered by scan and backed up via its own api
 * backup and restore tasmota32 berry scripts alongside the config
 * add checkboxes with select-all for bulk delete, download and send-command
@@ -132,8 +140,26 @@ instead of sqlite.
 Make sure the data directory is owned by the user php runs as, or it will
 not be able to save your backups or create/update the sqlite file
 
+The data directory must not be reachable from the browser. Apache reads
+that from the .htaccess file when AllowOverride permits it. For nginx add
+
+```
+location ^~ /data/ { deny all; }
+```
+
 Run the upgrade.php script to initialize your new database, or to upgrade
 your existing one when changing versions.
+
+# Security
+TasmoBackup has no login of its own. Anyone who can open the web port can read
+the device passwords and restore configs, so keep the port off the internet. In
+Home Assistant leave the port unset and open it from the sidebar.
+
+MQTT discovery trusts the broker. Anyone who can publish to it can name an
+address, and with Automatically Add New Devices on, TasmoBackup sends the default
+Tasmota password there. Only private and link-local addresses are contacted
+unless you allow public ones in the settings. Give the broker a login, and TLS if
+your devices can do it.
 
 # Scheduled Backups
 * backupall.php exists to do literally that.. Schedule this with your chosen means (nodered, curl, scheduled tasks etc)

@@ -38,6 +38,36 @@ function () use ($addr) {
         'a pre-5.10.0 device could not be identified at all');
 });
 
+test('a range scan identifies it too', function () use ($addr) {
+    foreach (array('5.0', '5.7') as $fw) {
+        tb_stub_set(array('status' => 200, 'dl' => 200, 'fw' => $fw,
+            'nomarker' => true));
+        assertSame(array(array($addr, 0)),
+            getTasmotaScanRange(array($addr), 'admin', ''), $fw);
+    }
+    // Any other web server does not get the password in a url.
+    tb_stub_set(array('status' => 200, 'dl' => 200, 'fw' => '5.0',
+        'nomarker' => true, 'nomenu' => true));
+    tb_stub_clear_requests();
+    assertSame(array(), getTasmotaScanRange(array($addr), 'admin', 'pw'));
+    assertCount(1, tb_stub_requests());
+});
+
+test('a backup of a device from before 9.3.0 skips the berry request',
+function () use ($addr) {
+    foreach (array('5.12' => false, '6.3' => false, '9.3' => true)
+            as $fw => $asks) {
+        tb_reset_devices();
+        tb_stub_set(array('status' => 200, 'dl' => 200, 'fw' => (string)$fw));
+        dbDeviceAdd('Old', $addr, '1', '', '');
+        tb_stub_clear_requests();
+        assertFalse(backupSingle(dbDevices()[0]['id'], 'Old', $addr,
+            'admin', '', 0), $fw.' did not back up');
+        assertSame($asks, strpos(implode("\n", tb_stub_requests()),
+            '/ufsd') !== false, $fw);
+    }
+});
+
 test('a page with no marker and no status api is still not a device',
 function () use ($addr) {
     // The fallback must not turn every random web server into a

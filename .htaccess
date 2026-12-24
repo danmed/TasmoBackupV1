@@ -11,3 +11,7 @@ ExpiresByType image/x-icon "access plus 1 month"
 
 DirectoryIndex index.php index.html
 Options -Indexes
+
+# The database, the config and the backups, and the test suite
+RedirectMatch 403 (?i)/data/(backups/|[^/]*\.(sqlite3|php|json))
+RedirectMatch 403 (?i)/tests/[^/]*\.php$

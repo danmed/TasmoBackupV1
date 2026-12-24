@@ -5,6 +5,9 @@
  * Per request it reads the json file named by TB_STUB_CONF, so a test
  * can change how the device behaves without restarting the server:
  *
+ *   wled_cfg / wled_presets   body for /cfg.json and /presets.json,
+ *                with _status appended their http status
+ *   busy         answer this many /json requests with 503 first
  *   status       http status for /cm?cmnd=status 0 and /json
  *   dl           http status for /dl, /cfg.json, /presets.json
  *   u2           http status for the /u2 restore upload
@@ -266,7 +269,9 @@ if ($path === '/') {
     if (!empty($conf['nomarker'])) {
         echo '<html><head><title>Kitchen Light - Main Menu</title>'.
             '</head><body><div style="text-align:center;">'.
-            '<button>Toggle</button><button>Configuration</button>'.
+            '<button>Toggle</button>'.
+            (empty($conf['nomenu']) ? "<form action='cn' method='get'>".
+            '<button>Configuration</button></form>' : '').
             '</div></body></html>';
         return;
     }
@@ -343,6 +348,9 @@ if ($path === '/cm') {
 }
 
 if ($path === '/json') {
+    if ($log && isset($conf['busy']) &&
+            substr_count(file_get_contents($log), 'GET /json ') <= $conf['busy'])
+        return tb_stub_fail(503);
     if ($conf['status'] != 200)
         return tb_stub_fail($conf['status']);
     header('Content-Type: application/json');
@@ -368,12 +376,15 @@ if ($path === '/dl') {
     return;
 }
 
-if ($path === '/cfg.json' || $path === '/presets.json' ||
-    $path === '/edit') {
-    if ($conf['dl'] != 200)
-        return tb_stub_fail($conf['dl']);
+if ($path === '/cfg.json' || $path === '/presets.json') {
+    $key = 'wled_'.basename($path, '.json');
+    $code = isset($conf[$key.'_status']) ? $conf[$key.'_status']
+        : $conf['dl'];
+    if ($code != 200)
+        return tb_stub_fail($code);
     header('Content-Type: application/json');
-    echo '{"stub":"'.trim($path, '/').'"}';
+    echo isset($conf[$key]) ? $conf[$key]
+        : '{"stub":"'.trim($path, '/').'"}';
     return;
 }
 
@@ -446,9 +457,11 @@ if ($path === '/upload') {
     if ($log && isset($_FILES['data'])) {
         // PHP strips the directory from ['name'], but WLED keys off the
         // full multipart filename and 0.13.x needs the leading slash,
-        // so log ['full_path'] (php 8.1+) which preserves it verbatim.
+        // so log ['full_path'] which preserves it verbatim. Before 8.1
+        // php has no full_path, there only the test that reads the raw
+        // request can tell whether the slash was sent.
         $sent = isset($_FILES['data']['full_path'])
-            ? $_FILES['data']['full_path'] : $_FILES['data']['name'];
+            ? $_FILES['data']['full_path'] : '/'.$_FILES['data']['name'];
         file_put_contents($log,
             $sent.' '.
             base64_encode(file_get_contents(

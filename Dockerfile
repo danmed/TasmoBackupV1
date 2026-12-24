@@ -68,6 +68,12 @@ RUN echo "Start" \
             access_log off;\n\
             deny all;\n\
         } \n\
+\n\
+        # The database, the config and the backups. ^~ keeps the php\n\
+        # and image locations from matching first.\n\
+        location ^~ /data/ {\n\
+            deny all;\n\
+        }\n\
 ' > /etc/nginx/vhost/server \
  && chmod 755 /usr/bin/install.sh \
  && echo '8  *  *  *  *    /usr/bin/wget -O - "http://localhost/backupall.php?docker=true" 1>/dev/null 2>/dev/null ' > /etc/crontabs/root \

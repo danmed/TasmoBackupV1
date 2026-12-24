@@ -79,7 +79,11 @@ if (isset($_POST["task"])) {
         case 'restorebackup':
             $device=dbDeviceId($id);
             $backup=dbBackupId(intval($_POST["backupid"]));
-            $to=htmlspecialchars($device['ip']);
+            if (!is_array($device) || !is_array($backup)) {
+                $output = t('None of the selected backups could be found.');
+                break;
+            }
+            $to=tbHtml($device['ip']);
             if (restoreTasmotaBackup($device['ip'],'admin',$device['password'],$backup['filename'],$device['type'])) {
                 // Tasmota reboots to apply a restored config, OpenBeken
                 // applies pins and the startup command immediately.
@@ -139,7 +143,7 @@ function tb_updateBulkToolbar() {
     $(\'#tb_selectall\').prop(\'checked\',
         n > 0 && n === $(\'.tb_rowcheck\').length);
 }
-',true);
+');
 ?>
   <body>
 
@@ -148,7 +152,7 @@ function tb_updateBulkToolbar() {
 <?php if($output !== '') echo $output; ?>
     <table class="table table-striped table-bordered" id="status">
     <thead>
-		    <tr><th><center><input type='checkbox' id='tb_selectall' title='<?php echo htmlspecialchars(t('Select all')); ?>'></center></th><th><b><?php echo t('DATE'); ?></b></th><th><center><b><?php echo t('NAME'); ?></b></center></th><th><center><b><?php echo t('VERSION'); ?></b></center></th><th><center><b><?php echo t('FILE'); ?></b></center></th><th><center><b><?php echo t('DELETE'); ?></b><center></th><th><center><b><?php echo t('LOCK'); ?></b></center></th><th><center><b><?php echo t('RESTORE'); ?></b></center></th></tr>
+		    <tr><th><center><input type='checkbox' id='tb_selectall' title='<?php echo tbHtml(t('Select all')); ?>'></center></th><th><b><?php echo t('DATE'); ?></b></th><th><center><b><?php echo t('NAME'); ?></b></center></th><th><center><b><?php echo t('VERSION'); ?></b></center></th><th><center><b><?php echo t('FILE'); ?></b></center></th><th><center><b><?php echo t('DELETE'); ?></b><center></th><th><center><b><?php echo t('LOCK'); ?></b></center></th><th><center><b><?php echo t('RESTORE'); ?></b></center></th></tr>
     </thead>
     <tbody>
 <?php
@@ -179,6 +183,8 @@ function tb_updateBulkToolbar() {
   <td><center><?php echo $version; ?></center></td>
   <td><center>
     <form action='index.php' method='POST'>
+    <?php echo tbCsrfField(); ?>
+
     <input type='hidden' name='task' value='download'>
     <input type='hidden' name='backupid' value='<?php echo $backupid; ?>'>
     <input type='hidden' name='id' value='<?php echo $id; ?>'>
@@ -187,9 +193,11 @@ function tb_updateBulkToolbar() {
   </center></td>
   <td><center>
 <?php if($locked) { ?>
-    <button type='button' class='btn btn-sm btn-danger' disabled title='<?php echo htmlspecialchars(t('Locked backups cannot be deleted')); ?>'><?php echo t('Delete'); ?></button>
+    <button type='button' class='btn btn-sm btn-danger' disabled title='<?php echo tbHtml(t('Locked backups cannot be deleted')); ?>'><?php echo t('Delete'); ?></button>
 <?php } else { ?>
     <form action='listbackups.php' method='POST'>
+    <?php echo tbCsrfField(); ?>
+
     <input type='hidden' name='task' value='delbackup'>
     <input type='hidden' name='backupid' value='<?php echo $backupid; ?>'>
     <input type='hidden' name='id' value='<?php echo $id; ?>'>
@@ -200,6 +208,8 @@ function tb_updateBulkToolbar() {
   </center></td>
   <td><center>
     <form action='listbackups.php' method='POST'>
+    <?php echo tbCsrfField(); ?>
+
     <input type='hidden' name='task' value='<?php echo $locked?'unlockbackup':'lockbackup'; ?>'>
     <input type='hidden' name='backupid' value='<?php echo $backupid; ?>'>
     <input type='hidden' name='id' value='<?php echo $id; ?>'>
@@ -213,6 +223,8 @@ function tb_updateBulkToolbar() {
         if(intval($type)===0 || intval($type)===1 || intval($type)===2) {
 ?>  <td><center>
     <form action='listbackups.php' method='POST'>
+    <?php echo tbCsrfField(); ?>
+
     <input type='hidden' name='task' value='restorebackup'>
     <input type='hidden' name='backupid' value='<?php echo $backupid; ?>'>
     <input type='hidden' name='id' value='<?php echo $id; ?>'>
@@ -230,6 +242,8 @@ function tb_updateBulkToolbar() {
     </table>
 
     <form method='POST' action='listbackups.php' id='tb_bulkform'>
+    <?php echo tbCsrfField(); ?>
+
     <input type='hidden' name='id' value='<?php echo $id; ?>'>
     <input type='hidden' name='name' value='<?php echo isset($device['name'])?tbHtml($device['name']):''; ?>'>
     <!-- Same spacing approach as index.php, margins not d-flex, so the

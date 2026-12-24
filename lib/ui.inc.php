@@ -37,7 +37,7 @@ function TBHeader($title='', $active='', $redirect=false)
     $v = '?v='.rawurlencode($GLOBALS['VERSION']);
 ?>
 <!DOCTYPE html>
-<html lang="<?php echo tbHtml(tbLang()); ?>" data-theme="<?php echo $theme; ?>"<?php if (tbInHomeAssistant()) echo ' data-ha'; ?>>
+<html lang="<?php echo tbHtml(tbLang()); ?>"<?php if (tbLang() === 'he') echo ' dir="rtl"'; ?> data-theme="<?php echo $theme; ?>"<?php if (tbInHomeAssistant()) echo ' data-ha'; ?>>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -78,6 +78,16 @@ function tbNote($text, $ok=true)
     $lines = array_map('tbHtml', is_array($text) ? $text : array($text));
     return '<div class="note'.($ok ? '' : ' bad').'" role="status"><div>'.
         implode('<br>', $lines).'</div></div>';
+}
+
+/*
+ * Two texts in the room of the longer one, a button shows the second
+ * while it works. It must not change its size and push others around.
+ */
+function tbSwap($text, $busy)
+{
+    return '<span class="swap"><span>'.tbHtml($text).'</span><span>'.
+        tbHtml($busy).'</span></span>';
 }
 
 /*
@@ -235,8 +245,9 @@ function tbCountCell($count)
 {
     $count = intval($count);
     $state = tbCountState($count);
-    if ($state === '')
-        return '<td class="x num" data-order="'.$count.'">'.$count.'</td>';
+    if ($state === '') // an invisible dot, so that all numbers line up
+        return '<td class="x num" data-order="'.$count.
+            '"><span class="st plain">'.$count.'</span></td>';
     // Phones have no room for the number, except when it is a problem.
     return '<td class="x low num" data-order="'.$count.'"><span class="st '.
         $state.'"><span class="hide-s">'.$count.'</span><span class="only-s">'.

@@ -104,7 +104,7 @@ if ($error === '' && $task !== '') {
         echo '<input type="hidden" name="usedefault" value="1">';
     else
         echo '<input type="hidden" name="password" value="'.tbHtml($password).'">';
-?><button class="b main" data-needs-pick data-busy="<?php echo tbHtml(t('Adding...')); ?>"><?php echo tbIcon('plus-lg'); ?><span data-count="<?php echo tbHtml(t('Add %d selected')); ?>"><?php echo t('Add devices'); ?></span></button></form>
+?><button class="b main" data-needs-pick data-busy><?php echo tbIcon('plus-lg'); ?><span class="swap"><span data-count="<?php echo tbHtml(t('Add %d selected')); ?>"><?php echo t('Add devices'); ?></span><span><?php echo t('Adding...'); ?></span></span></button></form>
 <?php } ?>
 </div>
 <?php if ($rows !== '') { ?>

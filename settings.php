@@ -242,10 +242,9 @@ echo tbRow(t('Port'), tbNumber('mqtt_port', 1883), '', 'mq');
 echo tbRow(t('Username'), tbText('mqtt_user'), '', 'mq');
 echo tbRow(t('Password'), tbText('mqtt_password', '', 'password'), '', 'mq');
 echo tbRow('<span class="sub" id="tb_mqtt_said" role="status"></span>',
-    '<button type="button" class="b" data-mqtt-test data-busy="'.
-    tbHtml(t('Testing...')).'" data-failed="'.
-    tbHtml(t('The broker did not answer.')).'"><span>'.
-    t('Test connection').'</span></button>', '', 'mq');
+    '<button type="button" class="b" data-mqtt-test data-failed="'.
+    tbHtml(t('The broker did not answer.')).'">'.
+    tbSwap(t('Test connection'), t('Testing...')).'</button>', '', 'mq');
 ?>
 </div>
 <details class="adv"><summary><?php echo t('Advanced'); ?></summary><div class="box">

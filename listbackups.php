@@ -106,7 +106,7 @@ if ($result !== null)
 <a class="back" href="index.php"><?php echo tbIcon('chevron-left').t('Devices'); ?></a>
 <div class="head"><h1><?php echo tbHtml($device['name']); ?></h1><span class="sp"></span>
 <button type="button" class="b hide-s" data-open="tb_edit"><?php echo tbIcon('pencil').t('Edit'); ?></button>
-<button type="button" class="b main" data-task="singlebackup" data-id="<?php echo $id; ?>" data-busy="<?php echo tbHtml(t('Backing up...')); ?>"><?php echo tbIcon('arrow-repeat').'<span>'.t('Back up now').'</span>'; ?></button>
+<button type="button" class="b main" data-task="singlebackup" data-id="<?php echo $id; ?>" data-busy><?php echo tbIcon('arrow-repeat').tbSwap(t('Back up now'), t('Backing up...')); ?></button>
 <div><?php echo tbMenu(sprintf(t('Actions for %s'), $device['name']),
     array_merge(array(tbItem('pencil', t('Edit'),
         array('data-open' => 'tb_edit'), 'only-s')),
@@ -122,7 +122,12 @@ if ($result !== null)
 <div><span><?php echo t('Password'); ?></span><?php echo (string)$device['password'] !== '' ? t('Saved') : t('None'); ?></div>
 <div><span><?php echo t('Last backup'); ?></span><?php echo str_replace(array('<span', '</span>'), array('<i', '</i>'), tbLastBackup($device['lastbackup'])); ?></div>
 </div>
-<form method="POST" action="listbackups.php?id=<?php echo $id; ?>" id="tb_bulk" class="tools sel" hidden>
+<?php if (count($backups) === 0) { ?>
+<div class="box empty"><h2><?php echo t('No backups yet'); ?></h2><p><?php echo t('Back up now to make the first one.'); ?></p></div>
+<?php } else { ?>
+<div class="top">
+<div class="tools" id="tb_tools"><b><?php echo t('Backups'); ?></b></div>
+<form method="POST" action="listbackups.php?id=<?php echo $id; ?>" id="tb_bulk" class="tools sel off">
 <?php echo tbCsrfField(); ?>
 
 <input type="hidden" name="id" value="<?php echo $id; ?>">
@@ -134,9 +139,7 @@ if ($result !== null)
 <button class="b sm bad" name="task" value="deleteselected" data-names data-confirm="<?php echo tbHtml(t('Delete the selected backups?')); ?>" data-text="<?php echo tbHtml(t('Locked backups are kept.')); ?>" data-yes="<?php echo tbHtml(t('Delete')); ?>"><?php echo tbIcon('trash3').t('Delete'); ?></button>
 <button type="button" class="b icon" data-clear aria-label="<?php echo tbHtml(t('Clear selection')); ?>"><?php echo tbIcon('x-lg'); ?></button>
 </form>
-<?php if (count($backups) === 0) { ?>
-<div class="box empty"><h2><?php echo t('No backups yet'); ?></h2><p><?php echo t('Back up now to make the first one.'); ?></p></div>
-<?php } else { ?>
+</div>
 <div class="box"><table class="t" data-list>
 <thead><tr><th class="c"><input type="checkbox" aria-label="<?php echo tbHtml(t('Select all')); ?>"></th><?php echo tbSortable(t('Backup'), 'descending').tbSortable(t('Version')); ?><th class="r"></th></tr></thead>
 <tbody>
@@ -149,7 +152,7 @@ if ($result !== null)
             'data-confirm' => sprintf(t('Restore %s?'), $device['name']),
             'data-text' => sprintf(t('The device gets the settings from '.
                 '%s. Its current settings are lost.'), $when),
-            'data-yes' => t('Restore'), 'data-busy' => t('Restoring...'));
+            'data-yes' => t('Restore'), 'data-busy' => true);
         $download = $by + array('data-task' => 'download',
             'data-action' => 'index.php');
         $menu = array(
@@ -167,7 +170,7 @@ if ($result !== null)
         $attr = function ($list) {
             $out = '';
             foreach ($list as $k => $v)
-                $out .= ' '.$k.'="'.tbHtml($v).'"';
+                $out .= $v === true ? ' '.$k : ' '.$k.'="'.tbHtml($v).'"';
             return $out;
         };
         list($version, $tag) = tbVersionParts($b['version']);
@@ -175,7 +178,7 @@ if ($result !== null)
 <tr><td class="c"><input type="checkbox" name="backupids[]" value="<?php echo intval($b['id']); ?>" form="tb_bulk" aria-label="<?php echo tbHtml(sprintf(t('Select %s'), $when)); ?>"></td>
 <td class="n num" data-order="<?php echo tbHtml($b['date']); ?>"><b class="one"><?php echo tbHtml($when); ?></b><?php if ($locked) echo '<span class="sub lock">'.tbIcon('lock-fill').t('Locked').'</span>'; if ($b['name'] !== $device['name']) echo '<small class="sub">'.tbHtml($b['name']).'</small>'; ?></td>
 <td class="last num" data-order="<?php echo tbHtml($b['version']); ?>"><span class="sub inline same"><?php echo tbHtml(trim($version.' '.($tag === 'tasmota' ? '' : $tag))); ?></span></td>
-<td class="r go"><button type="button" class="b sm hide-s"<?php echo $attr($restore); ?>><?php echo tbIcon('arrow-counterclockwise').'<span>'.t('Restore').'</span>'; ?></button> <button type="button" class="b sm hide-s"<?php echo $attr($download); ?>><?php echo tbIcon('download').t('Download'); ?></button><?php echo tbMenu(sprintf(t('Actions for %s'), $when), $menu); ?></td></tr>
+<td class="r go"><button type="button" class="b sm hide-s"<?php echo $attr($restore); ?>><?php echo tbIcon('arrow-counterclockwise').tbSwap(t('Restore'), t('Restoring...')); ?></button> <button type="button" class="b sm hide-s"<?php echo $attr($download); ?>><?php echo tbIcon('download').t('Download'); ?></button><?php echo tbMenu(sprintf(t('Actions for %s'), $when), $menu); ?></td></tr>
 <?php
     }
 ?>

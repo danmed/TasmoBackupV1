@@ -147,6 +147,7 @@ if (count($devices) === 0) {
 <?php
 } else {
 ?>
+<div class="top">
 <div class="tools" id="tb_tools">
 <div class="find"><?php echo tbIcon('search'); ?><input type="search" id="tb_find" placeholder="<?php echo tbHtml(t('Search')); ?>" aria-label="<?php echo tbHtml(t('Search')); ?>"></div>
 <?php if ($overdue + $never > 0) { ?>
@@ -158,13 +159,13 @@ if (count($devices) === 0) {
 ?></div>
 <?php } ?>
 <span class="gap hide-s"></span>
-<button type="button" class="b" data-task="backupall" data-busy="<?php echo tbHtml(t('Backing up...')); ?>"><?php echo tbIcon('arrow-repeat').'<span>'.t('Back up all').'</span>'; ?></button>
+<button type="button" class="b" data-task="backupall" data-busy><?php echo tbIcon('arrow-repeat').tbSwap(t('Back up all'), t('Backing up...')); ?></button>
 <button type="button" class="b main" data-open="tb_add"><?php echo tbIcon('plus-lg').t('Add devices'); ?></button>
 </div>
 <dialog id="tb_command" aria-labelledby="tb_command_h"><?php echo tbDialogHead('tb_command_h', t('Send a command')); ?><div class="in-body">
 <label class="f"><?php echo t('Console command'); ?><input class="in" name="command" form="tb_bulk" required autofocus autocomplete="off" placeholder="Power1 ON"><small><?php echo t('Runs on every selected Tasmota and OpenBeken device.'); ?></small></label>
-<button class="b main" form="tb_bulk" name="task" value="sendcommand" data-busy="<?php echo tbHtml(t('Sending...')); ?>"><?php echo tbIcon('terminal').'<span>'.t('Send').'</span>'; ?></button></div></dialog>
-<form method="POST" action="index.php" id="tb_bulk" class="tools sel" hidden>
+<button class="b main" form="tb_bulk" name="task" value="sendcommand" data-busy><?php echo tbIcon('terminal').tbSwap(t('Send'), t('Sending...')); ?></button></div></dialog>
+<form method="POST" action="index.php" id="tb_bulk" class="tools sel off">
 <?php echo tbCsrfField(); ?>
 
 <b data-count="<?php echo tbHtml(t('%d selected')); ?>"></b><span class="gap"></span>
@@ -175,6 +176,7 @@ if (count($devices) === 0) {
 <button class="b sm bad" name="task" value="deleteselected" formnovalidate data-names data-confirm="<?php echo tbHtml(t('Delete the selected devices?')); ?>" data-text="<?php echo tbHtml(t('This also deletes their backups, except locked ones.')); ?>" data-yes="<?php echo tbHtml(t('Delete')); ?>"><?php echo tbIcon('trash3').t('Delete'); ?></button>
 <button type="button" class="b icon" data-clear aria-label="<?php echo tbHtml(t('Clear selection')); ?>"><?php echo tbIcon('x-lg'); ?></button>
 </form>
+</div>
 <div class="box"><table class="t" data-list>
 <thead><tr><th class="c"><input type="checkbox" aria-label="<?php echo tbHtml(t('Select all')); ?>"></th><?php echo tbSortable(t('Name'), $sorted(0)).
     tbSortable(t('IP address'), $sorted(1)).
@@ -189,7 +191,7 @@ if (count($devices) === 0) {
         $menu = array_merge(array(
             tbItem('arrow-repeat', t('Back up now'), array(
                 'data-task' => 'singlebackup', 'data-id' => $d['id'],
-                'data-busy' => t('Backing up...'))),
+                'data-busy' => true)),
             tbItem('pencil', t('Edit'), array('href' => $page.'&edit=1')),
             '<hr>'), tbDeviceLinks($d), array('<hr>', tbDeleteItem($d)));
 ?>
@@ -223,6 +225,6 @@ if (count($devices) === 0) {
 <label class="f" data-for="mqtt" hidden><?php echo t('Group topic'); ?><input class="in" name="mqtt_topic" disabled value="<?php echo tbHtml(mqttGroupTopic()); ?>"></label>
 <?php } ?>
 <label class="f"><?php echo t('Device password'); ?><input class="in" type="password" name="password" autocomplete="new-password"><small><?php echo t('Leave empty to use the default password from the settings.'); ?></small></label>
-<button class="b main" data-busy="<?php echo tbHtml(t('Searching...')); ?>"><?php echo tbIcon('search').'<span>'.t('Find devices').'</span>'; ?></button></form></dialog>
+<button class="b main" data-busy><?php echo tbIcon('search').tbSwap(t('Find devices'), t('Searching...')); ?></button></form></dialog>
 <?php
 TBFooter();

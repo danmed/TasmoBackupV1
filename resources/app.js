@@ -31,12 +31,9 @@
   }
 
   function busy(button) {
-    if (!button || !button.dataset.busy)
+    if (!button || !('busy' in button.dataset))
       return;
     button.classList.add('busy');
-    var text = button.querySelector('span');
-    if (text)
-      text.textContent = button.dataset.busy;
     // After the submit, a disabled button would not be sent.
     setTimeout(function () { button.disabled = true; }, 0);
   }
@@ -105,15 +102,13 @@
   // ---- does the broker take these settings ----
 
   document.querySelectorAll('[data-mqtt-test]').forEach(function (b) {
-    var label = b.querySelector('span');
     var said = document.getElementById('tb_mqtt_said');
 
     b.addEventListener('click', function () {
       var data = new FormData(b.form);
-      var text = label.textContent;
       data.set('testmqtt', '1');
       b.disabled = true;
-      label.textContent = b.dataset.busy;
+      b.classList.add('busy');
       said.textContent = '';
       fetch('settings.php', { method: 'POST', body: data }).then(function (r) {
         return r.json();
@@ -123,7 +118,7 @@
         said.textContent = r.text;
         said.className = 'sub ' + (r.ok ? 'good' : 'bad');
         b.disabled = false;
-        label.textContent = text;
+        b.classList.remove('busy');
       });
     });
   });
@@ -135,7 +130,10 @@
       return;
     var at = e.target.previousElementSibling.getBoundingClientRect();
     var up = at.bottom > window.innerHeight * 0.6;
-    e.target.style.right = (document.documentElement.clientWidth - at.right) + 'px';
+    if (document.dir === 'rtl')
+      e.target.style.left = at.left + 'px';
+    else
+      e.target.style.right = (document.body.getBoundingClientRect().right - at.right) + 'px';
     e.target.style.top = up ? 'auto' : (at.bottom + 4) + 'px';
     e.target.style.bottom = up ? (window.innerHeight - at.top + 4) + 'px' : 'auto';
   }, true);
@@ -232,10 +230,11 @@
       document.querySelectorAll('[data-count]').forEach(function (c) {
         c.textContent = c.dataset.count.replace('%d', n);
       });
-      if (bulk)
-        bulk.hidden = n === 0;
-      if (bulk && tools)
-        tools.hidden = n > 0;
+      // Both lie in the same place, so the list below stays where it is.
+      if (bulk && tools) {
+        bulk.classList.toggle('off', n === 0);
+        tools.classList.toggle('off', n > 0);
+      }
       document.querySelectorAll('[data-needs-pick]').forEach(function (b) {
         b.disabled = n === 0;
       });
@@ -327,6 +326,14 @@
         count();
       });
     });
+
+    // Keep the columns where they are, whatever the search leaves.
+    var whole = el.offsetWidth;
+    var widths = heads.map(function (th) { return th.offsetWidth; });
+    if (heads[0].offsetParent !== null) {
+      heads.forEach(function (th, i) { th.style.width = widths[i] / whole * 100 + '%'; });
+      el.classList.add('set-widths');
+    }
 
     filter();
   });

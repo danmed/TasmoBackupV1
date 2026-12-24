@@ -29,8 +29,7 @@ if ($task === 'scan') {
         $error = sprintf(t('Enter an address range like %s'),
             '192.168.1.1-255');
 }
-if ($task === 'mqtt' && isset($settings['mqtt_host']) &&
-        isset($settings['mqtt_port']) && strlen($settings['mqtt_host'])>1) {
+if ($task === 'mqtt' && tbUseMqtt()) {
     $mqtt=setupMQTT($settings['mqtt_host'], $settings['mqtt_port'], $settings['mqtt_user'], $settings['mqtt_password']);
     if ($mqtt === false)
         $error = sprintf(t('Could not connect to the MQTT broker %s'),

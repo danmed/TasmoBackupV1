@@ -259,6 +259,31 @@ function tbFound($ip, $name, $type, $version, $mac, $hostname)
         ($tag === 'tasmota' ? '' : $tag))).'</td></tr>'."\n";
 }
 
+/*
+ * Tries a broker with settings that need not be saved yet. Opens the
+ * port first, so a wrong address is told apart from a wrong login.
+ */
+function tbTestMqtt($host, $port, $user, $password)
+{
+    require_once(__DIR__.'/mqtt.inc.php');
+
+    if ($host === '')
+        return array('ok' => false, 'text' => t('Enter a broker first.'));
+    // A port that stays silent would keep the mqtt client waiting.
+    set_time_limit(10);
+    $s = @stream_socket_client('tcp://'.$host.':'.$port, $errno, $why, 5);
+    if ($s === false)
+        return array('ok' => false, 'text' => sprintf(
+            t('Cannot reach %1$s: %2$s'), $host.':'.$port, $why));
+    fclose($s);
+    $mqtt = setupMQTT($host, $port, $user, $password);
+    if ($mqtt === false)
+        return array('ok' => false,
+            'text' => t('The broker refused the username or password.'));
+    $mqtt->close();
+    return array('ok' => true, 'text' => t('Connected.'));
+}
+
 /* The devices ticked in the list, by the ids it posts. */
 function tbPicked()
 {

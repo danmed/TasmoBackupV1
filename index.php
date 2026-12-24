@@ -116,8 +116,7 @@ $show_hostname = !(isset($settings['hide_hostname_column']) &&
     $settings['hide_hostname_column']=='Y');
 $show_mac = isset($settings['hide_mac_column']) &&
     $settings['hide_mac_column']=='N';
-$mqtt = isset($settings['mqtt_host']) && isset($settings['mqtt_port']) &&
-    strlen($settings['mqtt_host']) > 1;
+$mqtt = tbUseMqtt();
 
 $devices = dbDevicesSort();
 $overdue = $never = 0;

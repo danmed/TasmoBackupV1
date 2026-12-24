@@ -137,6 +137,9 @@ dialog label.f small { font-weight: 400; color: var(--tb-muted); }
 .note.bad { border-inline-start-color: var(--tb-bad); } .note > div { flex: 1; overflow-wrap: anywhere; }
 .empty { text-align: center; padding: 56px 20px; } .empty h2 { font-size: 19px; margin: 0 0 6px; } .empty p { color: var(--tb-muted); margin: 0 0 20px; }
 .by { max-width: 1240px; margin: 0 auto; padding: 0 24px 24px; font-size: 13px; text-align: end; } .by a { color: var(--tb-muted); }
+.set:has([type=checkbox][name=mqtt_enabled]:not(:checked)) .mq { display: none; }
+.adv { margin-top: 26px; } .adv summary { font-weight: 650; cursor: pointer; padding: 4px 0; margin-bottom: 8px; width: fit-content; }
+#tb_mqtt_said.good { color: var(--tb-ok); } #tb_mqtt_said.bad { color: var(--tb-bad); }
 .wait:has(~ .done), .wait:has(~ .note) { display: none; } .stick { position: sticky; top: 0; z-index: 5; background: var(--tb-bg); padding: 8px 0; margin: -8px 0 10px; } .facts i { font-style: normal; }
 .gap { flex: 1; } .inline { display: inline; } .same { font-size: inherit; } .lock { display: inline-flex; gap: 5px; align-items: center; margin-inline-start: 8px; }
 .t b.one { font-weight: 600; } .t td.go { white-space: nowrap; } .only-s { display: none !important; } h2.first { margin-top: 0 !important; } .in.short { width: 84px; }

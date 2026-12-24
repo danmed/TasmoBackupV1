@@ -1545,6 +1545,19 @@ function backupSingle($id, $name, $ip, $user, $password, $type=0)
     return true;
 }
 
+/*
+ * MQTT is on when there is a broker, unless it was switched off. The
+ * switch came later than the broker settings, so not set means on.
+ */
+function tbUseMqtt()
+{
+    global $settings;
+
+    return isset($settings['mqtt_host']) && isset($settings['mqtt_port']) &&
+        strlen($settings['mqtt_host']) > 1 &&
+        (!isset($settings['mqtt_enabled']) || $settings['mqtt_enabled']=='Y');
+}
+
 function backupAll($docker=false, $minage=0)
 {
     global $db_handle;
@@ -1559,7 +1572,7 @@ function backupAll($docker=false, $minage=0)
     if($docker && $hours==0) // 0 disables scheduled backups
         return false;
     if ($docker && isset($settings['autoadd_scan']) && $settings['autoadd_scan']=='Y') { // auto scan on schedule
-        if(isset($settings['mqtt_host']) && isset($settings['mqtt_port']) && strlen($settings['mqtt_host'])>1) {
+        if(tbUseMqtt()) {
             require_once(__DIR__.'/mqtt.inc.php');
             $mqtt=setupMQTT($settings['mqtt_host'], $settings['mqtt_port'], $settings['mqtt_user'], $settings['mqtt_password']);
             $username='admin';

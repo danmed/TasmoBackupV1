@@ -405,6 +405,73 @@ test('home assistant mode follows its proxy header', function () {
         array('X-Ingress-Path: /api/hassio_ingress/x')), ' data-ha>') !== false);
 });
 
+test('mqtt can be switched off without losing the broker', function () {
+    $offered = function () {
+        return strpos(tb_web('index.php'), 'value="mqtt"') !== false;
+    };
+    tb_web('settings.php', array('mqtt_host' => 'mqtt.example.org',
+        'mqtt_port' => '1883', 'mqtt_enabled' => 'Y'));
+    assertTrue($offered(), 'not offered with a broker');
+    tb_web('settings.php', array('mqtt_enabled' => 'N'));
+    assertFalse($offered(), 'offered while switched off');
+    assertTrue(strpos(tb_web('settings.php'), 'mqtt.example.org') !== false,
+        'the broker is gone');
+    // An install from before the switch has a broker and no setting.
+    global $db_handle;
+    $db_handle->exec("delete from settings where name = 'mqtt_enabled'");
+    assertTrue($offered(), 'an old install lost mqtt');
+    tb_web('settings.php', array('mqtt_host' => ''));
+    assertFalse($offered(), 'offered without a broker');
+});
+
+/* A broker that answers every login with $code, 0 lets it in. */
+function tb_broker($code)
+{
+    static $n = 0;
+    $out = TB_TMP.'/broker'.(++$n);
+    file_put_contents($out.'.php', '<?php
+        $s = stream_socket_server("tcp://127.0.0.1:0");
+        file_put_contents($argv[1].".port", stream_socket_get_name($s, false));
+        while ($c = @stream_socket_accept($s, 10)) {
+            stream_set_timeout($c, 1);
+            if (strlen((string)fread($c, 64)) > 0)
+                fwrite($c, "\x20\x02\x00".chr((int)$argv[2]));
+            fread($c, 64);
+            fclose($c);
+        }');
+    $proc = proc_open('exec '.escapeshellarg(PHP_BINARY).' '.
+        escapeshellarg($out.'.php').' '.escapeshellarg($out).' '.$code,
+        array(), $pipes);
+    register_shutdown_function(function () use ($proc) {
+        proc_terminate($proc);
+    });
+    for ($i = 0; $i < 100 && !file_exists($out.'.port'); $i++)
+        usleep(50000);
+    usleep(50000);
+    return explode(':', file_get_contents($out.'.port'));
+}
+
+test('the mqtt test tells a wrong address from a wrong login', function () {
+    $ask = function ($host, $port) {
+        return json_decode(tb_web('settings.php', array('testmqtt' => '1',
+            'mqtt_host' => $host, 'mqtt_port' => $port, 'mqtt_user' => 'u',
+            'mqtt_password' => 'p')), true);
+    };
+    list($host, $port) = tb_broker(0);
+    assertSame(array('ok' => true, 'text' => 'Connected.'),
+        $ask($host, $port));
+    list($host, $port) = tb_broker(5);
+    $r = $ask($host, $port);
+    assertFalse($r['ok']);
+    assertTrue(strpos($r['text'], 'username or password') !== false, $r['text']);
+    $r = $ask('127.0.0.1', 1);
+    assertFalse($r['ok']);
+    assertTrue(strpos($r['text'], 'Cannot reach 127.0.0.1:1') === 0, $r['text']);
+    assertFalse($ask('', 1883)['ok']);
+    assertTrue(strpos(tb_web('settings.php'), 'value="u"') === false,
+        'the test saved the settings');
+});
+
 test('backupall prints what it did', function () {
     tb_reset_devices();
     assertTrue(strpos(tb_web('backupall.php'),

@@ -9,6 +9,21 @@ if (isset($_POST["sortoption"])) {
     dbSettingsUpdate('sort',intval($_POST["sortoption"]));
 }
 
+if (isset($_POST['testmqtt'])) {
+    header('Content-Type: application/json');
+    echo json_encode(tbTestMqtt(
+        isset($_POST['mqtt_host']) ? trim($_POST['mqtt_host']) : '',
+        isset($_POST['mqtt_port']) ? intval($_POST['mqtt_port']) : 1883,
+        isset($_POST['mqtt_user']) ? $_POST['mqtt_user'] : '',
+        isset($_POST['mqtt_password']) ? $_POST['mqtt_password'] : ''));
+    exit;
+}
+if (isset($_POST['mqtt_enabled'])) {
+    if (in_array(strtolower($_POST['mqtt_enabled']),array('y','yes','true','t')))
+        dbSettingsUpdate('mqtt_enabled','Y');
+    else
+        dbSettingsUpdate('mqtt_enabled','N');
+}
 if (isset($_POST['mqtt_host'])) {
     dbSettingsUpdate('mqtt_host',$_POST['mqtt_host']);
 }
@@ -111,17 +126,17 @@ function tbSetting($name, $default='')
     return isset($settings[$name]) ? $settings[$name] : $default;
 }
 
-function tbRow($label, $control, $help='')
+function tbRow($label, $control, $help='', $class='')
 {
-    return '<div class="row1"><div>'.$label.($help === '' ? '' :
+    return '<div class="'.trim('row1 '.$class).'"><div>'.$label.($help === '' ? '' :
         '<span class="sub">'.$help.'</span>').'</div><div>'.$control.
         '</div></div>';
 }
 
 /* A switch. $on is the stored value that means switched on. */
-function tbSwitch($name, $label, $default, $help='', $on='Y')
+function tbSwitch($name, $label, $default, $help='', $on='Y', $class='')
 {
-    return '<label class="row1 line"><div>'.$label.($help === '' ? '' :
+    return '<label class="'.trim('row1 line '.$class).'"><div>'.$label.($help === '' ? '' :
         '<span class="sub">'.$help.'</span>').'</div><div>'.
         '<input type="hidden" name="'.$name.'" value="'.
         ($on === 'Y' ? 'N' : 'Y').'"><input type="checkbox" role="switch" '.
@@ -202,9 +217,6 @@ echo tbRow(t('Keep for'), tbNumber('backup_maxdays', '', t('days'), true),
     t('Empty keeps them forever. Locked backups always stay.'));
 echo tbRow(t('Keep at most'), tbNumber('backup_maxcount', '',
     t('per device'), true));
-echo tbSwitch('backup_berry', t('Include Berry scripts'), 'Y',
-    t('ESP32 devices only'));
-echo tbRow(t('Folder'), tbText('backup_folder'));
 ?>
 </div>
 <h2><?php echo t('Devices'); ?></h2><div class="box">
@@ -216,29 +228,41 @@ echo tbRow(t('Name devices by'), tbChoice('use_topic_as_name', array(
 echo tbSwitch('autoupdate_name', t('Update names on backup'), 'Y');
 echo tbSwitch('autoadd_scan', t('Add new devices automatically'), 'N',
     t('Sends the default password to devices found over MQTT.'));
+echo tbRow(t('Export devices'), '<button class="b" form="tb_export">'.
+    tbIcon('download').t('CSV').'</button>',
+    t('Includes the saved passwords.'));
 ?>
 </div>
 <h2>MQTT</h2><div class="box">
 <?php
-echo tbRow(t('Broker'), tbText('mqtt_host'));
-echo tbRow(t('Port'), tbNumber('mqtt_port', 1883));
-echo tbRow(t('Username'), tbText('mqtt_user'));
-echo tbRow(t('Password'), tbText('mqtt_password', '', 'password'));
-echo tbRow(t('Group topic'), tbText('mqtt_topic', 'tasmotas'));
-echo tbRow(t('Topic format'), tbText('mqtt_topic_format', '%prefix%/%topic%'));
-echo tbSwitch('mqtt_public_ip', t('Allow public IP addresses'), 'N',
-    t('When off, only private and link-local addresses are contacted.'));
+echo tbSwitch('mqtt_enabled', t('Use MQTT'), tbUseMqtt() ? 'Y' : 'N',
+    t('Finds Tasmota devices through your broker.'));
+echo tbRow(t('Broker'), tbText('mqtt_host'), '', 'mq');
+echo tbRow(t('Port'), tbNumber('mqtt_port', 1883), '', 'mq');
+echo tbRow(t('Username'), tbText('mqtt_user'), '', 'mq');
+echo tbRow(t('Password'), tbText('mqtt_password', '', 'password'), '', 'mq');
+echo tbRow('<span class="sub" id="tb_mqtt_said" role="status"></span>',
+    '<button type="button" class="b" data-mqtt-test data-busy="'.
+    tbHtml(t('Testing...')).'" data-failed="'.
+    tbHtml(t('The broker did not answer.')).'"><span>'.
+    t('Test connection').'</span></button>', '', 'mq');
 ?>
 </div>
-<h2><?php echo t('Tools'); ?></h2><div class="box">
+<details class="adv"><summary><?php echo t('Advanced'); ?></summary><div class="box">
 <?php
-echo tbRow(t('Export devices'), '<button class="b" form="tb_export">'.
-    tbIcon('download').t('CSV').'</button>',
-    t('Includes the saved passwords.'));
+echo tbSwitch('backup_berry', t('Include Berry scripts'), 'Y',
+    t('ESP32 devices only'));
+echo tbRow(t('Backup folder'), tbText('backup_folder'));
+echo tbRow(t('MQTT group topic'), tbText('mqtt_topic', 'tasmotas'), '', 'mq');
+echo tbRow(t('MQTT topic format'),
+    tbText('mqtt_topic_format', '%prefix%/%topic%'), '', 'mq');
+echo tbSwitch('mqtt_public_ip', t('Allow public IP addresses'), 'N',
+    t('When off, MQTT only finds devices on private and link-local addresses.'),
+    'Y', 'mq');
 echo tbSwitch('debug', t('Debug log'), 'N',
     t('Written to the container log.'));
 ?>
-</div></form>
+</div></details></form>
 <form method="POST" action="export.php" id="tb_export"><?php echo tbCsrfField(); ?><input type="hidden" name="export" value="export"></form>
 <?php
 TBFooter();

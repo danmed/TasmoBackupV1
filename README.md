@@ -78,7 +78,7 @@ plus a `files/` directory with the scripts, otherwise it stays a plain `.dmp`
 exactly as before, so esp8266 devices and every existing backup are unaffected.
 A restore uploads the scripts first and the config last, so the scripts are
 already in place when the device reboots and runs `autoexec.be`. Turn it off
-with Settings > Include Berry scripts.
+with Settings > Advanced > Include Berry scripts.
 
 
 # Install via Hass.io aka HomeAssistant Supervisor

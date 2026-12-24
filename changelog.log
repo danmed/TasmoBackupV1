@@ -5,7 +5,8 @@
 * Find late backups with the Overdue and Never backed up filters
 * Back up all names the devices that failed
 * Scan results mark the devices that are already in the list
-* Settings use switches and lists instead of typing Y or N
+* Settings use switches and lists instead of typing Y or N, rarely used ones are under Advanced
+* Add a Use MQTT switch and a button that tests the broker login
 * Fix console and upgrade links of WLED and OpenBeken devices
 * Send a Content-Security-Policy, scripts only run from our own files
 * The saved default password is no longer part of the device list page

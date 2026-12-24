@@ -102,6 +102,32 @@
       show();
   });
 
+  // ---- does the broker take these settings ----
+
+  document.querySelectorAll('[data-mqtt-test]').forEach(function (b) {
+    var label = b.querySelector('span');
+    var said = document.getElementById('tb_mqtt_said');
+
+    b.addEventListener('click', function () {
+      var data = new FormData(b.form);
+      var text = label.textContent;
+      data.set('testmqtt', '1');
+      b.disabled = true;
+      label.textContent = b.dataset.busy;
+      said.textContent = '';
+      fetch('settings.php', { method: 'POST', body: data }).then(function (r) {
+        return r.json();
+      }).catch(function () {
+        return { ok: false, text: b.dataset.failed };
+      }).then(function (r) {
+        said.textContent = r.text;
+        said.className = 'sub ' + (r.ok ? 'good' : 'bad');
+        b.disabled = false;
+        label.textContent = text;
+      });
+    });
+  });
+
   // ---- the menus ----
 
   document.addEventListener('beforetoggle', function (e) {

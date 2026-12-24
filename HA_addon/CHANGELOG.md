@@ -5,7 +5,8 @@
 - One page per device with its details, backups, edit and restore
 - Overdue and Never backed up filters show which devices need a look
 - Back up all names the devices that failed
-- Settings use switches and lists instead of typing Y or N
+- Settings use switches and lists instead of typing Y or N, rarely used ones are under Advanced
+- A switch turns MQTT off, and a button tests the broker login
 
 ## Changes
 

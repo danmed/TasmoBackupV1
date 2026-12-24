@@ -43,7 +43,10 @@ function mqttDeviceIdentity($found, $topic, &$status)
     $tmp = array();
     $status = array_merge(jsonTasmotaDecode($found['status5']));
     $net = isset($status['StatusNET']) ? $status['StatusNET'] : null;
-    if (($v=tbStatusValue($net, array('IPAddress','IP'))) !== '')
+    // Whatever is in here gets contacted with the tasmota password, so
+    // only take a plain ip address, not a host name or part of a url.
+    if (($v=tbStatusValue($net, array('IPAddress','IP'))) !== '' &&
+            filter_var($v, FILTER_VALIDATE_IP) !== false)
         $tmp['ip']=$v;
     if (($v=tbStatusValue($net, array('Mac'))) !== '')
         $tmp['mac']=$v;

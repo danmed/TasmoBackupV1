@@ -29,8 +29,8 @@ function toggle(source) {
     <center><h4><a href="index.php">TasmoBackup</a> - <?php echo t('Scan Results'); ?></h4></center>
 	    <form action="index.php" method="POST">
                 <input type="hidden" name="task" value="discoverall">
-                <?php if(isset($_POST['user'])) { echo '<input type="hidden" name="user" value="'.$_POST['user'].'">'; } ?>
-                <?php if(isset($_POST['password'])) { echo '<input type="hidden" name="password" value="'.$_POST['password'].'">'; } ?>
+                <?php if(isset($_POST['user'])) { echo '<input type="hidden" name="user" value="'.tbHtml($_POST['user']).'">'; } ?>
+                <?php if(isset($_POST['password'])) { echo '<input type="hidden" name="password" value="'.tbHtml($_POST['password']).'">'; } ?>
     <table class="table table-striped table-bordered" id="status">
     <thead>
     <tr><th><b><?php echo t('ADD'); ?></b></th><th><b><?php echo t('NAME'); ?></b></th><th><b><?php echo t('IP'); ?></b></th></tr>
@@ -95,9 +95,9 @@ if (isset($_POST["task"]) && $_POST["task"]=="scan") {
                     if(isset($status['shortName']))
                         $name=trim($status['shortName']);
                 }
-                echo "<tr valign='middle'><td><center><input type='checkbox' name='ip[]' value='" . $ip . "'></center></td>".
-                     "<td>" . $name . "</td>".
-                     "<td><center><a href='http://" . $ip . "'>" . $ip . "</a></center></td></tr>";
+                echo "<tr valign='middle'><td><center><input type='checkbox' name='ip[]' value='" . tbHtml($ip) . "'></center></td>".
+                     "<td>" . tbHtml($name) . "</td>".
+                     "<td><center><a href='http://" . tbHtml($ip) . "'>" . tbHtml($ip) . "</a></center></td></tr>";
             }
         }
     }
@@ -113,9 +113,9 @@ if (isset($_POST["task"]) && $_POST["task"]=="mqtt") {
                 $ip=$found['ip'];
                 $name=t('Unknown');
                 if(isset($found['name'])) $name=$found['name'];
-                echo "<tr valign='middle'><td><center><input type='checkbox' name='ip[]' value='" . $ip . "'></center></td>".
-                     "<td>" . $name . "</td>".
-                     "<td><center><a href='http://" . $ip . "'>" . $ip . "</a></center></td></tr>";
+                echo "<tr valign='middle'><td><center><input type='checkbox' name='ip[]' value='" . tbHtml($ip) . "'></center></td>".
+                     "<td>" . tbHtml($name) . "</td>".
+                     "<td><center><a href='http://" . tbHtml($ip) . "'>" . tbHtml($ip) . "</a></center></td></tr>";
             }
         }
     }

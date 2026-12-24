@@ -27,7 +27,7 @@ if (isset($_POST["name"])) {
 switch(strtolower($task)) {
     case 'discover':
         $show_modal = true;
-        $output = '<center>'.addTasmotaDevice($ip, $user, $password).'<br></center>';
+        $output = '<center>'.tbHtml(addTasmotaDevice($ip, $user, $password)).'<br></center>';
         break;
     case 'discoverall':
         $show_modal = true;
@@ -36,7 +36,7 @@ switch(strtolower($task)) {
             $output .= t("You didn't select any devices.").'<br>';
         } else {
             foreach($ip as $i) {
-                $output .= addTasmotaDevice($i, $user, $password).'<br>';
+                $output .= tbHtml(addTasmotaDevice($i, $user, $password)).'<br>';
             }
         }
         $output .= '</center>';
@@ -52,13 +52,13 @@ switch(strtolower($task)) {
             if (dbDeviceRename($old_ip, $name, $ip, $password)) {
                 $show_modal = true;
                 $output = '<center><b>'.
-                    sprintf(t('%s updated successfully'), $name).
+                    tbHtml(sprintf(t('%s updated successfully'), $name)).
                     '</b><br></center>';
             } else {
                 $show_modal = true;
                 echo '<center><b>'.
-                    sprintf(t('Error updating record for %1$s %2$s'),
-                        $old_ip, $name).' <br>';
+                    tbHtml(sprintf(t('Error updating record for %1$s %2$s'),
+                        $old_ip, $name)).' <br>';
             }
         }
         break;
@@ -70,7 +70,7 @@ switch(strtolower($task)) {
     case 'singlebackup':
         $show_modal = true;
         $output = '<center><b>'.
-            sprintf(t('Device not found: %s'), $ip).'</b></center>';
+            tbHtml(sprintf(t('Device not found: %s'), $ip)).'</b></center>';
 
         $devices = dbDeviceIp($ip);
         if ($devices!==false) {
@@ -117,14 +117,14 @@ switch(strtolower($task)) {
         $show_modal = true;
         try {
             if (dbDeviceDel($ip)) {
-                $output = sprintf(
-                    t('%s deleted successfully from the database.'), $name);
+                $output = tbHtml(sprintf(
+                    t('%s deleted successfully from the database.'), $name));
             } else {
-                $output = sprintf(t('Error deleting %s'), $ip);
+                $output = tbHtml(sprintf(t('Error deleting %s'), $ip));
             }
         } catch (PDOException $e) {
-            $output = sprintf(t('Error deleting %1$s : %2$s'), $ip,
-                $e->getMessage());
+            $output = tbHtml(sprintf(t('Error deleting %1$s : %2$s'), $ip,
+                $e->getMessage()));
         }
         break;
     case 'deleteselected':
@@ -140,15 +140,15 @@ switch(strtolower($task)) {
                     continue;
                 try {
                     if (dbDeviceDelById($d['id'])) {
-                        $output .= sprintf(t('%s deleted successfully '.
-                            'from the database.'), $d['name']).'<br>';
+                        $output .= tbHtml(sprintf(t('%s deleted successfully '.
+                            'from the database.'), $d['name'])).'<br>';
                     } else {
-                        $output .= sprintf(t('Error deleting %s'),
-                            $d['name']).'<br>';
+                        $output .= tbHtml(sprintf(t('Error deleting %s'),
+                            $d['name'])).'<br>';
                     }
                 } catch (PDOException $e) {
-                    $output .= sprintf(t('Error deleting %1$s : %2$s'),
-                        $d['name'], $e->getMessage()).'<br>';
+                    $output .= tbHtml(sprintf(t('Error deleting %1$s : %2$s'),
+                        $d['name'], $e->getMessage())).'<br>';
                 }
             }
         }
@@ -166,11 +166,11 @@ switch(strtolower($task)) {
                 if ($d === false)
                     continue;
                 if (dbBackupLockLatest($d['id'])) {
-                    $output .= sprintf(t('%s: latest backup locked'),
-                        $d['name']).'<br>';
+                    $output .= tbHtml(sprintf(t('%s: latest backup locked'),
+                        $d['name'])).'<br>';
                 } else {
-                    $output .= sprintf(t('%s: no backup to lock yet'),
-                        $d['name']).'<br>';
+                    $output .= tbHtml(sprintf(t('%s: no backup to lock yet'),
+                        $d['name'])).'<br>';
                 }
             }
         }
@@ -204,17 +204,17 @@ switch(strtolower($task)) {
                 if ($d === false)
                     continue;
                 if (intval($d['type'])===1) {
-                    $output .= sprintf(t('%s: WLED devices do not '.
-                        'support console commands.'), $d['name']).'<br>';
+                    $output .= tbHtml(sprintf(t('%s: WLED devices do not '.
+                        'support console commands.'), $d['name'])).'<br>';
                     continue;
                 }
                 if (sendDeviceCommand($d['ip'], 'admin', $d['password'],
                         $command, $d['type'])) {
-                    $output .= sprintf(t('%s: command sent'),
-                        $d['name']).'<br>';
+                    $output .= tbHtml(sprintf(t('%s: command sent'),
+                        $d['name'])).'<br>';
                 } else {
-                    $output .= sprintf(t('%s: command failed'),
-                        $d['name']).'<br>';
+                    $output .= tbHtml(sprintf(t('%s: command failed'),
+                        $d['name'])).'<br>';
                 }
             }
         }
@@ -228,7 +228,7 @@ switch(strtolower($task)) {
         $out = array();
         foreach ($scanned_directory as $value) {
             $link = strtolower(implode("-", explode(" ", $value)));
-            $out[] = '<a href="' . $settings['backup_folder'] . $findname . '/' . $link . '">' . $link . '</a>';
+            $out[] = '<a href="' . tbHtml($settings['backup_folder'] . $findname . '/' . $link) . '">' . tbHtml($link) . '</a>';
         }
         $output = implode("<br>", $out);
 
@@ -340,10 +340,11 @@ function tb_updateBulkToolbar() {
     $devices = dbDevicesSort();
     foreach ($devices as $db_field) {
         $id = $db_field['id'];
-        $name = $db_field['name'];
-        $ip = $db_field['ip'];
+        // Both are only printed below, so escape them once here.
+        $name = tbHtml($db_field['name']);
+        $ip = tbHtml($db_field['ip']);
         if(isset($db_field['mac'])) {
-            $mac = $db_field['mac'];
+            $mac = tbHtml($db_field['mac']);
             $mac_display = $mac;
         } else {
             $mac = '';
@@ -351,7 +352,7 @@ function tb_updateBulkToolbar() {
         }
         $hostname = isset($db_field['hostname'])?$db_field['hostname']:'';
         if($hostname !== '') {
-            $h = htmlspecialchars($hostname);
+            $h = tbHtml($hostname);
             $hostname_display = "<a href='http://".$h."' target='_blank'>".
                 $h."</a>&nbsp&nbsp<a href='http://".$h.
                 "/cs' target='_blank'><img src='images/newtab.png' ".
@@ -414,7 +415,7 @@ function tb_updateBulkToolbar() {
         if(($pos=strpos($version,'('))>0) {
             $ver=substr($version,0,$pos);
             $tag=substr($version,$pos);
-            $version=$ver.' <small>'.$tag.'</small>';
+            $version=tbHtml($ver).' <small>'.tbHtml($tag).'</small>';
 
             if ( in_array($tag,array('(tasmota)','(lite)','(sensors)','(display)','(ir)','(knx)','(zbbridge)','(webcam)','(bluetooth)','(core2)')) ) {
                 $github_tag_name = 'v' . $ver;
@@ -429,7 +430,9 @@ function tb_updateBulkToolbar() {
                 $url = "https://tasmota.github.io/docs/";
             }
             if(isset($url) && strlen($url)>5)
-                $version='<a href="'.$url.'">'.$version.'</a>';
+                $version='<a href="'.tbHtml($url).'">'.$version.'</a>';
+        } else {
+            $version=tbHtml($version);
         }
 	$upgrade = '&nbsp;&nbsp;<a href="http://'.$ip.'/u1" target="_blank"><img src="images/upgrade.png" style="width:16px;" alt="'.t('Open upgrade in new tab').'"></a>';
 	echo "</center></td><td><center>" . $version . $upgrade . "</center></td><td class='$color'><center>" . $lastbackup . "</center></td>";
@@ -440,14 +443,14 @@ function tb_updateBulkToolbar() {
 	    "<li><form method='POST' action='index.php'><input type='hidden' value='" . $ip . "' name='ip'><input type='hidden' value='singlebackup' name='task'><button type='submit' class='dropdown-item'>" . t('Backup') . "</button></form></li>".
 	    "<li><form method='POST' action='edit.php'><input type='hidden' value='" . $ip . "' name='ip'><input type='hidden' value='" . $name . "' name='name'><input type='hidden' value='edit' name='task'><button type='submit' class='dropdown-item'>" . t('Edit') . "</button></form></li>".
 	    "<li><hr class='dropdown-divider'></li>".
-	    "<li><form method='POST' action='index.php'><input type='hidden' value='" . $ip . "' name='ip'><input type='hidden' value='" . $name . "' name='name'><input type='hidden' value='delete' name='task'><button type='submit' onclick='return window.confirm(\"" . sprintf(t('Are you sure you want to delete %s'), $name) . "\");' class='dropdown-item text-danger'>" . t('Delete') . "</button></form></li>".
+	    "<li><form method='POST' action='index.php'><input type='hidden' value='" . $ip . "' name='ip'><input type='hidden' value='" . $name . "' name='name'><input type='hidden' value='delete' name='task'><button type='submit' onclick='return window.confirm(" . tbJsString(sprintf(t('Are you sure you want to delete %s'), $db_field['name'])) . ");' class='dropdown-item text-danger'>" . t('Delete') . "</button></form></li>".
 	    "</ul></div></center></td></tr>\r\n";
 //        echo "<tr style='display:none'><td colspan='". ((isset($settings['hide_mac_column']) && $settings['hide_mac_column']=='Y')?'10':'11') ."'><iframe id='iframe".$id."' style='width:95vw;height:20vh' src=''></iframe></td></tr>";
 // http://".$ip."/cs
         $list_model.='<div id="myModaldevice'.$id.'" class="modal fade" role="dialog"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h4 class="modal-title">'.$name.'</h4><button type="button" class="btn btn-sm close" data-bs-dismiss="modal">&times;</button></div><div class="modal-body"><p><pre>'."\r\n";
-	$list_model.=sprintf("%14s: %s\r\n%14s: %s\r\n%14s: %s\r\n%14s: %s\r\n%14s: %s",t('Name'),$name,t('IP'),$ip,t('MAC'),$mac,t('Type'),$type,t('Version'),$ver);
+	$list_model.=sprintf("%14s: %s\r\n%14s: %s\r\n%14s: %s\r\n%14s: %s\r\n%14s: %s",t('Name'),$name,t('IP'),$ip,t('MAC'),$mac,t('Type'),$type,t('Version'),tbHtml($ver));
 	if(isset($tag))
-            $list_model.=sprintf("\r\n%14s: %s",t('BuildTag'),$tag);
+            $list_model.=sprintf("\r\n%14s: %s",t('BuildTag'),tbHtml($tag));
         $list_model.=sprintf("\r\n%14s: %s\r\n",t('Last Backup'),$lastbackup);
         $list_model.='</pre></p></div><div class="modal-footer"><button type="button" class="btn btn-default" data-bs-dismiss="modal">'.t('Close').'</button></div></div></div></div>'."\r\n";
     }
@@ -471,10 +474,10 @@ function tb_updateBulkToolbar() {
     </form>
 
 <center class='my-3'><form method='POST' action='index.php'><input type='hidden' value='backupall' name='task'><button type='submit' class='btn btn-sm btn-success'><?php echo t('Backup All'); ?></button></form><br>
-<form method="POST" action="scan.php"><input type=text name=range placeholder="192.168.1.1-255"><input type="password" name="password" placeholder="<?php echo t('password'); ?>" <?php if(isset($settings['tasmota_password'])) { echo 'value="'.$settings['tasmota_password'].'" '; } ?>><input type=hidden name=task value=scan><button style="min-width:200px" type=submit class='btn btn-sm btn-danger'><?php echo t('Discover'); ?></button></form>
+<form method="POST" action="scan.php"><input type=text name=range placeholder="192.168.1.1-255"><input type="password" name="password" placeholder="<?php echo t('password'); ?>" <?php if(isset($settings['tasmota_password'])) { echo 'value="'.tbHtml($settings['tasmota_password']).'" '; } ?>><input type=hidden name=task value=scan><button style="min-width:200px" type=submit class='btn btn-sm btn-danger'><?php echo t('Discover'); ?></button></form>
 <?php if(isset($settings['mqtt_host']) && isset($settings['mqtt_port']) && strlen($settings['mqtt_host'])>1) {
 ?>
-<form method="POST" action="scan.php"><input type=text name=mqtt_topic value='<?php echo isset($settings['mqtt_topic'])?$settings['mqtt_topic']:'tasmotas'; ?>'><input type="password" name="password" placeholder="<?php echo t('password'); ?>" <?php if(isset($settings['tasmota_password'])) { echo 'value="'.$settings['tasmota_password'].'" '; } ?>><input type=hidden name=task value=mqtt><button style="min-width:200px" type=submit class='btn btn-sm btn-danger'><?php echo t('MQTT Discover'); ?></button></form>
+<form method="POST" action="scan.php"><input type=text name=mqtt_topic value='<?php echo tbHtml(isset($settings['mqtt_topic'])?$settings['mqtt_topic']:'tasmotas'); ?>'><input type="password" name="password" placeholder="<?php echo t('password'); ?>" <?php if(isset($settings['tasmota_password'])) { echo 'value="'.tbHtml($settings['tasmota_password']).'" '; } ?>><input type=hidden name=task value=mqtt><button style="min-width:200px" type=submit class='btn btn-sm btn-danger'><?php echo t('MQTT Discover'); ?></button></form>
 <?php
 }
 

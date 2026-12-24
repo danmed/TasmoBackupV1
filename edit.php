@@ -32,9 +32,9 @@ $relcount = 1;
     $devices = dbDeviceIp($ip);
     foreach ($devices as $db_field) {
         $id = $relcount;
-        $name = $db_field['name'];
-        $ip = $db_field['ip'];
-        $password = $db_field['password'];
+        $name = tbHtml($db_field['name']);
+        $ip = tbHtml($db_field['ip']);
+        $password = tbHtml($db_field['password']);
 ?>
 <tr valign='middle'>
 <form method='POST' action='index.php'>

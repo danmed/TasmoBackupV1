@@ -144,7 +144,7 @@ function tb_updateBulkToolbar() {
   <body>
 
     <div class="container-fluid">
-	<center><h4><a href="index.php">TasmoBackup</a> - <?php echo sprintf(t('Listing for %s'), $name); ?></h4></center>
+	<center><h4><a href="index.php">TasmoBackup</a> - <?php echo tbHtml(sprintf(t('Listing for %s'), $name)); ?></h4></center>
 <?php if($output !== '') echo $output; ?>
     <table class="table table-striped table-bordered" id="status">
     <thead>
@@ -160,8 +160,8 @@ function tb_updateBulkToolbar() {
     $backups = dbBackupList($id);
     foreach ($backups as $db_field) {
         $backupid = $db_field['id'];
-        $name = $db_field['name'];
-        $version = $db_field['version'];
+        $name = tbHtml($db_field['name']);
+        $version = tbHtml($db_field['version']);
         $date = $db_field['date'];
         $filename = $db_field['filename'];
         $locked = intval($db_field['locked'])===1;
@@ -194,7 +194,7 @@ function tb_updateBulkToolbar() {
     <input type='hidden' name='backupid' value='<?php echo $backupid; ?>'>
     <input type='hidden' name='id' value='<?php echo $id; ?>'>
     <input type='hidden' name='name' value='<?php echo $name; ?>'>
-    <button type='submit' onclick='return window.confirm("<?php echo sprintf(t('Are you sure you want to delete %s'), $filename); ?>");' class='btn-sm btn-danger'><?php echo t('Delete'); ?></button>
+    <button type='submit' onclick='return window.confirm(<?php echo tbJsString(sprintf(t('Are you sure you want to delete %s'), $filename)); ?>);' class='btn-sm btn-danger'><?php echo t('Delete'); ?></button>
     </form>
 <?php } ?>
   </center></td>
@@ -217,7 +217,7 @@ function tb_updateBulkToolbar() {
     <input type='hidden' name='backupid' value='<?php echo $backupid; ?>'>
     <input type='hidden' name='id' value='<?php echo $id; ?>'>
     <input type='hidden' name='name' value='<?php echo $name; ?>'>
-    <button type='submit' onclick='return window.confirm("<?php echo sprintf(t('Are you sure you want to restore %s to this device'), $filename); ?>");' class='btn btn-sm btn-danger'><?php echo t('Restore'); ?></button>
+    <button type='submit' onclick='return window.confirm(<?php echo tbJsString(sprintf(t('Are you sure you want to restore %s to this device'), $filename)); ?>);' class='btn btn-sm btn-danger'><?php echo t('Restore'); ?></button>
     </form>
   </center></td>
 <?php
@@ -231,7 +231,7 @@ function tb_updateBulkToolbar() {
 
     <form method='POST' action='listbackups.php' id='tb_bulkform'>
     <input type='hidden' name='id' value='<?php echo $id; ?>'>
-    <input type='hidden' name='name' value='<?php echo isset($device['name'])?htmlspecialchars($device['name']):''; ?>'>
+    <input type='hidden' name='name' value='<?php echo isset($device['name'])?tbHtml($device['name']):''; ?>'>
     <!-- Same spacing approach as index.php, margins not d-flex, so the
          inline display:none from jQuery .toggle() still hides it. -->
     <center id='tb_bulktoolbar' class='my-3' style='display:none'>

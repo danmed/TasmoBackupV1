@@ -19,6 +19,30 @@ function getBetween($content, $start, $end)
     return '';
 }
 
+/*
+ * Device names, versions, hostnames and addresses are reported by the
+ * device or arrive in an mqtt message, so they are untrusted input.
+ * Every value that is not our own markup goes through here on output.
+ * ENT_QUOTES is spelled out because the pages use single quoted
+ * attributes, which php before 8.1 does not escape by default.
+ */
+function tbHtml($value)
+{
+    return htmlspecialchars((string)$value, ENT_QUOTES|ENT_SUBSTITUTE,
+        'UTF-8');
+}
+
+/*
+ * A quoted javascript string for use inside an html attribute, for the
+ * window.confirm() texts. Html escaping alone is not enough there, the
+ * browser decodes the attribute before it runs it as javascript.
+ */
+function tbJsString($value)
+{
+    return tbHtml(json_encode((string)$value, JSON_HEX_TAG|JSON_HEX_AMP|
+        JSON_HEX_APOS|JSON_HEX_QUOT|JSON_INVALID_UTF8_SUBSTITUTE));
+}
+
 function jsonTasmotaDecode($json)
 {
     $data=json_decode($json,true);
@@ -1397,7 +1421,11 @@ function backupSingle($id, $name, $ip, $user, $password, $type=0)
     if(intval($type)===2) $ext='.json';
 
 
-    $saveto = $backupfolder . $savename . "/" . $savemac . "-" . $savedate . '-v' . $version . $ext;
+    // The version comes from the device like the name and the mac do. A
+    // slash in it would move the file out of the backup folder.
+    $saveversion = preg_replace('/[^A-Za-z0-9._()+\-]/', '_', $version);
+
+    $saveto = $backupfolder . $savename . "/" . $savemac . "-" . $savedate . '-v' . $saveversion . $ext;
 
     sleep(1);
     if (getTasmotaBackup($ip, $user, $password, $saveto, $type, $berryFiles)) {

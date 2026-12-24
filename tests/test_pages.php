@@ -367,6 +367,23 @@ test('a failed run names the devices that failed', function () {
         $html) === 1);
 });
 
+test('few backups stand out, unless that is all someone keeps',
+function () {
+    dbSettingsUpdate('backup_maxcount', '0');
+    assertSame(array('bad', 'warn', 'warn', ''),
+        array_map('tbCountState', array(0, 1, 2, 3)));
+    dbSettingsUpdate('backup_maxcount', '2');
+    assertSame(array('bad', 'warn', ''),
+        array_map('tbCountState', array(0, 1, 2)));
+    dbSettingsUpdate('backup_maxcount', '1');
+    assertSame(array('bad', ''), array_map('tbCountState', array(0, 1)));
+    dbSettingsUpdate('backup_maxcount', '0');
+    tb_reset_devices();
+    tb_add('Empty', '192.0.2.5', 1);
+    assertSame(1, preg_match('#data-order="0"><span class="st bad">#',
+        tb_web('index.php')));
+});
+
 test('a late backup counts as overdue, a missing one as never',
 function () {
     global $settings;

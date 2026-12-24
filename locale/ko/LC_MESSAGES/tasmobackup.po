@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-24 04:10+0000\n"
+"POT-Creation-Date: 2026-12-24 04:12+0000\n"
 "Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -59,7 +59,7 @@ msgstr ""
 msgid "%s: command failed"
 msgstr ""
 
-#: index.php:145 index.php:161 index.php:210 scan.php:107
+#: index.php:145 index.php:161 index.php:211 scan.php:107
 #, fuzzy
 msgid "Add devices"
 msgstr "장치 추가"
@@ -206,53 +206,53 @@ msgstr "백업"
 msgid "Edit"
 msgstr "편집"
 
-#: index.php:195 lib/ui.inc.php:252 listbackups.php:175
+#: index.php:195 lib/ui.inc.php:280 listbackups.php:175
 #, fuzzy, php-format
 msgid "Select %s"
 msgstr "전체 선택"
 
-#: index.php:202 listbackups.php:110 listbackups.php:178
+#: index.php:203 listbackups.php:110 listbackups.php:178
 #, fuzzy, php-format
 msgid "Actions for %s"
 msgstr "%s의 백업 목록"
 
-#: index.php:206
+#: index.php:207
 #, fuzzy, php-format
 msgid "%d device"
 msgid_plural "%d devices"
 msgstr[0] "장치 편집"
 
-#: index.php:215
+#: index.php:216
 msgid "Ask over MQTT"
 msgstr ""
 
-#: index.php:215
+#: index.php:216
 msgid "Scan the network"
 msgstr ""
 
-#: index.php:219
+#: index.php:220
 msgid "Address range"
 msgstr ""
 
-#: index.php:221
+#: index.php:222
 msgid "Group topic"
-msgstr ""
-
-#: index.php:223
-#, fuzzy
-msgid "Device password"
-msgstr "비밀번호"
-
-#: index.php:223
-msgid "Leave empty to use the default password from the settings."
 msgstr ""
 
 #: index.php:224
 #, fuzzy
+msgid "Device password"
+msgstr "비밀번호"
+
+#: index.php:224
+msgid "Leave empty to use the default password from the settings."
+msgstr ""
+
+#: index.php:225
+#, fuzzy
 msgid "Find devices"
 msgstr "장치 추가"
 
-#: index.php:224 scan.php:54
+#: index.php:225 scan.php:54
 #, fuzzy
 msgid "Searching..."
 msgstr "처리 중..."
@@ -391,83 +391,89 @@ msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] ""
 
-#: lib/ui.inc.php:239
+#: lib/ui.inc.php:243 listbackups.php:182
+#, fuzzy, php-format
+msgid "%d backup"
+msgid_plural "%d backups"
+msgstr[0] "백업"
+
+#: lib/ui.inc.php:267
 msgid "Already in the list"
 msgstr ""
 
-#: lib/ui.inc.php:243
+#: lib/ui.inc.php:271
 #, php-format
 msgid "In the list as %1$s at %2$s"
 msgstr ""
 
-#: lib/ui.inc.php:271
+#: lib/ui.inc.php:299
 msgid "Enter a broker first."
 msgstr ""
 
-#: lib/ui.inc.php:277
+#: lib/ui.inc.php:305
 #, php-format
 msgid "Cannot reach %1$s: %2$s"
 msgstr ""
 
-#: lib/ui.inc.php:282
+#: lib/ui.inc.php:310
 msgid "The broker refused the username or password."
 msgstr ""
 
-#: lib/ui.inc.php:284
+#: lib/ui.inc.php:312
 msgid "Connected."
 msgstr ""
 
-#: lib/ui.inc.php:313
+#: lib/ui.inc.php:341
 #, fuzzy, php-format
 msgid "%s: backup failed"
 msgstr "백업 실패"
 
-#: lib/ui.inc.php:314
+#: lib/ui.inc.php:342
 #, php-format
 msgid "%s: backed up"
 msgstr ""
 
-#: lib/ui.inc.php:317 lib/ui.inc.php:351 listbackups.php:85
+#: lib/ui.inc.php:345 lib/ui.inc.php:379 listbackups.php:85
 #, fuzzy
 msgid "This device is not in the list."
 msgstr "%s: 이 장치는 이미 데이터베이스에 있습니다!"
 
-#: lib/ui.inc.php:324
+#: lib/ui.inc.php:352
 #, fuzzy
 msgid "All backups are up to date"
 msgstr "모든 백업이 최신 상태입니다"
 
-#: lib/ui.inc.php:327
+#: lib/ui.inc.php:355
 #, fuzzy, php-format
 msgid "All %d backup completed successfully!"
 msgid_plural "All %d backups completed successfully!"
 msgstr[0] "%d개의 백업이 모두 성공적으로 완료되었습니다!"
 
-#: lib/ui.inc.php:330
+#: lib/ui.inc.php:358
 #, fuzzy, php-format
 msgid "%1$d backups failed out of %2$d backups attempted."
 msgstr "시도한 백업 %2$d개 중 %1$d개가 실패했습니다."
 
-#: lib/ui.inc.php:347
+#: lib/ui.inc.php:375
 #, fuzzy, php-format
 msgid "%s deleted successfully from the database."
 msgstr "%s이(가) 데이터베이스에서 성공적으로 삭제되었습니다."
 
-#: lib/ui.inc.php:348
+#: lib/ui.inc.php:376
 #, fuzzy, php-format
 msgid "Error deleting %s"
 msgstr "%s 삭제 중 오류가 발생했습니다"
 
-#: lib/ui.inc.php:361
+#: lib/ui.inc.php:389
 msgid "A device needs an address."
 msgstr ""
 
-#: lib/ui.inc.php:368
+#: lib/ui.inc.php:396
 #, fuzzy, php-format
 msgid "%s updated successfully"
 msgstr "%s이(가) 성공적으로 업데이트되었습니다"
 
-#: lib/ui.inc.php:370
+#: lib/ui.inc.php:398
 #, fuzzy, php-format
 msgid "Error updating record for %1$s %2$s"
 msgstr "%1$s %2$s 레코드를 업데이트하는 중 오류가 발생했습니다"
@@ -593,12 +599,6 @@ msgstr ""
 #, fuzzy
 msgid "Locked"
 msgstr "다운로드"
-
-#: listbackups.php:182
-#, fuzzy, php-format
-msgid "%d backup"
-msgid_plural "%d backups"
-msgstr[0] "백업"
 
 #: listbackups.php:184
 #, fuzzy, php-format

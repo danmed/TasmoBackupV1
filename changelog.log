@@ -2,6 +2,7 @@
 * New interface, simpler and made for phones too, with new light and dark colors
 * Follow the Home Assistant theme when running as its app, custom themes included
 * One page per device with its details, backups, edit and restore
+* Devices without a backup are marked red, with one or two yellow
 * Find late backups with the Overdue and Never backed up filters
 * Back up all names the devices that failed
 * Scan results mark the devices that are already in the list

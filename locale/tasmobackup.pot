@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup 1.09.00\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-24 04:10+0000\n"
+"POT-Creation-Date: 2026-12-24 04:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -63,7 +63,7 @@ msgstr ""
 msgid "%s: command failed"
 msgstr ""
 
-#: index.php:145 index.php:161 index.php:210 scan.php:107
+#: index.php:145 index.php:161 index.php:211 scan.php:107
 msgid "Add devices"
 msgstr ""
 
@@ -196,52 +196,52 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: index.php:195 lib/ui.inc.php:252 listbackups.php:175
+#: index.php:195 lib/ui.inc.php:280 listbackups.php:175
 #, php-format
 msgid "Select %s"
 msgstr ""
 
-#: index.php:202 listbackups.php:110 listbackups.php:178
+#: index.php:203 listbackups.php:110 listbackups.php:178
 #, php-format
 msgid "Actions for %s"
 msgstr ""
 
-#: index.php:206
+#: index.php:207
 #, php-format
 msgid "%d device"
 msgid_plural "%d devices"
 msgstr[0] ""
 msgstr[1] ""
 
-#: index.php:215
+#: index.php:216
 msgid "Ask over MQTT"
 msgstr ""
 
-#: index.php:215
+#: index.php:216
 msgid "Scan the network"
 msgstr ""
 
-#: index.php:219
+#: index.php:220
 msgid "Address range"
 msgstr ""
 
-#: index.php:221
+#: index.php:222
 msgid "Group topic"
 msgstr ""
 
-#: index.php:223
+#: index.php:224
 msgid "Device password"
 msgstr ""
 
-#: index.php:223
+#: index.php:224
 msgid "Leave empty to use the default password from the settings."
 msgstr ""
 
-#: index.php:224
+#: index.php:225
 msgid "Find devices"
 msgstr ""
 
-#: index.php:224 scan.php:54
+#: index.php:225 scan.php:54
 msgid "Searching..."
 msgstr ""
 
@@ -377,82 +377,89 @@ msgid_plural "%d days ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/ui.inc.php:239
+#: lib/ui.inc.php:243 listbackups.php:182
+#, php-format
+msgid "%d backup"
+msgid_plural "%d backups"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/ui.inc.php:267
 msgid "Already in the list"
 msgstr ""
 
-#: lib/ui.inc.php:243
+#: lib/ui.inc.php:271
 #, php-format
 msgid "In the list as %1$s at %2$s"
 msgstr ""
 
-#: lib/ui.inc.php:271
+#: lib/ui.inc.php:299
 msgid "Enter a broker first."
 msgstr ""
 
-#: lib/ui.inc.php:277
+#: lib/ui.inc.php:305
 #, php-format
 msgid "Cannot reach %1$s: %2$s"
 msgstr ""
 
-#: lib/ui.inc.php:282
+#: lib/ui.inc.php:310
 msgid "The broker refused the username or password."
 msgstr ""
 
-#: lib/ui.inc.php:284
+#: lib/ui.inc.php:312
 msgid "Connected."
 msgstr ""
 
-#: lib/ui.inc.php:313
+#: lib/ui.inc.php:341
 #, php-format
 msgid "%s: backup failed"
 msgstr ""
 
-#: lib/ui.inc.php:314
+#: lib/ui.inc.php:342
 #, php-format
 msgid "%s: backed up"
 msgstr ""
 
-#: lib/ui.inc.php:317 lib/ui.inc.php:351 listbackups.php:85
+#: lib/ui.inc.php:345 lib/ui.inc.php:379 listbackups.php:85
 msgid "This device is not in the list."
 msgstr ""
 
-#: lib/ui.inc.php:324
+#: lib/ui.inc.php:352
 msgid "All backups are up to date"
 msgstr ""
 
-#: lib/ui.inc.php:327
+#: lib/ui.inc.php:355
 #, php-format
 msgid "All %d backup completed successfully!"
 msgid_plural "All %d backups completed successfully!"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/ui.inc.php:330
+#: lib/ui.inc.php:358
 #, php-format
 msgid "%1$d backups failed out of %2$d backups attempted."
 msgstr ""
 
-#: lib/ui.inc.php:347
+#: lib/ui.inc.php:375
 #, php-format
 msgid "%s deleted successfully from the database."
 msgstr ""
 
-#: lib/ui.inc.php:348
+#: lib/ui.inc.php:376
 #, php-format
 msgid "Error deleting %s"
 msgstr ""
 
-#: lib/ui.inc.php:361
+#: lib/ui.inc.php:389
 msgid "A device needs an address."
 msgstr ""
 
-#: lib/ui.inc.php:368
+#: lib/ui.inc.php:396
 #, php-format
 msgid "%s updated successfully"
 msgstr ""
 
-#: lib/ui.inc.php:370
+#: lib/ui.inc.php:398
 #, php-format
 msgid "Error updating record for %1$s %2$s"
 msgstr ""
@@ -568,13 +575,6 @@ msgstr ""
 #: listbackups.php:176
 msgid "Locked"
 msgstr ""
-
-#: listbackups.php:182
-#, php-format
-msgid "%d backup"
-msgid_plural "%d backups"
-msgstr[0] ""
-msgstr[1] ""
 
 #: listbackups.php:184
 #, php-format

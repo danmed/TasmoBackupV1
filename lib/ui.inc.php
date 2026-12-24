@@ -216,6 +216,34 @@ function tbBackupState($value)
     return $age > $hours * 8 ? 'bad' : ($age > $hours * 2.2 ? 'warn' : '');
 }
 
+/*
+ * How a number of backups looks: 'bad' for none, 'warn' for one or two.
+ * Someone who keeps at most one or two has enough with that many.
+ */
+function tbCountState($count)
+{
+    global $settings;
+
+    $keep = isset($settings['backup_maxcount'])
+        ? intval($settings['backup_maxcount']) : 0;
+    if ($count < 1)
+        return 'bad';
+    return $count < ($keep > 0 ? min(3, $keep) : 3) ? 'warn' : '';
+}
+
+function tbCountCell($count)
+{
+    $count = intval($count);
+    $state = tbCountState($count);
+    if ($state === '')
+        return '<td class="x num" data-order="'.$count.'">'.$count.'</td>';
+    // Phones have no room for the number, except when it is a problem.
+    return '<td class="x low num" data-order="'.$count.'"><span class="st '.
+        $state.'"><span class="hide-s">'.$count.'</span><span class="only-s">'.
+        tbHtml(sprintf(tn('%d backup', '%d backups', $count), $count)).
+        '</span></span></td>';
+}
+
 function tbLastBackup($value)
 {
     $state = tbBackupState($value);

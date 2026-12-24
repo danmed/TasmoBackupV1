@@ -3,6 +3,7 @@
 - Simpler, and made for phones too
 - Follows your Home Assistant theme, light, dark or custom. Settings > Theme switches to fixed colors
 - One page per device with its details, backups, edit and restore
+- The number of backups turns red at none and yellow at one or two
 - Overdue and Never backed up filters show which devices need a look
 - Back up all names the devices that failed
 - Settings use switches and lists instead of typing Y or N, rarely used ones are under Advanced

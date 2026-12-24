@@ -198,7 +198,8 @@ if (count($devices) === 0) {
 
 <td class="x num" data-order="<?php echo tbHtml($d['version']); ?>"><?php echo tbKind($d['type']).' '.tbHtml($version); if ($tag !== '' && $tag !== 'tasmota') echo ' <span class="sub inline">'.tbHtml($tag).'</span>'; ?></td>
 <td class="last" data-order="<?php echo tbHtml($d['lastbackup']); ?>"><?php echo tbLastBackup($d['lastbackup']); ?></td>
-<td class="x num"><?php echo intval($d['noofbackups']); ?></td>
+<?php echo tbCountCell($d['noofbackups']); ?>
+
 <td class="r"><?php echo tbMenu(sprintf(t('Actions for %s'), $d['name']), $menu); ?></td></tr>
 <?php
     }

@@ -149,8 +149,9 @@ test('a version links to its own release or to nothing', function () {
 
 test('each firmware gets its own console and upgrade page', function () {
     // WLED has no console, wled00/wled_server.cpp has /update. OpenBeken
-    // has cmd_tool and ota, src/httpserver/new_http.c.
-    foreach (array(0 => array('/cs', '/u1'), 1 => array('/update'),
+    // has cmd_tool and ota, src/httpserver/new_http.c. On Tasmota /up is
+    // the page and /u1 starts the upgrade at once (#108).
+    foreach (array(0 => array('/cs', '/up'), 1 => array('/update'),
             2 => array('/cmd_tool', '/ota')) as $type => $pages) {
         tb_reset_devices();
         $id = tb_add('D', '192.0.2.5', 1, '1.0', $type);
@@ -166,7 +167,7 @@ test('an ipv6 device gets links a browser can open', function () {
     $html = tb_web('index.php');
     assertTrue(strpos($html, 'href="http://[fd00::5]/"') !== false);
     assertTrue(strpos($html, 'href="http://[fd00::5]/cs"') !== false);
-    assertTrue(strpos($html, 'href="http://[fd00::5]/u1"') !== false);
+    assertTrue(strpos($html, 'href="http://[fd00::5]/up"') !== false);
 });
 
 test('a release list that did not download is not an error', function () {
@@ -200,7 +201,7 @@ test('a bad range is refused with a message', function () {
             '192.0.2.9-1', '192.0.2.1.1') as $range) {
         $html = tb_web('scan.php', array('task' => 'scan',
             'range' => $range));
-        assertTrue(strpos($html, 'Enter an address range') !== false,
+        assertTrue(strpos($html, 'Enter an address or a range') !== false,
             'no message for "'.$range.'"');
     }
 });
@@ -288,6 +289,18 @@ test('a scripted edit keeps what it does not send', function () {
     tb_web('index.php', array('task' => 'edit', 'id' => $id,
         'name' => 'Lamp 2'));
     assertSame('192.0.2.6', dbDeviceId($id)['ip'], 'the address was cleared');
+    $edit = array('task' => 'edit', 'id' => $id, 'ip' => '192.0.2.6');
+    tb_web('index.php', $edit + array('password' => 'secret'));
+    tb_web('index.php', $edit);
+    assertSame('secret', dbDeviceId($id)['password'],
+        'the password was cleared');
+    tb_web('index.php', array('task' => 'edit', 'oldip' => '192.0.2.6',
+        'ip' => '192.0.2.7'));
+    $d = dbDeviceId($id);
+    assertSame('192.0.2.7 Lamp secret', $d['ip'].' '.$d['name'].' '.
+        $d['password'], 'by the old address');
+    tb_web('index.php', $edit + array('password' => ''));
+    assertSame('', dbDeviceId($id)['password'], 'empty means none');
 });
 
 test('every menu button opens a menu of its own', function () {
@@ -328,6 +341,16 @@ test('a good range parses', function () {
         array(1, 254)), tbParseRange(' 192.0.2-3.1 - 254 '));
 });
 
+test('a name or an ipv6 address stands for one device', function () {
+    foreach (array('lamp', ' lamp.example.org ', '4ch-pro', 'my_lamp',
+            '2001:db8::5', '[2001:db8::5]', 'fe80::1%eth0') as $good)
+        assertSame(trim($good, ' []'), tbParseHost($good));
+    foreach (array('', '192.0.2.x', '192.0.2.1.1', '192.0.2', 'a b', 'a/b',
+            'user@lamp', 'lamp:80', '-lamp', "lamp\nx",
+            str_repeat('a', 65)) as $bad)
+        assertFalse(tbParseHost($bad), $bad);
+});
+
 test('a broker that is down gets a message, not a crash', function () {
     tb_web('settings.php', array('mqtt_host' => '127.0.0.1',
         'mqtt_port' => '1', 'mqtt_user' => '', 'mqtt_password' => '',
@@ -354,6 +377,7 @@ test('backupall cannot be made to repeat backups', function () {
     dbSettingsUpdate('backup_minhours', '0');
     $db_handle->exec("update devices set lastbackup = '".
         date('Y-m-d H:i:s')."'");
+    $db_handle->exec("delete from settings where name = 'page_run'");
     assertTrue(strpos(tb_web('backupall.php'),
         'All backups are up to date') !== false);
 });
@@ -365,6 +389,13 @@ test('a failed run names the devices that failed', function () {
     $html = tb_web('index.php', array('task' => 'backupall'));
     assertTrue(preg_match('#class="note bad"[^>]*><div>[^<]*<br>Unplugged<#',
         $html) === 1);
+});
+
+test('the log of a scheduled run names them too', function () {
+    $log = (string)shell_exec(escapeshellarg(PHP_BINARY).' '.
+        escapeshellarg(TB_TMP.'/backupall.php').' --scheduled 2>&1');
+    assertTrue(strpos($log, 'backed up 0 of 1 devices, failed: Unplugged')
+        !== false, $log);
 });
 
 test('few backups stand out, unless that is all someone keeps',
@@ -487,10 +518,24 @@ test('the mqtt test tells a wrong address from a wrong login', function () {
     assertFalse($ask('', 1883)['ok']);
     assertTrue(strpos(tb_web('settings.php'), 'value="u"') === false,
         'the test saved the settings');
+    tb_web('settings.php', array('sortoption' => '1'));
+    tb_web('settings.php', array('testmqtt' => '1', 'sortoption' => '4'));
+    assertSame('1', dbLoadSettings()['sort'], 'the test saved the sorting');
+});
+
+test('an empty interval is the default, only 0 turns backups off',
+function () {
+    foreach (array('' => '23', '0' => '0', '5' => '5') as $typed => $stored) {
+        tb_web('settings.php', array('backup_minhours' => $typed));
+        assertSame($stored, (string)dbLoadSettings()['backup_minhours']);
+    }
+    tb_web('settings.php', array('mqtt_host' => ' mqtt.example.org '));
+    assertSame('mqtt.example.org', dbLoadSettings()['mqtt_host']);
 });
 
 test('backupall prints what it did', function () {
     tb_reset_devices();
+    $GLOBALS['db_handle']->exec("delete from settings where name = 'page_run'");
     assertTrue(strpos(tb_web('backupall.php'),
         'All backups are up to date') !== false);
 });

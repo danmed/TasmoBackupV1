@@ -189,9 +189,13 @@ function tb_copies($dir)
 test('the old database is copied before it changes', function () use (
     $OLD, $SEED) {
     $dir = tb_old_app($OLD, $SEED);
+    // What a container that was killed in the middle of it leaves.
+    $part = $dir.'/data/olddb.sqlite3-copy';
+    file_put_contents($part, 'half a copy');
     list($rc, $out) = tb_run_in($dir, 'echo $settings["schema_version"];');
     assertSame(0, $rc, 'the upgrade failed: '.$out);
     assertSame((string)TB_SCHEMA_VERSION, $out);
+    assertFileMissing($part);
     $copies = tb_copies($dir);
     assertCount(1, $copies);
     $pdo = new PDO('sqlite:'.$copies[0]);
@@ -264,7 +268,7 @@ test('no room for the copy means no upgrade', function () use ($OLD, $SEED) {
     // sqlite cannot write a file where a folder is, whoever runs the test
     $php = file_get_contents($dir.'/lib/schema.inc.php');
     file_put_contents($dir.'/lib/schema.inc.php', str_replace(
-        "'.sqlite3';", "'/no/such/folder.sqlite3';", $php, $n));
+        "'-copy';", "'/no/such/copy';", $php, $n));
     assertSame(1, $n);
     list($rc, $out) = tb_run_in($dir, 'echo "went on";');
     assertSame(1, $rc, 'it went on: '.$out);

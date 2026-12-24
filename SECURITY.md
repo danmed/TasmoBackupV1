@@ -29,9 +29,15 @@ welcome if you have a way to improve them.
 - TasmoBackup has no login. Anyone who can open the web port can use it,
   read the device passwords and restore configs. Keep the port off the
   internet. In Home Assistant, leave the port unset and use the sidebar.
+- It answers to any host name. A hostile web page can point a name of its
+  own at the address of TasmoBackup (DNS rebinding) and then use it through
+  your browser, if the browser lets public pages reach your network. A login
+  in front of the web port stops that. The Home Assistant app is not
+  affected as long as its port is unset.
+- Other pages can show TasmoBackup in a frame, dashboards need that.
 - It talks to devices over plain http, so their passwords cross your
   network unencrypted.
-- MQTT discovery trusts the broker. With Automatically Add New Devices on,
+- MQTT discovery trusts the broker. With "Add new devices automatically" on,
   someone who can publish there can have the default Tasmota password sent
   to an address on your network. Use a login on the broker, and TLS if your
   devices can do it.

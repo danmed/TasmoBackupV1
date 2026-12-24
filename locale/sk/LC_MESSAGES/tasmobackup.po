@@ -6,14 +6,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-24 12:52+0000\n"
+"POT-Creation-Date: 2026-12-24 12:48+0000\n"
 "Language: sk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
-#: backupall.php:28
+#: backupall.php:35
 msgid "Scheduled backups are turned off."
 msgstr ""
 
@@ -22,201 +22,201 @@ msgstr ""
 msgid "You didn't select any devices."
 msgstr "Nevybrali ste žiadne zariadenia."
 
-#: index.php:51 listbackups.php:12
+#: index.php:58 listbackups.php:16
 msgid "None of the selected backups could be found."
 msgstr ""
 
-#: index.php:78
+#: index.php:85
 #, php-format
 msgid "%s: latest backup locked"
 msgstr ""
 
-#: index.php:79
+#: index.php:86
 #, php-format
 msgid "%s: no backup to lock yet"
 msgstr ""
 
-#: index.php:88
+#: index.php:95
 msgid "No backups were available for the selected devices."
 msgstr ""
 
-#: index.php:96
+#: index.php:103
 msgid "Enter a command to send."
-msgstr ""
-
-#: index.php:102
-#, php-format
-msgid "%s: WLED devices do not support console commands."
 msgstr ""
 
 #: index.php:109
 #, php-format
+msgid "%s: WLED devices do not support console commands."
+msgstr ""
+
+#: index.php:116
+#, php-format
 msgid "%s: command sent"
 msgstr ""
 
-#: index.php:110
+#: index.php:117
 #, php-format
 msgid "%s: command failed"
 msgstr ""
 
-#: index.php:146 index.php:163 index.php:214 scan.php:107
+#: index.php:153 index.php:170 index.php:221 scan.php:123
 #, fuzzy
 msgid "Add devices"
 msgstr "Pridať zariadenia"
 
-#: index.php:146
+#: index.php:153
 msgid ""
 "Find the Tasmota, WLED and OpenBeken devices on your network to start "
 "backing them up."
 msgstr ""
 
-#: index.php:146
+#: index.php:153
 msgid "No devices yet"
 msgstr ""
 
-#: index.php:152
+#: index.php:159
 #, fuzzy
 msgid "Search"
 msgstr "Hľadať:"
 
-#: index.php:154
+#: index.php:161
 #, php-format
 msgid "All %d"
 msgstr ""
 
-#: index.php:156
+#: index.php:163
 #, php-format
 msgid "Overdue %d"
 msgstr ""
 
-#: index.php:158
+#: index.php:165
 #, php-format
 msgid "Never backed up %d"
 msgstr ""
 
-#: index.php:162
+#: index.php:169
 #, fuzzy
 msgid "Back up all"
 msgstr "Zálohovať všetko"
 
-#: index.php:162 listbackups.php:109
+#: index.php:169 listbackups.php:122
 #, fuzzy
 msgid "Backing up..."
 msgstr "Zálohovať"
 
-#: index.php:165
+#: index.php:172
 msgid "Send a command"
 msgstr ""
 
-#: index.php:166
+#: index.php:173
 msgid "Console command"
 msgstr ""
 
-#: index.php:166
+#: index.php:173
 msgid "Runs on every selected Tasmota and OpenBeken device."
 msgstr ""
 
-#: index.php:167
+#: index.php:174
 msgid "Send"
 msgstr ""
 
-#: index.php:167
+#: index.php:174
 #, fuzzy
 msgid "Sending..."
 msgstr "Načítava sa..."
 
-#: index.php:171 listbackups.php:134
+#: index.php:178 listbackups.php:147
 #, fuzzy, php-format
 msgid "%d selected"
 msgstr "Stiahnuť"
 
-#: index.php:172 index.php:181 listbackups.php:135 listbackups.php:144
-#: scan.php:112
+#: index.php:179 index.php:188 listbackups.php:148 listbackups.php:157
+#: scan.php:128
 #, fuzzy
 msgid "Select all"
 msgstr "Vybrať všetko"
 
-#: index.php:173 listbackups.php:136 listbackups.php:160 listbackups.php:181
+#: index.php:180 listbackups.php:149 listbackups.php:173 listbackups.php:194
 #, fuzzy
 msgid "Download"
 msgstr "Stiahnuť"
 
-#: index.php:174
+#: index.php:181
 #, fuzzy
 msgid "Lock latest"
 msgstr "Posledná záloha"
 
-#: index.php:175
+#: index.php:182
 msgid "Command"
 msgstr ""
 
-#: index.php:176 lib/ui.inc.php:183 lib/ui.inc.php:188 listbackups.php:139
-#: listbackups.php:164 listbackups.php:169
+#: index.php:183 lib/ui.inc.php:194 lib/ui.inc.php:199 listbackups.php:152
+#: listbackups.php:177 listbackups.php:182
 #, fuzzy
 msgid "Delete"
 msgstr "Odstrániť"
 
-#: index.php:176
+#: index.php:183
 msgid "Delete the selected devices?"
 msgstr ""
 
-#: index.php:176
-msgid "This also deletes their backups, except locked ones."
+#: index.php:183
+msgid "This also deletes their backups."
 msgstr ""
 
-#: index.php:177 listbackups.php:140
+#: index.php:184 listbackups.php:153
 msgid "Clear selection"
 msgstr ""
 
-#: index.php:181 listbackups.php:191 scan.php:112 settings.php:206
+#: index.php:188 listbackups.php:204 scan.php:128 settings.php:211
 #, fuzzy
 msgid "Name"
 msgstr "Názov"
 
-#: index.php:182 listbackups.php:115 listbackups.php:192 scan.php:112
-#: settings.php:206
+#: index.php:189 listbackups.php:128 listbackups.php:205 scan.php:128
+#: settings.php:211
 msgid "IP address"
 msgstr ""
 
-#: index.php:183 listbackups.php:119
+#: index.php:190 listbackups.php:132
 msgid "MAC address"
 msgstr ""
 
-#: index.php:184 listbackups.php:121 scan.php:112 settings.php:206
+#: index.php:191 listbackups.php:134 scan.php:128 settings.php:211
 msgid "Firmware"
 msgstr ""
 
-#: index.php:185 listbackups.php:129 settings.php:212
+#: index.php:192 listbackups.php:97 listbackups.php:142 settings.php:217
 #, fuzzy
 msgid "Backups"
 msgstr "Zálohovať"
 
-#: index.php:185 listbackups.php:123 settings.php:207
+#: index.php:192 listbackups.php:136 settings.php:212
 #, fuzzy
 msgid "Last backup"
 msgstr "Posledná záloha"
 
-#: index.php:192 listbackups.php:109
+#: index.php:199 listbackups.php:122
 #, fuzzy
 msgid "Back up now"
 msgstr "Zálohovať"
 
-#: index.php:195 listbackups.php:108 listbackups.php:111
+#: index.php:202 listbackups.php:121 listbackups.php:124
 #, fuzzy
 msgid "Edit"
 msgstr "Upraviť"
 
-#: index.php:198 lib/ui.inc.php:291 listbackups.php:178
+#: index.php:205 lib/ui.inc.php:302 listbackups.php:191
 #, fuzzy, php-format
 msgid "Select %s"
 msgstr "Vybrať všetko"
 
-#: index.php:206 listbackups.php:110 listbackups.php:181
+#: index.php:213 listbackups.php:123 listbackups.php:194
 #, fuzzy, php-format
 msgid "Actions for %s"
 msgstr "Zoznam pre %s"
 
-#: index.php:210
+#: index.php:217
 #, fuzzy, php-format
 msgid "%d device"
 msgid_plural "%d devices"
@@ -224,37 +224,42 @@ msgstr[0] "Upraviť zariadenie"
 msgstr[1] "Upraviť zariadenie"
 msgstr[2] "Upraviť zariadenie"
 
-#: index.php:219
+#: index.php:226
 msgid "Ask over MQTT"
 msgstr ""
 
-#: index.php:219
+#: index.php:226
 msgid "Scan the network"
 msgstr ""
 
-#: index.php:223
-msgid "Address range"
+#: index.php:230
+msgid "Address or range"
 msgstr ""
 
-#: index.php:225
+#: index.php:230
+#, fuzzy, php-format
+msgid "For example %1$s or %2$s"
+msgstr "Chyba pri odstraňovaní %1$s : %2$s"
+
+#: index.php:232
 msgid "Group topic"
 msgstr ""
 
-#: index.php:227
+#: index.php:234
 #, fuzzy
 msgid "Device password"
 msgstr "heslo"
 
-#: index.php:227
+#: index.php:234
 msgid "Leave empty to use the default password from the settings."
 msgstr ""
 
-#: index.php:228
+#: index.php:235
 #, fuzzy
 msgid "Find devices"
 msgstr "Pridať zariadenia"
 
-#: index.php:228 scan.php:54
+#: index.php:235 scan.php:61
 #, fuzzy
 msgid "Searching..."
 msgstr "Spracúva sa..."
@@ -265,117 +270,118 @@ msgid ""
 "again."
 msgstr ""
 
-#: lib/functions.inc.php:1670
-#, fuzzy, php-format
-msgid "%s: Device not found."
-msgstr "%s: Zariadenie sa nenašlo."
-
-#: lib/functions.inc.php:1687 lib/functions.inc.php:1756
-#, fuzzy, php-format
-msgid "%s: Device not responding to status request."
-msgstr "%s: Zariadenie neodpovedá na požiadavku status."
-
-#: lib/functions.inc.php:1715
-#, fuzzy, php-format
-msgid "%s: Device not responding to status5 request."
-msgstr "%s: Zariadenie neodpovedá na požiadavku status5."
-
-#: lib/functions.inc.php:1724
-#, fuzzy, php-format
-msgid "%s: Device not responding to status2 request."
-msgstr "%s: Zariadenie neodpovedá na požiadavku status2."
-
-#: lib/functions.inc.php:1738 lib/functions.inc.php:1780
-#, fuzzy, php-format
-msgid "%1$s: %2$s information has been updated!"
-msgstr "%1$s: Informácie o %2$s boli aktualizované!"
-
-#: lib/functions.inc.php:1741 lib/functions.inc.php:1783
+#: lib/functions.inc.php:1900 lib/functions.inc.php:1973
+#: lib/functions.inc.php:2015
 #, fuzzy, php-format
 msgid "%1$s: %2$s already exists in the database!"
 msgstr "%1$s: %2$s už existuje v databáze!"
 
-#: lib/functions.inc.php:1749 lib/functions.inc.php:1793
+#: lib/functions.inc.php:1906
+#, fuzzy, php-format
+msgid "%s: Device not found."
+msgstr "%s: Zariadenie sa nenašlo."
+
+#: lib/functions.inc.php:1919 lib/functions.inc.php:1988
+#, fuzzy, php-format
+msgid "%s: Device not responding to status request."
+msgstr "%s: Zariadenie neodpovedá na požiadavku status."
+
+#: lib/functions.inc.php:1947
+#, fuzzy, php-format
+msgid "%s: Device not responding to status5 request."
+msgstr "%s: Zariadenie neodpovedá na požiadavku status5."
+
+#: lib/functions.inc.php:1956
+#, fuzzy, php-format
+msgid "%s: Device not responding to status2 request."
+msgstr "%s: Zariadenie neodpovedá na požiadavku status2."
+
+#: lib/functions.inc.php:1970 lib/functions.inc.php:2012
+#, fuzzy, php-format
+msgid "%1$s: %2$s information has been updated!"
+msgstr "%1$s: Informácie o %2$s boli aktualizované!"
+
+#: lib/functions.inc.php:1981 lib/functions.inc.php:2025
 #, fuzzy, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s: %2$s bolo úspešne pridané!"
 
-#: lib/functions.inc.php:1753
+#: lib/functions.inc.php:1985
 #, fuzzy, php-format
-msgid "%1$s: %2$s Error adding device to database."
+msgid "%1$s: Error adding %2$s to the database."
 msgstr "%1$s: %2$s Chyba pri pridávaní zariadenia do databázy."
 
-#: lib/functions.inc.php:1798
+#: lib/functions.inc.php:2030
 #, fuzzy, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s: Toto zariadenie už existuje v databáze!"
 
-#: lib/ui.inc.php:47
+#: lib/ui.inc.php:58
 #, fuzzy, php-format
 msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
-#: lib/ui.inc.php:55 listbackups.php:87 listbackups.php:106 scan.php:50
-#: settings.php:222
+#: lib/ui.inc.php:66 listbackups.php:100 listbackups.php:119 scan.php:57
+#: settings.php:229
 #, fuzzy
 msgid "Devices"
 msgstr "Pridať zariadenia"
 
-#: lib/ui.inc.php:55 settings.php:191 settings.php:198
+#: lib/ui.inc.php:66 settings.php:196 settings.php:203
 #, fuzzy
 msgid "Settings"
 msgstr "Nastavenia"
 
-#: lib/ui.inc.php:66
+#: lib/ui.inc.php:77
 #, fuzzy, php-format
 msgid "TasmoBackup %s by Dan Medhurst"
 msgstr "TasmoBackup %s od Dana Medhursta"
 
-#: lib/ui.inc.php:67
+#: lib/ui.inc.php:78
 msgid "Cancel"
 msgstr ""
 
-#: lib/ui.inc.php:131
+#: lib/ui.inc.php:142
 #, fuzzy
 msgid "No matching records found"
 msgstr "Nenašli sa žiadne zodpovedajúce záznamy"
 
-#: lib/ui.inc.php:138
+#: lib/ui.inc.php:149
 #, fuzzy
 msgid "Close"
 msgstr "Zavrieť"
 
-#: lib/ui.inc.php:171
+#: lib/ui.inc.php:182
 msgid "Open device page"
 msgstr ""
 
-#: lib/ui.inc.php:174
+#: lib/ui.inc.php:185
 #, fuzzy
 msgid "Open console"
 msgstr "Otvoriť konzolu na novej karte"
 
-#: lib/ui.inc.php:176
+#: lib/ui.inc.php:187
 msgid "Firmware upgrade"
 msgstr ""
 
-#: lib/ui.inc.php:186
+#: lib/ui.inc.php:197
 #, fuzzy, php-format
 msgid "Delete %s?"
 msgstr "Odstrániť"
 
-#: lib/ui.inc.php:187
-msgid "This also deletes its backups, except locked ones."
+#: lib/ui.inc.php:198
+msgid "This also deletes its backups."
 msgstr ""
 
-#: lib/ui.inc.php:196
+#: lib/ui.inc.php:207
 msgid "Never"
 msgstr ""
 
-#: lib/ui.inc.php:199
+#: lib/ui.inc.php:210
 msgid "Just now"
 msgstr ""
 
-#: lib/ui.inc.php:201
+#: lib/ui.inc.php:212
 #, php-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
@@ -383,7 +389,7 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: lib/ui.inc.php:204
+#: lib/ui.inc.php:215
 #, php-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
@@ -391,7 +397,7 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: lib/ui.inc.php:206
+#: lib/ui.inc.php:217
 #, php-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
@@ -399,7 +405,7 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: lib/ui.inc.php:254 listbackups.php:185
+#: lib/ui.inc.php:265 listbackups.php:198
 #, fuzzy, php-format
 msgid "%d backup"
 msgid_plural "%d backups"
@@ -407,104 +413,127 @@ msgstr[0] "Zálohovať"
 msgstr[1] "Zálohovať"
 msgstr[2] "Zálohovať"
 
-#: lib/ui.inc.php:278
+#: lib/ui.inc.php:289
 msgid "Already in the list"
 msgstr ""
 
-#: lib/ui.inc.php:282
+#: lib/ui.inc.php:293
 #, php-format
 msgid "In the list as %1$s at %2$s"
 msgstr ""
 
-#: lib/ui.inc.php:311
+#: lib/ui.inc.php:322
 msgid "Enter a broker first."
 msgstr ""
 
-#: lib/ui.inc.php:317
+#: lib/ui.inc.php:326
 #, php-format
 msgid "Cannot reach %1$s: %2$s"
 msgstr ""
 
-#: lib/ui.inc.php:322
+#: lib/ui.inc.php:331
 msgid "The broker refused the username or password."
 msgstr ""
 
-#: lib/ui.inc.php:324
+#: lib/ui.inc.php:332 settings.php:253
+msgid "The broker did not answer."
+msgstr ""
+
+#: lib/ui.inc.php:334
 msgid "Connected."
 msgstr ""
 
-#: lib/ui.inc.php:353
+#: lib/ui.inc.php:366
+#, fuzzy, php-format
+msgid "%1$s: a device that is not in the list answers at %2$s."
+msgstr "%s: Toto zariadenie už existuje v databáze!"
+
+#: lib/ui.inc.php:369
 #, fuzzy, php-format
 msgid "%s: backup failed"
 msgstr "Zálohovanie zlyhalo"
 
-#: lib/ui.inc.php:354
+#: lib/ui.inc.php:370
 #, php-format
 msgid "%s: backed up"
 msgstr ""
 
-#: lib/ui.inc.php:357 lib/ui.inc.php:391 listbackups.php:85
+#: lib/ui.inc.php:373 lib/ui.inc.php:417 listbackups.php:98
 #, fuzzy
 msgid "This device is not in the list."
 msgstr "%s: Toto zariadenie už existuje v databáze!"
 
-#: lib/ui.inc.php:364
+#: lib/ui.inc.php:378
+#, php-format
+msgid "%1$s now has the address %2$s, so nothing was done."
+msgstr ""
+
+#: lib/ui.inc.php:385
+msgid "All devices are already being backed up."
+msgstr ""
+
+#: lib/ui.inc.php:388
 #, fuzzy
 msgid "All backups are up to date"
 msgstr "Všetky zálohy sú aktuálne"
 
-#: lib/ui.inc.php:367
+#: lib/ui.inc.php:391
 #, fuzzy, php-format
-msgid "All %d backup completed successfully!"
+msgid "%d backup completed successfully!"
 msgid_plural "All %d backups completed successfully!"
 msgstr[0] "%d záloha bola úspešne dokončená!"
 msgstr[1] "Všetky %d zálohy boli úspešne dokončené!"
 msgstr[2] "Všetkých %d záloh bolo úspešne dokončených!"
 
-#: lib/ui.inc.php:370
+#: lib/ui.inc.php:394
 #, fuzzy, php-format
-msgid "%1$d backups failed out of %2$d backups attempted."
-msgstr "Zlyhalo %1$d záloh z %2$d pokusov o zálohovanie."
+msgid "%1$d of %2$d backups failed."
+msgstr "Zálohovanie zlyhalo"
 
-#: lib/ui.inc.php:387
+#: lib/ui.inc.php:411
 #, fuzzy, php-format
 msgid "%s deleted successfully from the database."
 msgstr "%s bolo úspešne odstránené z databázy."
 
-#: lib/ui.inc.php:388
+#: lib/ui.inc.php:413
+#, php-format
+msgid "%s has locked backups. Unlock them first."
+msgstr ""
+
+#: lib/ui.inc.php:414
 #, fuzzy, php-format
 msgid "Error deleting %s"
 msgstr "Chyba pri odstraňovaní %s"
 
-#: lib/ui.inc.php:401
+#: lib/ui.inc.php:429
 msgid "A device needs an address."
 msgstr ""
 
-#: lib/ui.inc.php:408
+#: lib/ui.inc.php:443
 #, fuzzy, php-format
 msgid "%s updated successfully"
 msgstr "%s bolo úspešne aktualizované"
 
-#: lib/ui.inc.php:410
+#: lib/ui.inc.php:445
 #, fuzzy, php-format
 msgid "Error updating record for %1$s %2$s"
 msgstr "Chyba pri aktualizácii záznamu pre %1$s %2$s"
 
-#: listbackups.php:16
+#: listbackups.php:20
 #, fuzzy
 msgid "You didn't select any backups."
 msgstr "Nevybrali ste žiadne zariadenia."
 
-#: listbackups.php:33 listbackups.php:166
+#: listbackups.php:38 listbackups.php:179
 msgid "Locked backups cannot be deleted"
 msgstr ""
 
-#: listbackups.php:36
+#: listbackups.php:41
 #, fuzzy
 msgid "Backup deleted"
 msgstr "Zálohovanie zlyhalo"
 
-#: listbackups.php:52
+#: listbackups.php:58
 #, php-format
 msgid "%d locked backup was not deleted."
 msgid_plural "%d locked backups were not deleted."
@@ -512,134 +541,141 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: listbackups.php:72
+#: listbackups.php:85
 #, php-format
 msgid "Restore sent to %s and applied"
 msgstr ""
 
-#: listbackups.php:73
+#: listbackups.php:86
 #, php-format
 msgid "Restore sent to %s, the device reboots to apply it"
 msgstr ""
 
-#: listbackups.php:76
+#: listbackups.php:89
 #, php-format
 msgid "Restore to %s failed, the device did not accept the upload"
 msgstr ""
 
-#: listbackups.php:84
-#, fuzzy
-msgid "List Backups"
-msgstr "Zoznam záloh"
-
-#: listbackups.php:117
+#: listbackups.php:130
 msgid "Hostname"
 msgstr ""
 
-#: listbackups.php:122
+#: listbackups.php:135
 msgid "None"
 msgstr ""
 
-#: listbackups.php:122 listbackups.php:193 settings.php:243
+#: listbackups.php:135 listbackups.php:206 settings.php:250
 #, fuzzy
 msgid "Password"
 msgstr "heslo"
 
-#: listbackups.php:122
+#: listbackups.php:135
 #, fuzzy
 msgid "Saved"
 msgstr "Uložiť"
 
-#: listbackups.php:126
+#: listbackups.php:139
 msgid "Back up now to make the first one."
 msgstr ""
 
-#: listbackups.php:126
+#: listbackups.php:139
 msgid "No backups yet"
 msgstr ""
 
-#: listbackups.php:137 listbackups.php:163
+#: listbackups.php:150 listbackups.php:176
 msgid "Lock"
 msgstr ""
 
-#: listbackups.php:138 listbackups.php:162
+#: listbackups.php:151 listbackups.php:175
 msgid "Unlock"
 msgstr ""
 
-#: listbackups.php:139
+#: listbackups.php:152
 msgid "Delete the selected backups?"
 msgstr ""
 
-#: listbackups.php:139
+#: listbackups.php:152
 #, fuzzy
 msgid "Locked backups are kept."
 msgstr "Všetky zálohy sú aktuálne"
 
-#: listbackups.php:144
+#: listbackups.php:157
 #, fuzzy
 msgid "Backup"
 msgstr "Zálohovať"
 
-#: listbackups.php:144
+#: listbackups.php:157
 #, fuzzy
 msgid "Version"
 msgstr "Verzia"
 
-#: listbackups.php:152
-#, fuzzy, php-format
-msgid "Restore %s?"
-msgstr "Obnoviť"
-
-#: listbackups.php:153
+#: listbackups.php:165
 #, php-format
-msgid "The device gets the settings from %s. Its current settings are lost."
+msgid "Restore this backup to %s?"
 msgstr ""
 
-#: listbackups.php:155 listbackups.php:159 listbackups.php:181
+#: listbackups.php:166
+#, php-format
+msgid ""
+"The device gets the settings from the backup of %s. Its current settings are "
+"lost."
+msgstr ""
+
+#: listbackups.php:168 listbackups.php:172 listbackups.php:194
 #, fuzzy
 msgid "Restore"
 msgstr "Obnoviť"
 
-#: listbackups.php:168
+#: listbackups.php:181
 msgid "Delete this backup?"
 msgstr ""
 
-#: listbackups.php:179
+#: listbackups.php:192
 #, fuzzy
 msgid "Locked"
 msgstr "Stiahnuť"
 
-#: listbackups.php:181
+#: listbackups.php:194
 #, fuzzy
 msgid "Restoring..."
 msgstr "Spracúva sa..."
 
-#: listbackups.php:187
+#: listbackups.php:200
 #, fuzzy, php-format
 msgid "Edit %s"
 msgstr "Upraviť"
 
-#: listbackups.php:194 settings.php:198
+#: listbackups.php:207 settings.php:203
 #, fuzzy
 msgid "Save"
 msgstr "Uložiť"
 
-#: scan.php:29
+#: listbackups.php:207
+#, fuzzy
+msgid "Saving..."
+msgstr "Spracúva sa..."
+
+#: scan.php:31
 #, php-format
-msgid "Enter an address range like %s"
+msgid "Enter an address or a range like %s"
 msgstr ""
 
-#: scan.php:35
+#: scan.php:36
+#, php-format
+msgid "A scan takes at most %d addresses."
+msgstr ""
+
+#: scan.php:41
 #, php-format
 msgid "Could not connect to the MQTT broker %s"
 msgstr ""
 
-#: scan.php:48
+#: scan.php:55
 #, fuzzy
-msgid "Scan Results"
+msgid "Scan results"
 msgstr "Výsledky skenovania"
 
-#: scan.php:93
+#: scan.php:109
 #, php-format
 msgid "%d device added"
 msgid_plural "%d devices added"
@@ -647,12 +683,12 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: scan.php:96
+#: scan.php:112
 #, fuzzy
 msgid "No new devices found"
 msgstr "Nenašli sa žiadne zodpovedajúce záznamy"
 
-#: scan.php:97
+#: scan.php:113
 #, fuzzy, php-format
 msgid "%d new device found"
 msgid_plural "%d new devices found"
@@ -660,243 +696,257 @@ msgstr[0] "%s: Zariadenie sa nenašlo."
 msgstr[1] "%s: Zariadenie sa nenašlo."
 msgstr[2] "%s: Zariadenie sa nenašlo."
 
-#: scan.php:107
+#: scan.php:123
 #, php-format
 msgid "Add %d selected"
 msgstr ""
 
-#: scan.php:107
+#: scan.php:123
 #, fuzzy
 msgid "Adding..."
 msgstr "Načítava sa..."
 
-#: settings.php:179
+#: settings.php:184
 #, fuzzy
 msgid "Automatic"
 msgstr "Automaticky (prehliadač)"
 
-#: settings.php:179
+#: settings.php:184
 msgid "Light"
 msgstr ""
 
-#: settings.php:180
+#: settings.php:185
 msgid "Dark"
 msgstr ""
 
-#: settings.php:184
+#: settings.php:189
 #, fuzzy
 msgid "Automatic (browser)"
 msgstr "Automaticky (prehliadač)"
 
-#: settings.php:193
+#: settings.php:198
 #, fuzzy
 msgid "Settings saved"
 msgstr "Nastavenia"
 
-#: settings.php:199
+#: settings.php:204
 msgid "Appearance"
 msgstr ""
 
-#: settings.php:201
+#: settings.php:206
 msgid "Theme"
 msgstr ""
 
-#: settings.php:202
+#: settings.php:207
 msgid "Automatic follows the Home Assistant theme"
 msgstr ""
 
-#: settings.php:203
+#: settings.php:208
 msgid "Automatic follows your system"
 msgstr ""
 
-#: settings.php:204
+#: settings.php:209
 #, fuzzy
 msgid "Language"
 msgstr "Jazyk"
 
-#: settings.php:205
+#: settings.php:210
 #, fuzzy
 msgid "Sort devices by"
 msgstr "Exportovať zariadenia"
 
-#: settings.php:208
+#: settings.php:213
 msgid "Show hostname"
 msgstr ""
 
-#: settings.php:209
+#: settings.php:214
 msgid "Show MAC address"
-msgstr ""
-
-#: settings.php:214
-#, fuzzy
-msgid "Back up every"
-msgstr "Zálohovať"
-
-#: settings.php:214
-msgid "hours"
-msgstr ""
-
-#: settings.php:215
-msgid "0 turns scheduled backups off"
-msgstr ""
-
-#: settings.php:216
-msgid "Keep for"
-msgstr ""
-
-#: settings.php:216
-msgid "days"
-msgstr ""
-
-#: settings.php:217
-msgid "Empty keeps them forever. Locked backups always stay."
-msgstr ""
-
-#: settings.php:218
-msgid "Keep at most"
 msgstr ""
 
 #: settings.php:219
 #, fuzzy
-msgid "per device"
-msgstr "Exportovať zariadenia"
+msgid "Back up every"
+msgstr "Zálohovať"
+
+#: settings.php:219
+msgid "hours"
+msgstr ""
+
+#: settings.php:220
+msgid "0 turns scheduled backups off"
+msgstr ""
+
+#: settings.php:221
+msgid "Keep for"
+msgstr ""
+
+#: settings.php:221
+msgid "days"
+msgstr ""
+
+#: settings.php:222
+msgid "Empty keeps them forever. Locked backups always stay."
+msgstr ""
+
+#: settings.php:223
+msgid "Keep at most"
+msgstr ""
 
 #: settings.php:224
 #, fuzzy
-msgid "Default password"
-msgstr "heslo"
+msgid "per device"
+msgstr "Exportovať zariadenia"
 
 #: settings.php:225
-msgid "Name devices by"
-msgstr ""
-
-#: settings.php:226
-msgid "Device name"
-msgstr ""
-
-#: settings.php:226
-#, fuzzy
-msgid "MQTT topic"
-msgstr "MQTT téma"
-
-#: settings.php:227
-#, fuzzy
-msgid "Full MQTT topic"
-msgstr "MQTT téma"
-
-#: settings.php:228
-msgid "Update names on backup"
-msgstr ""
-
-#: settings.php:229
-msgid "Add new devices automatically"
-msgstr ""
-
-#: settings.php:230
-msgid "Sends the default password to devices found over MQTT."
+msgid ""
+"With days set too, only backups older than that are deleted, and at least "
+"this many stay."
 msgstr ""
 
 #: settings.php:231
 #, fuzzy
+msgid "Default password"
+msgstr "heslo"
+
+#: settings.php:232
+msgid "Name devices by"
+msgstr ""
+
+#: settings.php:233
+msgid "Device name"
+msgstr ""
+
+#: settings.php:233
+#, fuzzy
+msgid "MQTT topic"
+msgstr "MQTT téma"
+
+#: settings.php:234
+#, fuzzy
+msgid "Full MQTT topic"
+msgstr "MQTT téma"
+
+#: settings.php:235
+msgid "Update names on backup"
+msgstr ""
+
+#: settings.php:236
+msgid "Add new devices automatically"
+msgstr ""
+
+#: settings.php:237
+msgid "Sends the default password to devices found over MQTT."
+msgstr ""
+
+#: settings.php:238
+#, fuzzy
 msgid "Export devices"
 msgstr "Exportovať zariadenia"
 
-#: settings.php:232
+#: settings.php:239
 #, fuzzy
 msgid "CSV"
 msgstr "CSV"
 
-#: settings.php:233
+#: settings.php:240
 msgid "Includes the saved passwords."
 msgstr ""
 
-#: settings.php:238
+#: settings.php:245
 msgid "Use MQTT"
 msgstr ""
 
-#: settings.php:239
+#: settings.php:246
 msgid "Finds Tasmota devices through your broker."
 msgstr ""
 
-#: settings.php:240
+#: settings.php:247
 msgid "Broker"
 msgstr ""
 
-#: settings.php:241
+#: settings.php:248
 #, fuzzy
 msgid "Port"
 msgstr "MQTT port"
 
-#: settings.php:242
+#: settings.php:249
 #, fuzzy
 msgid "Username"
 msgstr "MQTT používateľské meno"
 
-#: settings.php:246
-msgid "The broker did not answer."
-msgstr ""
-
-#: settings.php:247
+#: settings.php:254
 msgid "Test connection"
-msgstr ""
-
-#: settings.php:247
-#, fuzzy
-msgid "Testing..."
-msgstr "Spracúva sa..."
-
-#: settings.php:250
-msgid "Advanced"
-msgstr ""
-
-#: settings.php:252
-msgid "Include Berry scripts"
-msgstr ""
-
-#: settings.php:253
-msgid "ESP32 devices only"
 msgstr ""
 
 #: settings.php:254
 #, fuzzy
+msgid "Testing..."
+msgstr "Spracúva sa..."
+
+#: settings.php:257
+msgid "Advanced"
+msgstr ""
+
+#: settings.php:259
+msgid "Include Berry scripts"
+msgstr ""
+
+#: settings.php:260
+msgid "ESP32 devices only"
+msgstr ""
+
+#: settings.php:261
+#, fuzzy
 msgid "Backup folder"
 msgstr "Zálohovať"
 
-#: settings.php:255
+#: settings.php:262
 #, fuzzy
 msgid "MQTT group topic"
 msgstr "MQTT téma"
 
-#: settings.php:256
+#: settings.php:263
 #, fuzzy
 msgid "MQTT topic format"
 msgstr "Formát MQTT témy"
 
-#: settings.php:258
+#: settings.php:265
 msgid "Allow public IP addresses"
 msgstr ""
 
-#: settings.php:259
+#: settings.php:266
 msgid "When off, MQTT only finds devices on private and link-local addresses."
 msgstr ""
 
-#: settings.php:261
+#: settings.php:268
 msgid "Debug log"
 msgstr ""
 
-#: settings.php:262
+#: settings.php:269
 msgid "Written to the container log."
 msgstr ""
 
-#: upgrade.php:32
+#: upgrade.php:36
 #, fuzzy
 msgid "Upgrade"
 msgstr "Aktualizovať"
 
-#: upgrade.php:33
+#: upgrade.php:37
 #, fuzzy
-msgid "Upgrade Complete"
+msgid "Upgrade complete"
 msgstr "Aktualizácia dokončená"
+
+#, fuzzy, php-format
+#~ msgid "%1$d backups failed out of %2$d backups attempted."
+#~ msgstr "Zlyhalo %1$d záloh z %2$d pokusov o zálohovanie."
+
+#, fuzzy
+#~ msgid "List Backups"
+#~ msgstr "Zoznam záloh"
+
+#, fuzzy, php-format
+#~ msgid "Restore %s?"
+#~ msgstr "Obnoviť"
 
 #, fuzzy
 #~ msgid "No data available in table"
@@ -989,10 +1039,6 @@ msgstr "Aktualizácia dokončená"
 #, fuzzy
 #~ msgid "Backup completed successfully!"
 #~ msgstr "Záloha bola úspešne dokončená!"
-
-#, fuzzy, php-format
-#~ msgid "Error deleting %1$s : %2$s"
-#~ msgstr "Chyba pri odstraňovaní %1$s : %2$s"
 
 #, fuzzy
 #~ msgid "Are you sure you want to delete all selected devices"

@@ -5,18 +5,19 @@ require_once(__DIR__.'/lib/functions.inc.php');
 global $db_handle;
 global $settings;
 
-if (isset($_POST["sortoption"])) {
-    dbSettingsUpdate('sort',intval($_POST["sortoption"]));
-}
-
 if (isset($_POST['testmqtt'])) {
     header('Content-Type: application/json');
     echo json_encode(tbTestMqtt(
         isset($_POST['mqtt_host']) ? trim($_POST['mqtt_host']) : '',
         isset($_POST['mqtt_port']) ? intval($_POST['mqtt_port']) : 1883,
         isset($_POST['mqtt_user']) ? $_POST['mqtt_user'] : '',
-        isset($_POST['mqtt_password']) ? $_POST['mqtt_password'] : ''));
+        !isset($_POST['mqtt_password']) ? ''
+        : ($_POST['mqtt_password'] !== TB_SAVED ? $_POST['mqtt_password']
+        : (isset($settings['mqtt_password']) ? $settings['mqtt_password'] : ''))));
     exit;
+}
+if (isset($_POST["sortoption"])) {
+    dbSettingsUpdate('sort',intval($_POST["sortoption"]));
 }
 if (isset($_POST['mqtt_enabled'])) {
     if (in_array(strtolower($_POST['mqtt_enabled']),array('y','yes','true','t')))
@@ -25,7 +26,7 @@ if (isset($_POST['mqtt_enabled'])) {
         dbSettingsUpdate('mqtt_enabled','N');
 }
 if (isset($_POST['mqtt_host'])) {
-    dbSettingsUpdate('mqtt_host',$_POST['mqtt_host']);
+    dbSettingsUpdate('mqtt_host',trim($_POST['mqtt_host']));
 }
 if (isset($_POST['mqtt_port'])) {
     dbSettingsUpdate('mqtt_port',intval($_POST['mqtt_port']));
@@ -33,7 +34,7 @@ if (isset($_POST['mqtt_port'])) {
 if (isset($_POST['mqtt_user'])) {
     dbSettingsUpdate('mqtt_user',$_POST['mqtt_user']);
 }
-if (isset($_POST['mqtt_password'])) {
+if (isset($_POST['mqtt_password']) && $_POST['mqtt_password'] !== TB_SAVED) {
     dbSettingsUpdate('mqtt_password',$_POST['mqtt_password']);
 }
 if (isset($_POST['mqtt_topic'])) {
@@ -43,7 +44,9 @@ if (isset($_POST['mqtt_topic_format'])) {
     dbSettingsUpdate('mqtt_topic_format',trim($_POST['mqtt_topic_format']," \t\n\r\0\v/"));
 }
 if (isset($_POST['backup_minhours'])) {
-    dbSettingsUpdate('backup_minhours',intval($_POST['backup_minhours']));
+    // Only a 0 turns the schedule off.
+    dbSettingsUpdate('backup_minhours',trim($_POST['backup_minhours']) === ''
+        ? 23 : intval($_POST['backup_minhours']));
 }
 if (isset($_POST['backup_maxdays'])) {
     dbSettingsUpdate('backup_maxdays',intval($_POST['backup_maxdays']));
@@ -52,9 +55,10 @@ if (isset($_POST['backup_maxcount'])) {
     dbSettingsUpdate('backup_maxcount',intval($_POST['backup_maxcount']));
 }
 if (isset($_POST['backup_folder'])) {
-    dbSettingsUpdate('backup_folder',$_POST['backup_folder']);
+    dbSettingsUpdate('backup_folder',trim($_POST['backup_folder']) === ''
+        ? 'data/backups/' : $_POST['backup_folder']);
 }
-if (isset($_POST['tasmota_password'])) {
+if (isset($_POST['tasmota_password']) && $_POST['tasmota_password'] !== TB_SAVED) {
     dbSettingsUpdate('tasmota_password',$_POST['tasmota_password']);
 }
 if (isset($_POST['autoupdate_name'])) {
@@ -149,8 +153,9 @@ function tbText($name, $default='', $type='text')
 {
     return '<input class="in" type="'.$type.'" name="'.$name.
         '" autocomplete="'.($type === 'password' ? 'new-password' : 'off').
-        '" value="'.tbHtml(tbSetting($name, $default)).
-        '">';
+        '" value="'.($type === 'password'
+        ? tbSavedPassword(tbSetting($name, $default))
+        : tbHtml(tbSetting($name, $default)).'"').'>';
 }
 
 /* A number with its unit. 0 shows as empty when that is what it means. */
@@ -216,7 +221,9 @@ echo tbRow(t('Back up every'), tbNumber('backup_minhours', 23, t('hours')),
 echo tbRow(t('Keep for'), tbNumber('backup_maxdays', '', t('days'), true),
     t('Empty keeps them forever. Locked backups always stay.'));
 echo tbRow(t('Keep at most'), tbNumber('backup_maxcount', '',
-    t('per device'), true));
+    t('per device'), true),
+    t('With days set too, only backups older than that are deleted, and at '.
+        'least this many stay.'));
 ?>
 </div>
 <h2><?php echo t('Devices'); ?></h2><div class="box">

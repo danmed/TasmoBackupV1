@@ -10,11 +10,19 @@
  *   busy         answer this many /json requests with 503 first
  *   status       http status for /cm?cmnd=status 0 and /json
  *   dl           http status for /dl, /cfg.json, /presets.json
+ *   dl_bytes     size of the config dump, 4096 when not set
  *   u2           http status for the /u2 restore upload
  *   body         optional replacement body for the status response
- *   require_referer  when true, /rs refuses a request with no Referer
- *                header, modelling Tasmota v15.5.0+ default behaviour
- *                (SetOption128 / disable_referer_chk defaults off)
+ *   require_referer  when true, every Tasmota endpoint with a check
+ *                refuses a request whose Referer does not start with the
+ *                address of the device, modelling Tasmota v15.5.0+
+ *                default behaviour (SetOption128 / disable_referer_chk
+ *                defaults off)
+ *   password     when set, everything but the right http login gets 401
+ *   delay        seconds before / and /cm are answered
+ *   gzip         when true, / comes compressed, as WLED always sends it
+ *   raw_name     a friendly name put into the reply as it is
+ *   truncate     when true, the Status 0 reply ends in the middle
  *   kind         'wled' or 'openbeken' switches / and /json away from
  *                the Tasmota defaults
  *   ufs          when false, /ufsd and /ufsu answer 404, modelling a
@@ -40,11 +48,14 @@ if ($f && is_readable($f)) {
 
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $log = getenv('TB_STUB_LOG');
-if ($log)
+if ($log) {
     file_put_contents($log, $_SERVER['REQUEST_METHOD'].' '.
         $_SERVER['REQUEST_URI'].
         (empty($_SERVER['HTTP_REFERER']) ? ' referer=0' : ' referer=1').
         "\n", FILE_APPEND);
+    file_put_contents($log.'.times', microtime(true).' '.$path."\n",
+        FILE_APPEND);
+}
 
 // Raw request bodies, one base64 line per POST, so a test can check
 // exactly what a restore sent without worrying about embedded
@@ -62,6 +73,42 @@ function tb_stub_fail($code)
     header('Content-Type: text/plain');
     echo "stub failure\n";
 }
+
+/*
+ * HttpCheckPriviledgedAccess(): the part after http:// has to start with
+ * the hostname or the address of the device.
+ *
+ * What a real device sends back for a refused request (a bare `return;`
+ * with no response ever queued) isn't pinned down from source alone, the
+ * ESP web server core isn't vendored in the Tasmota repo. Modelled here as
+ * an unambiguous rejection rather than guessing a byte-exact wire format,
+ * since the app has to treat "did not get an ok" as failure however that
+ * shows up.
+ *   src: xdrv_01_9_webserver.ino:786-793 @v15.5.0, called for /cm, /dl,
+ *        /rs, /u2 there and for /ufsd, /ufsu in xdrv_50_filesystem.ino
+ */
+// A few hundred kilobytes on the wire, three hundred megabytes unpacked.
+if (isset($conf['bomb']) && $path === $conf['bomb']) {
+    header('Content-Encoding: gzip');
+    $z = deflate_init(ZLIB_ENCODING_GZIP);
+    for ($i = 0; $i < 300; $i++)
+        echo deflate_add($z, str_repeat('x', 1 << 20), ZLIB_NO_FLUSH);
+    echo deflate_add($z, '', ZLIB_FINISH);
+    return;
+}
+
+if (!empty($conf['require_referer']) && in_array($path, array('/cm', '/dl',
+        '/rs', '/u2', '/ufsd', '/ufsu'), true)) {
+    $from = isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : '';
+    if (strpos($from, strtok($_SERVER['HTTP_HOST'], ':')) !== 7)
+        return tb_stub_fail(403);
+}
+
+if (isset($conf['password']) &&
+        (!isset($_SERVER['PHP_AUTH_USER'], $_SERVER['PHP_AUTH_PW']) ||
+        $_SERVER['PHP_AUTH_USER'] !== 'admin' ||
+        $_SERVER['PHP_AUTH_PW'] !== $conf['password']))
+    return tb_stub_fail(401);
 
 /*
  * Status 0 shaped the way each firmware major actually emits it. The
@@ -181,7 +228,8 @@ function tb_stub_status($fw)
         '5.0' => '5.0.0', '5.5.1' => '5.5.1', '5.6.1' => '5.6.1',
         '5.7' => '5.7.0', '5.7-nl' => '5.7.0', '5.7-de' => '5.7.0',
         '5.10' => '5.10.0', '5.12' => '5.12.0', '6.3' => '6.3.0',
-        '6.5' => '6.5.0', '9.3' => '9.3.1', '10.0' => '10.0.0');
+        '6.5' => '6.5.0', '9.0.0.2' => '9.0.0.2', '9.3' => '9.3.1',
+        '10.0' => '10.0.0');
     if (isset($fwrver[$fw])) {
         $status['StatusFWR']['Version'] = $fwrver[$fw];
         if (version_compare($fwrver[$fw], '5.7.0', '<')) {
@@ -218,8 +266,13 @@ function tb_stub_status_block($status, $n)
     $map = array('0' => null, '1' => 'StatusPRM', '2' => 'StatusFWR',
         '3' => 'StatusLOG', '4' => 'StatusMEM', '5' => 'StatusNET',
         '6' => 'StatusMQT', '7' => 'StatusTIM', '11' => 'StatusSTS');
-    if ($n === '' || $n === '0')
+    if ($n === '0')
         return $status;
+    // Without a number only the first block comes back.
+    //   src: support_command.ino CmndStatus, payload 99 @v8.5.1 and -99
+    //        @v9.1.0
+    if ($n === '')
+        return array('Status' => $status['Status']);
     if (!isset($map[$n]) || $map[$n] === null)
         return array();
     $key = $map[$n];
@@ -247,6 +300,9 @@ if (isset($conf['mac']))
 if (isset($conf['hostname']))
     $status['StatusNET']['Hostname'] = $conf['hostname'];
 
+if (isset($conf['delay']) && ($path === '/' || $path === '/cm'))
+    usleep((int)($conf['delay'] * 1000000));
+
 $obkKind = isset($conf['kind']) && $conf['kind'] === 'openbeken';
 
 if ($path === '/') {
@@ -262,6 +318,13 @@ if ($path === '/') {
     if ($conf['status'] != 200)
         return tb_stub_fail($conf['status']);
     header('Content-Type: text/html');
+    // Whether the client asked for it or not.
+    //   src: wled_server.cpp serveIndex() @v0.13.0, handleStaticContent()
+    //        @v16.0.1
+    if (!empty($conf['gzip'])) {
+        header('Content-Encoding: gzip');
+        ob_start('gzencode');
+    }
     // Before v5.10.0 the root page named nothing: HTTP_END was only
     // "</div></body></html>" and the version footer carrying
     // D_PROGRAMNAME did not exist yet.
@@ -315,6 +378,9 @@ if ($path === '/cm') {
     if (preg_match('/^status\s*(\d*)$/i', $cmnd, $m))
         $n = $m[1] === '' ? '' : $m[1];
     $body = tb_stub_status_block($status, $n);
+    // The development builds after 2020-10-05 refused it (#43).
+    if ($n === '' && isset($conf['fw']) && $conf['fw'] === '9.0.0.2')
+        $body = array('Command' => 'Error');
 
     // Before the JSON-only era the numbered blocks came back as a
     // plaintext, newline separated "STATUS = {...}" transcript, which
@@ -343,7 +409,17 @@ if ($path === '/cm') {
     }
 
     header('Content-Type: application/json');
-    echo json_encode($body);
+    // The log buffer every reply goes through cuts long lines.
+    //   src: tests/COMPAT-RESEARCH.md, finding 28
+    if ($n === '0' && !empty($conf['truncate']))
+        echo substr(json_encode($body), 0, 700);
+    // EscapeJSONString() came with v8.4.0.
+    //   src: support_command.ino:414 @v8.3.1
+    else if (isset($conf['raw_name']))
+        echo str_replace('"Kitchen Light"', '"'.$conf['raw_name'].'"',
+            json_encode($body));
+    else
+        echo json_encode($body);
     return;
 }
 
@@ -372,7 +448,9 @@ if ($path === '/dl') {
         return;
     }
     header('Content-Type: application/octet-stream');
-    echo str_repeat("\x01\x02\x03\x04", 1024); // stand-in config.dmp
+    // stand-in config.dmp
+    echo str_repeat("\x01\x02\x03\x04", (isset($conf['dl_bytes'])
+        ? $conf['dl_bytes'] : 4096) / 4);
     return;
 }
 
@@ -495,6 +573,10 @@ if ($path === '/api/info') {
     // directly from the openshwprojects/OpenBK7231T_App source.
     if ($conf['obk_info_status'] != 200)
         return tb_stub_fail($conf['obk_info_status']);
+    if (isset($conf['obk_info'])) {
+        echo json_encode($conf['obk_info']);
+        return;
+    }
     header('Content-Type: application/json');
     echo json_encode(array(
         'uptime_s' => 3600,
@@ -543,18 +625,6 @@ if ($path === '/api/pins') {
 }
 
 if ($path === '/rs') {
-    if (!empty($conf['require_referer']) &&
-            empty($_SERVER['HTTP_REFERER'])) {
-        // What a real device sends back for a referer-denied request
-        // (a bare `return;` from HttpCheckPriviledgedAccess with no
-        // response ever queued) isn't pinned down from source alone,
-        // the underlying ESP web server core isn't vendored in the
-        // Tasmota repo. Modelled here as an unambiguous rejection
-        // rather than guessing a byte-exact wire format, since the
-        // client-side fix has to treat "did not get an ok" as failure
-        // however that shows up.
-        return tb_stub_fail(403);
-    }
     http_response_code(200);
     echo 'ok';
     return;

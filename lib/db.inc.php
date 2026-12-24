@@ -153,14 +153,27 @@ function dbUnavailable($e)
         ': '.$e->getMessage());
     if (PHP_SAPI === 'cli')
         exit(1);
-    http_response_code(503);
-    header('Content-Type: text/plain; charset=utf-8');
-    header('Retry-After: 10');
+    if (!headers_sent()) {
+        while (ob_get_level() > 0) // half a page
+            ob_end_clean();
+        http_response_code(503);
+        header('Content-Type: text/plain; charset=utf-8');
+        header('Retry-After: 10');
+    }
     echo "TasmoBackup cannot use its database right now.\n".
         "The reason is in the log. This page works again once the ".
         "database does.\n";
     exit;
 }
+
+// Also for a write that fails later, when the file is read only or the disk
+// is full.
+if (PHP_SAPI !== 'cli')
+    set_exception_handler(function ($e) {
+        if ($e instanceof PDOException)
+            dbUnavailable($e);
+        throw $e;
+    });
 
 if ($DBType !== 'sqlite' && $DBType !== 'mysql')
     dbUnavailable(new Exception('the database type is "'.$DBType.
@@ -202,7 +215,7 @@ try {
     dbUnavailable($e);
 }
 
-if(!isset($settings['backup_folder']))
+if(!isset($settings['backup_folder']) || $settings['backup_folder'] === '')
     $settings['backup_folder']='data/backups/';
 else if(substr($settings['backup_folder'],-1) !== '/')
     $settings['backup_folder'] .= '/';
@@ -251,7 +264,17 @@ function dbNormalizeHostname($hostname)
 {
     if(!isset($hostname))
         return '';
-    return strtolower(trim($hostname," \t\n\r\0\x0B."));
+    return dbFit(strtolower(trim($hostname," \t\n\r\0\x0B.")));
+}
+
+/*
+ * What a device reports, cut to what a name, version or hostname column
+ * takes. Mysql refuses the whole row when it is longer.
+ */
+function dbFit($text)
+{
+    return preg_match('/^.{0,128}/us', (string)$text, $m) ? $m[0]
+        : substr((string)$text, 0, 128);
 }
 
 function dbDeviceFind($ip=NULL,$mac=NULL,$hostname=NULL)
@@ -397,13 +420,11 @@ function dbBackupList($id,$days=0)
     global $db_handle;
 
     $days=intval($days);
-    $datecond='';
-    if($days>0) {
-        $date = date('Y-m-d H:i:s',time()-(86400*$days));
-        $datecond = ' and date < "'.$date.'" ';
-    }
-    $stm = $db_handle->prepare("select * from backups where deviceid = :id ".$datecond." order by date desc");
+    $stm = $db_handle->prepare("select * from backups where deviceid = :id ".
+        ($days>0 ? "and date < :date " : "")."order by date desc");
     $stm->bindValue(':id', $id, PDO::PARAM_INT);
+    if($days>0)
+        $stm->bindValue(':date', date('Y-m-d H:i:s',time()-(86400*$days)), PDO::PARAM_STR);
     if (!$stm->execute()) {
         return false;
     }
@@ -534,12 +555,12 @@ function dbDeviceAdd($name, $ip, $version, $password, $mac, $type=0, $hostname='
 {
     global $db_handle;
     $stm = $db_handle->prepare("INSERT INTO devices (name,ip,mac,hostname,type,version,password) VALUES (:name, :ip, :mac, :hostname, :type, :version, :password)");
-    $stm->bindValue(':name', $name, PDO::PARAM_STR);
+    $stm->bindValue(':name', dbFit($name), PDO::PARAM_STR);
     $stm->bindValue(':ip', $ip, PDO::PARAM_STR);
     $stm->bindValue(':mac', dbNormalizeMac($mac), PDO::PARAM_STR);
     $stm->bindValue(':hostname', dbNormalizeHostname($hostname), PDO::PARAM_STR);
     $stm->bindValue(':type', $type, PDO::PARAM_INT);
-    $stm->bindValue(':version', $version, PDO::PARAM_STR);
+    $stm->bindValue(':version', dbFit($version), PDO::PARAM_STR);
     $stm->bindValue(':password', $password, PDO::PARAM_STR);
 
     return $stm->execute();
@@ -547,22 +568,20 @@ function dbDeviceAdd($name, $ip, $version, $password, $mac, $type=0, $hostname='
 
 function dbDeviceRename($oldip, $name, $ip, $password, $mac=NULL)
 {
-    global $db_handle;
-
     // Resolve a single row first. Updating straight off the address
     // rewrote every row that happened to share the old ip, and it
     // reported success even when it matched nothing at all.
     $id=dbDeviceFind($oldip,$mac,NULL);
-    if($id===false)
-        return false;
+    return $id!==false && dbDeviceUpdate($id,$name,$ip,NULL,$password);
+}
 
-    $stm = $db_handle->prepare("UPDATE devices SET name = :name, ip = :ip, password = :password WHERE id = :id");
-    $stm->bindValue(':name', $name, PDO::PARAM_STR);
-    $stm->bindValue(':ip', $ip, PDO::PARAM_STR);
-    $stm->bindValue(':password', $password, PDO::PARAM_STR);
-    $stm->bindValue(':id', $id, PDO::PARAM_INT);
+/* The user says that another board is this device now. */
+function dbDeviceNewBoard($id, $mac, $hostname)
+{
+    global $db_handle;
 
-    return $stm->execute();
+    $db_handle->prepare('update devices set mac = ?, hostname = ? where id = ?')
+        ->execute(array(dbNormalizeMac($mac), dbNormalizeHostname($hostname), $id));
 }
 
 function dbDeviceDelById($id)
@@ -570,6 +589,9 @@ function dbDeviceDelById($id)
     global $db_handle;
     $id=intval($id);
     if($id==0)
+        return false;
+    // Without its device no page would show a locked backup any more.
+    if(dbBackupCount($id) > dbBackupCount($id,true))
         return false;
     dbBackupTrim($id,0,0,true);
     $stm = $db_handle->prepare("delete from devices where id = :id");
@@ -622,11 +644,11 @@ function dbDeviceUpdate($id=NULL,$name=NULL,$ip=NULL,$version=NULL,$password=NUL
     if(isset($id)) {
         $stm = $db_handle->prepare('UPDATE devices SET '.$setcond.' WHERE id = :id');
     } else if(isset($mac) && $mac !== '' && isset($ip)) {
-        $stm = $db_handle->prepare('UPDATE devices SET '.$setcond.' WHERE (upper(mac) = :mac ) or (ip = :ip and mac="")');
+        $stm = $db_handle->prepare('UPDATE devices SET '.$setcond.' WHERE (upper(mac) = :mac ) or (ip = :ip and mac = \'\')');
     }
     if(isset($stm)) {
         if(isset($version))
-            $stm->bindValue(':version', $version, PDO::PARAM_STR);
+            $stm->bindValue(':version', dbFit($version), PDO::PARAM_STR);
         if(isset($password))
             $stm->bindValue(':password', $password, PDO::PARAM_STR);
         if(isset($mac) && $mac !== '')
@@ -636,7 +658,7 @@ function dbDeviceUpdate($id=NULL,$name=NULL,$ip=NULL,$version=NULL,$password=NUL
         if(isset($type))
             $stm->bindValue(':type', $type, PDO::PARAM_INT);
         if(isset($name))
-            $stm->bindValue(':name', $name, PDO::PARAM_STR);
+            $stm->bindValue(':name', dbFit($name), PDO::PARAM_STR);
         if(isset($ip))
             $stm->bindValue(':ip', $ip, PDO::PARAM_STR);
         if(isset($id))
@@ -672,7 +694,7 @@ function dbDeviceBackups($id,$date=NULL,$version=NULL,$name=NULL,$mac=NULL,$type
     $set[]='noofbackups = :noofbackups';
     $stm = $db_handle->prepare('UPDATE devices SET '.implode(', ',$set).' WHERE id = :id');
     if(isset($version))
-        $stm->bindValue(':version', $version, PDO::PARAM_STR);
+        $stm->bindValue(':version', dbFit($version), PDO::PARAM_STR);
     if(isset($mac) && $mac !== '')
         $stm->bindValue(':mac', $mac, PDO::PARAM_STR);
     if(isset($hostname) && $hostname !== '')
@@ -680,7 +702,7 @@ function dbDeviceBackups($id,$date=NULL,$version=NULL,$name=NULL,$mac=NULL,$type
     if(isset($type))
         $stm->bindValue(':type', $type, PDO::PARAM_INT);
     if(isset($name))
-        $stm->bindValue(':name', $name, PDO::PARAM_STR);
+        $stm->bindValue(':name', dbFit($name), PDO::PARAM_STR);
     if(isset($date))
         $stm->bindValue(':date', $date, PDO::PARAM_STR);
     $stm->bindValue(':noofbackups', $count, PDO::PARAM_STR);
@@ -692,16 +714,26 @@ function dbNewBackup($id, $name, $version, $date, $noofbackups, $filename, $mac=
 {
     global $db_handle;
     if(!isset($version) || strlen($version)<2) { $version='Unknown'; }
-    $stm = $db_handle->prepare("INSERT INTO backups(deviceid,name,version,date,filename) VALUES(:deviceid, :name, :version, :date, :filename)");
-    $stm->bindValue(':deviceid', $id, PDO::PARAM_INT);
-    $stm->bindValue(':name', $name, PDO::PARAM_STR);
-    $stm->bindValue(':version', $version, PDO::PARAM_STR);
-    $stm->bindValue(':date', $date, PDO::PARAM_STR);
-    $stm->bindValue(':filename', $filename, PDO::PARAM_STR);
-    if (!$stm->execute()) {
-        trigger_error("insert error: ".$stm->errorInfo()[2], E_USER_NOTICE);
+    // Both or none, on false the caller deletes the file.
+    try {
+        $db_handle->beginTransaction();
+        $stm = $db_handle->prepare("INSERT INTO backups(deviceid,name,version,date,filename) VALUES(:deviceid, :name, :version, :date, :filename)");
+        $stm->bindValue(':deviceid', $id, PDO::PARAM_INT);
+        $stm->bindValue(':name', dbFit($name), PDO::PARAM_STR);
+        $stm->bindValue(':version', dbFit($version), PDO::PARAM_STR);
+        $stm->bindValue(':date', $date, PDO::PARAM_STR);
+        $stm->bindValue(':filename', $filename, PDO::PARAM_STR);
+        $stm->execute();
+        dbDeviceBackups($id,$date,$version,$name,$mac,$type,$hostname);
+        return $db_handle->commit();
+    } catch (PDOException $e) {
+        tbLog('db', $e->getMessage());
+        try {
+            $db_handle->rollBack();
+        } catch (PDOException $gone) {
+            // The connection went away, and what was not committed too.
+        }
         return false;
     }
-    return dbDeviceBackups($id,$date,$version,$name,$mac,$type,$hostname);
 }
 

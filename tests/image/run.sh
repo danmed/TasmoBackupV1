@@ -343,6 +343,36 @@ start_two() {
     check "once, not by both" php "$CASE-a" '$d = dbDevices(); exit(count(dbBackupList($d[0]["id"])) === 1 ? 0 : 1);'
     finish "$CASE-a" "$CASE-b"
 }
+start_mysql9() {
+    # MySQL 9 has no other login than caching_sha2_password (#97). As the
+    # Home Assistant app, where the password comes out of a json file. The
+    # start script of the mysql image fails on quotes and a \ by itself.
+    local s=$CASE-db pw='p$as|o&r;d #1' at
+    start "$s" --network "$RUN-v4" --network-alias "$s" --cpus 2 --memory 700m -e MYSQL_ROOT_PASSWORD="$pw" \
+        -e MYSQL_DATABASE=nine mysql:9 --performance-schema=OFF --innodb-buffer-pool-size=32M \
+        --sql-mode=ANSI_QUOTES,STRICT_ALL_TABLES
+    docker run --rm -v "$RUN-$CASE:/data" -e S="$s" -e PW="$pw" --entrypoint php "$IMAGE" -r \
+        'file_put_contents("/data/options.json", json_encode(array("DBTYPE" => "mysql", "DBNAME" => "nine",
+            "MYSQL_SERVER" => getenv("S"), "MYSQL_USERNAME" => "root", "MYSQL_PASSWORD" => getenv("PW")), JSON_PRETTY_PRINT));'
+    app "$CASE" --init --network "$RUN-v4" -p 127.0.0.1::80 -v "$RUN-$CASE:/data"
+    check "healthy" until_ok 60 healthy "$CASE"
+    check "it logs in the way only mysql 8 and 9 do" php "$CASE" '
+        $q = $db_handle->prepare("select plugin from mysql.user where user = ? and host = ?");
+        $q->execute(array("root", "%"));
+        exit($q->fetchColumn() === "caching_sha2_password" ? 0 : 1);'
+    at=$(port "$CASE")
+    # Saving the settings ended in an error once the database was mysql (#100).
+    check "the settings are saved" sh -c "curl -sf -m 20 -d mqtt_host=broker.example.org http://$at/settings.php | grep -q 'Settings saved' &&
+        curl -sf -m 20 http://$at/settings.php | grep -q 'value=\"broker.example.org\"'"
+    check "a device is added" add_device "$CASE" device
+    check "the scheduler backs it up" until_ok 30 has_backup "$CASE"
+    check "the backup downloads" downloads "$at" "$CASE"
+    check "ANSI quotes and names that are too long" php "$CASE" '
+        $id = dbDevices()[0]["id"];
+        dbDeviceAdd(str_repeat("\u{e9}", 200), "192.0.2.9", str_repeat("1", 200), "", "", 0, str_repeat("h", 200));
+        exit(dbBackupTrim($id, 30, 0) && count(dbBackupList($id)) === 1 ? 0 : 1);'
+    finish "$CASE"
+}
 stops() { # <name>: ends within 3 seconds, and not because it was killed
     local t; t=$(date +%s%N)
     docker stop -t 10 "$RUN-$1" >/dev/null
@@ -358,9 +388,11 @@ start_sigterm() {
     app "$CASE-wait" --network "$RUN-v4" -e DBTYPE=mysql -e MYSQL_SERVER=192.0.2.1
     app "$CASE-busy" --network "$RUN-v4" -p 127.0.0.1::80
     until_ok 20 healthy "$CASE-idle"; until_ok 20 healthy "$CASE-busy"
-    php "$CASE-busy" 'for ($i = 1; $i < 9; $i++) dbDeviceAdd("d$i", "192.0.2.$i", "1", "", "");'
-    until_ok 15 docker exec "$RUN-$CASE-busy" pgrep -f -- --scheduled
-    curl -s -m 9 "http://$(port "$CASE-busy")/backupall.php" >/dev/null &
+    # Takes a request and never answers.
+    docker exec -d "$RUN-$CASE-busy" php -r '$s = stream_socket_server("tcp://127.0.0.1:9999"); sleep(120);'
+    php "$CASE-busy" 'for ($i = 1; $i < 9; $i++) dbDeviceAdd("d$i", "127.0.0.1:9999", "1", "", "");'
+    until_ok 15 docker exec "$RUN-$CASE-busy" pgrep -f -- --scheduled || fail "no scheduled run to interrupt"
+    curl -s -m 9 -d task=singlebackup -d id=1 "http://$(port "$CASE-busy")/index.php" >/dev/null &
     sleep 1
     stops "$CASE-idle" "when idle"
     stops "$CASE-wait" "while it waits for mysql"
@@ -376,14 +408,125 @@ start_crash() {
         docker exec "$RUN-$CASE-$p" sh -c "kill -9 \$(pgrep -o $p)"
         check "the container ends when $p does" until_ok 5 sh -c \
             "[ \$(docker inspect -f '{{.State.Running}}' $RUN-$CASE-$p) = false ]"
+        # The pid file of the killed one is still there. Its number belongs
+        # to a process that is running by the time apache looks.
+        check "it starts again" docker start "$RUN-$CASE-$p"
+        check "healthy after that" until_ok 20 healthy "$CASE-$p"
     done
     finish "$CASE-httpd" "$CASE-supercronic"
+}
+start_oddvalues() {
+    # Neither of the two is a port or a user, and the config is what a full
+    # disk leaves behind.
+    docker run --rm -v "$RUN-$CASE:/d" --entrypoint sh "$IMAGE" -c ': > /d/config.inc.php; chown -R 82:82 /d'
+    mode 80 -e PUID=00 -e HTTP_PORT=tcp://192.0.2.1:80 -v "$RUN-$CASE:/var/www/html/data"
+    check "the empty config was replaced" docker exec "$RUN-$CASE" test -s data/config.inc.php
+    check "the log says what it did not use" logged "$CASE" 'PUID 0 is root'
+    finish "$CASE"
 }
 start_badfolder() {
     start "$CASE" --user 1234:1234 -v "$RUN-$CASE:/var/www/html/data" "$IMAGE"
     check "ends" until_ok 10 sh -c "[ \$(docker inspect -f '{{.State.ExitCode}}' $RUN-$CASE) = 1 ]"
     check "the log names the folder and the user" logged "$CASE" 'data is not writable for user 1234:1234'
     finish "$CASE"
+}
+
+# --- finding devices -------------------------------------------------
+
+# scan <name> <form fields>: the scan page, as "title|address name|..."
+scan() {
+    curl -s -m 100 -d "$2" "http://$(port "$1")/scan.php" | tr -d '\n' | sed 's/<tr data-group/\n&/g' | sed -n \
+        -e 's/.*<div class="head done"><h1>\([^<]*\)<.*/\1/p' \
+        -e 's/^<tr data-group.* value="\([^"]*\)".*<b class="one">\([^<]*\)<.*/\1 \2/p' | paste -sd'|'
+}
+page_scan() {
+    local dev one t got
+    app "$CASE" --network "$RUN-dual" -p 127.0.0.1::80
+    until_ok 30 healthy "$CASE" || fail "healthy"
+    for one in device "$(address device dual 6)"; do
+        got=$(scan "$CASE" "task=scan&range=$one")
+        [ "$got" = "1 new device found|$one Kitchen Light" ] && ok "a device is found by $one (#106)" || fail "$one: $got"
+    done
+    dev=$(address device dual 4)
+    got=$(scan "$CASE" "task=scan&range=$dev")
+    [ "$got" = "1 new device found|$dev Kitchen Light" ] && ok "one address finds one device (#65, #98, #106)" ||
+        fail "one address: $got"
+    # Each address with nothing behind it takes about three seconds, one
+    # after the other that is three minutes (#16). The device is the last
+    # one, so that a scan that stops early is not just a fast one.
+    start "$CASE-last" --network "$RUN-dual" --ip "${dev%.*}.249" -e TB_STUB_CONF=/device.json \
+        -v "$TESTS/stub_server.php:/stub_server.php:ro" -v "$OUT/device.json:/device.json:ro" \
+        --user 0 --entrypoint php "$IMAGE" -S 0.0.0.0:80 /stub_server.php
+    t=$SECONDS
+    got=$(scan "$CASE" "task=scan&range=${dev%.*}.190-249")
+    t=$((SECONDS - t))
+    [ "$got" = "1 new device found|${dev%.*}.249 Kitchen Light" ] && [ $t -lt 60 ] &&
+        ok "a device behind 59 empty addresses, in $t s" || fail "59 empty addresses: $got after $t s"
+    # Those minutes looked like a page that hangs (#96). Curl gives up here,
+    # what it has got by then is on the screen of the user.
+    check "the page says that it is searching while it does (#96)" sh -c \
+        "curl -sN --compressed -m 2 -d 'task=scan&range=${dev%.*}.190-249' http://$(port "$CASE")/scan.php | grep -q 'Searching'"
+    check "the device is added" sh -c \
+        "curl -s -m 30 -d 'task=discoverall&ip[]=$dev' http://$(port "$CASE")/index.php | grep -q 'Added Successfully'"
+    got=$(scan "$CASE" "task=scan&range=$dev")
+    [ "$got" = "No new devices found|$dev Kitchen Light" ] && ok "a second scan works too (#98)" || fail "second scan: $got"
+    finish "$CASE"
+}
+page_mqtt_topics() {
+    # A device with a topic layout of its own, behind a broker with a login,
+    # and somebody else who is scanning (#15, #56, #59). It answers what is
+    # sent to its group, the way the firmware does, and nothing else.
+    local b=$CASE-broker dev got
+    dev=$(address device v4 4)
+    start "$b" --cpus 0.3 --network "$RUN-v4" --network-alias "$b" "$BROKER" sh -c '
+        mosquitto_passwd -b -c /tmp/pw tb "s3cret #1" 2>/dev/null; chown mosquitto /tmp/pw
+        printf "listener 1883\nallow_anonymous false\npassword_file /tmp/pw\n" > /tmp/m.conf
+        exec mosquitto -c /tmp/m.conf'
+    until_ok 10 docker exec "$RUN-$b" mosquitto_pub -u tb -P 's3cret #1' -t x -m x || fail "the broker did not start"
+    docker exec -d "$RUN-$b" sh -c "
+        mosquitto_sub -u tb -P 's3cret #1' -v -t 'iot/tasmotas/x/cmnd/#' -t 'iot/lamp/x/cmnd/#' | while read -r t p; do
+            echo \"\$t \$p\" >> /tmp/asked
+            [ \"\${t##*/}\" = STATUS ] || continue
+            mosquitto_pub -u tb -P 's3cret #1' -t iot/lamp/x/stat/STATUS \
+                -m '{\"Status\":{\"DeviceName\":\"Desk\",\"Topic\":\"lamp\"}}'
+            mosquitto_pub -u tb -P 's3cret #1' -t iot/lamp/x/stat/STATUS5 \
+                -m '{\"StatusNET\":{\"IPAddress\":\"$dev\",\"Mac\":\"02:00:00:00:00:01\"}}'
+        done"
+    app "$CASE" --network "$RUN-v4" -p 127.0.0.1::80
+    until_ok 30 healthy "$CASE" || fail "healthy"
+    curl -s -m 20 -o /dev/null -d mqtt_enabled=Y -d "mqtt_host=$RUN-$b" -d mqtt_port=1883 -d mqtt_user=tb \
+        --data-urlencode 'mqtt_password=s3cret #1' -d mqtt_topic=tasmotas \
+        --data-urlencode 'mqtt_topic_format=iot/%topic%/x/%prefix%/' "http://$(port "$CASE")/settings.php"
+    scan "$CASE" "task=mqtt&mqtt_topic=tasmotas" > "$OUT/$CASE.one" &
+    got=$(scan "$CASE" "task=mqtt&mqtt_topic=tasmotas"); wait
+    [ "$got" = "1 new device found|$dev Desk" ] && ok "the device is found" || fail "found: $got"
+    [ "$(cat "$OUT/$CASE.one")" = "$got" ] && ok "by both of two scans at once" || fail "the other scan: $(cat "$OUT/$CASE.one")"
+    got=$(docker exec "$RUN-$b" sort /tmp/asked | uniq -c | awk '{print $1, $2, $3}' | paste -sd,)
+    [ "$got" = "2 iot/tasmotas/x/cmnd/STATUS 0,2 iot/tasmotas/x/cmnd/STATUS 5" ] &&
+        ok "each scan asks once for each status" || fail "asked: $got"
+    finish "$CASE"
+}
+
+# --- what is in the log ----------------------------------------------
+
+log_quiet() {
+    # The start printed errors that were none (#21), php could not load a
+    # module (#110), and cron wrote a line every hour (#71).
+    local n got
+    docker run --rm -v "$RUN-$CASE-ha:/data" --entrypoint sh "$IMAGE" -c \
+        'echo "{\"DBTYPE\":\"sqlite\",\"DBNAME\":\"data/tasmobackupdb\"}" > /data/options.json'
+    app "$CASE-ha" --init --network "$RUN-v4" -v "$RUN-$CASE-ha:/data"
+    app "$CASE-plain" --network "$RUN-v4"
+    app "$CASE-nonroot" --network "$RUN-v4" --user 82:82 --read-only --tmpfs /tmp -v "$RUN-$CASE-n:/var/www/html/data"
+    for n in ha plain nonroot; do until_ok 30 healthy "$CASE-$n" || fail "$n: healthy"; done
+    sleep 12 # the schedule in here runs every five seconds
+    for n in ha plain nonroot; do
+        got=$(logs "$CASE-$n" | grep -vE 'TasmoBackup \[db\] schema upgraded from version 0 to |AH00163: Apache.* configured|AH00094: Command line')
+        [ -z "$got" ] && ok "$n: the database was made, apache runs, and nothing else is logged" ||
+            fail "$n logged: $(echo "$got" | head -3)"
+        check "$n: the schedule did run" docker exec "$RUN-$CASE-$n" pgrep supercronic
+    done
+    finish "$CASE-ha" "$CASE-plain" "$CASE-nonroot"
 }
 
 # --- what must not be served -----------------------------------------
@@ -420,6 +563,28 @@ data_hidden() {
     finish "$CASE"
 }
 
+data_htaccess() {
+    # On an apache of one's own the .htaccess has to do what the config of
+    # the container does here.
+    local at u code
+    chmod a+r "$OUT/raw.conf"
+    start "$CASE" --network "$RUN-v4" -p 127.0.0.1::8080 -v "$TESTS/../.htaccess:/htaccess:ro" -v "$OUT/raw.conf:/raw.conf:ro" \
+        --user 0 --entrypoint sh "$IMAGE" -c 'cd /var/www/html && cp /htaccess .htaccess && mkdir -p tests/ui data/backups/Kitchen &&
+            for f in data/config.inc.php data/tasmobackup.sqlite3 data/tasmobackup-schema0-20260101-000000.sqlite3 data/options.json \
+                data/mysql-address.json data/backups/Kitchen/a.dmp tests/run.php tests/ui/seed.php; do echo secret > $f; done
+            exec httpd -D FOREGROUND -f /raw.conf'
+    at=http://$(port "$CASE" 8080)
+    check "apache takes the file" until_ok 20 sh -c "curl -s -o /dev/null -w '%{http_code}' $at/resources/app.css | grep -q 200"
+    for u in data/config.inc.php data/tasmobackup.sqlite3 data/tasmobackup-schema0-20260101-000000.sqlite3 data/options.json \
+        data/mysql-address.json data/backups/Kitchen/a.dmp data/backups/ data/ DATA/config.inc.php data//tasmobackup.sqlite3 \
+        %64ata/tasmobackup.sqlite3 tests/run.php tests/ui/seed.php; do
+        code=$(curl -s -m 10 --path-as-is -o /dev/null -w '%{http_code}' "$at/$u")
+        case $code in 403|404) ;; *) fail "/$u answers $code" ;; esac
+    done
+    grep -q '^FAIL' "$OUT/$CASE" || ok "nothing below /data/ or /tests/ is served"
+    finish "$CASE"
+}
+
 data_encoding() {
     local at u got want
     app "$CASE" --network "$RUN-v4" -p 127.0.0.1::80
@@ -434,6 +599,10 @@ data_encoding() {
         done
     done
     grep -q '^FAIL' "$OUT/$CASE" || ok "nothing is ever sent as br, and pages go out as gzip"
+    # 1.03.06, every page used to fetch all of it again
+    for u in resources/app.css resources/app.js images/icons.svg favicon.ico; do
+        curl -s -m 10 -D - -o /dev/null "$at/$u" | grep -qi '^cache-control: max-age=[1-9]' || fail "/$u may not be cached"
+    done
     finish "$CASE"
 }
 
@@ -446,7 +615,7 @@ image_content() {
             ! -path /etc/tasmobackup/config.inc.php; find /var/www/html/data -mindepth 1')
     if [ -z "$found" ]; then ok "no database, config or backup in it"; else fail "it contains $found"; fi
     check "only what serves the app is in the web root" docker run --rm $LIMIT --network none --entrypoint sh "$IMAGE" -c \
-        '! ls -A /var/www/html | grep -E "^(\.|tests|hooks|examples|container|docker|Dockerfile|Makefile|.*~$)"'
+        '! ls -A /var/www/html | grep -E "^(\.|tests|hooks|examples|docs|container|docker|Dockerfile|Makefile|.*~$)"'
     # Libcurl brings its library along, that one is fine.
     check "no brotli in php or the web server" docker run --rm $LIMIT --network none --entrypoint sh "$IMAGE" -c \
         '! php -m | grep -qi brotli && ! find / -xdev \( -name "*.br" -o -iname "*mod_brotli*" -o -name "brotli.so" \) | grep . &&
@@ -482,6 +651,7 @@ image_hugepages() {
 run_case() {
     CASE=$1; : > "$OUT/$CASE"; local t=$SECONDS
     $CASE 2>> "$OUT/$CASE.err"
+    grep -qE '^(ok|FAIL)' "$OUT/$CASE" || fail "ended before its first check"
     grep -q '^FAIL' "$OUT/$CASE" && r=FAIL || r=ok
     printf '%-4s %-18s %2ds  %s checks\n' $r "$CASE" $((SECONDS - t)) "$(grep -cE '^(ok|FAIL)' "$OUT/$CASE")"
 }
@@ -496,7 +666,7 @@ cleanup() {
 trap cleanup EXIT
 
 # The ones that wait for something first, so that they do not end last.
-all=$(declare -F | awk '$3 ~ /^(net|up|start|data|image)_/ {print ($3 !~ /mysql$|dead|env|two/ || $3 ~ /^up/), $3}' | sort | cut -d' ' -f2)
+all=$(declare -F | awk '$3 ~ /^(net|up|start|page|log|data|image)_/ {print ($3 !~ /mysql9?$|dead|env|two/ || $3 ~ /^up/), $3}' | sort | cut -d' ' -f2)
 if [ $# -gt 0 ]; then all=$(echo "$all" | grep -E "$(echo "$*" | tr ' ' '|')"); fi
 [ -n "$all" ] || { echo "no such case"; exit 2; }
 
@@ -509,6 +679,25 @@ echo '::1 localhost' > "$OUT/hosts6"
 # socket(AF_INET6) fails the way it does on a kernel booted without IPv6.
 echo '{"defaultAction":"SCMP_ACT_ALLOW","syscalls":[{"names":["socket"],"action":"SCMP_ACT_ERRNO","errnoRet":97,
     "args":[{"index":0,"value":10,"op":"SCMP_CMP_EQ"}]}]}' > "$OUT/no-inet6.json"
+cat > "$OUT/raw.conf" <<'EOF'
+Listen 8080
+ServerName raw
+PidFile /tmp/raw.pid
+ErrorLog /dev/stderr
+User www-data
+Group www-data
+LoadModule unixd_module /usr/lib/apache2/mod_unixd.so
+LoadModule mpm_prefork_module /usr/lib/apache2/mod_mpm_prefork.so
+LoadModule authz_core_module /usr/lib/apache2/mod_authz_core.so
+LoadModule alias_module /usr/lib/apache2/mod_alias.so
+LoadModule dir_module /usr/lib/apache2/mod_dir.so
+LoadModule autoindex_module /usr/lib/apache2/mod_autoindex.so
+DocumentRoot /var/www/html
+<Directory /var/www/html>
+    AllowOverride All
+    Options Indexes
+</Directory>
+EOF
 chmod -R a+rX "$OUT"
 
 export PW=test-$RANDOM

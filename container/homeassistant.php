@@ -11,4 +11,6 @@ foreach (array('DBType' => 'DBTYPE', 'DBServer' => 'MYSQL_SERVER',
         'DBUser' => 'MYSQL_USERNAME', 'DBPassword' => 'MYSQL_PASSWORD',
         'DBName' => 'DBNAME') as $name => $option)
     $config .= '$'.$name.' = '.var_export((string)$o[$option], true).";\n";
-exit(file_put_contents('/data/config.inc.php', $config) ? 0 : 1);
+// Through another name, a full disk must not empty the old config.
+exit(file_put_contents('/data/config.new.php', $config) &&
+    rename('/data/config.new.php', '/data/config.inc.php') ? 0 : 1);

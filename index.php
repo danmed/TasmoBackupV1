@@ -32,16 +32,23 @@ switch ($task) {
         $result = $none;
         if (is_array($ip) && count($ip) > 0) {
             $result = array(true, array());
+            // The scan has seen what each one is, no need to ask again.
+            $types = isset($_POST['types'])
+                ? json_decode((string)$_POST['types'], true) : null;
             foreach ($ip as $i) {
-                $result[1][] = addTasmotaDevice($i, $user, $password, false,
-                    false, null, $ok);
+                $type = isset($types[$i]) &&
+                    in_array($types[$i], array(0, 1, 2), true)
+                    ? $types[$i] : null;
+                $result[1][] = addTasmotaDevice($i, $user, $password,
+                    $type !== null, false, $type, $ok);
                 $result[0] = $result[0] && $ok;
             }
         }
         break;
     case 'edit':
         $old_ip = isset($_POST['oldip']) ? $_POST['oldip'] : '';
-        $result = tbRunEdit($id, $old_ip, $name, $ip, $password);
+        $result = tbRunEdit($id, $old_ip, $name, $ip,
+            isset($_POST['password']) ? $password : NULL);
         break;
     case 'download':
         downloadTasmotaBackup(dbBackupId(isset($_POST['backupid'])
@@ -173,7 +180,7 @@ if (count($devices) === 0) {
 <button class="b sm" name="task" value="downloadselected" formnovalidate><?php echo tbIcon('download').t('Download'); ?></button>
 <button class="b sm" name="task" value="lockselected" formnovalidate><?php echo tbIcon('lock-fill').t('Lock latest'); ?></button>
 <button type="button" class="b sm" data-open="tb_command"><?php echo tbIcon('terminal').t('Command'); ?></button>
-<button class="b sm bad" name="task" value="deleteselected" formnovalidate data-names data-confirm="<?php echo tbHtml(t('Delete the selected devices?')); ?>" data-text="<?php echo tbHtml(t('This also deletes their backups, except locked ones.')); ?>" data-yes="<?php echo tbHtml(t('Delete')); ?>"><?php echo tbIcon('trash3').t('Delete'); ?></button>
+<button class="b sm bad" name="task" value="deleteselected" formnovalidate data-names data-confirm="<?php echo tbHtml(t('Delete the selected devices?')); ?>" data-text="<?php echo tbHtml(t('This also deletes their backups.')); ?>" data-yes="<?php echo tbHtml(t('Delete')); ?>"><?php echo tbIcon('trash3').t('Delete'); ?></button>
 <button type="button" class="b icon" data-clear aria-label="<?php echo tbHtml(t('Clear selection')); ?>"><?php echo tbIcon('x-lg'); ?></button>
 </form>
 </div>
@@ -220,7 +227,7 @@ if (count($devices) === 0) {
 <?php } else { ?>
 <input type="hidden" name="task" value="scan">
 <?php } ?>
-<label class="f" data-for="scan"><?php echo t('Address range'); ?><input class="in num" name="range" required autofocus placeholder="192.168.1.1-255"></label>
+<label class="f" data-for="scan"><?php echo t('Address or range'); ?><input class="in num" name="range" required autofocus autocomplete="off"><small><?php echo tbHtml(sprintf(t('For example %1$s or %2$s'), '192.168.1.20', '192.168.1.1-255')); ?></small></label>
 <?php if ($mqtt) { ?>
 <label class="f" data-for="mqtt" hidden><?php echo t('Group topic'); ?><input class="in" name="mqtt_topic" disabled value="<?php echo tbHtml(mqttGroupTopic()); ?>"></label>
 <?php } ?>

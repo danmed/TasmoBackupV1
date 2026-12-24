@@ -80,6 +80,13 @@ test('a wled device is never sent a tasmota request (14)', function () use (
         assertTrue(strpos($r, '/cm') === false, $r);
 });
 
+test('a wled that does not say its mac is backed up (4, 10)', function () use (
+    $addr) {
+    tb_wled_conf(array(), array('mac' => null));
+    assertSame(array('cfg.json', 'presets.json'),
+        array_keys((array)tb_wled_backup($addr)));
+});
+
 test('one device with nonsense in its status does not end the run',
 function () use ($addr) {
     foreach (array('ver', 'name', 'mac') as $key) {

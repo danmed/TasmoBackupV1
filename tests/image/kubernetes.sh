@@ -28,6 +28,8 @@ run() {
     check() { local what=$1; shift; if "$@" >> "$log" 2>&1; then ok "$what"; else fail "$what"; fi; }
     # in the pod of the fake device, so requests cross the pod network
     php() { k exec deploy/device -- php -r "$1"; }
+    # A service sends connections to a new pod a moment after the rollout.
+    up() { php "for (\$i = 0; \$i < 60 && !@fsockopen('$1', 80, \$e, \$m, 1); \$i++) usleep(250000); echo \"$1 took connections after \$i tries\n\";" >> "$log" 2>&1; }
     has() { local want=$1; shift; "$@" 2>> "$log" | tee -a "$log" | grep -q -- "$want"; }
     post() { php "echo file_get_contents('http://$1/$2', false, stream_context_create(array('http' => array('method' => 'POST', 'ignore_errors' => true, 'timeout' => 90, 'header' => 'Content-Type: application/x-www-form-urlencoded', 'content' => '$3'))));"; }
 
@@ -54,6 +56,19 @@ YAML
         "$KIND" delete cluster --name "$name" >> "$log" 2>&1
         return 1
     fi
+    # With many containers on the machine these end with "too many open
+    # files", see fs.inotify.max_user_instances. One family at a time or a
+    # higher limit helps, the app has no part in it.
+    local part
+    for part in 'kube-system ds/kube-proxy' 'kube-system deploy/coredns' \
+            'local-path-storage deploy/local-path-provisioner'; do
+        kubectl -n ${part% *} rollout status ${part#* } --timeout=90s >> "$log" 2>&1 && continue
+        fail "the cluster itself does not work, ${part#* } is not ready"
+        kubectl -n kube-system logs ds/kube-proxy --tail=5
+        kubectl -n ${part% *} logs ${part#* } --tail=5
+        [ -n "${KEEP:-}" ] || "$KIND" delete cluster --name "$name" >> "$log" 2>&1
+        return 1
+    done
     kubectl create namespace tb >> "$log" 2>&1
     kubectl label namespace tb pod-security.kubernetes.io/enforce=restricted >> "$log" 2>&1
     k create configmap stub --from-file=tests/stub_server.php >> "$log" 2>&1
@@ -70,6 +85,7 @@ allow_anonymous true' >> "$log" 2>&1
     case $family in ipv4) want='^[0-9.]* $';; ipv6) want='^[0-9a-f:]* $';; dual) want='^[0-9.]* [0-9a-f:]* $|^[0-9a-f:]* [0-9.]* $';; esac
     ips=$(k get service tasmobackup -o 'jsonpath={range .spec.clusterIPs[*]}{@} {end}')
     if echo "$ips" | grep -qE "$want"; then ok "the service has $ips"; else fail "the service has $ips"; fi
+    up tasmobackup
     for ip in $ips; do
         case $ip in *:*) ip="[$ip]";; esac
         check "the page answers at $ip" has 'TasmoBackup' php "echo file_get_contents('http://$ip/');"
@@ -86,9 +102,11 @@ allow_anonymous true' >> "$log" 2>&1
     k delete pod -l app=tasmobackup --wait >> "$log" 2>&1
     [ $(($(date +%s) - start)) -lt 15 ] && ok "it stops at once" || fail "it took $(($(date +%s) - start)) s to stop"
     k rollout status deploy/tasmobackup --timeout=90s >> "$log" 2>&1
+    up tasmobackup
     check "the backup is still there in a new pod" has '1 backup' post tasmobackup listbackups.php 'id=1'
 
     check "it waits for a mysql that starts later" k rollout status deploy/tasmobackup-mysql --timeout=200s
+    up tasmobackup-mysql
     check "and stores a device there" has 'Added Successfully' post tasmobackup-mysql index.php 'task=discover&ip=device'
     check "two pods share one mysql" k scale deploy/tasmobackup-mysql --replicas=2
     k rollout status deploy/tasmobackup-mysql --timeout=90s >> "$log" 2>&1

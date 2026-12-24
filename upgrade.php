@@ -17,11 +17,15 @@ if (PHP_SAPI === 'cli') {
     // A config from 1.x has the values of its first start in it. Say so
     // when somebody has changed the environment and wonders.
     foreach (array('DBTYPE' => $DBType, 'DBNAME' => $DBName ?? '') + ($DBType === 'mysql'
-            ? array('MYSQL_SERVER' => $DBServer) : array()) as $name => $value)
-        if ((string)getenv($name) !== '' &&
-                strcasecmp(getenv($name), (string)$value) !== 0)
-            error_log('TasmoBackup [db] '.$name.' is "'.getenv($name).
-                '" but data/config.inc.php says "'.$value.'" and is used. '.
+            ? array('MYSQL_SERVER' => $DBServer, 'MYSQL_USERNAME' => $DBUser,
+                'MYSQL_PASSWORD' => $DBPassword) : array()) as $name => $value)
+        if ((string)getenv($name) !== '' && ($name === 'MYSQL_PASSWORD'
+                ? getenv($name) !== (string)$value
+                : strcasecmp(getenv($name), (string)$value) !== 0))
+            error_log('TasmoBackup [db] '.$name.($name === 'MYSQL_PASSWORD'
+                ? ' is not the one in data/config.inc.php, which is used. '
+                : ' is "'.getenv($name).'" but data/config.inc.php says "'.
+                    $value.'" and is used. ').
                 'Delete that file to use the environment.');
     echo "The database is up to date\n";
     exit(0);
@@ -30,5 +34,5 @@ if (PHP_SAPI === 'cli') {
 require_once(__DIR__.'/lib/functions.inc.php');
 
 TBHeader(t('Upgrade'), '', 10);
-echo tbNote(t('Upgrade Complete'));
+echo tbNote(t('Upgrade complete'));
 TBFooter();

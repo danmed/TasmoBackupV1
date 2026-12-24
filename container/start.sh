@@ -16,7 +16,7 @@ if [ -e /data/options.json ]; then
     [ -L "$data" ] || rmdir "$data" 2>/dev/null
     [ -e "$data" ] || ln -s /data "$data"
     [ "$(id -u)" != 0 ] || php /etc/tasmobackup/homeassistant.php ||
-        log "/data/options.json could not be read, keeping the old config"
+        log "could not write the config from /data/options.json, keeping the old one"
 fi
 
 if [ "$(id -u)" = 0 ]; then
@@ -25,7 +25,7 @@ if [ "$(id -u)" = 0 ]; then
         log "PUID and PGID have to be numbers, using 82:82"
         uid=82 gid=82 ;;
     esac
-    if [ "$uid" = 0 ]; then
+    if [ "$uid" -eq 0 ]; then
         log "PUID 0 is root, using 82 instead"
         uid=82
     fi
@@ -56,8 +56,11 @@ if ! ( : > /tmp/.tasmobackup ) 2>/dev/null; then
     exit 1
 fi
 
-[ -e "$data/config.inc.php" ] ||
-    cp /etc/tasmobackup/config.inc.php "$data/config.inc.php" || exit 1
+# Through another name, a full disk must not leave an empty config behind.
+[ -s "$data/config.inc.php" ] || {
+    cp /etc/tasmobackup/config.inc.php "$data/config.new.php" &&
+        mv "$data/config.new.php" "$data/config.inc.php"
+} || exit 1
 
 case "${HTTP_PORT:=80}" in *[!0-9]*)
     # kubernetes sets HTTP_PORT=tcp://... for a service called "http"
@@ -86,6 +89,9 @@ wait $upgrade || [ -n "$stopping" ] ||
 upgrade=
 [ -z "$stopping" ] || exit 0
 
+# Still there after a power cut or a kill, and the number in it can belong
+# to another process by now. Apache would not start.
+rm -f /tmp/httpd.pid
 httpd -D FOREGROUND -f /etc/tasmobackup/httpd.conf & web=$!
 supercronic -no-reap -quiet -passthrough-logs /etc/tasmobackup/crontab & cron=$!
 # A signal that came between the two has only reached the first.

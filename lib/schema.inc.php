@@ -92,13 +92,18 @@ function dbKeepCopy($version)
         return null;
     $copy = preg_replace('/\.sqlite3$/', '', $db_file).'-schema'.$version.
         '-'.date('Ymd-His').'.sqlite3';
+    // Gets its name when it is complete, so that a copy with that name is
+    // always good to go back to.
+    $part = $db_file.'-copy';
+    @unlink($part);
     try {
         $db = new PDO('sqlite:'.$db_file);
-        $db->exec('vacuum into '.$db->quote($copy));
+        $db->exec('vacuum into '.$db->quote($part));
     } catch (PDOException $e) {
-        @unlink($copy);
+        @unlink($part);
         throw $e;
     }
+    rename($part, $copy);
     return $copy;
 }
 

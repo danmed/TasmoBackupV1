@@ -112,7 +112,7 @@ test('a message cannot rename the device it is about', function () use (
     addTasmotaDevice($addr, 'admin', '', false,
         tb_net_message('AA:BB:CC:DD:EE:FF', 'kitchen-1234'));
     assertSame('Kitchen Light', dbDevices()[0]['name']);
-    assertCount(1, tb_stub_requests(), 'a known device was asked again');
+    assertCount(0, tb_stub_requests(), 'a known device was asked again');
 });
 
 test('a message cannot move another device to this address', function ()

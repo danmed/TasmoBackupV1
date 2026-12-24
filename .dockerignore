@@ -13,9 +13,11 @@ changelog.log
 config.inc.php.example
 docker-compose.yml
 docker
+docs
 examples
 hooks
 Makefile
+TasmoBackup.png
 multi-arch-manifest.yaml
 qemu-*-static
 repository.*

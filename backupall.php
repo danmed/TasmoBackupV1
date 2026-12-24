@@ -9,19 +9,26 @@ if (PHP_SAPI === 'cli')
 require_once(__DIR__.'/lib/functions.inc.php');
 
 if ($scheduled) {
-    // Every container on this database has the same schedule.
-    if (!dbLock('schedule', 0))
-        exit(0);
     $result = backupAll(true, 600);
     if (is_array($result) && $result[1] > 0)
-        error_log('TasmoBackup [schedule] backed up '.
-            ($result[1] - $result[0]).' of '.$result[1].' devices');
+        tbLog('schedule', 'backed up '.
+            ($result[1] - $result[0]).' of '.$result[1].' devices'.
+            ($result[2] ? ', failed: '.implode(', ', $result[2]) : ''));
     exit(0);
 }
 
-// Any web page can make a browser open this url. Ten minutes between
-// two backups of a device keeps that from rotating the old ones out.
-$result=backupAll(isset($_REQUEST['docker']), 600);
+// Any web page can make a browser open this url. Within ten minutes it
+// only tells how the last run went, so nobody can overload the devices
+// with it or rotate the old backups out.
+$last = isset($settings['page_run'])
+    ? array_map('intval', explode(' ', $settings['page_run'])) : array(0);
+if (count($last) === 3 && abs(time() - $last[0]) < 600) {
+    $result = array($last[1], $last[2], array());
+} else {
+    $result = backupAll(isset($_REQUEST['docker']), 600);
+    if (is_array($result))
+        dbSettingsUpdate('page_run', time().' '.$result[0].' '.$result[1]);
+}
 
 TBHeader();
 if ($result === false) {

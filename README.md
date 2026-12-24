@@ -2,6 +2,13 @@
 Backup the configs of all your Tasmota devices
 
 # Latest Changes
+* new interface for 2.0, made for phones too, light and dark, one page per device
+* new small image with alpine and php 8.5, no 32-bit arm and i386, see Upgrading to 2.0 below
+* works with only ipv4, only ipv6 or both, as any user, read only, and in kubernetes
+* all 28 languages are on
+* add a device by its address or name, ipv6 too
+* the firmware upgrade link of a tasmota opens the upgrade page, it used to start the upgrade
+* fix saving and backing up while a run over all devices is going, it said database is locked
 * fix security problems reported by Michael Geiger, scripts in device names, backup files outside the backup folder, passwords sent to any address from mqtt
 * stop serving the data directory and block posts from other web sites
 * mqtt discovery only contacts private and link-local addresses, add a setting to allow public ones
@@ -27,7 +34,6 @@ Backup the configs of all your Tasmota devices
 * fix restore silently failing on tasmota v15.5+ (referer check now enforced by default)
 * verified compatible with tasmota v13/v14/v15 http and mqtt api
 * add multi-language interface, auto-detects from browser
-* seed 28 language catalogues (unreviewed machine translations, see Translations below)
 * add docker buildx build option, cross builds without qemu binaries
 * add automated test suite, see Development below
 * fixup sorting/datatables
@@ -183,13 +189,20 @@ any 1.x version, and the first start brings the database up to date.
 * The `NGINX_*` variables do nothing now, there is no nginx in the image.
 
 # Install via Raw PHP
+You need PHP 8.0 or newer with the extensions curl, gettext, intl, zip and
+pdo_sqlite, or pdo_mysql for a mysql database.
+
 ```
 git clone https://github.com/danmed/TasmoBackupV1
 cd TasmoBackupV1
 mkdir data
 chown www-data data
 cp config.inc.php.example data/config.inc.php
+for po in locale/*/LC_MESSAGES/*.po; do msgfmt -o "${po%.po}.mo" "$po"; done
 ```
+
+The last line makes the languages, run it again after an update. msgfmt is in
+the gettext package. Without it every page is in English.
 
 Edit data/config.inc.php if you wish to change to using mysql database
 instead of sqlite.
@@ -201,6 +214,7 @@ that from the .htaccess file when AllowOverride permits it. For nginx add
 
 ```
 location ^~ /data/ { deny all; }
+location ^~ /tests/ { deny all; }
 ```
 
 The first page you open creates the database, and upgrades it when you change
@@ -218,15 +232,25 @@ unless you allow public ones in the settings. Give the broker a login, and TLS i
 your devices can do it.
 
 # Scheduled Backups
-* The container and the Home Assistant add-on do this by themselves, 8 minutes past every hour. A device gets a new backup when its last one is older than Backup-All Min Hours in the settings.
+* The container and the Home Assistant add-on do this by themselves, 8 minutes past every hour. A device gets a new backup when its last one is older than Back up every in the settings.
 * On your own web server, schedule `php backupall.php --scheduled` in cron, or open backupall.php with your chosen means (nodered, curl, scheduled tasks etc)
+
+# Devices with a new address
+A backup looks at the MAC address, the hostname and the name of the device that
+answers, not only at its address. When a device turns up at the old address of
+another one, the next run over all devices backs it up there and saves the new
+address. A scan and MQTT discovery find it anywhere else.
+
+After you replace a board, switch it on, then change the address with Edit or
+restore a backup to it. TasmoBackup asks the board who it is and goes on with
+the same list of backups. Without that it refuses the backup and says that a
+device that is not in the list answers.
 
 # Screenshots
 
-![Alt text](https://i.imgur.com/2swMzG9.png)
-![Alt text](https://i.imgur.com/27Pm7lH.png)
-![Alt text](https://i.imgur.com/QReTLxp.png)
-![Alt text](https://i.imgur.com/e2ruv2t.png)
+![The device list](https://raw.githubusercontent.com/danmed/TasmoBackupV1/master/docs/list.png)
+![The page of a device, dark](https://raw.githubusercontent.com/danmed/TasmoBackupV1/master/docs/device.png)
+![The device list on a phone](https://raw.githubusercontent.com/danmed/TasmoBackupV1/master/docs/phone.png)
 
 # Development
 
@@ -240,6 +264,11 @@ your devices can do it.
                      tests of a built image in its own docker networks, about
                      80 seconds: IPv4 and IPv6 setups, upgrades from
                      old releases, start modes, what the web server hands out
+    tests/ui/run.sh <image>
+                     the interface in Chrome, every language on a desktop
+                     and on a phone
+    tests/image/kubernetes.sh <image> [ipv4|ipv6|dual]
+                     examples/kubernetes.yaml on a local cluster, needs kind
 
 ## Building
 
@@ -261,11 +290,10 @@ falls back to English, so a partial catalogue is perfectly usable.
 
 ## Helping translate
 
-Open the `.po` file for your language in [Poedit](https://poedit.net/)
-or any gettext editor and fill in the entries. Entries marked
-**fuzzy** are machine translated starting points that nobody has
-checked yet: they are ignored at runtime until you confirm them, so
-correcting and unmarking a fuzzy entry is what puts it on screen.
+Every language started as a machine translation. If something reads wrong in
+yours, please open an issue or correct it. Open the `.po` file in
+[Poedit](https://poedit.net/) or any gettext editor and change the entry.
+Entries marked **fuzzy** stay in English until somebody confirms them.
 
 You never need to touch PHP to add or finish a language.
 

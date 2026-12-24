@@ -2,11 +2,10 @@
 /*
  * Debug logging.
  *
- * Off by default, switched on with the Debug Logging setting. When on,
+ * Off by default, switched on with the Debug log setting. When on,
  * every network call, discovery decision, backup, restore and cleanup
  * writes a line to the php error log, which in the docker image and
- * the Home Assistant add-on is the container log (php-fpm is
- * configured with error_log = /dev/stderr), so it shows up in
+ * the Home Assistant add-on is the container log, so it shows up in
  * "docker logs" or the add-on Log tab with no extra setup.
  *
  * Issue #87: a user could not tell why mqtt discovery only found one
@@ -39,11 +38,17 @@ function tbRedact($text)
     return $text;
 }
 
+/* One line in the log. Names and topics can hold line breaks of their own. */
+function tbLog($area, $message)
+{
+    error_log('TasmoBackup ['.$area.'] '.
+        preg_replace('/[\x00-\x1f\x7f]+/', ' ', tbRedact($message)));
+}
+
 function tbDebug($area, $message)
 {
-    if (!tbDebugEnabled())
-        return;
-    error_log('TasmoBackup ['.$area.'] '.tbRedact($message));
+    if (tbDebugEnabled())
+        tbLog($area, $message);
 }
 
 /*

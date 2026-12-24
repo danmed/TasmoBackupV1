@@ -25,9 +25,15 @@ $task = isset($_POST['task']) ? $_POST['task'] : '';
 $error = '';
 if ($task === 'scan') {
     $range = tbParseRange(isset($_POST['range']) ? $_POST['range'] : '');
-    if ($range === false)
-        $error = sprintf(t('Enter an address range like %s'),
+    $host = $range === false && isset($_POST['range'])
+        ? tbParseHost($_POST['range']) : false;
+    if ($range === false && $host === false)
+        $error = sprintf(t('Enter an address or a range like %s'),
             '192.168.1.1-255');
+    else if ($range !== false && array_product(array_map(function ($o) {
+            return $o[1] - $o[0] + 1; }, $range)) > 4096)
+        // Takes an hour when nobody answers.
+        $error = sprintf(t('A scan takes at most %d addresses.'), 4096);
 }
 if ($task === 'mqtt' && tbUseMqtt()) {
     $mqtt=mqttFromSettings();
@@ -41,11 +47,12 @@ $auto = isset($settings['autoadd_scan']) && $settings['autoadd_scan']=='Y';
 $before = count(dbDevices());
 $rows = '';
 $new = 0;
+$types = array(); // address => what the scan saw there
 
 // Show the page before the search, which can take minutes.
 if (!headers_sent())
     header('X-Accel-Buffering: no');
-TBHeader(t('Scan Results'), 'devices');
+TBHeader(t('Scan results'), 'devices');
 echo '<a class="back" href="index.php">'.tbIcon('chevron-left').
     t('Devices').'</a>';
 if ($error !== '') {
@@ -58,7 +65,12 @@ if ($error !== '') {
     set_time_limit(0);
 }
 
-if ($task === 'scan' && $error === '') {
+if ($task === 'scan' && $error === '' && $host !== false) {
+    $type = getTasmotaScan($host, $user, $password);
+    if ($type !== false && $auto)
+        addTasmotaDevice($host, $user, $password, true, false, $type);
+    $devices = $type === false || $auto ? array() : array(array($host, $type));
+} else if ($task === 'scan' && $error === '') {
     $iprange = array();
     for ($octet1=$range[0][0]; $octet1<=$range[0][1]; $octet1++) {
         for ($octet2=$range[1][0]; $octet2<=$range[1][1]; $octet2++) {
@@ -69,9 +81,13 @@ if ($task === 'scan' && $error === '') {
             }
         }
     }
-    foreach (getTasmotaScanRange($iprange, $user, $password) as $found) {
+    $devices = getTasmotaScanRange($iprange, $user, $password);
+}
+if ($task === 'scan' && $error === '') {
+    foreach ($devices as $found) {
         list($ip, $type) = $found;
         if ($status=getTasmotaStatus($ip, $user, $password, $type)) {
+            $types[$ip] = $type;
             $name=$version=$mac=$hostname='';
             statusIdentity($status, $type, $name, $version, $mac, $hostname);
             tbFound($ip, $name, $type, $version, $mac, $hostname);
@@ -99,7 +115,7 @@ if ($error === '' && $task !== '') {
 ?>
 <div class="head done"><h1><?php echo tbHtml($title); ?></h1><span class="sp"></span>
 <?php if ($rows !== '') { ?>
-<form method="POST" action="index.php" id="tb_found"><?php echo tbCsrfField(); ?><input type="hidden" name="task" value="discoverall"><input type="hidden" name="user" value="<?php echo tbHtml($user); ?>"><?php
+<form method="POST" action="index.php" id="tb_found"><?php echo tbCsrfField(); ?><input type="hidden" name="task" value="discoverall"><input type="hidden" name="types" value="<?php echo tbHtml(json_encode($types)); ?>"><input type="hidden" name="user" value="<?php echo tbHtml($user); ?>"><?php
     if ($usedefault)
         echo '<input type="hidden" name="usedefault" value="1">';
     else

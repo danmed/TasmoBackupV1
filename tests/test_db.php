@@ -318,21 +318,23 @@ test('dbBackupTrim by age never removes a locked backup', function () {
     assertFileExists(TB_TMP.'/data/backups/lock6.dmp');
 });
 
-test('deleting a device preserves its locked backups', function () {
-    // "never deleted, ever, unless unlocked" is taken literally: even
-    // removing the device itself must not take a locked backup with
-    // it, dbBackupTrim(...,$all=true) is what dbDeviceDelById uses to
-    // wipe a device's backups, and it is built on the same filter.
+test('a device with a locked backup is not deleted', function () {
+    // It was, and no page showed the locked backup any more.
     dbDeviceAdd('LockDev7', '10.8.8.7', '1', '', 'AA:BB:CC:DD:EE:D7');
     $devid = dbDeviceFind(null, 'AA:BB:CC:DD:EE:D7');
     $locked = tb_make_backup($devid, TB_TMP.'/data/backups/lock7.dmp');
+    $other = tb_make_backup($devid, TB_TMP.'/data/backups/lock8.dmp');
     dbBackupSetLocked($locked, true);
 
-    assertTrue(dbDeviceDelById($devid));
-    assertFalse(dbDeviceId($devid), 'the device itself should be gone');
-    assertNotEquals(false, dbBackupId($locked),
-        'the locked backup was deleted along with its device');
+    assertFalse(dbDeviceDelById($devid));
+    assertTrue(dbDeviceId($devid) !== false, 'the device is gone');
     assertFileExists(TB_TMP.'/data/backups/lock7.dmp');
+    assertFileExists(TB_TMP.'/data/backups/lock8.dmp');
+
+    dbBackupSetLocked($locked, false);
+    assertTrue(dbDeviceDelById($devid));
+    assertFalse(dbBackupId($locked));
+    assertFalse(file_exists(TB_TMP.'/data/backups/lock7.dmp'));
 });
 
 tb_test_exit();

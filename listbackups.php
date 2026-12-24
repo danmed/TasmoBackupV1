@@ -9,6 +9,10 @@ $backupid = isset($_POST['backupid']) ? intval($_POST['backupid']) : 0;
 $picked = isset($_POST['backupids']) && is_array($_POST['backupids'])
     ? array_map('intval', $_POST['backupids']) : array();
 $device = dbDeviceId($id);
+$mine = function ($bid) use ($id) { // false for a backup of another device
+    $b = dbBackupId($bid);
+    return $b !== false && intval($b['deviceid']) === $id ? $b : false;
+};
 $gone = array(false, t('None of the selected backups could be found.'));
 $result = null; // array(it worked, text or lines)
 
@@ -16,6 +20,7 @@ if (substr($task, -8) === 'selected' && count($picked) === 0) {
     $result = array(false, t("You didn't select any backups."));
     $task = '';
 }
+$picked = array_filter($picked, $mine);
 switch ($task) {
     case 'singlebackup':
         $result = tbRunBackup(array_filter(array($device)));
@@ -28,17 +33,18 @@ switch ($task) {
                 isset($_POST['password']) ? $_POST['password'] : NULL);
         break;
     case 'delbackup':
-        $backup = dbBackupId($backupid);
+        $backup = $mine($backupid);
         if ($backup !== false && intval($backup['locked']) === 1)
             $result = array(false, t('Locked backups cannot be deleted'));
         else
-            $result = dbBackupDel($backupid)
+            $result = $backup !== false && dbBackupDel($backupid)
                 ? array(true, t('Backup deleted')) : $gone;
         dbDeviceBackups($id);
         break;
     case 'lockbackup':
     case 'unlockbackup':
-        dbBackupSetLocked($backupid, $task === 'lockbackup');
+        if ($mine($backupid) !== false)
+            dbBackupSetLocked($backupid, $task === 'lockbackup');
         break;
     case 'deleteselected':
         $kept = 0;
@@ -62,11 +68,18 @@ switch ($task) {
             dbBackupSetLocked($bid, $task === 'lockselected');
         break;
     case 'restorebackup':
-        $backup = dbBackupId($backupid);
+        $backup = $mine($backupid);
         if ($device === false || $backup === false) {
             $result = $gone;
-        } else if (restoreTasmotaBackup($device['ip'], 'admin',
+        } else if (($who = tbWhoAnswers($device)) !== false &&
+                $who['other'] !== false) {
+            $result = array(false,
+                tbMovedText($who['other']['id'], $device['ip']));
+        } else if (sleep(1) === 0 && restoreTasmotaBackup($device['ip'], 'admin',
                 $device['password'], $backup['filename'], $device['type'])) {
+            if ($who !== false && dbNormalizeMac($who['mac']) !== '' &&
+                    dbNormalizeMac($who['mac']) !== $device['mac'])
+                dbDeviceNewBoard($id, $who['mac'], $who['hostname']);
             // Tasmota reboots to apply a config, OpenBeken does not.
             $result = array(true, sprintf(intval($device['type']) === 2
                 ? t('Restore sent to %s and applied')
@@ -81,7 +94,7 @@ switch ($task) {
 
 $device = dbDeviceId($id);
 if ($device === false) {
-    TBHeader(t('List Backups'), 'devices');
+    TBHeader(t('Backups'), 'devices');
     echo tbNote(t('This device is not in the list.'), false);
     echo '<a class="b" href="index.php">'.tbIcon('chevron-left').
         t('Devices').'</a>';
@@ -149,9 +162,9 @@ if ($result !== null)
         $locked = intval($b['locked']) === 1;
         $by = array('data-id' => $id, 'data-backupid' => $b['id']);
         $restore = $by + array('data-task' => 'restorebackup',
-            'data-confirm' => sprintf(t('Restore %s?'), $device['name']),
+            'data-confirm' => sprintf(t('Restore this backup to %s?'), $device['name']),
             'data-text' => sprintf(t('The device gets the settings from '.
-                '%s. Its current settings are lost.'), $when),
+                'the backup of %s. Its current settings are lost.'), $when),
             'data-yes' => t('Restore'), 'data-busy' => true);
         $download = $by + array('data-task' => 'download',
             'data-action' => 'index.php');
@@ -190,7 +203,7 @@ if ($result !== null)
 <input type="hidden" name="task" value="edit"><input type="hidden" name="id" value="<?php echo $id; ?>">
 <label class="f"><?php echo t('Name'); ?><input class="in" name="name" required autofocus value="<?php echo tbHtml($device['name']); ?>"></label>
 <label class="f"><?php echo t('IP address'); ?><input class="in num" name="ip" required value="<?php echo tbHtml($device['ip']); ?>"></label>
-<label class="f"><?php echo t('Password'); ?><input class="in" type="password" name="password" autocomplete="new-password" value="<?php echo tbHtml($device['password']); ?>"></label>
-<button class="b main"><?php echo t('Save'); ?></button></form></dialog>
+<label class="f"><?php echo t('Password'); ?><input class="in" type="password" name="password" autocomplete="new-password" value="<?php echo tbSavedPassword($device['password']); ?>></label>
+<button class="b main" data-busy><?php echo tbIcon('check-lg').tbSwap(t('Save'), t('Saving...')); ?></button></form></dialog>
 <?php
 TBFooter();

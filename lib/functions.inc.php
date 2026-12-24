@@ -126,6 +126,14 @@ function jsonTasmotaDecode($json)
         $string = strstr( $string, '{' );
         $data=json_decode($string,true);
         if(json_last_error() !== JSON_ERROR_NONE) {
+            // Names went out as they were typed before v8.4.0. A quote
+            // that starts or ends nothing is part of one.
+            $string = preg_replace(array('/\\\\(?!["\\\\\/bfnrtu])/',
+                '/(?<![{\[,:\\\\])(?<![{\[,:]\s)"(?!\s*[,:\]}])/'),
+                array('\\\\\\\\', '\\\\"'), $string);
+            $data=json_decode($string,true);
+        }
+        if(json_last_error() !== JSON_ERROR_NONE) {
             $data=array();
         }
     }
@@ -225,6 +233,37 @@ function looksLikeOpenBeken($ch, $data, $statusCode)
     return false;
 }
 
+/*
+ * What a device sends has an end. A page or a status is some kilobytes, a
+ * device that was taken over could fill the memory or the disk instead and
+ * end the run for all the others. Counts what is left after unpacking.
+ */
+define('TB_MAX_PAGE', 1 << 20);
+define('TB_MAX_FILE', 4 << 20);
+
+function tbCurlLimit($ch, &$data, $max, $fp=null)
+{
+    $data = '';
+    $size = 0;
+    curl_setopt($ch, CURLOPT_WRITEFUNCTION, function ($ch, $part) use (
+            &$data, &$size, $max, $fp) {
+        $size += strlen($part);
+        if ($size > $max)
+            return 0; // ends the transfer with an error
+        if ($fp !== null)
+            return (int)fwrite($fp, $part);
+        $data .= $part;
+        return strlen($part);
+    });
+}
+
+/* The answer, or false. With $fp it goes into that file. */
+function tbCurlExec($ch, $max=TB_MAX_PAGE, $fp=null)
+{
+    tbCurlLimit($ch, $data, $max, $fp);
+    return curl_exec($ch) === false ? false : $data;
+}
+
 function getTasmotaScan($ip, $user, $password)
 {
     $ip = tbUrlHost($ip);
@@ -232,6 +271,7 @@ function getTasmotaScan($ip, $user, $password)
     $ch = curl_init($url);
     curl_setopt_array($ch, array(
         CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROXY => '',
         CURLOPT_TIMEOUT => 30,
         CURLOPT_CONNECTTIMEOUT => 12,
         CURLOPT_RETURNTRANSFER => true,
@@ -240,7 +280,7 @@ function getTasmotaScan($ip, $user, $password)
         CURLOPT_REFERER => 'http://'.$ip.'/',
         CURLOPT_HTTPHEADER => array('Origin: http://'.$ip),
     ));
-    $data = curl_exec($ch);
+    $data = tbCurlExec($ch);
     $err = curl_errno($ch);
     $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     $isOpenBeken = looksLikeOpenBeken($ch, $data, $statusCode);
@@ -310,6 +350,7 @@ function getTasmotaScanRange($iprange, $user, $password)
     $result=array();
     $options = array(
         CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROXY => '',
         CURLOPT_TIMEOUT => 30,
         CURLOPT_CONNECTTIMEOUT => 12,
         CURLOPT_RETURNTRANSFER => true,
@@ -322,14 +363,18 @@ function getTasmotaScanRange($iprange, $user, $password)
         ' addresses, '.$range.' at a time');
     $unnamed = array();
     $master = curl_multi_init();
-    for($i=0;$i<$range;$i++) {
-        $url = 'http://'.rawurlencode($user).':'.rawurlencode($password).'@'. $iprange[$i] . '/';
-        $ch = curl_init($url);
-        $options[CURLOPT_REFERER]='http://'.$iprange[$i].'/';
-        $options[CURLOPT_HTTPHEADER]=array('Origin: http://'.$iprange[$i]);
+    $pages = array();
+    $ask = function ($host) use ($master, $options, $user, $password, &$pages) {
+        $ch = curl_init('http://'.rawurlencode($user).':'.
+            rawurlencode($password).'@'.$host.'/');
+        $options[CURLOPT_REFERER]='http://'.$host.'/';
+        $options[CURLOPT_HTTPHEADER]=array('Origin: http://'.$host);
         curl_setopt_array($ch, $options);
+        tbCurlLimit($ch, $pages[spl_object_id($ch)], TB_MAX_PAGE);
         curl_multi_add_handle($master, $ch);
-    }
+    };
+    for($i=0;$i<$range;$i++)
+        $ask($iprange[$i]);
     // No $i-- here. It used to re-queue the 15th address, so that one
     // host was probed twice and listed twice in the scan results.
 
@@ -341,7 +386,8 @@ function getTasmotaScanRange($iprange, $user, $password)
         while($done = curl_multi_info_read($master)) {
             $statusCode = curl_getinfo($done['handle'], CURLINFO_HTTP_CODE);
             $url = parse_url(curl_getinfo($done['handle'], CURLINFO_EFFECTIVE_URL));
-            $data = curl_multi_getcontent($done['handle']);
+            $data = $pages[spl_object_id($done['handle'])];
+            unset($pages[spl_object_id($done['handle'])]);
             // Checked ahead of the 200-only gate below: OpenBeken's
             // bare / redirects (302) instead of answering directly.
             if (looksLikeOpenBeken($done['handle'], $data, $statusCode)) {
@@ -358,7 +404,7 @@ function getTasmotaScanRange($iprange, $user, $password)
                     tbDebug('scan', $url['host'].
                         ': http 200, detected Tasmota (type 0)');
                     if (isset($settings['autoadd_scan']) && $settings['autoadd_scan']=='Y') {
-                        addTasmotaDevice($url['host'], $user, $password, true);
+                        addTasmotaDevice($url['host'], $user, $password, true, false, 0);
                     } else {
                         array_push($result,array($url['host'],0));
                     }
@@ -382,17 +428,16 @@ function getTasmotaScanRange($iprange, $user, $password)
             unset($url);
             unset($statusCode);
             if($i<count($iprange)) {
-                $url = 'http://'.rawurlencode($user).':'.rawurlencode($password).'@'. $iprange[$i] . '/';
-                $ch = curl_init($url);
-                $options[CURLOPT_REFERER]='http://'.$iprange[$i].'/';
-                $options[CURLOPT_HTTPHEADER]=array('Origin: http://'.$iprange[$i]);
-                curl_setopt_array($ch, $options);
-                $i++;
-                curl_multi_add_handle($master, $ch);
+                $ask($iprange[$i++]);
+                // All the others can have ended in this same turn.
+                $run = 1;
             }
             curl_multi_remove_handle($master, $done['handle']);
             unset($done);
         }
+        // Sleeps until one of them has something to say.
+        if ($run)
+            curl_multi_select($master, 1.0);
     } while($run);
     curl_multi_close($master);
     // Before v5.10.0 the page does not name the firmware, but it has
@@ -424,6 +469,7 @@ function getTasmotaStatus($ip, $user, $password, $type=0)
         $url = 'http://' .rawurlencode($user).':'.rawurlencode($password).'@'. $ip . '/api/info';
     $options = array(
         CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROXY => '',
         CURLOPT_TIMEOUT => 30,
         CURLOPT_CONNECTTIMEOUT => 12,
         CURLOPT_RETURNTRANSFER => true,
@@ -435,7 +481,7 @@ function getTasmotaStatus($ip, $user, $password, $type=0)
     for ($try = 0; $try < 2; $try++) {
         $ch = curl_init($url);
         curl_setopt_array($ch, $options);
-        $data = curl_exec($ch);
+        $data = tbCurlExec($ch);
         $err = curl_errno($ch);
         $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         unset($ch);
@@ -457,8 +503,8 @@ function getTasmotaStatus($ip, $user, $password, $type=0)
         return $json;
     if(isset($json["mac"]))
         return $json;
-    if(intval($type)!==0) // the request below is Tasmota only
-        return $json;
+    if(intval($type)!==0) // not a WLED or an OpenBeken after all
+        return false;
     sleep(1);
     $data=getTasmotaOldStatus($ip, $user, $password);
     if(isset($data['Status'])) {
@@ -474,6 +520,7 @@ function getTasmotaOldStatus($ip, $user, $password)
     $url = 'http://' .rawurlencode($user).':'.rawurlencode($password).'@'. $ip . '/cm?cmnd=status&user='.rawurlencode($user).'&password=' . rawurlencode($password);
     $options = array(
         CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROXY => '',
         CURLOPT_TIMEOUT => 30,
         CURLOPT_CONNECTTIMEOUT => 12,
         CURLOPT_RETURNTRANSFER => true,
@@ -484,7 +531,7 @@ function getTasmotaOldStatus($ip, $user, $password)
     );
     $ch = curl_init($url);
     curl_setopt_array($ch, $options);
-    $data = curl_exec($ch);
+    $data = tbCurlExec($ch);
     $err = curl_errno($ch);
     $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     unset($ch);
@@ -502,6 +549,7 @@ function getTasmotaStatus2($ip, $user, $password)
     $url = 'http://' . rawurlencode($user).':'.rawurlencode($password).'@'. $ip . '/cm?cmnd=status%202&user='.rawurlencode($user).'&password=' . rawurlencode($password);
     $options = array(
         CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROXY => '',
         CURLOPT_TIMEOUT => 30,
         CURLOPT_CONNECTTIMEOUT => 12,
         CURLOPT_RETURNTRANSFER => true,
@@ -512,7 +560,7 @@ function getTasmotaStatus2($ip, $user, $password)
     );
     $ch = curl_init($url);
     curl_setopt_array($ch, $options);
-    $data = curl_exec($ch);
+    $data = tbCurlExec($ch);
     $err = curl_errno($ch);
     $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     unset($ch);
@@ -530,6 +578,7 @@ function getTasmotaStatus5($ip, $user, $password)
     $url = 'http://' . rawurlencode($user).':'.rawurlencode($password).'@'. $ip . '/cm?cmnd=status%205&user='.rawurlencode($user).'&password=' . rawurlencode($password);
     $options = array(
         CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROXY => '',
         CURLOPT_TIMEOUT => 30,
         CURLOPT_CONNECTTIMEOUT => 12,
         CURLOPT_RETURNTRANSFER => true,
@@ -540,7 +589,7 @@ function getTasmotaStatus5($ip, $user, $password)
     );
     $ch = curl_init($url);
     curl_setopt_array($ch, $options);
-    $data = curl_exec($ch);
+    $data = tbCurlExec($ch);
     $err = curl_errno($ch);
     $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     unset($ch);
@@ -598,11 +647,12 @@ function restoreTasmotaBackup($ip, $user, $password, $filename, $type=0)
                 rawurlencode($password)."@".$ip.'/reset';
             $rs = curl_init($rurl);
             curl_setopt_array($rs, array(
+                CURLOPT_PROXY => '',
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_TIMEOUT => 10,
                 CURLOPT_REFERER => 'http://'.$ip.'/',
             ));
-            curl_exec($rs);
+            tbCurlExec($rs);
             $rerr = curl_errno($rs);
             $rcode = curl_getinfo($rs, CURLINFO_HTTP_CODE);
             unset($rs);
@@ -636,6 +686,7 @@ function restoreTasmotaBackup($ip, $user, $password, $filename, $type=0)
         $ch = curl_init($url);
         curl_setopt_array($ch, array(
             CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_PROXY => '',
             CURLOPT_TIMEOUT => 30,
             CURLOPT_CONNECTTIMEOUT => 12,
             CURLOPT_RETURNTRANSFER => true,
@@ -646,7 +697,7 @@ function restoreTasmotaBackup($ip, $user, $password, $filename, $type=0)
             CURLOPT_ENCODING => "",
             CURLOPT_REFERER => 'http://'.$ip.'/',
         ));
-        curl_exec($ch);
+        tbCurlExec($ch);
         $err = curl_errno($ch);
         $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         unset($ch);
@@ -713,12 +764,13 @@ function restoreTasmotaBackup($ip, $user, $password, $filename, $type=0)
     // returns 200 while writing nothing.
     $rs = curl_init('http://'.rawurlencode($user).':'.rawurlencode($password)."@".$ip.'/rs');
     curl_setopt_array($rs, array(
+        CURLOPT_PROXY => '',
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_TIMEOUT => 10,
         CURLOPT_REFERER => 'http://'.$ip.'/',
         CURLOPT_HTTPHEADER => array('Origin: http://'.$ip),
     ));
-    $rsData = curl_exec($rs);
+    $rsData = tbCurlExec($rs);
     $rsErr = curl_errno($rs);
     $rsCode = curl_getinfo($rs, CURLINFO_HTTP_CODE);
     unset($rs);
@@ -740,6 +792,7 @@ function restoreTasmotaBackup($ip, $user, $password, $filename, $type=0)
 
     $options = array(
         CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROXY => '',
         CURLOPT_TIMEOUT => 60,
         CURLOPT_CONNECTTIMEOUT => 12,
         CURLOPT_RETURNTRANSFER => true,
@@ -754,7 +807,7 @@ function restoreTasmotaBackup($ip, $user, $password, $filename, $type=0)
     $ch = curl_init($url);
     curl_setopt_array($ch, $options);
 
-    $result=curl_exec($ch);
+    $result=tbCurlExec($ch);
     $err = curl_errno($ch);
     $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     unset($ch);
@@ -837,7 +890,7 @@ function downloadZipOf($entries, $zipnameprefix, $description)
 
     $tmpfile = tempnam(sys_get_temp_dir(), 'tbzip');
     $zip = new ZipArchive();
-    if ($zip->open($tmpfile, ZipArchive::OVERWRITE) === false) {
+    if ($zip->open($tmpfile, ZipArchive::OVERWRITE) !== true) {
         @unlink($tmpfile);
         return false;
     }
@@ -858,9 +911,8 @@ function downloadZipOf($entries, $zipnameprefix, $description)
         $zip->addFile($entry['path'], $entryname);
         $added++;
     }
-    $zip->close();
 
-    if ($added < 1) {
+    if (!$zip->close() || $added < 1) {
         @unlink($tmpfile);
         return false;
     }
@@ -945,6 +997,7 @@ function sendDeviceCommand($ip, $user, $password, $command, $type=0)
     $ch = curl_init($url);
     curl_setopt_array($ch, array(
         CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROXY => '',
         CURLOPT_TIMEOUT => 15,
         CURLOPT_CONNECTTIMEOUT => 12,
         CURLOPT_RETURNTRANSFER => true,
@@ -953,7 +1006,7 @@ function sendDeviceCommand($ip, $user, $password, $command, $type=0)
         CURLOPT_REFERER => 'http://'.$ip.'/',
         CURLOPT_HTTPHEADER => array('Origin: http://'.$ip),
     ));
-    curl_exec($ch);
+    tbCurlExec($ch);
     $err = curl_errno($ch);
     $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     // Only the command name, its argument can be a password.
@@ -988,6 +1041,7 @@ function getTasmotaBerryFiles($ip, $user, $password)
     $ch = curl_init($url);
     curl_setopt_array($ch, array(
         CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROXY => '',
         CURLOPT_TIMEOUT => 30,
         CURLOPT_CONNECTTIMEOUT => 12,
         CURLOPT_RETURNTRANSFER => true,
@@ -996,7 +1050,7 @@ function getTasmotaBerryFiles($ip, $user, $password)
         CURLOPT_REFERER => 'http://'.$ip.'/',
         CURLOPT_HTTPHEADER => array('Origin: http://'.$ip),
     ));
-    $data = curl_exec($ch);
+    $data = tbCurlExec($ch);
     $err = curl_errno($ch);
     $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     unset($ch);
@@ -1021,7 +1075,7 @@ function getTasmotaBerryFiles($ip, $user, $password)
     return $files;
 }
 
-function getTasmotaFile($ip, $user, $password, $path)
+function getTasmotaFile($ip, $user, $password, $path, $max=TB_MAX_FILE)
 {
     $ip = tbUrlHost($ip);
     $url = 'http://'.rawurlencode($user).':'.rawurlencode($password)."@".$ip.
@@ -1029,6 +1083,7 @@ function getTasmotaFile($ip, $user, $password, $path)
     $ch = curl_init($url);
     curl_setopt_array($ch, array(
         CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROXY => '',
         CURLOPT_TIMEOUT => 60,
         CURLOPT_CONNECTTIMEOUT => 12,
         CURLOPT_RETURNTRANSFER => true,
@@ -1037,7 +1092,7 @@ function getTasmotaFile($ip, $user, $password, $path)
         CURLOPT_REFERER => 'http://'.$ip.'/',
         CURLOPT_HTTPHEADER => array('Origin: http://'.$ip),
     ));
-    $data = curl_exec($ch);
+    $data = tbCurlExec($ch, $max);
     $err = curl_errno($ch);
     $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     unset($ch);
@@ -1064,6 +1119,7 @@ function putTasmotaFile($ip, $user, $password, $name, $content)
     $ch = curl_init($url);
     curl_setopt_array($ch, array(
         CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROXY => '',
         CURLOPT_TIMEOUT => 60,
         CURLOPT_CONNECTTIMEOUT => 12,
         CURLOPT_RETURNTRANSFER => true,
@@ -1074,7 +1130,7 @@ function putTasmotaFile($ip, $user, $password, $name, $content)
         CURLOPT_REFERER => 'http://'.$ip.'/',
         CURLOPT_HTTPHEADER => array('Origin: http://'.$ip, 'Expect:'),
     ));
-    curl_exec($ch);
+    tbCurlExec($ch);
     $err = curl_errno($ch);
     $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     unset($ch);
@@ -1116,6 +1172,7 @@ function putWledFile($ip, $user, $password, $name, $content)
     $ch = curl_init($url);
     curl_setopt_array($ch, array(
         CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROXY => '',
         CURLOPT_TIMEOUT => 60,
         CURLOPT_CONNECTTIMEOUT => 12,
         CURLOPT_RETURNTRANSFER => true,
@@ -1126,7 +1183,7 @@ function putWledFile($ip, $user, $password, $name, $content)
         CURLOPT_REFERER => 'http://'.$ip.'/',
         CURLOPT_HTTPHEADER => array('Origin: http://'.$ip, 'Expect:'),
     ));
-    curl_exec($ch);
+    tbCurlExec($ch);
     $err = curl_errno($ch);
     $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     unset($ch);
@@ -1160,6 +1217,7 @@ function getTasmotaBackup($ip, $user, $password, $filename, $type=0, $berryFiles
         $url = 'http://'.rawurlencode($user).':'.rawurlencode($password)."@".$ip.'/dl';
         $options = array(
             CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_PROXY => '',
             CURLOPT_TIMEOUT => 60,
             CURLOPT_CONNECTTIMEOUT => 12,
             CURLOPT_RETURNTRANSFER => true,
@@ -1170,8 +1228,7 @@ function getTasmotaBackup($ip, $user, $password, $filename, $type=0, $berryFiles
         );
         $ch = curl_init($url);
         curl_setopt_array($ch, $options);
-        curl_setopt($ch,CURLOPT_FILE,$fp);
-        curl_exec($ch);
+        tbCurlExec($ch, TB_MAX_FILE, $fp);
         $err = curl_errno($ch);
         $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         fclose($fp);
@@ -1213,14 +1270,20 @@ function getTasmotaBackup($ip, $user, $password, $filename, $type=0, $berryFiles
 
         // Config is in hand, now collect the scripts alongside it.
         $zip = new ZipArchive();
-        if ($zip->open($filename, ZipArchive::CREATE|ZipArchive::OVERWRITE) === false) {
+        if ($zip->open($filename, ZipArchive::CREATE|ZipArchive::OVERWRITE) !== true) {
             @unlink($dmpfile);
             return false;
         }
         $zip->addFile($dmpfile, 'config.dmp');
         $saved = 0;
+        // The scripts wait in memory until the zip is closed. Together they
+        // fit the flash of a device, and one device must not hold the run.
+        $left = 4 * TB_MAX_FILE;
+        $end = time() + 600;
         foreach ($berryFiles as $path) {
-            $content = getTasmotaFile($ip, $user, $password, $path);
+            $content = time() > $end ? false
+                : getTasmotaFile($ip, $user, $password, $path, $left);
+            $left -= strlen((string)$content);
             if ($content === false) {
                 // A script we listed but could not read means an
                 // incomplete backup, better to fail than to store a
@@ -1235,14 +1298,20 @@ function getTasmotaBackup($ip, $user, $password, $filename, $type=0, $berryFiles
             $zip->addFromString('files/'.basename($path), $content);
             $saved++;
         }
-        $zip->close();
+        // Nothing is written before this, a full disk shows up here.
+        $stored = $zip->close();
         @unlink($dmpfile);
+        if (!$stored) {
+            @unlink($filename);
+            return false;
+        }
         tbDebug('berry', $ip.': bundled config.dmp plus '.$saved.
             ' berry script(s) into '.basename($filename));
         return true;
     } else if(intval($type)===1) { // WLED
         $options = array(
             CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_PROXY => '',
             CURLOPT_TIMEOUT => 60,
             CURLOPT_CONNECTTIMEOUT => 12,
             CURLOPT_RETURNTRANSFER => true,
@@ -1259,7 +1328,7 @@ function getTasmotaBackup($ip, $user, $password, $filename, $type=0, $berryFiles
             $url = 'http://'.rawurlencode($user).':'.rawurlencode($password)."@".$ip.'/'.$file.'?download';
             $ch = curl_init($url);
             curl_setopt_array($ch, $options);
-            $body = curl_exec($ch);
+            $body = tbCurlExec($ch, TB_MAX_FILE);
             $err = curl_errno($ch);
             $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
             unset($ch);
@@ -1297,6 +1366,7 @@ function getTasmotaBackup($ip, $user, $password, $filename, $type=0, $berryFiles
         // device work again. Saved together as one json file.
         $options = array(
             CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_PROXY => '',
             CURLOPT_TIMEOUT => 30,
             CURLOPT_CONNECTTIMEOUT => 12,
             CURLOPT_RETURNTRANSFER => true,
@@ -1309,7 +1379,7 @@ function getTasmotaBackup($ip, $user, $password, $filename, $type=0, $berryFiles
         $url = 'http://'.rawurlencode($user).':'.rawurlencode($password)."@".$ip.'/api/info';
         $ch = curl_init($url);
         curl_setopt_array($ch, $options);
-        $infoData = curl_exec($ch);
+        $infoData = tbCurlExec($ch);
         $err = curl_errno($ch);
         $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         unset($ch);
@@ -1324,7 +1394,7 @@ function getTasmotaBackup($ip, $user, $password, $filename, $type=0, $berryFiles
         $url = 'http://'.rawurlencode($user).':'.rawurlencode($password)."@".$ip.'/api/pins';
         $ch = curl_init($url);
         curl_setopt_array($ch, $options);
-        $pinsData = curl_exec($ch);
+        $pinsData = tbCurlExec($ch);
         $err = curl_errno($ch);
         $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         unset($ch);
@@ -1366,8 +1436,81 @@ function backupCleanup($id)
     return true;
 }
 
-function backupSingle($id, $name, $ip, $user, $password, $type=0)
+/*
+ * A folder with the owner and the rights of the one it is in, for a web
+ * server and a cron job that run as different users.
+ */
+function tbMakeFolder($dir)
 {
+    if (is_dir($dir))
+        return;
+    $in = dirname($dir);
+    if ($in !== $dir)
+        tbMakeFolder($in);
+    mkdir($dir, 0755);
+    @chown($dir, fileowner($in));
+    @chgrp($dir, filegroup($in));
+    @chmod($dir, fileperms($in) & 07777 | 0700); // chown clears some bits
+}
+
+/*
+ * Who answers at the address of a device: its mac and hostname, and in
+ * 'other' its row when that is another one of the list. False when nobody
+ * answers.
+ */
+function tbWhoAnswers($device)
+{
+    $name = $version = $mac = $hostname = '';
+    $status = getTasmotaStatus($device['ip'], 'admin', $device['password'],
+        $device['type']);
+    if (!is_array($status))
+        return false;
+    if (intval($device['type']) === 0 && !isset($status['StatusNET'])) {
+        // Old firmware can cut the long answer.
+        sleep(1);
+        $status5 = getTasmotaStatus5($device['ip'], 'admin',
+            $device['password']);
+        if (isset($status5['StatusNET']))
+            $status['StatusNET'] = $status5['StatusNET'];
+    }
+    statusIdentity($status, $device['type'], $name, $version, $mac, $hostname);
+    $id = tbOwner($device, $mac, $hostname);
+    return array('mac' => $mac, 'hostname' => $hostname,
+        'other' => $id === false || $id === intval($device['id']) ? false
+        : dbDeviceId($id));
+}
+
+/* The id of the row a device belongs to. Old lists can have it twice. */
+function tbOwner($row, $mac, $hostname)
+{
+    if (dbNormalizeMac($mac) !== '' &&
+            dbNormalizeMac($mac) === dbNormalizeMac($row['mac']))
+        return intval($row['id']);
+    $id = dbDeviceFind(NULL, $mac, $hostname);
+    return $id === false ? false : intval($id);
+}
+
+/*
+ * Whether the device and the row have the same name, and one that says
+ * something. Not the name every device starts with, or one used twice.
+ */
+function tbSameName($said, $row)
+{
+    $same = function ($name) use ($said) {
+        return strcasecmp(trim((string)$name), trim($said)) === 0;
+    };
+    return trim($said) !== '' && $same($row['name']) &&
+        !preg_match('/^(tasmota|sonoff|wled)\d?$/i', trim($said)) &&
+        count(array_filter(array_column(dbDevices(), 'name'), $same)) === 1;
+}
+
+/*
+ * True when it failed. $other is then the id of the device that answered,
+ * when it is another one from the list, and 0 when it is in no list.
+ */
+function backupSingle($id, $name, $ip, $user, $password, $type=0, &$other=null)
+{
+    $other = null;
     global $settings;
 
     $backupfolder = $settings['backup_folder'];
@@ -1424,6 +1567,9 @@ function backupSingle($id, $name, $ip, $user, $password, $type=0)
     $version = '';
     $mac = '';
     $hostname = '';
+    $said = ''; // the name the device has for itself
+    $rename = !isset($settings['autoupdate_name']) ||
+        $settings['autoupdate_name']=='Y';
     if(intval($type)===0) { // Tasmota
         // Read through tbStatusValue, same as statusIdentity, so the
         // pre-v5.7.0 "Program" key and the localized "Versie"/"MAC"
@@ -1435,7 +1581,8 @@ function backupSingle($id, $name, $ip, $user, $password, $type=0)
         $hostname = tbStatusValue($status['StatusNET'],
             array('Hostname','Host'));
 
-        if (!isset($settings['autoupdate_name']) || (isset($settings['autoupdate_name']) && $settings['autoupdate_name']=='Y')) {
+        $said = tasmotaName($status, '');
+        if ($rename) {
             if(isset($settings['use_topic_as_name']) && $settings['use_topic_as_name']=='F') {
             // Empty
             } else {
@@ -1444,16 +1591,19 @@ function backupSingle($id, $name, $ip, $user, $password, $type=0)
         }
     } else if (intval($type)===1) { // WLED
         $info=isset($status['info'])?$status['info']:null;
-        if(($v=trim(tbStatusValue($info,array('name')))) !== '')
-            $name=$v;
+        $said = trim(tbStatusValue($info,array('name')));
+        if($rename && $said !== '')
+            $name=$said;
         if(($v=trim(tbStatusValue($info,array('ver')))) !== '')
             $version=$v;
         if(($v=trim(tbStatusValue($info,array('mac')))) !== '')
             $mac=implode(':',str_split(str_replace(array('.',':'),array('',''),$v),2));
     } else if (intval($type)===2) { // OpenBeken
-        if(($v=trim(tbStatusValue($status,array('shortName')))) !== '') {
-            $name=$v;
-            $hostname=$v;
+        $said = trim(tbStatusValue($status,array('shortName')));
+        if($said !== '') {
+            if ($rename)
+                $name=$said;
+            $hostname=$said;
         }
         if(($v=trim(tbStatusValue($status,array('build')))) !== '')
             $version=$v;
@@ -1461,29 +1611,38 @@ function backupSingle($id, $name, $ip, $user, $password, $type=0)
             $mac=$v;
     }
 
-    // The caller picked this row by address. If the device answering
-    // that address is a different device that has a row of its own, do
-    // not file its backup here and do not stamp its mac and hostname
-    // over this row.
-    if ($mac !== '' || $hostname !== '') {
-        $owner = dbDeviceFind(NULL, $mac, $hostname);
-        if ($owner !== false && intval($owner) !== intval($id)) {
-            tbDebug('backup', $ip.': answered by device id '.$owner.
-                ' but this row is id '.$id.', refusing to file the '.
-                'backup here');
-            return true; // a different device holds this address now
-        }
+    // The caller picked this row by address, and devices move. What the
+    // device says about itself decides whose backup this is.
+    $row = dbDeviceId($id);
+    $owner = $row === false ? false : tbOwner($row, $mac, $hostname);
+    if ($owner !== false && $owner !== intval($id)) {
+        tbLog('backup', $ip.': '.dbDeviceId($owner)['name'].
+            ' answers here and not '.$row['name']);
+        $other = $owner;
+        return true;
     }
+    // A new board in an old device has another mac. The hostname or the
+    // name is still the one of this row then.
+    if ($owner === false && $row !== false &&
+            (string)$row['mac'].$row['hostname'] !== '' &&
+            (dbNormalizeHostname($hostname) === '' ||
+             dbNormalizeHostname($hostname) !==
+             dbNormalizeHostname($row['hostname'])) &&
+            !tbSameName($said, $row)) {
+        tbLog('backup', $ip.': a device that is not in the list answers '.
+            'here, '.($mac !== '' ? $mac : 'without a mac').', and not '.
+            $row['name']);
+        $other = 0;
+        return true;
+    }
+    $name = dbFit($name);
+    $version = dbFit($version);
 
     $savename = preg_replace('/\s+/', '_', $name);
     $savename = preg_replace('/[^A-Za-z0-9_\-]/', '', $savename);
     $savemac = preg_replace('/[^A-Za-z0-9_\-]/','', $mac);
 
-    if (!file_exists($backupfolder . $savename)) {
-        $oldmask = umask(0);
-        mkdir($backupfolder . $savename, 0777, true);
-        umask($oldmask);
-    }
+    tbMakeFolder($backupfolder . $savename);
     $date = date('Y-m-d H:i:s');
     $savedate = preg_replace('/(\s+|:)/', '_', $date);
     $savedate = preg_replace('/[^A-Za-z0-9_\-]/', '', $savedate);
@@ -1529,8 +1688,9 @@ function backupSingle($id, $name, $ip, $user, $password, $type=0)
         }
 */
         if (!dbNewBackup($id, $name, $version, $date, 1, $saveto, $mac, $type, $hostname)) {
-            tbDebug('backup', $ip.': downloaded but the database insert '.
-                'failed');
+            tbLog('backup', $ip.': downloaded but not stored, the database '.
+                'refused it');
+            unlink($saveto); // no page would ever show it
             return true;
         }
         tbDebug('backup', $ip.': saved '.$saveto);
@@ -1558,7 +1718,43 @@ function tbUseMqtt()
         (!isset($settings['mqtt_enabled']) || $settings['mqtt_enabled']=='Y');
 }
 
+/*
+ * One run over all devices at a time, however it was started and in however
+ * many containers. The lock ends with the process at the latest.
+ */
+function tbRunLock($on)
+{
+    static $file = null;
+
+    if ($GLOBALS['DBType'] === 'mysql') {
+        if ($on)
+            return dbLock('schedule', 0);
+        dbUnlock('schedule');
+        return true;
+    }
+    $file = null; // this closes it
+    if (!$on)
+        return true;
+    // A file of its own, closing the database file would end the locks that
+    // sqlite has on it. A share without locks must not stop the backups.
+    $name = dirname($GLOBALS['db_file']).'/backupall.lock';
+    $file = @fopen($name, 'c') ?: @fopen($name, 'r');
+    return !$file || flock($file, LOCK_EX | LOCK_NB, $busy) || !$busy;
+}
+
+/* What failed, or false when the schedule is off, or 'busy'. */
 function backupAll($docker=false, $minage=0)
+{
+    if (!tbRunLock(true))
+        return 'busy';
+    try {
+        return backupAllDevices($docker, $minage);
+    } finally {
+        tbRunLock(false);
+    }
+}
+
+function backupAllDevices($docker, $minage)
 {
     global $db_handle;
     global $settings;
@@ -1585,30 +1781,56 @@ function backupAll($docker=false, $minage=0)
     tbDebug('backupall', ($docker?'scheduled':'manual').
         ' run starting, minimum '.$hours.'h between backups');
     $stm = $db_handle->prepare("select * from devices where lastbackup < :date or lastbackup is NULL ");
-    $stm->execute(array(":date" => date('Y-m-d H:i:s',time()-max(3600*$hours,$minage))));
-    $errorcount = 0;
+    $due = date('Y-m-d H:i:s',time()-max(3600*$hours,$minage));
+    $stm->execute(array(":date" => $due));
     $totalcount = 0;
-    $failednames = array();
-    while ($db_field = $stm->fetch(PDO::FETCH_ASSOC)) {
-        $totalcount++;
+    $failednames = array(); // id => name
+    $seen = array(); // id => the row it answered for
+    $backup = function ($row, $ip) use (&$seen) {
         try {
-            $failed = backupSingle($db_field['id'], $db_field['name'], $db_field['ip'], 'admin', $db_field['password'], $db_field['type']);
+            $failed = backupSingle($row['id'], $row['name'], $ip, 'admin',
+                $row['password'], $row['type'], $other);
         } catch (Throwable $e) {
             // One device must not end the run for all the others.
-            error_log('TasmoBackup [backup] '.$db_field['ip'].': '.
-                $e->getMessage());
+            tbLog('backup', $ip.': '.$e->getMessage());
             $failed = true;
         }
-        if ($failed) {
-            $errorcount++;
-            $failednames[] = $db_field['name'];
-        } else {
-            backupCleanup($db_field['id']);
-        }
+        if (isset($other))
+            $seen[$other] = $row;
+        if (!$failed)
+            backupCleanup($row['id']);
+        return !$failed;
+    };
+    // All at once, an open select keeps every writer out of a sqlite
+    // database until the last device has answered.
+    foreach ($stm->fetchAll(PDO::FETCH_ASSOC) as $db_field) {
+        // It may have been edited, deleted or backed up by hand since the
+        // run began.
+        if (($db_field = dbDeviceId($db_field['id'])) === false ||
+                (string)$db_field['lastbackup'] >= $due)
+            continue;
+        $totalcount++;
+        if (!$backup($db_field, $db_field['ip']))
+            $failednames[$db_field['id']] = $db_field['name'];
     }
+    // Not where they were, but at the address of another device.
+    foreach (array_intersect_key($seen, $failednames) as $id => $at) {
+        // Only what it says makes it this device. It gets no password that
+        // it did not take already.
+        if (($row = dbDeviceId($id)) === false || $row['ip'] === $at['ip'] ||
+                ((string)$row['password'] !== '' &&
+                (string)$row['password'] !== (string)$at['password']) ||
+                !$backup($row, $at['ip']))
+            continue;
+        dbDeviceUpdate($id, NULL, $at['ip']);
+        tbLog('backup', $row['name'].' has moved from '.$row['ip'].' to '.
+            $at['ip']);
+        unset($failednames[$id]);
+    }
+    $errorcount = count($failednames);
     tbDebug('backupall', 'finished, '.$errorcount.' failed of '.
         $totalcount.' attempted');
-    return array($errorcount,$totalcount,$failednames);
+    return array($errorcount,$totalcount,array_values($failednames));
 }
 
 /*
@@ -1666,6 +1888,20 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
 
     $ok = false;
 
+    if ($status !== false) {
+        // A message about a device that is in the list just like this has
+        // nothing new, so the device is not asked.
+        $name=$version=$mac=$hostname='';
+        statusIdentity($status,0,$name,$version,$mac,$hostname);
+        $id=dbDeviceFind(NULL,$mac,$hostname);
+        $row=($id===false)?false:dbDeviceId($id);
+        if ($row!==false && $row['ip']===$ip && intval($row['type'])===0 &&
+                (string)$row['password']===(string)$password) {
+            $ok = true;
+            return sprintf(t('%1$s: %2$s already exists in the database!'),
+                $ip, $row['name']);
+        }
+    }
     if(!$verified || !isset($type)) {
         if (($type=getTasmotaScan($ip, $user, $password))===false) {
             return sprintf(t('%s: Device not found.'), $ip);
@@ -1675,10 +1911,6 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
         // From an mqtt message, which can be old or forged. It may
         // confirm a row that already has this address and no more. Who
         // else is here, and under what name, the device has to say.
-        $name=$version=$mac=$hostname='';
-        statusIdentity($status,0,$name,$version,$mac,$hostname);
-        $id=dbDeviceFind(NULL,$mac,$hostname);
-        $row=($id===false)?false:dbDeviceId($id);
         if ($row!==false && $row['ip']===$ip) {
             $status=array('StatusNET'=>$status['StatusNET']);
         } else {
@@ -1751,7 +1983,7 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
                         $ip, $name);
                 }
             }
-            return sprintf(t('%1$s: %2$s Error adding device to '.
+            return sprintf(t('%1$s: Error adding %2$s to the '.
                 'database.'), $ip, $name);
         }
         return sprintf(t('%s: Device not responding to status request.'),
@@ -1821,6 +2053,20 @@ function tbParseRange($text)
         $range[] = array($from, $to);
     }
     return $range;
+}
+
+/* One device, by name or by an IPv6 address. False when it is neither. */
+function tbParseHost($text)
+{
+    $host = trim($text, " \t\r\n[]");
+    if (filter_var(explode('%', $host)[0], FILTER_VALIDATE_IP,
+            FILTER_FLAG_IPV6) !== false)
+        return $host;
+    // 192.0.2.x and 192.0.2.1.1 are typing errors, not names. The column
+    // in the database takes 64 characters.
+    return strlen($host) <= 64 && preg_match('/[a-z]/i', $host) &&
+        preg_match('/^(?!\d+\.\d+\.\d+\.)\w([\w.-]*\w)?\.?$/D', $host)
+        ? $host : false;
 }
 
 /*

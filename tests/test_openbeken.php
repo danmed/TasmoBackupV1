@@ -170,7 +170,7 @@ function () use ($addr) {
     tb_reset_devices();
     tb_stub_set(array('kind' => 'openbeken',
         'obk_roles' => array(0, 1), 'obk_channels' => array(0, 1),
-        'obk_startcmd' => 'AddChannel 1 0'));
+        'obk_mac' => 'AA:BB:CC:DD:EE:07', 'obk_startcmd' => 'AddChannel 1 0'));
     dbDeviceAdd('Stub', $addr, '', '', 'AA:BB:CC:DD:EE:07', 2, 'stub');
     $id = dbDeviceFind(null, 'AA:BB:CC:DD:EE:07', null);
     backupSingle($id, 'Stub', $addr, 'admin', '', 2);

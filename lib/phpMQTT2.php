@@ -45,6 +45,10 @@ class phpMQTT
 	public $address;			/* broker address */
 	public $port;				/* broker port */
 	public $clientid;			/* client id sent to brocker */
+	public $answered = false;	/* the broker has answered the login */
+	public $timeout = 10;		/* seconds to wait for an answer */
+	public $maxsize = 8192;		/* longer messages are skipped, no answer of a device comes close */
+	public $idle = true;		/* nothing was waiting at the last proc() */
 	public $will;				/* stores the will of the client */
 	protected $username;			/* stores username */
 	protected $password;			/* stores password */
@@ -97,19 +101,19 @@ class phpMQTT
 	}
 
 	/**
-	 * Will try and connect, if fails it will sleep 10s and try again, this will enable the script to recover from a network outage
-	 *
-	 * @param bool $clean - should the client send a clean session flag
-	 * @param null $will
-	 * @param null $username
-	 * @param null $password
+	 * Tries once. Whoever is scanning has backups to get to.
 	 *
 	 * @return bool
 	 */
-	public function connect_auto($clean = true, $will = null, $username = null, $password = null)
+	private function reconnect()
 	{
-		while ($this->connect($clean, $will, $username, $password) === false) {
-			sleep(10);
+		fclose($this->socket);
+		// Clean, or the broker keeps a session for this name for good.
+		if (!$this->connect()) {
+			return false;
+		}
+		if (count($this->topics)) {
+			$this->subscribe($this->topics);
 		}
 		return true;
 	}
@@ -127,10 +131,11 @@ class phpMQTT
 		if ($will) {
 			$this->will = $will;
 		}
-		if ($username) {
+		if ((string)$username !== '') {
 			$this->username = $username;
 		}
-		if ($password) {
+		// The protocol has no password without a username.
+		if ((string)$password !== '' && $this->username !== null) {
 			$this->password = $password;
 		}
 
@@ -222,14 +227,14 @@ class phpMQTT
 			$head .= chr($encodedByte);
 		}
 
-		fwrite($this->socket, $head);
-		fwrite($this->socket, $buffer);
+		$this->_fwrite($head . $buffer);
 
 		$string = $this->read(4);
 		if (strlen($string) < 4) {
-			$this->_errorMessage('Connection closed by the broker');
+			$this->_errorMessage('No answer from the broker');
 			return false;
 		}
+		$this->answered = true;
 
 		if (ord($string[0]) >> 4 === 2 && $string[3] === chr(0)) {
 			$this->_debugMessage('Connected to Broker');
@@ -266,8 +271,13 @@ class phpMQTT
 			return fread($this->socket, $togo);
 		}
 
-		while (!feof($this->socket) && $togo > 0) {
-			$fread = fread($this->socket, $togo);
+		// The socket does not block, and a broker can stop answering.
+		$end = time() + $this->timeout;
+		while (!feof($this->socket) && $togo > 0 && time() < $end) {
+			$fread = (string)fread($this->socket, $togo);
+			if ($fread === '') {
+				usleep(10000);
+			}
 			$string .= $fread;
 			$togo = $int - strlen($string);
 		}
@@ -330,16 +340,9 @@ class phpMQTT
 
 		$head = chr($cmd);
 		$head .= $this->setmsglength($i);
-		fwrite($this->socket, $head, strlen($head));
 
-		$this->_fwrite($buffer);
-		$string = $this->read(2);
-		if (strlen($string) < 2) {
-			return;
-		}
-
-		$bytes = ord(substr($string, 1, 1));
-		$this->read($bytes);
+		// proc() reads the answer, messages may come before it.
+		$this->_fwrite($head . $buffer);
 	}
 
 	/**
@@ -370,8 +373,11 @@ class phpMQTT
 	 */
 	public function close()
 	{
-		$this->disconnect();
-		stream_socket_shutdown($this->socket, STREAM_SHUT_WR);
+		if (!is_resource($this->socket)) {
+			return;
+		}
+		@$this->disconnect();
+		@stream_socket_shutdown($this->socket, STREAM_SHUT_WR);
 	}
 
 	/**
@@ -412,8 +418,7 @@ class phpMQTT
 		$head[0] = chr($cmd);
 		$head .= $this->setmsglength($i);
 
-		fwrite($this->socket, $head, strlen($head));
-		$this->_fwrite($buffer);
+		$this->_fwrite($head . $buffer);
 	}
 
 	/**
@@ -426,10 +431,14 @@ class phpMQTT
 	protected function _fwrite($buffer)
 	{
 		$buffer_length = strlen($buffer);
+		$end = time() + $this->timeout;
 		for ($written = 0; $written < $buffer_length; $written += $fwrite) {
 			$fwrite = fwrite($this->socket, substr($buffer, $written));
-			if ($fwrite === false) {
+			if ($fwrite === false || ($fwrite === 0 && time() >= $end)) {
 				return false;
+			}
+			if ($fwrite === 0) {
+				usleep(10000);
 			}
 		}
 		return $buffer_length;
@@ -444,6 +453,9 @@ class phpMQTT
 	 */
 	public function message($msg)
 	{
+		if (strlen($msg) < 2) {
+			return false;
+		}
 		$tlen = (ord($msg[0]) << 8) + ord($msg[1]);
 		$topic = substr($msg, 2, $tlen);
 		$msg = substr($msg, ($tlen + 2));
@@ -451,21 +463,9 @@ class phpMQTT
 		foreach ($this->topics as $key => $top) {
 			if (preg_match(
 				'/^' . str_replace(
-					'#',
-					'.*',
-					str_replace(
-						'+',
-						"[^\/]*",
-						str_replace(
-							'/',
-							"\/",
-							str_replace(
-								'$',
-								'\$',
-								$key
-							)
-						)
-					)
+					['\+', '\#'],
+					['[^\/]*', '.*'],
+					preg_quote($key, '/')
 				) . '$/',
 				$topic
 			)) {
@@ -502,18 +502,20 @@ class phpMQTT
 	 */
 	public function proc(bool $loop = true)
 	{
+		if (!is_resource($this->socket)) {
+			return false;
+		}
 		if (feof($this->socket)) {
 			$this->_debugMessage('eof receive going to reconnect for good measure');
-			fclose($this->socket);
-			$this->connect_auto(false);
-			if (count($this->topics)) {
-				$this->subscribe($this->topics);
+			if (!$this->reconnect()) {
+				return false;
 			}
 		}
 
 		$byte = $this->read(1, true);
+		$this->idle = (string)$byte === '';
 
-		if ((string)$byte === '') {
+		if ($this->idle) {
 			if ($loop === true) {
 				usleep(100000);
 			}
@@ -530,14 +532,28 @@ class phpMQTT
 			$multiplier = 1;
 			$value = 0;
 			do {
-				$digit = ord($this->read(1));
+				$digit = $this->read(1);
+				if ($digit === '') {
+					return false;
+				}
+				$digit = ord($digit);
 				$value += ($digit & 127) * $multiplier;
 				$multiplier *= 128;
-			} while (($digit & 128) !== 0);
+			} while (($digit & 128) !== 0 && $multiplier < 268435456); // 4 bytes
 
 			$this->_debugMessage('Fetching: ' . $value . ' bytes');
 
+			if ($value > $this->maxsize) {
+				$end = time() + $this->timeout;
+				while ($value > 0 && time() < $end && !feof($this->socket)) {
+					$value -= strlen($this->read(min($value, $this->maxsize)));
+				}
+				return $value <= 0;
+			}
 			$string = $value > 0 ? $this->read($value) : '';
+			if (strlen($string) < $value) {
+				return false;
+			}
 
 			if ($cmd) {
 				switch ($cmd) {
@@ -558,10 +574,8 @@ class phpMQTT
 
 		if ($this->timesinceping < (time() - ($this->keepalive * 2))) {
 			$this->_debugMessage('not seen a packet in a while, disconnecting/reconnecting');
-			fclose($this->socket);
-			$this->connect_auto(false);
-			if (count($this->topics)) {
-				$this->subscribe($this->topics);
+			if (!$this->reconnect()) {
+				return false;
 			}
 		}
 

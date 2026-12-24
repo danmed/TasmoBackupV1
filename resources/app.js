@@ -83,6 +83,14 @@
     d.showModal();
   });
 
+  // Enter on a checkbox in the list presses Send, also while its dialog is
+  // closed. An empty command is not sent.
+  var command = document.querySelector('#tb_command [name=command]');
+  if (command)
+    document.getElementById('tb_command').addEventListener('close', function () {
+      command.value = '';
+    });
+
   // ---- the two ways to find devices ----
 
   document.querySelectorAll('[data-part]').forEach(function (radio) {
@@ -97,6 +105,17 @@
     radio.addEventListener('change', show);
     if (radio.checked)
       show();
+  });
+
+  // ---- a saved password ----
+
+  // The page does not have it, the dots only stand for it. The first key
+  // in the field starts a new one.
+  document.querySelectorAll('[data-saved]').forEach(function (i) {
+    i.addEventListener('beforeinput', function () {
+      if (i.value === i.defaultValue)
+        i.value = '';
+    });
   });
 
   // ---- does the broker take these settings ----

@@ -30,8 +30,11 @@ $failed = array();
 $start = microtime(true);
 foreach ($files as $f) {
     echo basename($f)."\n";
+    ob_start();
     passthru(escapeshellarg(PHP_BINARY).' '.escapeshellarg($f), $rc);
-    if ($rc !== 0)
+    // The app ends the process with 0 in places, a file has to reach its
+    // last line.
+    if ($rc !== 0 || !preg_match('/^  \d+ passed, 0 failed$/m', ob_get_flush()))
         $failed[] = basename($f);
     echo "\n";
 }

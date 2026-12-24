@@ -14,10 +14,21 @@ function tbInHomeAssistant()
     return isset($_SERVER['HTTP_X_INGRESS_PATH']);
 }
 
+/*
+ * Stands for a saved password in a form, so the page itself has none. It
+ * looks like the dots it always was, and coming back it changes nothing.
+ */
+define('TB_SAVED', 'tb:saved');
+
+function tbSavedPassword($password)
+{
+    return (string)$password === '' ? '"' : TB_SAVED.'" data-saved';
+}
+
 function tbIcon($name)
 {
-    return '<svg class="i" aria-hidden="true"><use href="images/icons.svg#'.
-        $name.'"></use></svg>';
+    return '<svg class="i" aria-hidden="true"><use href="images/icons.svg?v='.
+        rawurlencode($GLOBALS['VERSION']).'#'.$name.'"></use></svg>';
 }
 
 function TBHeader($title='', $active='', $redirect=false)
@@ -163,7 +174,7 @@ function tbDeviceLinks($device)
     $base = 'http://'.tbUrlHost($device['ip']);
     $new = array('target' => '_blank', 'rel' => 'noopener');
     $page = array(
-        0 => array('/cs', '/u1'),
+        0 => array('/cs', '/up'), // not /u1, that starts the upgrade
         1 => array('', '/update'),
         2 => array('/cmd_tool', '/ota'));
     $type = intval($device['type']);
@@ -184,7 +195,7 @@ function tbDeleteItem($device)
         'data-task' => 'delete', 'data-id' => $device['id'],
         'data-action' => 'index.php',
         'data-confirm' => sprintf(t('Delete %s?'), $device['name']),
-        'data-text' => t('This also deletes its backups, except locked ones.'),
+        'data-text' => t('This also deletes its backups.'),
         'data-yes' => t('Delete')), 'bad');
 }
 
@@ -309,17 +320,16 @@ function tbTestMqtt($host, $port, $user, $password)
 
     if ($host === '')
         return array('ok' => false, 'text' => t('Enter a broker first.'));
-    // A port that stays silent would keep the mqtt client waiting.
-    set_time_limit(25);
     $s = tbStreamConnect('tcp', $host, $port, array(), $why);
     if ($s === false)
         return array('ok' => false, 'text' => sprintf(
             t('Cannot reach %1$s: %2$s'), $host.':'.$port, $why));
     fclose($s);
-    $mqtt = setupMQTT($host, $port, $user, $password);
+    $mqtt = setupMQTT($host, $port, $user, $password, $answered);
     if ($mqtt === false)
-        return array('ok' => false,
-            'text' => t('The broker refused the username or password.'));
+        return array('ok' => false, 'text' => $answered
+            ? t('The broker refused the username or password.')
+            : t('The broker did not answer.'));
     $mqtt->close();
     return array('ok' => true, 'text' => t('Connected.'));
 }
@@ -349,26 +359,40 @@ function tbRunBackup($devices)
     $ok = count($devices) > 0;
     foreach ($devices as $d) {
         $failed = backupSingle($d['id'], $d['name'], $d['ip'], 'admin',
-            $d['password'], $d['type']);
-        $lines[] = sprintf($failed ? t('%s: backup failed')
-            : t('%s: backed up'), $d['name']);
+            $d['password'], $d['type'], $other);
+        if ($other > 0)
+            $lines[] = tbMovedText($other, $d['ip']);
+        else if ($other === 0)
+            $lines[] = sprintf(t('%1$s: a device that is not in the list '.
+                'answers at %2$s.'), $d['name'], $d['ip']);
+        else
+            $lines[] = sprintf($failed ? t('%s: backup failed')
+                : t('%s: backed up'), $d['name']);
         $ok = $ok && !$failed;
     }
     return array($ok, $lines ? $lines : t('This device is not in the list.'));
 }
 
+function tbMovedText($id, $ip)
+{
+    return sprintf(t('%1$s now has the address %2$s, so nothing was done.'),
+        dbDeviceId($id)['name'], $ip);
+}
+
 function tbRunBackupAll($result)
 {
+    if ($result === 'busy')
+        return array(false, t('All devices are already being backed up.'));
     list($failed, $total, $names) = $result;
     if ($total === 0)
         return array(true, t('All backups are up to date'));
     if ($failed === 0)
         return array(true, sprintf(tn(
-            'All %d backup completed successfully!',
+            '%d backup completed successfully!',
             'All %d backups completed successfully!', $total), $total));
-    return array(false, array(
-        sprintf(t('%1$d backups failed out of %2$d backups attempted.'),
-            $failed, $total), implode(', ', $names)));
+    return array(false, array_filter(array(
+        sprintf(t('%1$d of %2$d backups failed.'),
+            $failed, $total), implode(', ', $names))));
 }
 
 function tbRunDelete($devices)
@@ -385,7 +409,9 @@ function tbRunDelete($devices)
         }
         $lines[] = sprintf($done
             ? t('%s deleted successfully from the database.')
-            : t('Error deleting %s'), $d['name']).$why;
+            : (dbBackupCount($d['id']) > dbBackupCount($d['id'], true)
+            ? t('%s has locked backups. Unlock them first.')
+            : t('Error deleting %s')), $d['name']).$why;
         $ok = $ok && $done;
     }
     return array($ok, $lines ? $lines : t('This device is not in the list.'));
@@ -397,12 +423,21 @@ function tbRunDelete($devices)
  */
 function tbRunEdit($id, $old_ip, $name, $ip, $password)
 {
+    if ($password === TB_SAVED)
+        $password = NULL;
     if ($ip === '')
         return array(false, t('A device needs an address.'));
-    if ($id > 0)
-        $done = dbDeviceId($id) !== false &&
+    if ($id > 0) {
+        $row = dbDeviceId($id);
+        $done = $row !== false &&
             dbDeviceUpdate($id, $name, $ip, NULL, $password);
-    else
+        // Whoever is at the new address is this device from now on, unless
+        // it is another one of the list.
+        if ($done && $row['ip'] !== $ip &&
+                ($who = tbWhoAnswers(dbDeviceId($id))) !== false &&
+                $who['other'] === false && dbNormalizeMac($who['mac']) !== '')
+            dbDeviceNewBoard($id, $who['mac'], $who['hostname']);
+    } else
         $done = dbDeviceRename($old_ip, $name, $ip, $password);
     return $done
         ? array(true, sprintf(t('%s updated successfully'),

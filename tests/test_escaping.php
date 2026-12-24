@@ -105,18 +105,6 @@ test('the backup list escapes names from the url and the database',
     dbDeviceUpdate($id, TB_EVIL);
 });
 
-test('the scan page never prints the posted login as markup', function () {
-    assertTrue(strpos(tb_render('scan', array('user' => TB_EVIL,
-        'password' => TB_EVIL)), '<img src=x') === false);
-});
-
-test('the settings page keeps a password with quotes intact', function () {
-    dbSettingsUpdate('mqtt_password', "a'b\"c<d");
-    $html = tb_render('settings');
-    assertTrue(strpos($html, 'value="a&#039;b&quot;c&lt;d"') !== false,
-        'the password would be cut off at the quote when saved again');
-});
-
 test('a hostile version cannot leave the backup folder', function () {
     $addr = tb_stub_start(array('status' => 200, 'dl' => 200,
         'body' => json_encode(array(

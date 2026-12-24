@@ -3,9 +3,9 @@ require_once (__DIR__.'/db.inc.php');
 require_once (__DIR__.'/i18n.inc.php');
 require_once (__DIR__.'/ui.inc.php');
 
-$strJsonFileContents = file_get_contents(__DIR__.'/../HA_addon/config.json');
-$array = json_decode($strJsonFileContents, true);
-$GLOBALS['VERSION']=$array['version'];
+preg_match('/^version: *"?([^"\s]+)/m',
+    file_get_contents(__DIR__.'/../HA_addon/config.yaml'), $array);
+$GLOBALS['VERSION']=$array[1];
 
 // Needs the settings, which db.inc.php has just loaded.
 tbSetupLocale();

@@ -85,7 +85,7 @@ foreach ($cases as $name => $c) {
     foreach (array('lib', 'data', 'HA_addon') as $dir) {
         mkdir($app.'/'.$dir, 0777, true);
         foreach (array_merge(glob(TB_TMP.'/'.$dir.'/*.php'),
-                glob(TB_TMP.'/'.$dir.'/*.json')) as $f)
+                glob(TB_TMP.'/'.$dir.'/*.yaml')) as $f)
             copy($f, $app.'/'.$dir.'/'.basename($f));
     }
     $db = new PDO('sqlite:'.$app.'/data/testdb.sqlite3');

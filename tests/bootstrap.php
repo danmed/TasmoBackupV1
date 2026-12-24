@@ -30,7 +30,7 @@ foreach (glob(TB_ROOT.'/lib/*.php') as $f) {
     copy($f, TB_TMP.'/lib/'.basename($f));
 }
 // functions.inc.php reads the version out of this
-copy(TB_ROOT.'/HA_addon/config.json', TB_TMP.'/HA_addon/config.json');
+copy(TB_ROOT.'/HA_addon/config.yaml', TB_TMP.'/HA_addon/config.yaml');
 
 // The real catalogues, so tbLanguages() sees the languages actually
 // shipped. Only the .po files, a test that wants a compiled catalogue

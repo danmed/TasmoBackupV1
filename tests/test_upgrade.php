@@ -18,7 +18,7 @@ function tb_old_app($create_sql, $seed)
     mkdir($dir.'/HA_addon', 0777, true);
     foreach (glob(TB_ROOT.'/lib/*.php') as $f)
         copy($f, $dir.'/lib/'.basename($f));
-    copy(TB_ROOT.'/HA_addon/config.json', $dir.'/HA_addon/config.json');
+    copy(TB_ROOT.'/HA_addon/config.yaml', $dir.'/HA_addon/config.yaml');
     file_put_contents($dir.'/data/config.inc.php',
         "<?php\n\$DBType='sqlite';\n\$DBServer='';\n\$DBUser='';\n".
         "\$DBPassword='';\n\$DBName='data/olddb';\n");

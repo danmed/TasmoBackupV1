@@ -6,7 +6,7 @@
 data
 Dockerfile
 HA_addon/*
-!HA_addon/config.json
+!HA_addon/config.yaml
 README.md
 SECURITY.md
 changelog.log

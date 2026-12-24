@@ -62,19 +62,26 @@ function tb_php_files()
     return $out;
 }
 
-$app = json_decode(tb_file('HA_addon/config.json'), true);
+$app = tb_yaml('HA_addon/config.yaml');
 
 // ---- the home assistant app -----------------------------------------
 
-test('1.06.01 config.yaml and config.json say the same', function () use (
+test('1.06.01 the supervisor finds one config and one repository', function () {
+    // It reads every config.* with one of these endings, and takes one of
+    // them when two have the same slug.
+    foreach (array('HA_addon/config', 'repository') as $f)
+        assertSame(array(TB_ROOT.'/'.$f.'.yaml'),
+            glob(TB_ROOT.'/'.$f.'.*'), $f);
+});
+
+test('every option has a name in the settings of the app', function () use (
     $app) {
-    assertTrue(is_array($app), 'config.json is not json');
-    $yaml = tb_yaml('HA_addon/config.yaml');
-    assertSame(array(), array_merge(
-        array_diff(array_keys($app), array_keys($yaml)),
-        array_diff(array_keys($yaml), array_keys($app))));
-    foreach ($app as $key => $value)
-        assertSame(json_encode($value), json_encode($yaml[$key]), $key);
+    $text = tb_file('HA_addon/translations/en.yaml');
+    preg_match_all('/^  (\w+):\n    name: \S/m', $text, $m);
+    assertSame(array_keys($app['schema']), $m[1]);
+    foreach (array_keys($app['ports']) as $port)
+        assertTrue(strpos($text, "\n  ".$port.': ') !== false, $port);
+    assertSame('password?', $app['schema']['MYSQL_PASSWORD']);
 });
 
 test('#112 only architectures that home assistant still has', function ()
@@ -112,11 +119,23 @@ test('the app has what the supervisor asks for', function () use ($app) {
     assertTrue(array_key_exists($app['ingress_port'].'/tcp', $app['ports']));
 });
 
-test('#92 the app has a changelog to fetch', function () {
+test('home assistant copies the data while nothing writes to it',
+function () use ($app) {
+    assertSame('cold', $app['backup']);
+});
+
+test('#92 the app has a changelog to fetch', function () use ($app) {
     // The supervisor looks for this name next to the config.
     $text = tb_file('HA_addon/CHANGELOG.md');
     assertTrue(strlen(trim($text)) > 100);
-    assertSame(1, preg_match('/^## /', $text));
+    // It shows what is new since the version that is installed, and finds
+    // that by these lines.
+    preg_match_all('/^# (.*)$/m', $text, $m);
+    assertTrue(in_array($app['version'], $m[1]));
+    foreach ($m[1] as $v)
+        assertSame(1, preg_match('/^\d+\.\d\d\.\d\d$/', $v), $v);
+    // An update to one of these waits for a click, so people can read it.
+    assertSame(array(), array_diff($app['breaking_versions'], $m[1]));
     assertSame(1, preg_match('//u', $text), 'it is not utf-8');
 });
 
@@ -131,7 +150,6 @@ function () use ($app) {
 test('#42 #93 the repository can be added to home assistant', function () {
     $yaml = tb_yaml('repository.yaml');
     assertSame(array('name', 'url', 'maintainer'), array_keys($yaml));
-    assertSame($yaml, json_decode(tb_file('repository.json'), true));
     assertSame(1, preg_match('#^https://github\.com/[\w-]+/[\w-]+$#',
         $yaml['url']), $yaml['url']);
 });
@@ -235,7 +253,8 @@ test('#84 the unraid template is whole', function () {
 });
 
 test('every file the readme links to is there', function () {
-    foreach (array('README.md', 'HA_addon/README.md', 'SECURITY.md') as $f) {
+    foreach (array('README.md', 'HA_addon/README.md', 'HA_addon/DOCS.md',
+            'SECURITY.md') as $f) {
         preg_match_all('/\]\((?!https?:|#)([^)]+)\)/', tb_file($f), $m);
         foreach ($m[1] as $link)
             assertFileExists(TB_ROOT.'/'.dirname($f).'/'.$link, $f);
@@ -335,7 +354,7 @@ test('the example config works as it is', function () {
     mkdir($dir.'/HA_addon');
     foreach (glob(TB_ROOT.'/lib/*.php') as $f)
         copy($f, $dir.'/lib/'.basename($f));
-    foreach (array('HA_addon/config.json', 'health.php') as $f)
+    foreach (array('HA_addon/config.yaml', 'health.php') as $f)
         copy(TB_ROOT.'/'.$f, $dir.'/'.$f);
     copy(TB_ROOT.'/config.inc.php.example', $dir.'/data/config.inc.php');
     exec('cd / && '.escapeshellarg(PHP_BINARY).' -d error_log=/dev/null '.

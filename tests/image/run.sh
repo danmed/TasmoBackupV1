@@ -546,7 +546,7 @@ data_hidden() {
         data%2Foptions.json data%5coptions.json 'data\options.json' data/tasmobackup.sqlite3/ data/tasmobackup.sqlite3/x.css \
         data/tasmobackup.sqlite3%00.css data/tasmobackup.sqlite3%0a data/config.inc.php/index.php data/./x.php \
         index.php/../data/options.json 'data/;/options.json' data/options.json%20 data/options.json. \
-        lib/db.inc.php lib/ HA_addon/config.json locale/tasmobackup.pot tasmobackup.sqlite3 .htaccess LICENSE; do
+        lib/db.inc.php lib/ HA_addon/config.yaml locale/tasmobackup.pot tasmobackup.sqlite3 .htaccess LICENSE; do
         code=$(curl -s -m 10 --path-as-is -o /dev/null -w '%{http_code}' "$at/$u")
         case $code in 400|403|404) ;; *) bad=1; fail "/$u answers $code" ;; esac
     done

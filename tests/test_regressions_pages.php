@@ -324,8 +324,9 @@ test('#47 no page has php in it or text in front of it', function () {
 test('#67 an update is not hidden by the cache of the browser', function () {
     // The sorting was fixed, and stayed broken for whoever had been there
     // before. Scripts and styles are kept for an hour.
-    $version = json_decode(file_get_contents(TB_ROOT.
-        '/HA_addon/config.json'), true)['version'];
+    $version = $GLOBALS['VERSION'];
+    assertTrue(strpos(file_get_contents(TB_ROOT.'/HA_addon/config.yaml'),
+        'version: "'.$version.'"') !== false);
     preg_match_all('#(?:href|src)="((?:resources|images)/[^"]+)"#',
         tb_web('index.php'), $m);
     assertTrue(count($m[1]) >= 3);

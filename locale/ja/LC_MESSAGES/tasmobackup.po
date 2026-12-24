@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-24 03:13+0000\n"
+"POT-Creation-Date: 2026-12-24 04:01+0000\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -59,200 +59,200 @@ msgstr ""
 msgid "%s: command failed"
 msgstr ""
 
-#: index.php:153 index.php:169 index.php:214 scan.php:114
+#: index.php:146 index.php:162 index.php:211 scan.php:108
 #, fuzzy
 msgid "Add devices"
 msgstr "デバイスを追加"
 
-#: index.php:153
+#: index.php:146
 msgid ""
 "Find the Tasmota, WLED and OpenBeken devices on your network to start "
 "backing them up."
 msgstr ""
 
-#: index.php:153
+#: index.php:146
 msgid "No devices yet"
 msgstr ""
 
-#: index.php:158
+#: index.php:151
 #, fuzzy
 msgid "Search"
 msgstr "検索:"
 
-#: index.php:160
+#: index.php:153
 #, php-format
 msgid "All %d"
 msgstr ""
 
-#: index.php:162
+#: index.php:155
 #, php-format
 msgid "Overdue %d"
 msgstr ""
 
-#: index.php:164
+#: index.php:157
 #, php-format
 msgid "Never backed up %d"
 msgstr ""
 
-#: index.php:168
+#: index.php:161
 #, fuzzy
 msgid "Back up all"
 msgstr "すべてバックアップ"
 
-#: index.php:168 index.php:195 listbackups.php:117
+#: index.php:161 index.php:192 listbackups.php:109
 #, fuzzy
 msgid "Backing up..."
 msgstr "バックアップ"
 
-#: index.php:171
+#: index.php:164
 msgid "Send a command"
 msgstr ""
 
-#: index.php:172
+#: index.php:165
 msgid "Console command"
 msgstr ""
 
-#: index.php:172
+#: index.php:165
 msgid "Runs on every selected Tasmota and OpenBeken device."
 msgstr ""
 
-#: index.php:173
+#: index.php:166
 msgid "Send"
 msgstr ""
 
-#: index.php:173
+#: index.php:166
 #, fuzzy
 msgid "Sending..."
 msgstr "読み込み中..."
 
-#: index.php:177 listbackups.php:137
+#: index.php:170 listbackups.php:129
 #, fuzzy, php-format
 msgid "%d selected"
 msgstr "ダウンロード"
 
-#: index.php:178 index.php:186 listbackups.php:138 listbackups.php:149
-#: scan.php:119
+#: index.php:171 index.php:179 listbackups.php:130 listbackups.php:141
+#: scan.php:113
 #, fuzzy
 msgid "Select all"
 msgstr "すべて選択"
 
-#: index.php:179 listbackups.php:139 listbackups.php:165 listbackups.php:186
+#: index.php:172 listbackups.php:131 listbackups.php:157 listbackups.php:178
 #, fuzzy
 msgid "Download"
 msgstr "ダウンロード"
 
-#: index.php:180
+#: index.php:173
 #, fuzzy
 msgid "Lock latest"
 msgstr "最終バックアップ"
 
-#: index.php:181
+#: index.php:174
 msgid "Command"
 msgstr ""
 
-#: index.php:182 lib/ui.inc.php:160 lib/ui.inc.php:165 listbackups.php:142
-#: listbackups.php:169 listbackups.php:174
+#: index.php:175 lib/ui.inc.php:173 lib/ui.inc.php:178 listbackups.php:134
+#: listbackups.php:161 listbackups.php:166
 #, fuzzy
 msgid "Delete"
 msgstr "削除"
 
-#: index.php:182
+#: index.php:175
 msgid "Delete the selected devices?"
 msgstr ""
 
-#: index.php:182
+#: index.php:175
 msgid "This also deletes their backups, except locked ones."
 msgstr ""
 
-#: index.php:183 listbackups.php:143
+#: index.php:176 listbackups.php:135
 msgid "Clear selection"
 msgstr ""
 
-#: index.php:186 settings.php:197
-#, fuzzy
-msgid "Backups"
-msgstr "バックアップ"
-
-#: index.php:186 listbackups.php:129 scan.php:119 settings.php:191
-msgid "Firmware"
-msgstr ""
-
-#: index.php:186 listbackups.php:123 listbackups.php:197 scan.php:119
-#: settings.php:191
-msgid "IP address"
-msgstr ""
-
-#: index.php:186 listbackups.php:131 settings.php:192
-#, fuzzy
-msgid "Last backup"
-msgstr "最終バックアップ"
-
-#: index.php:186 listbackups.php:127
-msgid "MAC address"
-msgstr ""
-
-#: index.php:186 listbackups.php:196 scan.php:119 settings.php:191
+#: index.php:179 listbackups.php:188 scan.php:113 settings.php:191
 #, fuzzy
 msgid "Name"
 msgstr "名前"
 
-#: index.php:193 listbackups.php:117
+#: index.php:180 listbackups.php:115 listbackups.php:189 scan.php:113
+#: settings.php:191
+msgid "IP address"
+msgstr ""
+
+#: index.php:181 listbackups.php:119
+msgid "MAC address"
+msgstr ""
+
+#: index.php:182 listbackups.php:121 scan.php:113 settings.php:191
+msgid "Firmware"
+msgstr ""
+
+#: index.php:183 settings.php:197
+#, fuzzy
+msgid "Backups"
+msgstr "バックアップ"
+
+#: index.php:183 listbackups.php:123 settings.php:192
+#, fuzzy
+msgid "Last backup"
+msgstr "最終バックアップ"
+
+#: index.php:190 listbackups.php:109
 #, fuzzy
 msgid "Back up now"
 msgstr "バックアップ"
 
-#: index.php:196 listbackups.php:116 listbackups.php:119
+#: index.php:193 listbackups.php:108 listbackups.php:111
 #, fuzzy
 msgid "Edit"
 msgstr "編集"
 
-#: index.php:199 lib/ui.inc.php:239 listbackups.php:183
+#: index.php:196 lib/ui.inc.php:252 listbackups.php:175
 #, fuzzy, php-format
 msgid "Select %s"
 msgstr "すべて選択"
 
-#: index.php:206 listbackups.php:118 listbackups.php:186
+#: index.php:203 listbackups.php:110 listbackups.php:178
 #, fuzzy, php-format
 msgid "Actions for %s"
 msgstr "%s の一覧"
 
-#: index.php:210
+#: index.php:207
 #, fuzzy, php-format
 msgid "%d device"
 msgid_plural "%d devices"
 msgstr[0] "デバイスの編集"
 
-#: index.php:219
+#: index.php:216
 msgid "Ask over MQTT"
 msgstr ""
 
-#: index.php:219
+#: index.php:216
 msgid "Scan the network"
 msgstr ""
 
-#: index.php:223
+#: index.php:220
 msgid "Address range"
 msgstr ""
 
-#: index.php:225 settings.php:227
+#: index.php:222 settings.php:227
 msgid "Group topic"
 msgstr ""
 
-#: index.php:227
+#: index.php:224
 #, fuzzy
 msgid "Device password"
 msgstr "パスワード"
 
-#: index.php:227
+#: index.php:224
 msgid "Leave empty to use the default password from the settings."
 msgstr ""
 
-#: index.php:228
+#: index.php:225
 #, fuzzy
 msgid "Find devices"
 msgstr "デバイスを追加"
 
-#: index.php:228 scan.php:55
+#: index.php:225 scan.php:55
 #, fuzzy
 msgid "Searching..."
 msgstr "処理中..."
@@ -308,87 +308,12 @@ msgstr "%1$s: %2$s デバイスをデータベースに追加する際にエラ�
 msgid "%s: This device already exists in the database!"
 msgstr "%s: このデバイスはすでにデータベースに存在します！"
 
-#: lib/i18n.inc.php:277
-#, fuzzy
-msgid "No data available in table"
-msgstr "テーブルにデータがありません"
-
-#: lib/i18n.inc.php:278
-#, fuzzy
-msgid "Showing _START_ to _END_ of _TOTAL_ entries"
-msgstr "_TOTAL_ 件中 _START_ 件から _END_ 件までを表示"
-
-#: lib/i18n.inc.php:279
-#, fuzzy
-msgid "Showing 0 to 0 of 0 entries"
-msgstr "0 件中 0 件から 0 件までを表示"
-
-#: lib/i18n.inc.php:280
-#, fuzzy
-msgid "(filtered from _MAX_ total entries)"
-msgstr "(全 _MAX_ 件からフィルタ)"
-
-#: lib/i18n.inc.php:281
-#, fuzzy
-msgid "Show _MENU_ entries"
-msgstr "_MENU_ 件を表示"
-
-#: lib/i18n.inc.php:282
-#, fuzzy
-msgid "Loading..."
-msgstr "読み込み中..."
-
-#: lib/i18n.inc.php:283
-#, fuzzy
-msgid "Processing..."
-msgstr "処理中..."
-
-#: lib/i18n.inc.php:284
-#, fuzzy
-msgid "Search:"
-msgstr "検索:"
-
-#: lib/i18n.inc.php:285
-#, fuzzy
-msgid "No matching records found"
-msgstr "一致するレコードが見つかりません"
-
-#: lib/i18n.inc.php:287
-#, fuzzy
-msgid "First"
-msgstr "先頭"
-
-#: lib/i18n.inc.php:288
-#, fuzzy
-msgid "Last"
-msgstr "末尾"
-
-#: lib/i18n.inc.php:289
-#, fuzzy
-msgid "Next"
-msgstr "次へ"
-
-#: lib/i18n.inc.php:290
-#, fuzzy
-msgid "Previous"
-msgstr "前へ"
-
-#: lib/i18n.inc.php:293
-#, fuzzy
-msgid ": activate to sort column ascending"
-msgstr ": この列を昇順に並べ替える"
-
-#: lib/i18n.inc.php:294
-#, fuzzy
-msgid ": activate to sort column descending"
-msgstr ": この列を降順に並べ替える"
-
 #: lib/ui.inc.php:47
 #, fuzzy, php-format
 msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
-#: lib/ui.inc.php:55 listbackups.php:87 listbackups.php:114 scan.php:51
+#: lib/ui.inc.php:55 listbackups.php:87 listbackups.php:106 scan.php:51
 #: settings.php:210
 #, fuzzy
 msgid "Devices"
@@ -408,119 +333,124 @@ msgstr "TasmoBackup %s 作成者 Dan Medhurst"
 msgid "Cancel"
 msgstr ""
 
-#: lib/ui.inc.php:115
+#: lib/ui.inc.php:121
+#, fuzzy
+msgid "No matching records found"
+msgstr "一致するレコードが見つかりません"
+
+#: lib/ui.inc.php:128
 #, fuzzy
 msgid "Close"
 msgstr "閉じる"
 
-#: lib/ui.inc.php:148
+#: lib/ui.inc.php:161
 msgid "Open device page"
 msgstr ""
 
-#: lib/ui.inc.php:151
+#: lib/ui.inc.php:164
 #, fuzzy
 msgid "Open console"
 msgstr "コンソールを新しいタブで開く"
 
-#: lib/ui.inc.php:153
+#: lib/ui.inc.php:166
 msgid "Firmware upgrade"
 msgstr ""
 
-#: lib/ui.inc.php:163
+#: lib/ui.inc.php:176
 #, fuzzy, php-format
 msgid "Delete %s?"
 msgstr "削除"
 
-#: lib/ui.inc.php:164
+#: lib/ui.inc.php:177
 msgid "This also deletes its backups, except locked ones."
 msgstr ""
 
-#: lib/ui.inc.php:173
+#: lib/ui.inc.php:186
 msgid "Never"
 msgstr ""
 
-#: lib/ui.inc.php:176
+#: lib/ui.inc.php:189
 msgid "Just now"
 msgstr ""
 
-#: lib/ui.inc.php:178
+#: lib/ui.inc.php:191
 #, php-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
 msgstr[0] ""
 
-#: lib/ui.inc.php:181
+#: lib/ui.inc.php:194
 #, php-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
 msgstr[0] ""
 
-#: lib/ui.inc.php:183
+#: lib/ui.inc.php:196
 #, php-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] ""
 
-#: lib/ui.inc.php:226
+#: lib/ui.inc.php:239
 msgid "Already in the list"
 msgstr ""
 
-#: lib/ui.inc.php:230
+#: lib/ui.inc.php:243
 #, php-format
 msgid "In the list as %1$s at %2$s"
 msgstr ""
 
-#: lib/ui.inc.php:275
+#: lib/ui.inc.php:288
 #, fuzzy, php-format
 msgid "%s: backup failed"
 msgstr "バックアップに失敗しました"
 
-#: lib/ui.inc.php:276
+#: lib/ui.inc.php:289
 #, php-format
 msgid "%s: backed up"
 msgstr ""
 
-#: lib/ui.inc.php:279 lib/ui.inc.php:313 listbackups.php:85
+#: lib/ui.inc.php:292 lib/ui.inc.php:326 listbackups.php:85
 #, fuzzy
 msgid "This device is not in the list."
 msgstr "%s: このデバイスはすでにデータベースに存在します！"
 
-#: lib/ui.inc.php:286
+#: lib/ui.inc.php:299
 #, fuzzy
 msgid "All backups are up to date"
 msgstr "すべてのバックアップは最新です"
 
-#: lib/ui.inc.php:289
+#: lib/ui.inc.php:302
 #, fuzzy, php-format
 msgid "All %d backup completed successfully!"
 msgid_plural "All %d backups completed successfully!"
 msgstr[0] "%d 件のバックアップがすべて正常に完了しました！"
 
-#: lib/ui.inc.php:292
+#: lib/ui.inc.php:305
 #, fuzzy, php-format
 msgid "%1$d backups failed out of %2$d backups attempted."
 msgstr "試行した %2$d 件のバックアップのうち %1$d 件が失敗しました。"
 
-#: lib/ui.inc.php:309
+#: lib/ui.inc.php:322
 #, fuzzy, php-format
 msgid "%s deleted successfully from the database."
 msgstr "%s をデータベースから正常に削除しました。"
 
-#: lib/ui.inc.php:310
+#: lib/ui.inc.php:323
 #, fuzzy, php-format
 msgid "Error deleting %s"
 msgstr "%s の削除中にエラーが発生しました"
 
-#: lib/ui.inc.php:323
+#: lib/ui.inc.php:336
 msgid "A device needs an address."
 msgstr ""
 
-#: lib/ui.inc.php:330
+#: lib/ui.inc.php:343
 #, fuzzy, php-format
 msgid "%s updated successfully"
 msgstr "%s を正常に更新しました"
 
-#: lib/ui.inc.php:332
+#: lib/ui.inc.php:345
 #, fuzzy, php-format
 msgid "Error updating record for %1$s %2$s"
 msgstr "%1$s %2$s のレコードの更新中にエラーが発生しました"
@@ -530,7 +460,7 @@ msgstr "%1$s %2$s のレコードの更新中にエラーが発生しました"
 msgid "You didn't select any backups."
 msgstr "デバイスが選択されていません。"
 
-#: listbackups.php:33 listbackups.php:171
+#: listbackups.php:33 listbackups.php:163
 msgid "Locked backups cannot be deleted"
 msgstr ""
 
@@ -565,100 +495,100 @@ msgstr ""
 msgid "List Backups"
 msgstr "バックアップ一覧"
 
-#: listbackups.php:125
+#: listbackups.php:117
 msgid "Hostname"
 msgstr ""
 
-#: listbackups.php:130
+#: listbackups.php:122
 msgid "None"
 msgstr ""
 
-#: listbackups.php:130 listbackups.php:198 settings.php:226
+#: listbackups.php:122 listbackups.php:190 settings.php:226
 #, fuzzy
 msgid "Password"
 msgstr "パスワード"
 
-#: listbackups.php:130
+#: listbackups.php:122
 #, fuzzy
 msgid "Saved"
 msgstr "保存"
 
-#: listbackups.php:140 listbackups.php:168
+#: listbackups.php:132 listbackups.php:160
 msgid "Lock"
 msgstr ""
 
-#: listbackups.php:141 listbackups.php:167
+#: listbackups.php:133 listbackups.php:159
 msgid "Unlock"
 msgstr ""
 
-#: listbackups.php:142
+#: listbackups.php:134
 msgid "Delete the selected backups?"
 msgstr ""
 
-#: listbackups.php:142
+#: listbackups.php:134
 #, fuzzy
 msgid "Locked backups are kept."
 msgstr "すべてのバックアップは最新です"
 
-#: listbackups.php:146
+#: listbackups.php:138
 msgid "Back up now to make the first one."
 msgstr ""
 
-#: listbackups.php:146
+#: listbackups.php:138
 msgid "No backups yet"
 msgstr ""
 
-#: listbackups.php:149
+#: listbackups.php:141
 #, fuzzy
 msgid "Backup"
 msgstr "バックアップ"
 
-#: listbackups.php:149
+#: listbackups.php:141
 #, fuzzy
 msgid "Version"
 msgstr "バージョン"
 
-#: listbackups.php:157
+#: listbackups.php:149
 #, fuzzy, php-format
 msgid "Restore %s?"
 msgstr "復元"
 
-#: listbackups.php:158
+#: listbackups.php:150
 #, php-format
 msgid "The device gets the settings from %s. Its current settings are lost."
 msgstr ""
 
-#: listbackups.php:160 listbackups.php:164 listbackups.php:186
+#: listbackups.php:152 listbackups.php:156 listbackups.php:178
 #, fuzzy
 msgid "Restore"
 msgstr "復元"
 
-#: listbackups.php:160
+#: listbackups.php:152
 #, fuzzy
 msgid "Restoring..."
 msgstr "処理中..."
 
-#: listbackups.php:173
+#: listbackups.php:165
 msgid "Delete this backup?"
 msgstr ""
 
-#: listbackups.php:184
+#: listbackups.php:176
 #, fuzzy
 msgid "Locked"
 msgstr "ダウンロード"
 
-#: listbackups.php:190
+#: listbackups.php:182
 #, fuzzy, php-format
 msgid "%d backup"
 msgid_plural "%d backups"
 msgstr[0] "バックアップ"
 
-#: listbackups.php:192
+#: listbackups.php:184
 #, fuzzy, php-format
 msgid "Edit %s"
 msgstr "編集"
 
-#: listbackups.php:199 settings.php:183
+#: listbackups.php:191 settings.php:183
 #, fuzzy
 msgid "Save"
 msgstr "保存"
@@ -695,12 +625,12 @@ msgid "%d new device found"
 msgid_plural "%d new devices found"
 msgstr[0] "%s: デバイスが見つかりません。"
 
-#: scan.php:114
+#: scan.php:108
 #, php-format
 msgid "Add %d selected"
 msgstr ""
 
-#: scan.php:114
+#: scan.php:108
 #, fuzzy
 msgid "Adding..."
 msgstr "読み込み中..."
@@ -905,6 +835,62 @@ msgstr "アップグレード"
 #, fuzzy
 msgid "Upgrade Complete"
 msgstr "アップグレード完了"
+
+#, fuzzy
+#~ msgid "No data available in table"
+#~ msgstr "テーブルにデータがありません"
+
+#, fuzzy
+#~ msgid "Showing _START_ to _END_ of _TOTAL_ entries"
+#~ msgstr "_TOTAL_ 件中 _START_ 件から _END_ 件までを表示"
+
+#, fuzzy
+#~ msgid "Showing 0 to 0 of 0 entries"
+#~ msgstr "0 件中 0 件から 0 件までを表示"
+
+#, fuzzy
+#~ msgid "(filtered from _MAX_ total entries)"
+#~ msgstr "(全 _MAX_ 件からフィルタ)"
+
+#, fuzzy
+#~ msgid "Show _MENU_ entries"
+#~ msgstr "_MENU_ 件を表示"
+
+#, fuzzy
+#~ msgid "Loading..."
+#~ msgstr "読み込み中..."
+
+#, fuzzy
+#~ msgid "Processing..."
+#~ msgstr "処理中..."
+
+#, fuzzy
+#~ msgid "Search:"
+#~ msgstr "検索:"
+
+#, fuzzy
+#~ msgid "First"
+#~ msgstr "先頭"
+
+#, fuzzy
+#~ msgid "Last"
+#~ msgstr "末尾"
+
+#, fuzzy
+#~ msgid "Next"
+#~ msgstr "次へ"
+
+#, fuzzy
+#~ msgid "Previous"
+#~ msgstr "前へ"
+
+#, fuzzy
+#~ msgid ": activate to sort column ascending"
+#~ msgstr ": この列を昇順に並べ替える"
+
+#, fuzzy
+#~ msgid ": activate to sort column descending"
+#~ msgstr ": この列を降順に並べ替える"
 
 #, fuzzy
 #~ msgid "All backups completed successfully!"

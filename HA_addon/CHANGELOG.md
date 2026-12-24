@@ -11,7 +11,8 @@
 
 - New installs start with the MAC address column hidden. Settings > Show MAC address brings it back
 - The Amount of Rows setting is gone, the list shows every device
-- Scan results only list devices that are new or have a new address
+- Scan results mark the devices you already have
+- The menus need a browser from 2024 or newer
 
 ## Fixes
 

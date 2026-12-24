@@ -1,6 +1,5 @@
 (function () {
   'use strict';
-  var $ = window.jQuery;
   var act = document.getElementById('tb_act');
   var ask = document.getElementById('tb_confirm');
   var sent = false; // one action at a time, a second click runs nothing
@@ -24,7 +23,7 @@
       if (ask.returnValue === 'yes')
         return run();
       // The menu entry that asked is hidden again by now.
-      var menu = el.closest('.dropdown-menu');
+      var menu = el.closest('[popover]');
       (menu ? menu.previousElementSibling : el).focus();
     };
     ask.returnValue = '';
@@ -103,17 +102,48 @@
       show();
   });
 
+  // ---- the menus ----
+
+  document.addEventListener('beforetoggle', function (e) {
+    if (!e.target.matches('.menu') || e.newState !== 'open')
+      return;
+    var at = e.target.previousElementSibling.getBoundingClientRect();
+    var up = at.bottom > window.innerHeight * 0.6;
+    e.target.style.right = (document.documentElement.clientWidth - at.right) + 'px';
+    e.target.style.top = up ? 'auto' : (at.bottom + 4) + 'px';
+    e.target.style.bottom = up ? (window.innerHeight - at.top + 4) + 'px' : 'auto';
+  }, true);
+
+  function closeMenus() {
+    document.querySelectorAll('.menu:popover-open').forEach(function (m) { m.hidePopover(); });
+  }
+
+  // It stays where it opened, so it cannot scroll along with its row.
+  window.addEventListener('scroll', closeMenus, { passive: true });
+
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.menu .item'))
+      closeMenus();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    var menu = document.querySelector('.menu:popover-open');
+    if (!step || !menu)
+      return;
+    e.preventDefault();
+    var items = [].filter.call(menu.querySelectorAll('.item'), function (i) {
+      return !i.disabled && i.offsetParent !== null;
+    });
+    var at = items.indexOf(document.activeElement);
+    items[at < 0 ? (step > 0 ? 0 : items.length - 1)
+      : (at + step + items.length) % items.length].focus();
+  });
+
   // ---- lists ----
 
-  // Rows that a filter hides leave the document but stay picked.
-  var lists = [];
-
   function pickedBoxes() {
-    return lists.reduce(function (all, table) {
-      return all.concat(table.rows().nodes().toArray().map(function (row) {
-        return row.querySelector('input[type=checkbox]');
-      }));
-    }, []).filter(function (b) { return b && b.checked; });
+    return [].slice.call(document.querySelectorAll('table[data-list] tbody input:checked'));
   }
 
   function pickedNames() {
@@ -122,77 +152,137 @@
     });
   }
 
-  document.addEventListener('submit', function (e) {
-    if (e.defaultPrevented)
-      return;
-    e.target.querySelectorAll('[data-picked]').forEach(function (i) { i.remove(); });
-    pickedBoxes().forEach(function (b) {
-      if (b.isConnected || b.getAttribute('form') !== e.target.id)
-        return;
-      var i = document.createElement('input');
-      i.type = 'hidden';
-      i.name = b.name;
-      i.value = b.value;
-      i.dataset.picked = '';
-      e.target.appendChild(i);
-    });
-  });
+  // "Lamp 9" before "Lamp 10", 9.4.0 before 15.1.0, 192.0.2.9 before .10
+  var order = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
   document.querySelectorAll('table[data-list]').forEach(function (el) {
-    var o = JSON.parse(el.dataset.list);
     var bulk = document.getElementById('tb_bulk');
     var tools = document.getElementById('tb_tools');
+    var find = document.getElementById('tb_find');
+    var groups = document.querySelectorAll('.pick button');
+    var none = el.parentNode.querySelector('[data-nomatch]');
     var all = el.querySelector('thead input[type=checkbox]');
+    var heads = [].slice.call(el.tHead.rows[0].cells);
     var state = '';
 
-    var find = document.getElementById('tb_find');
-    var groups = [].slice.call(document.querySelectorAll('.pick button'));
-
-    var table = $(el).DataTable({
-      paging: false, info: false, autoWidth: false, order: o.order,
-      // The device list keeps its search and sorting for this visit.
-      stateSave: !!find, stateDuration: -1,
-      stateSaveParams: function (s, data) {
-        data.tb = [JSON.stringify(o.order), state];
-      },
-      stateLoadParams: function (s, data) {
-        if (!data.tb || data.tb[0] !== JSON.stringify(o.order))
-          return false; // the setting changed, it wins
-        state = data.tb[1];
-      },
-      columnDefs: o.columns, language: o.language,
-      layout: { topStart: null, topEnd: null, bottomStart: null, bottomEnd: null }
+    var rows = [].map.call(el.tBodies[0].rows, function (tr) {
+      var cells = [].slice.call(tr.cells);
+      return {
+        tr: tr,
+        box: tr.querySelector('input[type=checkbox]'),
+        keys: cells.map(function (td) {
+          return 'order' in td.dataset ? td.dataset.order : td.textContent.trim();
+        }),
+        text: cells.filter(function (td) { return !td.matches('.c, .r'); })
+          .map(function (td) { return td.textContent; }).join(' ').toLowerCase()
+      };
     });
 
-    lists.push(table);
+    function sorting() {
+      var at = heads.findIndex(function (th) {
+        return /ending$/.test(th.getAttribute('aria-sort'));
+      });
+      return [at, at < 0 ? '' : heads[at].getAttribute('aria-sort')];
+    }
 
-    function boxes() {
-      return [].slice.call(el.querySelectorAll('tbody input[type=checkbox]'));
+    function sort(at, way) {
+      heads.forEach(function (th, i) {
+        if (th.hasAttribute('aria-sort'))
+          th.setAttribute('aria-sort', i === at ? way : 'none');
+      });
+      rows.sort(function (a, b) {
+        return (a.tr.dataset.group || 0) - (b.tr.dataset.group || 0) ||
+          order.compare(a.keys[at], b.keys[at]) * (way === 'descending' ? -1 : 1);
+      });
+      rows.forEach(function (r) { el.tBodies[0].appendChild(r.tr); });
     }
 
     function count() {
-      var list = boxes();
+      var here = rows.filter(function (r) { return !r.tr.hidden; });
+      var on = here.filter(function (r) { return r.box.checked; }).length;
       var n = pickedBoxes().length;
-      var here = list.filter(function (b) { return b.checked; }).length;
-      if (all) {
-        all.checked = here > 0 && here === list.length;
-        all.indeterminate = here > 0 && here < list.length;
-      }
+      all.checked = on > 0 && on === here.length;
+      all.indeterminate = on > 0 && on < here.length;
       document.querySelectorAll('[data-count]').forEach(function (c) {
         c.textContent = c.dataset.count.replace('%d', n);
       });
-      if (bulk) {
+      if (bulk)
         bulk.hidden = n === 0;
-        if (tools)
-          tools.hidden = n > 0;
-      }
+      if (bulk && tools)
+        tools.hidden = n > 0;
       document.querySelectorAll('[data-needs-pick]').forEach(function (b) {
         b.disabled = n === 0;
       });
     }
 
+    function filter() {
+      var words = find ? find.value.toLowerCase().split(/\s+/) : [];
+      var left = 0;
+      rows.forEach(function (r) {
+        r.tr.hidden = !((state === '' || state.split(' ').indexOf(r.tr.dataset.state) >= 0) &&
+          words.every(function (w) { return r.text.indexOf(w) >= 0; }));
+        left += r.tr.hidden ? 0 : 1;
+      });
+      if (none)
+        none.hidden = left > 0;
+      groups.forEach(function (g) {
+        g.classList.toggle('on', g.dataset.state === state);
+        g.setAttribute('aria-pressed', g.dataset.state === state);
+      });
+      count();
+    }
+
+    // The device list keeps its search and sorting for this visit. A
+    // changed sort setting starts over.
+    var start = sorting().join();
+
+    function save() {
+      if (!find)
+        return;
+      try {
+        sessionStorage.setItem('tb_list', JSON.stringify([start, sorting(), find.value, state]));
+      } catch (e) { /* storage is off, nothing to keep */ }
+    }
+
+    if (find) {
+      var kept = null;
+      try {
+        kept = JSON.parse(sessionStorage.getItem('tb_list'));
+      } catch (e) { /* same */ }
+      if (kept && kept[0] === start) {
+        find.value = kept[2];
+        // The last late device may be gone, and its filter with it.
+        if ([].some.call(groups, function (g) { return g.dataset.state === kept[3]; }))
+          state = kept[3];
+        if (heads[kept[1][0]] && heads[kept[1][0]].hasAttribute('aria-sort'))
+          sort(kept[1][0], kept[1][1]);
+        else
+          sort.apply(null, sorting());
+      } else {
+        sort.apply(null, sorting());
+      }
+      find.addEventListener('input', function () { filter(); save(); });
+    } else {
+      sort.apply(null, sorting());
+    }
+
+    heads.forEach(function (th, i) {
+      if (th.hasAttribute('aria-sort'))
+        th.querySelector('button').addEventListener('click', function () {
+          sort(i, th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending');
+          save();
+        });
+    });
+    groups.forEach(function (b) {
+      b.addEventListener('click', function () {
+        state = b.dataset.state;
+        filter();
+        save();
+      });
+    });
+
     function pick(on) {
-      boxes().forEach(function (b) { b.checked = on; });
+      rows.forEach(function (r) { if (!r.tr.hidden) r.box.checked = on; });
       count();
     }
 
@@ -202,47 +292,16 @@
       else
         count();
     });
+    document.querySelectorAll('[data-all]').forEach(function (b) {
+      b.addEventListener('click', function () { pick(true); });
+    });
     document.querySelectorAll('[data-clear]').forEach(function (b) {
       b.addEventListener('click', function () {
         pickedBoxes().forEach(function (box) { box.checked = false; });
         count();
       });
     });
-    document.querySelectorAll('[data-all]').forEach(function (b) {
-      b.addEventListener('click', function () { pick(true); });
-    });
 
-    $.fn.dataTable.ext.search.push(function (settings, data, index) {
-      if (settings.nTable !== el || state === '')
-        return true;
-      return state.split(' ').indexOf(table.row(index).node().dataset.state) >= 0;
-    });
-
-    if (find) {
-      find.value = table.search();
-      find.addEventListener('input', function () {
-        table.search(find.value).draw();
-        count();
-      });
-    }
-
-    function show(want) {
-      state = want;
-      groups.forEach(function (g) {
-        g.classList.toggle('on', g.dataset.state === want);
-        g.setAttribute('aria-pressed', g.dataset.state === want);
-      });
-      table.draw();
-      count();
-    }
-
-    groups.forEach(function (b) {
-      b.addEventListener('click', function () { show(b.dataset.state); });
-    });
-    // The last late device may be gone, and its filter with it.
-    if (state !== '')
-      show(groups.some(function (g) { return g.dataset.state === state; }) ? state : '');
-
-    count();
+    filter();
   });
 })();

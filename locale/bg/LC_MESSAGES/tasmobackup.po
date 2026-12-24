@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-24 03:13+0000\n"
+"POT-Creation-Date: 2026-12-24 04:01+0000\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -59,201 +59,201 @@ msgstr ""
 msgid "%s: command failed"
 msgstr ""
 
-#: index.php:153 index.php:169 index.php:214 scan.php:114
+#: index.php:146 index.php:162 index.php:211 scan.php:108
 #, fuzzy
 msgid "Add devices"
 msgstr "Добавяне на устройства"
 
-#: index.php:153
+#: index.php:146
 msgid ""
 "Find the Tasmota, WLED and OpenBeken devices on your network to start "
 "backing them up."
 msgstr ""
 
-#: index.php:153
+#: index.php:146
 msgid "No devices yet"
 msgstr ""
 
-#: index.php:158
+#: index.php:151
 #, fuzzy
 msgid "Search"
 msgstr "Търсене:"
 
-#: index.php:160
+#: index.php:153
 #, php-format
 msgid "All %d"
 msgstr ""
 
-#: index.php:162
+#: index.php:155
 #, php-format
 msgid "Overdue %d"
 msgstr ""
 
-#: index.php:164
+#: index.php:157
 #, php-format
 msgid "Never backed up %d"
 msgstr ""
 
-#: index.php:168
+#: index.php:161
 #, fuzzy
 msgid "Back up all"
 msgstr "Резервно копие на всички"
 
-#: index.php:168 index.php:195 listbackups.php:117
+#: index.php:161 index.php:192 listbackups.php:109
 #, fuzzy
 msgid "Backing up..."
 msgstr "Резервно копие"
 
-#: index.php:171
+#: index.php:164
 msgid "Send a command"
 msgstr ""
 
-#: index.php:172
+#: index.php:165
 msgid "Console command"
 msgstr ""
 
-#: index.php:172
+#: index.php:165
 msgid "Runs on every selected Tasmota and OpenBeken device."
 msgstr ""
 
-#: index.php:173
+#: index.php:166
 msgid "Send"
 msgstr ""
 
-#: index.php:173
+#: index.php:166
 #, fuzzy
 msgid "Sending..."
 msgstr "Зареждане..."
 
-#: index.php:177 listbackups.php:137
+#: index.php:170 listbackups.php:129
 #, fuzzy, php-format
 msgid "%d selected"
 msgstr "Изтегляне"
 
-#: index.php:178 index.php:186 listbackups.php:138 listbackups.php:149
-#: scan.php:119
+#: index.php:171 index.php:179 listbackups.php:130 listbackups.php:141
+#: scan.php:113
 #, fuzzy
 msgid "Select all"
 msgstr "Избор на всички"
 
-#: index.php:179 listbackups.php:139 listbackups.php:165 listbackups.php:186
+#: index.php:172 listbackups.php:131 listbackups.php:157 listbackups.php:178
 #, fuzzy
 msgid "Download"
 msgstr "Изтегляне"
 
-#: index.php:180
+#: index.php:173
 #, fuzzy
 msgid "Lock latest"
 msgstr "Последно резервно копие"
 
-#: index.php:181
+#: index.php:174
 msgid "Command"
 msgstr ""
 
-#: index.php:182 lib/ui.inc.php:160 lib/ui.inc.php:165 listbackups.php:142
-#: listbackups.php:169 listbackups.php:174
+#: index.php:175 lib/ui.inc.php:173 lib/ui.inc.php:178 listbackups.php:134
+#: listbackups.php:161 listbackups.php:166
 #, fuzzy
 msgid "Delete"
 msgstr "Изтриване"
 
-#: index.php:182
+#: index.php:175
 msgid "Delete the selected devices?"
 msgstr ""
 
-#: index.php:182
+#: index.php:175
 msgid "This also deletes their backups, except locked ones."
 msgstr ""
 
-#: index.php:183 listbackups.php:143
+#: index.php:176 listbackups.php:135
 msgid "Clear selection"
 msgstr ""
 
-#: index.php:186 settings.php:197
-#, fuzzy
-msgid "Backups"
-msgstr "Резервно копие"
-
-#: index.php:186 listbackups.php:129 scan.php:119 settings.php:191
-msgid "Firmware"
-msgstr ""
-
-#: index.php:186 listbackups.php:123 listbackups.php:197 scan.php:119
-#: settings.php:191
-msgid "IP address"
-msgstr ""
-
-#: index.php:186 listbackups.php:131 settings.php:192
-#, fuzzy
-msgid "Last backup"
-msgstr "Последно резервно копие"
-
-#: index.php:186 listbackups.php:127
-msgid "MAC address"
-msgstr ""
-
-#: index.php:186 listbackups.php:196 scan.php:119 settings.php:191
+#: index.php:179 listbackups.php:188 scan.php:113 settings.php:191
 #, fuzzy
 msgid "Name"
 msgstr "Име"
 
-#: index.php:193 listbackups.php:117
+#: index.php:180 listbackups.php:115 listbackups.php:189 scan.php:113
+#: settings.php:191
+msgid "IP address"
+msgstr ""
+
+#: index.php:181 listbackups.php:119
+msgid "MAC address"
+msgstr ""
+
+#: index.php:182 listbackups.php:121 scan.php:113 settings.php:191
+msgid "Firmware"
+msgstr ""
+
+#: index.php:183 settings.php:197
+#, fuzzy
+msgid "Backups"
+msgstr "Резервно копие"
+
+#: index.php:183 listbackups.php:123 settings.php:192
+#, fuzzy
+msgid "Last backup"
+msgstr "Последно резервно копие"
+
+#: index.php:190 listbackups.php:109
 #, fuzzy
 msgid "Back up now"
 msgstr "Резервно копие"
 
-#: index.php:196 listbackups.php:116 listbackups.php:119
+#: index.php:193 listbackups.php:108 listbackups.php:111
 #, fuzzy
 msgid "Edit"
 msgstr "Редактиране"
 
-#: index.php:199 lib/ui.inc.php:239 listbackups.php:183
+#: index.php:196 lib/ui.inc.php:252 listbackups.php:175
 #, fuzzy, php-format
 msgid "Select %s"
 msgstr "Избор на всички"
 
-#: index.php:206 listbackups.php:118 listbackups.php:186
+#: index.php:203 listbackups.php:110 listbackups.php:178
 #, fuzzy, php-format
 msgid "Actions for %s"
 msgstr "Списък за %s"
 
-#: index.php:210
+#: index.php:207
 #, fuzzy, php-format
 msgid "%d device"
 msgid_plural "%d devices"
 msgstr[0] "Редактиране на устройство"
 msgstr[1] "Редактиране на устройство"
 
-#: index.php:219
+#: index.php:216
 msgid "Ask over MQTT"
 msgstr ""
 
-#: index.php:219
+#: index.php:216
 msgid "Scan the network"
 msgstr ""
 
-#: index.php:223
+#: index.php:220
 msgid "Address range"
 msgstr ""
 
-#: index.php:225 settings.php:227
+#: index.php:222 settings.php:227
 msgid "Group topic"
 msgstr ""
 
-#: index.php:227
+#: index.php:224
 #, fuzzy
 msgid "Device password"
 msgstr "парола"
 
-#: index.php:227
+#: index.php:224
 msgid "Leave empty to use the default password from the settings."
 msgstr ""
 
-#: index.php:228
+#: index.php:225
 #, fuzzy
 msgid "Find devices"
 msgstr "Добавяне на устройства"
 
-#: index.php:228 scan.php:55
+#: index.php:225 scan.php:55
 #, fuzzy
 msgid "Searching..."
 msgstr "Обработка..."
@@ -309,87 +309,12 @@ msgstr "%1$s: %2$s Грешка при добавяне на устройств�
 msgid "%s: This device already exists in the database!"
 msgstr "%s: Това устройство вече съществува в базата данни!"
 
-#: lib/i18n.inc.php:277
-#, fuzzy
-msgid "No data available in table"
-msgstr "Няма налични данни в таблицата"
-
-#: lib/i18n.inc.php:278
-#, fuzzy
-msgid "Showing _START_ to _END_ of _TOTAL_ entries"
-msgstr "Показани са записи от _START_ до _END_ от общо _TOTAL_"
-
-#: lib/i18n.inc.php:279
-#, fuzzy
-msgid "Showing 0 to 0 of 0 entries"
-msgstr "Показани са записи от 0 до 0 от общо 0"
-
-#: lib/i18n.inc.php:280
-#, fuzzy
-msgid "(filtered from _MAX_ total entries)"
-msgstr "(филтрирани от общо _MAX_ записа)"
-
-#: lib/i18n.inc.php:281
-#, fuzzy
-msgid "Show _MENU_ entries"
-msgstr "Показване на _MENU_ записа"
-
-#: lib/i18n.inc.php:282
-#, fuzzy
-msgid "Loading..."
-msgstr "Зареждане..."
-
-#: lib/i18n.inc.php:283
-#, fuzzy
-msgid "Processing..."
-msgstr "Обработка..."
-
-#: lib/i18n.inc.php:284
-#, fuzzy
-msgid "Search:"
-msgstr "Търсене:"
-
-#: lib/i18n.inc.php:285
-#, fuzzy
-msgid "No matching records found"
-msgstr "Не са намерени съвпадащи записи"
-
-#: lib/i18n.inc.php:287
-#, fuzzy
-msgid "First"
-msgstr "Първа"
-
-#: lib/i18n.inc.php:288
-#, fuzzy
-msgid "Last"
-msgstr "Последна"
-
-#: lib/i18n.inc.php:289
-#, fuzzy
-msgid "Next"
-msgstr "Следваща"
-
-#: lib/i18n.inc.php:290
-#, fuzzy
-msgid "Previous"
-msgstr "Предишна"
-
-#: lib/i18n.inc.php:293
-#, fuzzy
-msgid ": activate to sort column ascending"
-msgstr ": активирайте за възходящо сортиране на колоната"
-
-#: lib/i18n.inc.php:294
-#, fuzzy
-msgid ": activate to sort column descending"
-msgstr ": активирайте за низходящо сортиране на колоната"
-
 #: lib/ui.inc.php:47
 #, fuzzy, php-format
 msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
-#: lib/ui.inc.php:55 listbackups.php:87 listbackups.php:114 scan.php:51
+#: lib/ui.inc.php:55 listbackups.php:87 listbackups.php:106 scan.php:51
 #: settings.php:210
 #, fuzzy
 msgid "Devices"
@@ -409,123 +334,128 @@ msgstr "TasmoBackup %s от Dan Medhurst"
 msgid "Cancel"
 msgstr ""
 
-#: lib/ui.inc.php:115
+#: lib/ui.inc.php:121
+#, fuzzy
+msgid "No matching records found"
+msgstr "Не са намерени съвпадащи записи"
+
+#: lib/ui.inc.php:128
 #, fuzzy
 msgid "Close"
 msgstr "Затваряне"
 
-#: lib/ui.inc.php:148
+#: lib/ui.inc.php:161
 msgid "Open device page"
 msgstr ""
 
-#: lib/ui.inc.php:151
+#: lib/ui.inc.php:164
 #, fuzzy
 msgid "Open console"
 msgstr "Отваряне на конзолата в нов раздел"
 
-#: lib/ui.inc.php:153
+#: lib/ui.inc.php:166
 msgid "Firmware upgrade"
 msgstr ""
 
-#: lib/ui.inc.php:163
+#: lib/ui.inc.php:176
 #, fuzzy, php-format
 msgid "Delete %s?"
 msgstr "Изтриване"
 
-#: lib/ui.inc.php:164
+#: lib/ui.inc.php:177
 msgid "This also deletes its backups, except locked ones."
 msgstr ""
 
-#: lib/ui.inc.php:173
+#: lib/ui.inc.php:186
 msgid "Never"
 msgstr ""
 
-#: lib/ui.inc.php:176
+#: lib/ui.inc.php:189
 msgid "Just now"
 msgstr ""
 
-#: lib/ui.inc.php:178
+#: lib/ui.inc.php:191
 #, php-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/ui.inc.php:181
+#: lib/ui.inc.php:194
 #, php-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/ui.inc.php:183
+#: lib/ui.inc.php:196
 #, php-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/ui.inc.php:226
+#: lib/ui.inc.php:239
 msgid "Already in the list"
 msgstr ""
 
-#: lib/ui.inc.php:230
+#: lib/ui.inc.php:243
 #, php-format
 msgid "In the list as %1$s at %2$s"
 msgstr ""
 
-#: lib/ui.inc.php:275
+#: lib/ui.inc.php:288
 #, fuzzy, php-format
 msgid "%s: backup failed"
 msgstr "Неуспешно създаване на резервно копие"
 
-#: lib/ui.inc.php:276
+#: lib/ui.inc.php:289
 #, php-format
 msgid "%s: backed up"
 msgstr ""
 
-#: lib/ui.inc.php:279 lib/ui.inc.php:313 listbackups.php:85
+#: lib/ui.inc.php:292 lib/ui.inc.php:326 listbackups.php:85
 #, fuzzy
 msgid "This device is not in the list."
 msgstr "%s: Това устройство вече съществува в базата данни!"
 
-#: lib/ui.inc.php:286
+#: lib/ui.inc.php:299
 #, fuzzy
 msgid "All backups are up to date"
 msgstr "Всички резервни копия са актуални"
 
-#: lib/ui.inc.php:289
+#: lib/ui.inc.php:302
 #, fuzzy, php-format
 msgid "All %d backup completed successfully!"
 msgid_plural "All %d backups completed successfully!"
 msgstr[0] "%d резервно копие завърши успешно!"
 msgstr[1] "Всички %d резервни копия завършиха успешно!"
 
-#: lib/ui.inc.php:292
+#: lib/ui.inc.php:305
 #, fuzzy, php-format
 msgid "%1$d backups failed out of %2$d backups attempted."
 msgstr "%1$d неуспешни резервни копия от общо %2$d опита."
 
-#: lib/ui.inc.php:309
+#: lib/ui.inc.php:322
 #, fuzzy, php-format
 msgid "%s deleted successfully from the database."
 msgstr "%s е изтрито успешно от базата данни."
 
-#: lib/ui.inc.php:310
+#: lib/ui.inc.php:323
 #, fuzzy, php-format
 msgid "Error deleting %s"
 msgstr "Грешка при изтриване на %s"
 
-#: lib/ui.inc.php:323
+#: lib/ui.inc.php:336
 msgid "A device needs an address."
 msgstr ""
 
-#: lib/ui.inc.php:330
+#: lib/ui.inc.php:343
 #, fuzzy, php-format
 msgid "%s updated successfully"
 msgstr "%s е обновено успешно"
 
-#: lib/ui.inc.php:332
+#: lib/ui.inc.php:345
 #, fuzzy, php-format
 msgid "Error updating record for %1$s %2$s"
 msgstr "Грешка при обновяване на записа за %1$s %2$s"
@@ -535,7 +465,7 @@ msgstr "Грешка при обновяване на записа за %1$s %2$
 msgid "You didn't select any backups."
 msgstr "Не сте избрали нито едно устройство."
 
-#: listbackups.php:33 listbackups.php:171
+#: listbackups.php:33 listbackups.php:163
 msgid "Locked backups cannot be deleted"
 msgstr ""
 
@@ -571,101 +501,101 @@ msgstr ""
 msgid "List Backups"
 msgstr "Списък с резервни копия"
 
-#: listbackups.php:125
+#: listbackups.php:117
 msgid "Hostname"
 msgstr ""
 
-#: listbackups.php:130
+#: listbackups.php:122
 msgid "None"
 msgstr ""
 
-#: listbackups.php:130 listbackups.php:198 settings.php:226
+#: listbackups.php:122 listbackups.php:190 settings.php:226
 #, fuzzy
 msgid "Password"
 msgstr "парола"
 
-#: listbackups.php:130
+#: listbackups.php:122
 #, fuzzy
 msgid "Saved"
 msgstr "Запазване"
 
-#: listbackups.php:140 listbackups.php:168
+#: listbackups.php:132 listbackups.php:160
 msgid "Lock"
 msgstr ""
 
-#: listbackups.php:141 listbackups.php:167
+#: listbackups.php:133 listbackups.php:159
 msgid "Unlock"
 msgstr ""
 
-#: listbackups.php:142
+#: listbackups.php:134
 msgid "Delete the selected backups?"
 msgstr ""
 
-#: listbackups.php:142
+#: listbackups.php:134
 #, fuzzy
 msgid "Locked backups are kept."
 msgstr "Всички резервни копия са актуални"
 
-#: listbackups.php:146
+#: listbackups.php:138
 msgid "Back up now to make the first one."
 msgstr ""
 
-#: listbackups.php:146
+#: listbackups.php:138
 msgid "No backups yet"
 msgstr ""
 
-#: listbackups.php:149
+#: listbackups.php:141
 #, fuzzy
 msgid "Backup"
 msgstr "Резервно копие"
 
-#: listbackups.php:149
+#: listbackups.php:141
 #, fuzzy
 msgid "Version"
 msgstr "Версия"
 
-#: listbackups.php:157
+#: listbackups.php:149
 #, fuzzy, php-format
 msgid "Restore %s?"
 msgstr "Възстановяване"
 
-#: listbackups.php:158
+#: listbackups.php:150
 #, php-format
 msgid "The device gets the settings from %s. Its current settings are lost."
 msgstr ""
 
-#: listbackups.php:160 listbackups.php:164 listbackups.php:186
+#: listbackups.php:152 listbackups.php:156 listbackups.php:178
 #, fuzzy
 msgid "Restore"
 msgstr "Възстановяване"
 
-#: listbackups.php:160
+#: listbackups.php:152
 #, fuzzy
 msgid "Restoring..."
 msgstr "Обработка..."
 
-#: listbackups.php:173
+#: listbackups.php:165
 msgid "Delete this backup?"
 msgstr ""
 
-#: listbackups.php:184
+#: listbackups.php:176
 #, fuzzy
 msgid "Locked"
 msgstr "Изтегляне"
 
-#: listbackups.php:190
+#: listbackups.php:182
 #, fuzzy, php-format
 msgid "%d backup"
 msgid_plural "%d backups"
 msgstr[0] "Резервно копие"
 msgstr[1] "Резервно копие"
 
-#: listbackups.php:192
+#: listbackups.php:184
 #, fuzzy, php-format
 msgid "Edit %s"
 msgstr "Редактиране"
 
-#: listbackups.php:199 settings.php:183
+#: listbackups.php:191 settings.php:183
 #, fuzzy
 msgid "Save"
 msgstr "Запазване"
@@ -704,12 +634,12 @@ msgid_plural "%d new devices found"
 msgstr[0] "%s: Устройството не е намерено."
 msgstr[1] "%s: Устройството не е намерено."
 
-#: scan.php:114
+#: scan.php:108
 #, php-format
 msgid "Add %d selected"
 msgstr ""
 
-#: scan.php:114
+#: scan.php:108
 #, fuzzy
 msgid "Adding..."
 msgstr "Зареждане..."
@@ -914,6 +844,62 @@ msgstr "Надстройка"
 #, fuzzy
 msgid "Upgrade Complete"
 msgstr "Надстройката завърши"
+
+#, fuzzy
+#~ msgid "No data available in table"
+#~ msgstr "Няма налични данни в таблицата"
+
+#, fuzzy
+#~ msgid "Showing _START_ to _END_ of _TOTAL_ entries"
+#~ msgstr "Показани са записи от _START_ до _END_ от общо _TOTAL_"
+
+#, fuzzy
+#~ msgid "Showing 0 to 0 of 0 entries"
+#~ msgstr "Показани са записи от 0 до 0 от общо 0"
+
+#, fuzzy
+#~ msgid "(filtered from _MAX_ total entries)"
+#~ msgstr "(филтрирани от общо _MAX_ записа)"
+
+#, fuzzy
+#~ msgid "Show _MENU_ entries"
+#~ msgstr "Показване на _MENU_ записа"
+
+#, fuzzy
+#~ msgid "Loading..."
+#~ msgstr "Зареждане..."
+
+#, fuzzy
+#~ msgid "Processing..."
+#~ msgstr "Обработка..."
+
+#, fuzzy
+#~ msgid "Search:"
+#~ msgstr "Търсене:"
+
+#, fuzzy
+#~ msgid "First"
+#~ msgstr "Първа"
+
+#, fuzzy
+#~ msgid "Last"
+#~ msgstr "Последна"
+
+#, fuzzy
+#~ msgid "Next"
+#~ msgstr "Следваща"
+
+#, fuzzy
+#~ msgid "Previous"
+#~ msgstr "Предишна"
+
+#, fuzzy
+#~ msgid ": activate to sort column ascending"
+#~ msgstr ": активирайте за възходящо сортиране на колоната"
+
+#, fuzzy
+#~ msgid ": activate to sort column descending"
+#~ msgstr ": активирайте за низходящо сортиране на колоната"
 
 #, fuzzy
 #~ msgid "All backups completed successfully!"

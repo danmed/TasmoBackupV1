@@ -129,20 +129,13 @@ foreach ($devices as $d) {
         $overdue++;
 }
 
-// Columns: tick, name, ip, [mac], firmware, last backup, backups, menu.
 // The setting stores 0 name, 1 ip, 3 version, 4 last backup.
-$firmware = $show_mac ? 4 : 3;
-$sortcols = array(0 => 1, 1 => 2, 3 => $firmware, 4 => $firmware + 1);
 $sort = isset($settings['sort']) ? intval($settings['sort']) : 0;
-$list = array(
-    'order' => array(array(isset($sortcols[$sort]) ? $sortcols[$sort] : 1,
-        'asc')),
-    'columns' => array(
-        array('orderable' => false, 'searchable' => false,
-            'targets' => array(0, -1)),
-        array('type' => 'ip-address', 'targets' => 2),
-        array('type' => 'version', 'targets' => $firmware)),
-    'language' => json_decode(tbDataTablesLanguage(), true));
+$sorted = function ($n) use ($sort) {
+    if ($n === 0 && !in_array($sort, array(1, 3, 4)))
+        return 'ascending';
+    return $n === $sort ? 'ascending' : 'none';
+};
 
 TBHeader('', 'devices');
 if ($result !== null)
@@ -182,8 +175,12 @@ if (count($devices) === 0) {
 <button class="b sm bad" name="task" value="deleteselected" formnovalidate data-names data-confirm="<?php echo tbHtml(t('Delete the selected devices?')); ?>" data-text="<?php echo tbHtml(t('This also deletes their backups, except locked ones.')); ?>" data-yes="<?php echo tbHtml(t('Delete')); ?>"><?php echo tbIcon('trash3').t('Delete'); ?></button>
 <button type="button" class="b icon" data-clear aria-label="<?php echo tbHtml(t('Clear selection')); ?>"><?php echo tbIcon('x-lg'); ?></button>
 </form>
-<div class="box"><table class="t" data-list="<?php echo tbHtml(json_encode($list)); ?>">
-<thead><tr><th class="c"><input type="checkbox" aria-label="<?php echo tbHtml(t('Select all')); ?>"></th><th><?php echo t('Name'); ?></th><th><?php echo t('IP address'); ?></th><?php if ($show_mac) echo '<th>'.t('MAC address').'</th>'; ?><th><?php echo t('Firmware'); ?></th><th><?php echo t('Last backup'); ?></th><th><?php echo t('Backups'); ?></th><th class="r"></th></tr></thead>
+<div class="box"><table class="t" data-list>
+<thead><tr><th class="c"><input type="checkbox" aria-label="<?php echo tbHtml(t('Select all')); ?>"></th><?php echo tbSortable(t('Name'), $sorted(0)).
+    tbSortable(t('IP address'), $sorted(1)).
+    ($show_mac ? tbSortable(t('MAC address')) : '').
+    tbSortable(t('Firmware'), $sorted(3)).
+    tbSortable(t('Last backup'), $sorted(4)).tbSortable(t('Backups')); ?><th class="r"></th></tr></thead>
 <tbody>
 <?php
     foreach ($devices as $d) {
@@ -207,7 +204,7 @@ if (count($devices) === 0) {
 <?php
     }
 ?>
-</tbody></table><div class="foot"><?php echo tbHtml(sprintf(tn('%d device', '%d devices', count($devices)), count($devices))); ?></div></div>
+</tbody></table><?php echo tbNoMatch(); ?><div class="foot"><?php echo tbHtml(sprintf(tn('%d device', '%d devices', count($devices)), count($devices))); ?></div></div>
 <?php
 }
 ?>

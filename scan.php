@@ -97,12 +97,6 @@ if ($error === '' && $task !== '') {
         $title = $new === 0 ? t('No new devices found')
             : sprintf(tn('%d new device found', '%d new devices found',
                 $new), $new);
-    $list = array('order' => array(array(0, 'asc'), array(1, 'asc')),
-        'columns' => array(
-        array('orderable' => false, 'targets' => 0),
-        array('type' => 'ip-address', 'targets' => 2),
-        array('type' => 'version', 'targets' => 3)),
-        'language' => json_decode(tbDataTablesLanguage(), true));
 ?>
 <div class="head done"><h1><?php echo tbHtml($title); ?></h1><span class="sp"></span>
 <?php if ($rows !== '') { ?>
@@ -115,8 +109,8 @@ if ($error === '' && $task !== '') {
 <?php } ?>
 </div>
 <?php if ($rows !== '') { ?>
-<div class="box"><table class="t" data-list="<?php echo tbHtml(json_encode($list)); ?>">
-<thead><tr><th class="c"><input type="checkbox" aria-label="<?php echo tbHtml(t('Select all')); ?>"></th><th><?php echo t('Name'); ?></th><th><?php echo t('IP address'); ?></th><th><?php echo t('Firmware'); ?></th></tr></thead>
+<div class="box"><table class="t" data-list>
+<thead><tr><th class="c"><input type="checkbox" aria-label="<?php echo tbHtml(t('Select all')); ?>"></th><?php echo tbSortable(t('Name'), 'ascending').tbSortable(t('IP address')).tbSortable(t('Firmware')); ?></tr></thead>
 <tbody>
 <?php echo $rows; ?>
 </tbody></table></div>

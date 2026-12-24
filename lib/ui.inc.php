@@ -66,10 +66,6 @@ function TBFooter()
     t('TasmoBackup %s by Dan Medhurst'), tbHtml($GLOBALS['VERSION'])); ?></a></div>
 <dialog id="tb_confirm" role="alertdialog" aria-labelledby="tb_confirm_h" aria-describedby="tb_confirm_p"><form method="dialog"><header><h2 id="tb_confirm_h"></h2></header><div class="in-body"><p id="tb_confirm_p"></p><div class="two"><button class="b" value="no"><?php echo t('Cancel'); ?></button><button class="b main" value="yes"></button></div></div></form></dialog>
 <form method="POST" id="tb_act"><?php echo tbCsrfField(); ?><input type="hidden" name="task"><input type="hidden" name="id"><input type="hidden" name="backupid"></form>
-<script src="resources/jquery.min.js<?php echo $v; ?>"></script>
-<script src="resources/bootstrap.min.js<?php echo $v; ?>"></script>
-<script src="resources/datatables.min.js<?php echo $v; ?>"></script>
-<script src="resources/sorting.min.js<?php echo $v; ?>"></script>
 <script src="resources/app.js<?php echo $v; ?>"></script>
 </body>
 </html>
@@ -91,7 +87,7 @@ function tbNote($text, $ok=true)
 function tbItem($icon, $label, $attr, $class='')
 {
     $tag = isset($attr['href']) ? 'a' : 'button';
-    $out = '<'.$tag.' class="'.trim('dropdown-item item '.$class).'"';
+    $out = '<'.$tag.' class="'.trim('item '.$class).'"';
     if ($tag === 'button')
         $out .= ' type="button"';
     foreach ($attr as $k => $v)
@@ -102,10 +98,27 @@ function tbItem($icon, $label, $attr, $class='')
 
 function tbMenu($label, $items)
 {
-    return '<button type="button" class="b icon" data-bs-toggle="dropdown" '.
-        'aria-expanded="false" aria-label="'.tbHtml($label).'">'.
-        tbIcon('three-dots-vertical').'</button><div class="dropdown-menu">'.
+    static $n = 0;
+
+    $id = 'tb_menu'.(++$n);
+    return '<button type="button" class="b icon" popovertarget="'.$id.
+        '" aria-label="'.tbHtml($label).'">'.tbIcon('three-dots-vertical').
+        '</button><div popover class="menu" id="'.$id.'">'.
         implode('', $items).'</div>';
+}
+
+/* A column to sort by. $order is ascending or descending when it starts so. */
+function tbSortable($label, $order='none')
+{
+    return '<th aria-sort="'.$order.'"><button type="button" class="sort">'.
+        $label.'</button></th>';
+}
+
+/* Below a list, for when the search leaves nothing of it. */
+function tbNoMatch()
+{
+    return '<div class="foot" data-nomatch hidden>'.
+        t('No matching records found').'</div>';
 }
 
 /* Give the dialog aria-labelledby with the same id. */
@@ -232,8 +245,8 @@ function tbFound($ip, $name, $type, $version, $mac, $hostname)
     if ($name === '')
         $name = $ip;
     list($number, $tag) = tbVersionParts($version);
-    $rows .= '<tr><td class="c" data-order="'.($known ? 1 : 0).
-        '"><input type="checkbox" name="ip[]" value="'.
+    $rows .= '<tr data-group="'.($known ? 1 : 0).
+        '"><td class="c"><input type="checkbox" name="ip[]" value="'.
         tbHtml($ip).'" form="tb_found"'.($known ? '' : ' checked').
         ' aria-label="'.
         tbHtml(sprintf(t('Select %s'), $name)).'"></td><td class="n" '.

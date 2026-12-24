@@ -99,14 +99,6 @@ foreach (getGithubTasmotaReleaseData() as $release) {
             '" target="_blank" rel="noopener">'.$firmware.'</a>';
 }
 $backups = dbBackupList($id);
-$list = array(
-    'order' => array(array(1, 'desc')),
-    'columns' => array(
-        array('orderable' => false, 'searchable' => false,
-            'targets' => array(0, -1)),
-        array('type' => 'version', 'targets' => 2)),
-    'language' => json_decode(tbDataTablesLanguage(), true));
-
 TBHeader($device['name'], 'devices');
 if ($result !== null)
     echo tbNote($result[1], $result[0]);
@@ -145,8 +137,8 @@ if ($result !== null)
 <?php if (count($backups) === 0) { ?>
 <div class="box empty"><h2><?php echo t('No backups yet'); ?></h2><p><?php echo t('Back up now to make the first one.'); ?></p></div>
 <?php } else { ?>
-<div class="box"><table class="t" data-list="<?php echo tbHtml(json_encode($list)); ?>">
-<thead><tr><th class="c"><input type="checkbox" aria-label="<?php echo tbHtml(t('Select all')); ?>"></th><th><?php echo t('Backup'); ?></th><th><?php echo t('Version'); ?></th><th class="r"></th></tr></thead>
+<div class="box"><table class="t" data-list>
+<thead><tr><th class="c"><input type="checkbox" aria-label="<?php echo tbHtml(t('Select all')); ?>"></th><?php echo tbSortable(t('Backup'), 'descending').tbSortable(t('Version')); ?><th class="r"></th></tr></thead>
 <tbody>
 <?php
     foreach ($backups as $b) {

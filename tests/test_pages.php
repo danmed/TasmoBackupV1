@@ -290,6 +290,27 @@ test('a scripted edit keeps what it does not send', function () {
     assertSame('192.0.2.6', dbDeviceId($id)['ip'], 'the address was cleared');
 });
 
+test('every menu button opens a menu of its own', function () {
+    tb_add('Second', '192.0.2.7', 2);
+    $html = tb_web('index.php');
+    preg_match_all('/popovertarget="(\w+)"/', $html, $m);
+    assertSame(count(dbDevices()), count(array_unique($m[1])));
+    foreach ($m[1] as $id)
+        assertSame(1, substr_count($html, '<div popover class="menu" id="'.
+            $id.'"'), $id);
+});
+
+test('the list starts sorted by the column from the settings', function () {
+    foreach (array('0' => 'Name', '1' => 'IP address', '3' => 'Firmware',
+            '4' => 'Last backup', '2' => 'Name') as $sort => $label) {
+        dbSettingsUpdate('sort', $sort);
+        preg_match_all('#aria-sort="ascending"><button[^>]*>([^<]*)<#',
+            tb_web('index.php'), $m);
+        assertSame(array($label), $m[1], 'setting '.$sort);
+    }
+    dbSettingsUpdate('sort', '0');
+});
+
 test('every dialog has a name', function () {
     foreach (array('index.php', 'listbackups.php?id='.dbDevices()[0]['id'])
             as $page) {

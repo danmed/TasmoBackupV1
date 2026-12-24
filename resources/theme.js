@@ -58,7 +58,7 @@
       else root.style.removeProperty(own);
     });
     if (css) dark = isDark(css);
-    root.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
+    root.setAttribute('data-mode', dark ? 'dark' : 'light');
     return ha;
   }
 

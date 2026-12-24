@@ -1,6 +1,5 @@
 # Greek translation for TasmoBackup.
-# Machine translated starting point, every entry is marked fuzzy and
-# is NOT used until a native speaker reviews it.
+# Corrections are welcome, see the bug address below.
 #
 msgid ""
 msgstr ""
@@ -15,52 +14,50 @@ msgstr ""
 
 #: backupall.php:35
 msgid "Scheduled backups are turned off."
-msgstr ""
+msgstr "Τα προγραμματισμένα αντίγραφα ασφαλείας είναι απενεργοποιημένα."
 
 #: index.php:22
-#, fuzzy
 msgid "You didn't select any devices."
 msgstr "Δεν επιλέξατε καμία συσκευή."
 
 #: index.php:58 listbackups.php:16
 msgid "None of the selected backups could be found."
-msgstr ""
+msgstr "Δεν βρέθηκε κανένα από τα επιλεγμένα αντίγραφα ασφαλείας."
 
 #: index.php:85
 #, php-format
 msgid "%s: latest backup locked"
-msgstr ""
+msgstr "%s: το τελευταίο αντίγραφο ασφαλείας κλειδώθηκε"
 
 #: index.php:86
 #, php-format
 msgid "%s: no backup to lock yet"
-msgstr ""
+msgstr "%s: δεν υπάρχει ακόμα αντίγραφο ασφαλείας για κλείδωμα"
 
 #: index.php:95
 msgid "No backups were available for the selected devices."
-msgstr ""
+msgstr "Δεν υπάρχουν αντίγραφα ασφαλείας για τις επιλεγμένες συσκευές."
 
 #: index.php:103
 msgid "Enter a command to send."
-msgstr ""
+msgstr "Εισαγάγετε μια εντολή για αποστολή."
 
 #: index.php:109
 #, php-format
 msgid "%s: WLED devices do not support console commands."
-msgstr ""
+msgstr "%s: οι συσκευές WLED δεν υποστηρίζουν εντολές κονσόλας."
 
 #: index.php:116
 #, php-format
 msgid "%s: command sent"
-msgstr ""
+msgstr "%s: η εντολή στάλθηκε"
 
 #: index.php:117
 #, php-format
 msgid "%s: command failed"
-msgstr ""
+msgstr "%s: η εντολή απέτυχε"
 
 #: index.php:153 index.php:170 index.php:221 scan.php:123
-#, fuzzy
 msgid "Add devices"
 msgstr "Προσθήκη συσκευών"
 
@@ -69,543 +66,521 @@ msgid ""
 "Find the Tasmota, WLED and OpenBeken devices on your network to start "
 "backing them up."
 msgstr ""
+"Βρείτε τις συσκευές Tasmota, WLED και OpenBeken στο δίκτυό σας για να "
+"αρχίσετε να δημιουργείτε αντίγραφα ασφαλείας."
 
 #: index.php:153
 msgid "No devices yet"
-msgstr ""
+msgstr "Δεν υπάρχουν ακόμα συσκευές"
 
 #: index.php:159
-#, fuzzy
 msgid "Search"
-msgstr "Αναζήτηση:"
+msgstr "Αναζήτηση"
 
 #: index.php:161
 #, php-format
 msgid "All %d"
-msgstr ""
+msgstr "Όλες %d"
 
 #: index.php:163
 #, php-format
 msgid "Overdue %d"
-msgstr ""
+msgstr "Σε καθυστέρηση %d"
 
 #: index.php:165
 #, php-format
 msgid "Never backed up %d"
-msgstr ""
+msgstr "Χωρίς αντίγραφο %d"
 
 #: index.php:169
-#, fuzzy
 msgid "Back up all"
-msgstr "Αντίγραφα ασφαλείας όλων"
+msgstr "Αντίγραφο όλων"
 
 #: index.php:169 listbackups.php:122
-#, fuzzy
 msgid "Backing up..."
-msgstr "Αντίγραφο ασφαλείας"
+msgstr "Δημιουργία..."
 
 #: index.php:172
 msgid "Send a command"
-msgstr ""
+msgstr "Αποστολή εντολής"
 
 #: index.php:173
 msgid "Console command"
-msgstr ""
+msgstr "Εντολή κονσόλας"
 
 #: index.php:173
 msgid "Runs on every selected Tasmota and OpenBeken device."
-msgstr ""
+msgstr "Εκτελείται σε κάθε επιλεγμένη συσκευή Tasmota και OpenBeken."
 
 #: index.php:174
 msgid "Send"
-msgstr ""
+msgstr "Αποστολή"
 
 #: index.php:174
-#, fuzzy
 msgid "Sending..."
-msgstr "Φόρτωση..."
+msgstr "Αποστολή..."
 
 #: index.php:178 listbackups.php:147
-#, fuzzy, php-format
+#, php-format
 msgid "%d selected"
-msgstr "Λήψη"
+msgstr "Επιλεγμένα: %d"
 
 #: index.php:179 index.php:188 listbackups.php:148 listbackups.php:157
 #: scan.php:128
-#, fuzzy
 msgid "Select all"
 msgstr "Επιλογή όλων"
 
 #: index.php:180 listbackups.php:149 listbackups.php:173 listbackups.php:194
-#, fuzzy
 msgid "Download"
 msgstr "Λήψη"
 
 #: index.php:181
-#, fuzzy
 msgid "Lock latest"
-msgstr "Τελευταίο αντίγραφο ασφαλείας"
+msgstr "Κλείδωμα τελευταίου"
 
 #: index.php:182
 msgid "Command"
-msgstr ""
+msgstr "Εντολή"
 
 #: index.php:183 lib/ui.inc.php:194 lib/ui.inc.php:199 listbackups.php:152
 #: listbackups.php:177 listbackups.php:182
-#, fuzzy
 msgid "Delete"
 msgstr "Διαγραφή"
 
 #: index.php:183
 msgid "Delete the selected devices?"
-msgstr ""
+msgstr "Διαγραφή των επιλεγμένων συσκευών;"
 
 #: index.php:183
 msgid "This also deletes their backups."
-msgstr ""
+msgstr "Διαγράφονται επίσης τα αντίγραφα ασφαλείας τους."
 
 #: index.php:184 listbackups.php:153
 msgid "Clear selection"
-msgstr ""
+msgstr "Εκκαθάριση επιλογής"
 
 #: index.php:188 listbackups.php:204 scan.php:128 settings.php:211
-#, fuzzy
 msgid "Name"
 msgstr "Όνομα"
 
 #: index.php:189 listbackups.php:128 listbackups.php:205 scan.php:128
 #: settings.php:211
 msgid "IP address"
-msgstr ""
+msgstr "Διεύθυνση IP"
 
 #: index.php:190 listbackups.php:132
 msgid "MAC address"
-msgstr ""
+msgstr "Διεύθυνση MAC"
 
 #: index.php:191 listbackups.php:134 scan.php:128 settings.php:211
 msgid "Firmware"
-msgstr ""
+msgstr "Υλικολογισμικό"
 
 #: index.php:192 listbackups.php:97 listbackups.php:142 settings.php:217
-#, fuzzy
 msgid "Backups"
-msgstr "Αντίγραφο ασφαλείας"
+msgstr "Αντίγραφα ασφαλείας"
 
 #: index.php:192 listbackups.php:136 settings.php:212
-#, fuzzy
 msgid "Last backup"
-msgstr "Τελευταίο αντίγραφο ασφαλείας"
+msgstr "Τελευταίο αντίγραφο"
 
 #: index.php:199 listbackups.php:122
-#, fuzzy
 msgid "Back up now"
-msgstr "Αντίγραφο ασφαλείας"
+msgstr "Νέο αντίγραφο"
 
 #: index.php:202 listbackups.php:121 listbackups.php:124
-#, fuzzy
 msgid "Edit"
 msgstr "Επεξεργασία"
 
 #: index.php:205 lib/ui.inc.php:302 listbackups.php:191
-#, fuzzy, php-format
+#, php-format
 msgid "Select %s"
-msgstr "Επιλογή όλων"
+msgstr "Επιλογή %s"
 
 #: index.php:213 listbackups.php:123 listbackups.php:194
-#, fuzzy, php-format
+#, php-format
 msgid "Actions for %s"
-msgstr "Λίστα για %s"
+msgstr "Ενέργειες για %s"
 
 #: index.php:217
-#, fuzzy, php-format
+#, php-format
 msgid "%d device"
 msgid_plural "%d devices"
-msgstr[0] "Επεξεργασία συσκευής"
-msgstr[1] "Επεξεργασία συσκευής"
+msgstr[0] "%d συσκευή"
+msgstr[1] "%d συσκευές"
 
 #: index.php:226
 msgid "Ask over MQTT"
-msgstr ""
+msgstr "Ερώτηση μέσω MQTT"
 
 #: index.php:226
 msgid "Scan the network"
-msgstr ""
+msgstr "Σάρωση δικτύου"
 
 #: index.php:230
 msgid "Address or range"
-msgstr ""
+msgstr "Διεύθυνση ή εύρος"
 
 #: index.php:230
-#, fuzzy, php-format
+#, php-format
 msgid "For example %1$s or %2$s"
-msgstr "Σφάλμα κατά τη διαγραφή του %1$s : %2$s"
+msgstr "Για παράδειγμα, %1$s ή %2$s"
 
 #: index.php:232
 msgid "Group topic"
-msgstr ""
+msgstr "Group Topic"
 
 #: index.php:234
-#, fuzzy
 msgid "Device password"
-msgstr "κωδικός πρόσβασης"
+msgstr "Κωδικός πρόσβασης συσκευής"
 
 #: index.php:234
 msgid "Leave empty to use the default password from the settings."
 msgstr ""
+"Αφήστε κενό για χρήση του προεπιλεγμένου κωδικού πρόσβασης από τις ρυθμίσεις."
 
 #: index.php:235
-#, fuzzy
 msgid "Find devices"
-msgstr "Προσθήκη συσκευών"
+msgstr "Εύρεση συσκευών"
 
 #: index.php:235 scan.php:61
-#, fuzzy
 msgid "Searching..."
-msgstr "Επεξεργασία..."
+msgstr "Αναζήτηση..."
 
 #: lib/functions.inc.php:81
 msgid ""
 "This request did not come from a TasmoBackup page. Reload the page and try "
 "again."
 msgstr ""
+"Αυτό το αίτημα δεν προήλθε από σελίδα του TasmoBackup. Φορτώστε ξανά τη "
+"σελίδα και δοκιμάστε πάλι."
 
 #: lib/functions.inc.php:1900 lib/functions.inc.php:1973
 #: lib/functions.inc.php:2015
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: %2$s already exists in the database!"
-msgstr "%1$s: Το %2$s υπάρχει ήδη στη βάση δεδομένων!"
+msgstr "%1$s: η συσκευή %2$s υπάρχει ήδη στη βάση δεδομένων!"
 
 #: lib/functions.inc.php:1906
-#, fuzzy, php-format
+#, php-format
 msgid "%s: Device not found."
 msgstr "%s: Η συσκευή δεν βρέθηκε."
 
 #: lib/functions.inc.php:1919 lib/functions.inc.php:1988
-#, fuzzy, php-format
+#, php-format
 msgid "%s: Device not responding to status request."
 msgstr "%s: Η συσκευή δεν απαντά στο αίτημα κατάστασης."
 
 #: lib/functions.inc.php:1947
-#, fuzzy, php-format
+#, php-format
 msgid "%s: Device not responding to status5 request."
 msgstr "%s: Η συσκευή δεν απαντά στο αίτημα status5."
 
 #: lib/functions.inc.php:1956
-#, fuzzy, php-format
+#, php-format
 msgid "%s: Device not responding to status2 request."
 msgstr "%s: Η συσκευή δεν απαντά στο αίτημα status2."
 
 #: lib/functions.inc.php:1970 lib/functions.inc.php:2012
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: %2$s information has been updated!"
-msgstr "%1$s: Οι πληροφορίες %2$s ενημερώθηκαν!"
+msgstr "%1$s: οι πληροφορίες της συσκευής %2$s ενημερώθηκαν!"
 
 #: lib/functions.inc.php:1981 lib/functions.inc.php:2025
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: %2$s Added Successfully!"
-msgstr "%1$s: Το %2$s προστέθηκε με επιτυχία!"
+msgstr "%1$s: η συσκευή %2$s προστέθηκε με επιτυχία!"
 
 #: lib/functions.inc.php:1985
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: Error adding %2$s to the database."
-msgstr "%1$s: %2$s Σφάλμα κατά την προσθήκη της συσκευής στη βάση δεδομένων."
+msgstr "%1$s: Σφάλμα κατά την προσθήκη της συσκευής %2$s στη βάση δεδομένων."
 
 #: lib/functions.inc.php:2030
-#, fuzzy, php-format
+#, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s: Αυτή η συσκευή υπάρχει ήδη στη βάση δεδομένων!"
 
 #: lib/ui.inc.php:58
-#, fuzzy, php-format
+#, php-format
 msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
 #: lib/ui.inc.php:66 listbackups.php:100 listbackups.php:119 scan.php:57
 #: settings.php:229
-#, fuzzy
 msgid "Devices"
-msgstr "Προσθήκη συσκευών"
+msgstr "Συσκευές"
 
 #: lib/ui.inc.php:66 settings.php:196 settings.php:203
-#, fuzzy
 msgid "Settings"
 msgstr "Ρυθμίσεις"
 
 #: lib/ui.inc.php:77
-#, fuzzy, php-format
+#, php-format
 msgid "TasmoBackup %s by Dan Medhurst"
 msgstr "TasmoBackup %s από τον Dan Medhurst"
 
 #: lib/ui.inc.php:78
 msgid "Cancel"
-msgstr ""
+msgstr "Ακύρωση"
 
 #: lib/ui.inc.php:142
-#, fuzzy
 msgid "No matching records found"
-msgstr "Δεν βρέθηκαν εγγραφές που να ταιριάζουν"
+msgstr "Δεν βρέθηκαν αποτελέσματα"
 
 #: lib/ui.inc.php:149
-#, fuzzy
 msgid "Close"
 msgstr "Κλείσιμο"
 
 #: lib/ui.inc.php:182
 msgid "Open device page"
-msgstr ""
+msgstr "Άνοιγμα σελίδας συσκευής"
 
 #: lib/ui.inc.php:185
-#, fuzzy
 msgid "Open console"
-msgstr "Άνοιγμα κονσόλας σε νέα καρτέλα"
+msgstr "Άνοιγμα κονσόλας"
 
 #: lib/ui.inc.php:187
 msgid "Firmware upgrade"
-msgstr ""
+msgstr "Αναβάθμιση υλικολογισμικού"
 
 #: lib/ui.inc.php:197
-#, fuzzy, php-format
+#, php-format
 msgid "Delete %s?"
-msgstr "Διαγραφή"
+msgstr "Διαγραφή της συσκευής %s;"
 
 #: lib/ui.inc.php:198
 msgid "This also deletes its backups."
-msgstr ""
+msgstr "Διαγράφονται επίσης τα αντίγραφα ασφαλείας της."
 
 #: lib/ui.inc.php:207
 msgid "Never"
-msgstr ""
+msgstr "Ποτέ"
 
 #: lib/ui.inc.php:210
 msgid "Just now"
-msgstr ""
+msgstr "Μόλις τώρα"
 
 #: lib/ui.inc.php:212
 #, php-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Πριν από %d λεπτό"
+msgstr[1] "Πριν από %d λεπτά"
 
 #: lib/ui.inc.php:215
 #, php-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Πριν από %d ώρα"
+msgstr[1] "Πριν από %d ώρες"
 
 #: lib/ui.inc.php:217
 #, php-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Πριν από %d ημέρα"
+msgstr[1] "Πριν από %d ημέρες"
 
 #: lib/ui.inc.php:265 listbackups.php:198
-#, fuzzy, php-format
+#, php-format
 msgid "%d backup"
 msgid_plural "%d backups"
-msgstr[0] "Αντίγραφο ασφαλείας"
-msgstr[1] "Αντίγραφο ασφαλείας"
+msgstr[0] "%d αντίγραφο"
+msgstr[1] "%d αντίγραφα"
 
 #: lib/ui.inc.php:289
 msgid "Already in the list"
-msgstr ""
+msgstr "Υπάρχει ήδη στη λίστα"
 
 #: lib/ui.inc.php:293
 #, php-format
 msgid "In the list as %1$s at %2$s"
-msgstr ""
+msgstr "Στη λίστα ως %1$s στη διεύθυνση %2$s"
 
 #: lib/ui.inc.php:322
 msgid "Enter a broker first."
-msgstr ""
+msgstr "Εισαγάγετε πρώτα έναν broker."
 
 #: lib/ui.inc.php:326
 #, php-format
 msgid "Cannot reach %1$s: %2$s"
-msgstr ""
+msgstr "Δεν είναι δυνατή η σύνδεση με %1$s: %2$s"
 
 #: lib/ui.inc.php:331
 msgid "The broker refused the username or password."
-msgstr ""
+msgstr "Ο broker απέρριψε το όνομα χρήστη ή τον κωδικό πρόσβασης."
 
 #: lib/ui.inc.php:332 settings.php:253
 msgid "The broker did not answer."
-msgstr ""
+msgstr "Ο broker δεν απάντησε."
 
 #: lib/ui.inc.php:334
 msgid "Connected."
-msgstr ""
+msgstr "Συνδέθηκε."
 
 #: lib/ui.inc.php:366
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: a device that is not in the list answers at %2$s."
-msgstr "%s: Αυτή η συσκευή υπάρχει ήδη στη βάση δεδομένων!"
+msgstr "%1$s: στη διεύθυνση %2$s απαντά μια συσκευή που δεν είναι στη λίστα."
 
 #: lib/ui.inc.php:369
-#, fuzzy, php-format
+#, php-format
 msgid "%s: backup failed"
-msgstr "Το αντίγραφο ασφαλείας απέτυχε"
+msgstr "%s: το αντίγραφο ασφαλείας απέτυχε"
 
 #: lib/ui.inc.php:370
 #, php-format
 msgid "%s: backed up"
-msgstr ""
+msgstr "%s: το αντίγραφο ασφαλείας δημιουργήθηκε"
 
 #: lib/ui.inc.php:373 lib/ui.inc.php:417 listbackups.php:98
-#, fuzzy
 msgid "This device is not in the list."
-msgstr "%s: Αυτή η συσκευή υπάρχει ήδη στη βάση δεδομένων!"
+msgstr "Αυτή η συσκευή δεν υπάρχει στη λίστα."
 
 #: lib/ui.inc.php:378
 #, php-format
 msgid "%1$s now has the address %2$s, so nothing was done."
 msgstr ""
+"Η διεύθυνση %2$s ανήκει πλέον στη συσκευή %1$s, οπότε δεν έγινε τίποτα."
 
 #: lib/ui.inc.php:385
 msgid "All devices are already being backed up."
-msgstr ""
+msgstr "Δημιουργούνται ήδη αντίγραφα ασφαλείας όλων των συσκευών."
 
 #: lib/ui.inc.php:388
-#, fuzzy
 msgid "All backups are up to date"
 msgstr "Όλα τα αντίγραφα ασφαλείας είναι ενημερωμένα"
 
 #: lib/ui.inc.php:391
-#, fuzzy, php-format
+#, php-format
 msgid "%d backup completed successfully!"
 msgid_plural "All %d backups completed successfully!"
-msgstr[0] "Το %d αντίγραφο ασφαλείας ολοκληρώθηκε με επιτυχία!"
-msgstr[1] "Όλα τα %d αντίγραφα ασφαλείας ολοκληρώθηκαν με επιτυχία!"
+msgstr[0] "%d αντίγραφο ασφαλείας ολοκληρώθηκε με επιτυχία!"
+msgstr[1] "Και τα %d αντίγραφα ασφαλείας ολοκληρώθηκαν με επιτυχία!"
 
 #: lib/ui.inc.php:394
-#, fuzzy, php-format
+#, php-format
 msgid "%1$d of %2$d backups failed."
-msgstr "Το αντίγραφο ασφαλείας απέτυχε"
+msgstr "Αποτυχημένα αντίγραφα ασφαλείας: %1$d από %2$d."
 
 #: lib/ui.inc.php:411
-#, fuzzy, php-format
+#, php-format
 msgid "%s deleted successfully from the database."
-msgstr "Το %s διαγράφηκε με επιτυχία από τη βάση δεδομένων."
+msgstr "Η συσκευή %s διαγράφηκε από τη βάση δεδομένων."
 
 #: lib/ui.inc.php:413
 #, php-format
 msgid "%s has locked backups. Unlock them first."
-msgstr ""
+msgstr "%s: υπάρχουν κλειδωμένα αντίγραφα ασφαλείας. Ξεκλειδώστε τα πρώτα."
 
 #: lib/ui.inc.php:414
-#, fuzzy, php-format
+#, php-format
 msgid "Error deleting %s"
-msgstr "Σφάλμα κατά τη διαγραφή του %s"
+msgstr "Σφάλμα κατά τη διαγραφή της συσκευής %s"
 
 #: lib/ui.inc.php:429
 msgid "A device needs an address."
-msgstr ""
+msgstr "Μια συσκευή χρειάζεται διεύθυνση."
 
 #: lib/ui.inc.php:443
-#, fuzzy, php-format
+#, php-format
 msgid "%s updated successfully"
-msgstr "Το %s ενημερώθηκε με επιτυχία"
+msgstr "Η συσκευή %s ενημερώθηκε"
 
 #: lib/ui.inc.php:445
-#, fuzzy, php-format
+#, php-format
 msgid "Error updating record for %1$s %2$s"
-msgstr "Σφάλμα κατά την ενημέρωση της εγγραφής για %1$s %2$s"
+msgstr "Σφάλμα κατά την ενημέρωση της εγγραφής %1$s %2$s"
 
 #: listbackups.php:20
-#, fuzzy
 msgid "You didn't select any backups."
-msgstr "Δεν επιλέξατε καμία συσκευή."
+msgstr "Δεν επιλέξατε κανένα αντίγραφο ασφαλείας."
 
 #: listbackups.php:38 listbackups.php:179
 msgid "Locked backups cannot be deleted"
-msgstr ""
+msgstr "Τα κλειδωμένα αντίγραφα ασφαλείας δεν μπορούν να διαγραφούν"
 
 #: listbackups.php:41
-#, fuzzy
 msgid "Backup deleted"
-msgstr "Το αντίγραφο ασφαλείας απέτυχε"
+msgstr "Το αντίγραφο ασφαλείας διαγράφηκε"
 
 #: listbackups.php:58
 #, php-format
 msgid "%d locked backup was not deleted."
 msgid_plural "%d locked backups were not deleted."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d κλειδωμένο αντίγραφο ασφαλείας δεν διαγράφηκε."
+msgstr[1] "%d κλειδωμένα αντίγραφα ασφαλείας δεν διαγράφηκαν."
 
 #: listbackups.php:85
 #, php-format
 msgid "Restore sent to %s and applied"
-msgstr ""
+msgstr "Η επαναφορά στάλθηκε στη συσκευή %s και εφαρμόστηκε"
 
 #: listbackups.php:86
 #, php-format
 msgid "Restore sent to %s, the device reboots to apply it"
 msgstr ""
+"Η επαναφορά στάλθηκε στη συσκευή %s, η οποία επανεκκινεί για να την εφαρμόσει"
 
 #: listbackups.php:89
 #, php-format
 msgid "Restore to %s failed, the device did not accept the upload"
 msgstr ""
+"Η επαναφορά στη συσκευή %s απέτυχε, η συσκευή δεν δέχτηκε τη μεταφόρτωση"
 
 #: listbackups.php:130
 msgid "Hostname"
-msgstr ""
+msgstr "Hostname"
 
 #: listbackups.php:135
 msgid "None"
-msgstr ""
+msgstr "Κανένας"
 
 #: listbackups.php:135 listbackups.php:206 settings.php:250
-#, fuzzy
 msgid "Password"
-msgstr "κωδικός πρόσβασης"
+msgstr "Κωδικός πρόσβασης"
 
 #: listbackups.php:135
-#, fuzzy
 msgid "Saved"
-msgstr "Αποθήκευση"
+msgstr "Αποθηκευμένος"
 
 #: listbackups.php:139
 msgid "Back up now to make the first one."
-msgstr ""
+msgstr "Δημιουργήστε τώρα το πρώτο αντίγραφο."
 
 #: listbackups.php:139
 msgid "No backups yet"
-msgstr ""
+msgstr "Δεν υπάρχουν ακόμα αντίγραφα ασφαλείας"
 
 #: listbackups.php:150 listbackups.php:176
 msgid "Lock"
-msgstr ""
+msgstr "Κλείδωμα"
 
 #: listbackups.php:151 listbackups.php:175
 msgid "Unlock"
-msgstr ""
+msgstr "Ξεκλείδωμα"
 
 #: listbackups.php:152
 msgid "Delete the selected backups?"
-msgstr ""
+msgstr "Διαγραφή των επιλεγμένων αντιγράφων ασφαλείας;"
 
 #: listbackups.php:152
-#, fuzzy
 msgid "Locked backups are kept."
-msgstr "Όλα τα αντίγραφα ασφαλείας είναι ενημερωμένα"
+msgstr "Τα κλειδωμένα αντίγραφα ασφαλείας διατηρούνται."
 
 #: listbackups.php:157
-#, fuzzy
 msgid "Backup"
 msgstr "Αντίγραφο ασφαλείας"
 
 #: listbackups.php:157
-#, fuzzy
 msgid "Version"
 msgstr "Έκδοση"
 
 #: listbackups.php:165
 #, php-format
 msgid "Restore this backup to %s?"
-msgstr ""
+msgstr "Επαναφορά αυτού του αντιγράφου ασφαλείας στη συσκευή %s;"
 
 #: listbackups.php:166
 #, php-format
@@ -613,58 +588,54 @@ msgid ""
 "The device gets the settings from the backup of %s. Its current settings are "
 "lost."
 msgstr ""
+"Η συσκευή θα λάβει τις ρυθμίσεις από το αντίγραφο %s. Οι τρέχουσες ρυθμίσεις "
+"της θα χαθούν."
 
 #: listbackups.php:168 listbackups.php:172 listbackups.php:194
-#, fuzzy
 msgid "Restore"
 msgstr "Επαναφορά"
 
 #: listbackups.php:181
 msgid "Delete this backup?"
-msgstr ""
+msgstr "Διαγραφή αυτού του αντιγράφου ασφαλείας;"
 
 #: listbackups.php:192
-#, fuzzy
 msgid "Locked"
-msgstr "Λήψη"
+msgstr "Κλειδωμένο"
 
 #: listbackups.php:194
-#, fuzzy
 msgid "Restoring..."
-msgstr "Επεξεργασία..."
+msgstr "Επαναφορά..."
 
 #: listbackups.php:200
-#, fuzzy, php-format
+#, php-format
 msgid "Edit %s"
-msgstr "Επεξεργασία"
+msgstr "Επεξεργασία %s"
 
 #: listbackups.php:207 settings.php:203
-#, fuzzy
 msgid "Save"
 msgstr "Αποθήκευση"
 
 #: listbackups.php:207
-#, fuzzy
 msgid "Saving..."
-msgstr "Επεξεργασία..."
+msgstr "Αποθήκευση..."
 
 #: scan.php:31
 #, php-format
 msgid "Enter an address or a range like %s"
-msgstr ""
+msgstr "Εισαγάγετε μια διεύθυνση ή ένα εύρος όπως %s"
 
 #: scan.php:36
 #, php-format
 msgid "A scan takes at most %d addresses."
-msgstr ""
+msgstr "Μια σάρωση δέχεται το πολύ %d διευθύνσεις."
 
 #: scan.php:41
 #, php-format
 msgid "Could not connect to the MQTT broker %s"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η σύνδεση με τον MQTT broker %s"
 
 #: scan.php:55
-#, fuzzy
 msgid "Scan results"
 msgstr "Αποτελέσματα σάρωσης"
 
@@ -672,545 +643,243 @@ msgstr "Αποτελέσματα σάρωσης"
 #, php-format
 msgid "%d device added"
 msgid_plural "%d devices added"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Προστέθηκε %d συσκευή"
+msgstr[1] "Προστέθηκαν %d συσκευές"
 
 #: scan.php:112
-#, fuzzy
 msgid "No new devices found"
-msgstr "Δεν βρέθηκαν εγγραφές που να ταιριάζουν"
+msgstr "Δεν βρέθηκαν νέες συσκευές"
 
 #: scan.php:113
-#, fuzzy, php-format
+#, php-format
 msgid "%d new device found"
 msgid_plural "%d new devices found"
-msgstr[0] "%s: Η συσκευή δεν βρέθηκε."
-msgstr[1] "%s: Η συσκευή δεν βρέθηκε."
+msgstr[0] "Βρέθηκε %d νέα συσκευή"
+msgstr[1] "Βρέθηκαν %d νέες συσκευές"
 
 #: scan.php:123
 #, php-format
 msgid "Add %d selected"
-msgstr ""
+msgstr "Προσθήκη επιλεγμένων (%d)"
 
 #: scan.php:123
-#, fuzzy
 msgid "Adding..."
-msgstr "Φόρτωση..."
+msgstr "Προσθήκη..."
 
 #: settings.php:184
-#, fuzzy
 msgid "Automatic"
-msgstr "Αυτόματα (πρόγραμμα περιήγησης)"
+msgstr "Αυτόματο"
 
 #: settings.php:184
 msgid "Light"
-msgstr ""
+msgstr "Φωτεινό"
 
 #: settings.php:185
 msgid "Dark"
-msgstr ""
+msgstr "Σκοτεινό"
 
 #: settings.php:189
-#, fuzzy
 msgid "Automatic (browser)"
 msgstr "Αυτόματα (πρόγραμμα περιήγησης)"
 
 #: settings.php:198
-#, fuzzy
 msgid "Settings saved"
-msgstr "Ρυθμίσεις"
+msgstr "Οι ρυθμίσεις αποθηκεύτηκαν"
 
 #: settings.php:204
 msgid "Appearance"
-msgstr ""
+msgstr "Εμφάνιση"
 
 #: settings.php:206
 msgid "Theme"
-msgstr ""
+msgstr "Θέμα"
 
 #: settings.php:207
 msgid "Automatic follows the Home Assistant theme"
-msgstr ""
+msgstr "Το αυτόματο ακολουθεί το θέμα του Home Assistant"
 
 #: settings.php:208
 msgid "Automatic follows your system"
-msgstr ""
+msgstr "Το αυτόματο ακολουθεί το σύστημά σας"
 
 #: settings.php:209
-#, fuzzy
 msgid "Language"
 msgstr "Γλώσσα"
 
 #: settings.php:210
-#, fuzzy
 msgid "Sort devices by"
-msgstr "Εξαγωγή συσκευών"
+msgstr "Ταξινόμηση συσκευών κατά"
 
 #: settings.php:213
 msgid "Show hostname"
-msgstr ""
+msgstr "Εμφάνιση hostname"
 
 #: settings.php:214
 msgid "Show MAC address"
-msgstr ""
+msgstr "Εμφάνιση διεύθυνσης MAC"
 
 #: settings.php:219
-#, fuzzy
 msgid "Back up every"
-msgstr "Αντίγραφο ασφαλείας"
+msgstr "Αντίγραφο ασφαλείας κάθε"
 
 #: settings.php:219
 msgid "hours"
-msgstr ""
+msgstr "ώρες"
 
 #: settings.php:220
 msgid "0 turns scheduled backups off"
-msgstr ""
+msgstr "Το 0 απενεργοποιεί τα προγραμματισμένα αντίγραφα ασφαλείας"
 
 #: settings.php:221
 msgid "Keep for"
-msgstr ""
+msgstr "Διατήρηση για"
 
 #: settings.php:221
 msgid "days"
-msgstr ""
+msgstr "ημέρες"
 
 #: settings.php:222
 msgid "Empty keeps them forever. Locked backups always stay."
 msgstr ""
+"Αφήστε κενό για να διατηρούνται για πάντα. Τα κλειδωμένα αντίγραφα ασφαλείας "
+"παραμένουν πάντα."
 
 #: settings.php:223
 msgid "Keep at most"
-msgstr ""
+msgstr "Διατήρηση το πολύ"
 
 #: settings.php:224
-#, fuzzy
 msgid "per device"
-msgstr "Εξαγωγή συσκευών"
+msgstr "ανά συσκευή"
 
 #: settings.php:225
 msgid ""
 "With days set too, only backups older than that are deleted, and at least "
 "this many stay."
 msgstr ""
+"Αν έχουν οριστεί και ημέρες, διαγράφονται μόνο τα παλαιότερα αντίγραφα και "
+"μένουν τουλάχιστον τόσα."
 
 #: settings.php:231
-#, fuzzy
 msgid "Default password"
-msgstr "κωδικός πρόσβασης"
+msgstr "Προεπιλεγμένος κωδικός πρόσβασης"
 
 #: settings.php:232
 msgid "Name devices by"
-msgstr ""
+msgstr "Ονομασία συσκευών με βάση"
 
 #: settings.php:233
 msgid "Device name"
-msgstr ""
+msgstr "Όνομα συσκευής"
 
 #: settings.php:233
-#, fuzzy
 msgid "MQTT topic"
-msgstr "Θέμα MQTT"
+msgstr "MQTT Topic"
 
 #: settings.php:234
-#, fuzzy
 msgid "Full MQTT topic"
-msgstr "Θέμα MQTT"
+msgstr "MQTT Full Topic"
 
 #: settings.php:235
 msgid "Update names on backup"
-msgstr ""
+msgstr "Ενημέρωση ονομάτων σε κάθε αντίγραφο"
 
 #: settings.php:236
 msgid "Add new devices automatically"
-msgstr ""
+msgstr "Αυτόματη προσθήκη νέων συσκευών"
 
 #: settings.php:237
 msgid "Sends the default password to devices found over MQTT."
 msgstr ""
+"Στέλνει τον προεπιλεγμένο κωδικό πρόσβασης στις συσκευές που βρίσκονται μέσω "
+"MQTT."
 
 #: settings.php:238
-#, fuzzy
 msgid "Export devices"
 msgstr "Εξαγωγή συσκευών"
 
 #: settings.php:239
-#, fuzzy
 msgid "CSV"
 msgstr "CSV"
 
 #: settings.php:240
 msgid "Includes the saved passwords."
-msgstr ""
+msgstr "Περιλαμβάνει τους αποθηκευμένους κωδικούς πρόσβασης."
 
 #: settings.php:245
 msgid "Use MQTT"
-msgstr ""
+msgstr "Χρήση MQTT"
 
 #: settings.php:246
 msgid "Finds Tasmota devices through your broker."
-msgstr ""
+msgstr "Βρίσκει συσκευές Tasmota μέσω του broker σας."
 
 #: settings.php:247
 msgid "Broker"
-msgstr ""
+msgstr "Broker"
 
 #: settings.php:248
-#, fuzzy
 msgid "Port"
-msgstr "Θύρα MQTT"
+msgstr "Θύρα"
 
 #: settings.php:249
-#, fuzzy
 msgid "Username"
-msgstr "Όνομα χρήστη MQTT"
+msgstr "Όνομα χρήστη"
 
 #: settings.php:254
 msgid "Test connection"
-msgstr ""
+msgstr "Δοκιμή σύνδεσης"
 
 #: settings.php:254
-#, fuzzy
 msgid "Testing..."
-msgstr "Επεξεργασία..."
+msgstr "Δοκιμή..."
 
 #: settings.php:257
 msgid "Advanced"
-msgstr ""
+msgstr "Για προχωρημένους"
 
 #: settings.php:259
 msgid "Include Berry scripts"
-msgstr ""
+msgstr "Συμπερίληψη των Berry scripts"
 
 #: settings.php:260
 msgid "ESP32 devices only"
-msgstr ""
+msgstr "Μόνο συσκευές ESP32"
 
 #: settings.php:261
-#, fuzzy
 msgid "Backup folder"
-msgstr "Αντίγραφο ασφαλείας"
+msgstr "Φάκελος αντιγράφων ασφαλείας"
 
 #: settings.php:262
-#, fuzzy
 msgid "MQTT group topic"
-msgstr "Θέμα MQTT"
+msgstr "MQTT Group Topic"
 
 #: settings.php:263
-#, fuzzy
 msgid "MQTT topic format"
-msgstr "Μορφή θέματος MQTT"
+msgstr "Μορφή του MQTT Topic"
 
 #: settings.php:265
 msgid "Allow public IP addresses"
-msgstr ""
+msgstr "Να επιτρέπονται δημόσιες διευθύνσεις IP"
 
 #: settings.php:266
 msgid "When off, MQTT only finds devices on private and link-local addresses."
 msgstr ""
+"Όταν είναι απενεργοποιημένο, το MQTT βρίσκει μόνο συσκευές με ιδιωτικές και "
+"link-local διευθύνσεις."
 
 #: settings.php:268
 msgid "Debug log"
-msgstr ""
+msgstr "Αρχείο καταγραφής αποσφαλμάτωσης"
 
 #: settings.php:269
 msgid "Written to the container log."
-msgstr ""
+msgstr "Γράφεται στο αρχείο καταγραφής του container."
 
 #: upgrade.php:36
-#, fuzzy
 msgid "Upgrade"
 msgstr "Αναβάθμιση"
 
 #: upgrade.php:37
-#, fuzzy
 msgid "Upgrade complete"
 msgstr "Η αναβάθμιση ολοκληρώθηκε"
-
-#, fuzzy, php-format
-#~ msgid "%1$d backups failed out of %2$d backups attempted."
-#~ msgstr "Απέτυχαν %1$d αντίγραφα ασφαλείας από %2$d που επιχειρήθηκαν."
-
-#, fuzzy
-#~ msgid "List Backups"
-#~ msgstr "Λίστα αντιγράφων ασφαλείας"
-
-#, fuzzy, php-format
-#~ msgid "Restore %s?"
-#~ msgstr "Επαναφορά"
-
-#, fuzzy
-#~ msgid "No data available in table"
-#~ msgstr "Δεν υπάρχουν διαθέσιμα δεδομένα στον πίνακα"
-
-#, fuzzy
-#~ msgid "Showing _START_ to _END_ of _TOTAL_ entries"
-#~ msgstr "Εμφάνιση _START_ έως _END_ από _TOTAL_ εγγραφές"
-
-#, fuzzy
-#~ msgid "Showing 0 to 0 of 0 entries"
-#~ msgstr "Εμφάνιση 0 έως 0 από 0 εγγραφές"
-
-#, fuzzy
-#~ msgid "(filtered from _MAX_ total entries)"
-#~ msgstr "(φιλτραρισμένες από _MAX_ συνολικά εγγραφές)"
-
-#, fuzzy
-#~ msgid "Show _MENU_ entries"
-#~ msgstr "Εμφάνιση _MENU_ εγγραφών"
-
-#, fuzzy
-#~ msgid "Loading..."
-#~ msgstr "Φόρτωση..."
-
-#, fuzzy
-#~ msgid "Processing..."
-#~ msgstr "Επεξεργασία..."
-
-#, fuzzy
-#~ msgid "Search:"
-#~ msgstr "Αναζήτηση:"
-
-#, fuzzy
-#~ msgid "First"
-#~ msgstr "Πρώτη"
-
-#, fuzzy
-#~ msgid "Last"
-#~ msgstr "Τελευταία"
-
-#, fuzzy
-#~ msgid "Next"
-#~ msgstr "Επόμενη"
-
-#, fuzzy
-#~ msgid "Previous"
-#~ msgstr "Προηγούμενη"
-
-#, fuzzy
-#~ msgid ": activate to sort column ascending"
-#~ msgstr ": ενεργοποιήστε για αύξουσα ταξινόμηση της στήλης"
-
-#, fuzzy
-#~ msgid ": activate to sort column descending"
-#~ msgstr ": ενεργοποιήστε για φθίνουσα ταξινόμηση της στήλης"
-
-#, fuzzy
-#~ msgid "All backups completed successfully!"
-#~ msgstr "Όλα τα αντίγραφα ασφαλείας ολοκληρώθηκαν με επιτυχία!"
-
-#, fuzzy
-#~ msgid "Not all backups completed successfully!"
-#~ msgstr "Δεν ολοκληρώθηκαν όλα τα αντίγραφα ασφαλείας με επιτυχία!"
-
-#, fuzzy
-#~ msgid "AUTH"
-#~ msgstr "Ταυτοποίηση"
-
-#, fuzzy
-#~ msgid "IP"
-#~ msgstr "IP"
-
-#, fuzzy
-#~ msgid "NAME"
-#~ msgstr "Όνομα"
-
-#, fuzzy
-#~ msgid "SUBMIT"
-#~ msgstr "Υποβολή"
-
-#, fuzzy
-#~ msgid "Submit"
-#~ msgstr "Υποβολή"
-
-#, fuzzy, php-format
-#~ msgid "Device not found: %s"
-#~ msgstr "Η συσκευή δεν βρέθηκε: %s"
-
-#, fuzzy
-#~ msgid "Backup completed successfully!"
-#~ msgstr "Το αντίγραφο ασφαλείας ολοκληρώθηκε με επιτυχία!"
-
-#, fuzzy
-#~ msgid "Are you sure you want to delete all selected devices"
-#~ msgstr "Είστε βέβαιοι ότι θέλετε να διαγράψετε το %s"
-
-#, fuzzy
-#~ msgid "FILES"
-#~ msgstr "Αρχεία"
-
-#, fuzzy
-#~ msgid "HOSTNAME"
-#~ msgstr "Όνομα κόμβου"
-
-#, fuzzy
-#~ msgid "LAST BACKUP"
-#~ msgstr "Τελευταίο αντίγραφο ασφαλείας"
-
-#, fuzzy
-#~ msgid "MAC"
-#~ msgstr "MAC"
-
-#, fuzzy
-#~ msgid "VERSION"
-#~ msgstr "Έκδοση"
-
-#, fuzzy
-#~ msgid "Open upgrade in new tab"
-#~ msgstr "Άνοιγμα αναβάθμισης σε νέα καρτέλα"
-
-#, fuzzy
-#~ msgid "List backups to download or restore"
-#~ msgstr "Λίστα αντιγράφων ασφαλείας για λήψη ή επαναφορά"
-
-#, fuzzy, php-format
-#~ msgid "Are you sure you want to delete %s"
-#~ msgstr "Είστε βέβαιοι ότι θέλετε να διαγράψετε το %s"
-
-#, fuzzy
-#~ msgid "Type"
-#~ msgstr "Τύπος"
-
-#, fuzzy
-#~ msgid "BuildTag"
-#~ msgstr "Ετικέτα κατασκευής"
-
-#, fuzzy
-#~ msgid "Download Selected"
-#~ msgstr "Λήψη"
-
-#, fuzzy
-#~ msgid "Discover"
-#~ msgstr "Ανακάλυψη"
-
-#, fuzzy
-#~ msgid "MQTT Discover"
-#~ msgstr "Ανακάλυψη MQTT"
-
-#, fuzzy
-#~ msgid "Are you sure you want to delete all selected backups"
-#~ msgstr "Είστε βέβαιοι ότι θέλετε να διαγράψετε το %s"
-
-#, fuzzy
-#~ msgid "DATE"
-#~ msgstr "Ημερομηνία"
-
-#, fuzzy
-#~ msgid "DELETE"
-#~ msgstr "Διαγραφή"
-
-#, fuzzy
-#~ msgid "FILE"
-#~ msgstr "Αρχείο"
-
-#, fuzzy
-#~ msgid "RESTORE"
-#~ msgstr "Επαναφορά"
-
-#, fuzzy, php-format
-#~ msgid "Are you sure you want to restore %s to this device"
-#~ msgstr "Είστε βέβαιοι ότι θέλετε να επαναφέρετε το %s σε αυτή τη συσκευή"
-
-#, fuzzy
-#~ msgid "Unlock Selected"
-#~ msgstr "Λήψη"
-
-#, fuzzy
-#~ msgid "Scan"
-#~ msgstr "Σάρωση"
-
-#, fuzzy
-#~ msgid "ADD"
-#~ msgstr "Προσθήκη"
-
-#, fuzzy
-#~ msgid "Unknown"
-#~ msgstr "Άγνωστο"
-
-#, fuzzy
-#~ msgid "Select All"
-#~ msgstr "Επιλογή όλων"
-
-#, fuzzy
-#~ msgid "Setting"
-#~ msgstr "Ρύθμιση"
-
-#, fuzzy
-#~ msgid "Value"
-#~ msgstr "Τιμή"
-
-#, fuzzy
-#~ msgid "Auth"
-#~ msgstr "Ταυτοποίηση"
-
-#, fuzzy
-#~ msgid "Sort Column"
-#~ msgstr "Στήλη ταξινόμησης"
-
-#, fuzzy
-#~ msgid "Amount of Rows"
-#~ msgstr "Αριθμός γραμμών"
-
-#, fuzzy
-#~ msgid "Theme (light or dark or auto)"
-#~ msgstr "Θέμα (light ή dark ή auto)"
-
-#, fuzzy
-#~ msgid "Tasmota Default Password for web login on devices"
-#~ msgstr ""
-#~ "Προεπιλεγμένος κωδικός πρόσβασης Tasmota για σύνδεση στη διαδικτυακή "
-#~ "διεπαφή των συσκευών"
-
-#, fuzzy
-#~ msgid "Update Device Name when doing Backups (Y or N)"
-#~ msgstr ""
-#~ "Ενημέρωση ονόματος συσκευής κατά τη δημιουργία αντιγράφων ασφαλείας (Y ή "
-#~ "N)"
-
-#, fuzzy
-#~ msgid "Automatically Add New Devices (Y or N)"
-#~ msgstr "Αυτόματη προσθήκη νέων συσκευών (Y ή N)"
-
-#, fuzzy
-#~ msgid "Use MQTT Topic as Device Name (Y or N or F (Full))"
-#~ msgstr "Χρήση θέματος MQTT ως όνομα συσκευής (Y ή N ή F (πλήρες))"
-
-#, fuzzy
-#~ msgid "Hide MAC Address column on index page (Y or N)"
-#~ msgstr "Απόκρυψη στήλης διεύθυνσης MAC στην αρχική σελίδα (Y ή N)"
-
-#, fuzzy
-#~ msgid "Hide Hostname column on index page (Y or N)"
-#~ msgstr "Απόκρυψη στήλης ονόματος κόμβου στην αρχική σελίδα (Y ή N)"
-
-#, fuzzy
-#~ msgid "MQTT Host"
-#~ msgstr "Κεντρικός υπολογιστής MQTT"
-
-#, fuzzy
-#~ msgid "MQTT Password"
-#~ msgstr "Κωδικός πρόσβασης MQTT"
-
-#, fuzzy
-#~ msgid "Backup-All Min Hours between backups"
-#~ msgstr "Ελάχιστες ώρες μεταξύ αντιγράφων ασφαλείας για όλες τις συσκευές"
-
-#, fuzzy
-#~ msgid "Backup Max Days Old to keep"
-#~ msgstr "Μέγιστη ηλικία σε ημέρες για τη διατήρηση αντιγράφων ασφαλείας"
-
-#, fuzzy
-#~ msgid "Backup Max Count to keep"
-#~ msgstr "Μέγιστος αριθμός αντιγράφων ασφαλείας προς διατήρηση"
-
-#, fuzzy
-#~ msgid "Backup Data Directory"
-#~ msgstr "Κατάλογος δεδομένων αντιγράφων ασφαλείας"
-
-#, fuzzy
-#~ msgid "BACKUP"
-#~ msgstr "Αντίγραφο ασφαλείας"
-
-#, fuzzy
-#~ msgid "EDIT"
-#~ msgstr "Επεξεργασία"

@@ -1,6 +1,5 @@
 # Hungarian translation for TasmoBackup.
-# Machine translated starting point, every entry is marked fuzzy and
-# is NOT used until a native speaker reviews it.
+# Corrections are welcome, see the bug address below.
 #
 msgid ""
 msgstr ""
@@ -15,52 +14,50 @@ msgstr ""
 
 #: backupall.php:35
 msgid "Scheduled backups are turned off."
-msgstr ""
+msgstr "Az ütemezett biztonsági mentések ki vannak kapcsolva."
 
 #: index.php:22
-#, fuzzy
 msgid "You didn't select any devices."
-msgstr "Nem választott ki egyetlen eszközt sem."
+msgstr "Nem jelölt ki egyetlen eszközt sem."
 
 #: index.php:58 listbackups.php:16
 msgid "None of the selected backups could be found."
-msgstr ""
+msgstr "A kijelölt biztonsági mentések egyike sem található."
 
 #: index.php:85
 #, php-format
 msgid "%s: latest backup locked"
-msgstr ""
+msgstr "%s: az utolsó biztonsági mentés zárolva"
 
 #: index.php:86
 #, php-format
 msgid "%s: no backup to lock yet"
-msgstr ""
+msgstr "%s: még nincs zárolható biztonsági mentés"
 
 #: index.php:95
 msgid "No backups were available for the selected devices."
-msgstr ""
+msgstr "A kijelölt eszközökről nincs biztonsági mentés."
 
 #: index.php:103
 msgid "Enter a command to send."
-msgstr ""
+msgstr "Írja be a küldendő parancsot."
 
 #: index.php:109
 #, php-format
 msgid "%s: WLED devices do not support console commands."
-msgstr ""
+msgstr "%s: a WLED eszközök nem támogatják a konzolparancsokat."
 
 #: index.php:116
 #, php-format
 msgid "%s: command sent"
-msgstr ""
+msgstr "%s: parancs elküldve"
 
 #: index.php:117
 #, php-format
 msgid "%s: command failed"
-msgstr ""
+msgstr "%s: a parancs sikertelen"
 
 #: index.php:153 index.php:170 index.php:221 scan.php:123
-#, fuzzy
 msgid "Add devices"
 msgstr "Eszközök hozzáadása"
 
@@ -69,543 +66,518 @@ msgid ""
 "Find the Tasmota, WLED and OpenBeken devices on your network to start "
 "backing them up."
 msgstr ""
+"Keresse meg a hálózatán lévő Tasmota, WLED és OpenBeken eszközöket, hogy "
+"biztonsági mentést készíthessen róluk."
 
 #: index.php:153
 msgid "No devices yet"
-msgstr ""
+msgstr "Még nincsenek eszközök"
 
 #: index.php:159
-#, fuzzy
 msgid "Search"
-msgstr "Keresés:"
+msgstr "Keresés"
 
 #: index.php:161
 #, php-format
 msgid "All %d"
-msgstr ""
+msgstr "Összes %d"
 
 #: index.php:163
 #, php-format
 msgid "Overdue %d"
-msgstr ""
+msgstr "Késésben %d"
 
 #: index.php:165
 #, php-format
 msgid "Never backed up %d"
-msgstr ""
+msgstr "Mentés nélkül %d"
 
 #: index.php:169
-#, fuzzy
 msgid "Back up all"
 msgstr "Összes mentése"
 
 #: index.php:169 listbackups.php:122
-#, fuzzy
 msgid "Backing up..."
-msgstr "Mentés"
+msgstr "Mentés..."
 
 #: index.php:172
 msgid "Send a command"
-msgstr ""
+msgstr "Parancs küldése"
 
 #: index.php:173
 msgid "Console command"
-msgstr ""
+msgstr "Konzolparancs"
 
 #: index.php:173
 msgid "Runs on every selected Tasmota and OpenBeken device."
-msgstr ""
+msgstr "Minden kijelölt Tasmota és OpenBeken eszközön lefut."
 
 #: index.php:174
 msgid "Send"
-msgstr ""
+msgstr "Küldés"
 
 #: index.php:174
-#, fuzzy
 msgid "Sending..."
-msgstr "Betöltés..."
+msgstr "Küldés..."
 
 #: index.php:178 listbackups.php:147
-#, fuzzy, php-format
+#, php-format
 msgid "%d selected"
-msgstr "Letöltés"
+msgstr "Kijelölve: %d"
 
 #: index.php:179 index.php:188 listbackups.php:148 listbackups.php:157
 #: scan.php:128
-#, fuzzy
 msgid "Select all"
 msgstr "Összes kijelölése"
 
 #: index.php:180 listbackups.php:149 listbackups.php:173 listbackups.php:194
-#, fuzzy
 msgid "Download"
 msgstr "Letöltés"
 
 #: index.php:181
-#, fuzzy
 msgid "Lock latest"
-msgstr "Utolsó mentés"
+msgstr "Utolsó zárolása"
 
 #: index.php:182
 msgid "Command"
-msgstr ""
+msgstr "Parancs"
 
 #: index.php:183 lib/ui.inc.php:194 lib/ui.inc.php:199 listbackups.php:152
 #: listbackups.php:177 listbackups.php:182
-#, fuzzy
 msgid "Delete"
 msgstr "Törlés"
 
 #: index.php:183
 msgid "Delete the selected devices?"
-msgstr ""
+msgstr "Törli a kijelölt eszközöket?"
 
 #: index.php:183
 msgid "This also deletes their backups."
-msgstr ""
+msgstr "A biztonsági mentéseik is törlődnek."
 
 #: index.php:184 listbackups.php:153
 msgid "Clear selection"
-msgstr ""
+msgstr "Kijelölés megszüntetése"
 
 #: index.php:188 listbackups.php:204 scan.php:128 settings.php:211
-#, fuzzy
 msgid "Name"
 msgstr "Név"
 
 #: index.php:189 listbackups.php:128 listbackups.php:205 scan.php:128
 #: settings.php:211
 msgid "IP address"
-msgstr ""
+msgstr "IP-cím"
 
 #: index.php:190 listbackups.php:132
 msgid "MAC address"
-msgstr ""
+msgstr "MAC-cím"
 
 #: index.php:191 listbackups.php:134 scan.php:128 settings.php:211
 msgid "Firmware"
-msgstr ""
+msgstr "Firmware"
 
 #: index.php:192 listbackups.php:97 listbackups.php:142 settings.php:217
-#, fuzzy
 msgid "Backups"
-msgstr "Mentés"
+msgstr "Biztonsági mentések"
 
 #: index.php:192 listbackups.php:136 settings.php:212
-#, fuzzy
 msgid "Last backup"
 msgstr "Utolsó mentés"
 
 #: index.php:199 listbackups.php:122
-#, fuzzy
 msgid "Back up now"
-msgstr "Mentés"
+msgstr "Mentés most"
 
 #: index.php:202 listbackups.php:121 listbackups.php:124
-#, fuzzy
 msgid "Edit"
 msgstr "Szerkesztés"
 
 #: index.php:205 lib/ui.inc.php:302 listbackups.php:191
-#, fuzzy, php-format
+#, php-format
 msgid "Select %s"
-msgstr "Összes kijelölése"
+msgstr "%s kijelölése"
 
 #: index.php:213 listbackups.php:123 listbackups.php:194
-#, fuzzy, php-format
+#, php-format
 msgid "Actions for %s"
-msgstr "A(z) %s mentéseinek listája"
+msgstr "%s műveletei"
 
 #: index.php:217
-#, fuzzy, php-format
+#, php-format
 msgid "%d device"
 msgid_plural "%d devices"
-msgstr[0] "Eszköz szerkesztése"
-msgstr[1] "Eszköz szerkesztése"
+msgstr[0] "%d eszköz"
+msgstr[1] "%d eszköz"
 
 #: index.php:226
 msgid "Ask over MQTT"
-msgstr ""
+msgstr "Lekérdezés MQTT-n"
 
 #: index.php:226
 msgid "Scan the network"
-msgstr ""
+msgstr "Keresés a hálózaton"
 
 #: index.php:230
 msgid "Address or range"
-msgstr ""
+msgstr "Cím vagy tartomány"
 
 #: index.php:230
-#, fuzzy, php-format
+#, php-format
 msgid "For example %1$s or %2$s"
-msgstr "Hiba a(z) %1$s törlésekor: %2$s"
+msgstr "Például %1$s vagy %2$s"
 
 #: index.php:232
 msgid "Group topic"
-msgstr ""
+msgstr "Csoport topic"
 
 #: index.php:234
-#, fuzzy
 msgid "Device password"
-msgstr "jelszó"
+msgstr "Eszköz jelszava"
 
 #: index.php:234
 msgid "Leave empty to use the default password from the settings."
 msgstr ""
+"Hagyja üresen a beállításokban megadott alapértelmezett jelszó használatához."
 
 #: index.php:235
-#, fuzzy
 msgid "Find devices"
-msgstr "Eszközök hozzáadása"
+msgstr "Eszközök keresése"
 
 #: index.php:235 scan.php:61
-#, fuzzy
 msgid "Searching..."
-msgstr "Feldolgozás..."
+msgstr "Keresés..."
 
 #: lib/functions.inc.php:81
 msgid ""
 "This request did not come from a TasmoBackup page. Reload the page and try "
 "again."
 msgstr ""
+"Ez a kérés nem egy TasmoBackup oldalról érkezett. Töltse újra az oldalt, és "
+"próbálja meg ismét."
 
 #: lib/functions.inc.php:1900 lib/functions.inc.php:1973
 #: lib/functions.inc.php:2015
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: %2$s already exists in the database!"
-msgstr "%1$s: a(z) %2$s már létezik az adatbázisban!"
+msgstr "%1$s: %2$s már szerepel az adatbázisban!"
 
 #: lib/functions.inc.php:1906
-#, fuzzy, php-format
+#, php-format
 msgid "%s: Device not found."
 msgstr "%s: Az eszköz nem található."
 
 #: lib/functions.inc.php:1919 lib/functions.inc.php:1988
-#, fuzzy, php-format
+#, php-format
 msgid "%s: Device not responding to status request."
-msgstr "%s: Az eszköz nem válaszol a status kérésre."
+msgstr "%s: Az eszköz nem válaszol az állapotkérésre."
 
 #: lib/functions.inc.php:1947
-#, fuzzy, php-format
+#, php-format
 msgid "%s: Device not responding to status5 request."
 msgstr "%s: Az eszköz nem válaszol a status5 kérésre."
 
 #: lib/functions.inc.php:1956
-#, fuzzy, php-format
+#, php-format
 msgid "%s: Device not responding to status2 request."
 msgstr "%s: Az eszköz nem válaszol a status2 kérésre."
 
 #: lib/functions.inc.php:1970 lib/functions.inc.php:2012
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: %2$s information has been updated!"
-msgstr "%1$s: a(z) %2$s adatai frissültek!"
+msgstr "%1$s: %2$s adatai frissültek!"
 
 #: lib/functions.inc.php:1981 lib/functions.inc.php:2025
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: %2$s Added Successfully!"
-msgstr "%1$s: a(z) %2$s sikeresen hozzáadva!"
+msgstr "%1$s: %2$s sikeresen hozzáadva!"
 
 #: lib/functions.inc.php:1985
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: Error adding %2$s to the database."
-msgstr "%1$s: %2$s Hiba az eszköz adatbázishoz adásakor."
+msgstr "%1$s: Hiba történt %2$s adatbázishoz való hozzáadásakor."
 
 #: lib/functions.inc.php:2030
-#, fuzzy, php-format
+#, php-format
 msgid "%s: This device already exists in the database!"
-msgstr "%s: Ez az eszköz már létezik az adatbázisban!"
+msgstr "%s: Ez az eszköz már szerepel az adatbázisban!"
 
 #: lib/ui.inc.php:58
-#, fuzzy, php-format
+#, php-format
 msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
 #: lib/ui.inc.php:66 listbackups.php:100 listbackups.php:119 scan.php:57
 #: settings.php:229
-#, fuzzy
 msgid "Devices"
-msgstr "Eszközök hozzáadása"
+msgstr "Eszközök"
 
 #: lib/ui.inc.php:66 settings.php:196 settings.php:203
-#, fuzzy
 msgid "Settings"
 msgstr "Beállítások"
 
 #: lib/ui.inc.php:77
-#, fuzzy, php-format
+#, php-format
 msgid "TasmoBackup %s by Dan Medhurst"
 msgstr "TasmoBackup %s, készítette Dan Medhurst"
 
 #: lib/ui.inc.php:78
 msgid "Cancel"
-msgstr ""
+msgstr "Mégse"
 
 #: lib/ui.inc.php:142
-#, fuzzy
 msgid "No matching records found"
 msgstr "Nincs találat"
 
 #: lib/ui.inc.php:149
-#, fuzzy
 msgid "Close"
 msgstr "Bezárás"
 
 #: lib/ui.inc.php:182
 msgid "Open device page"
-msgstr ""
+msgstr "Eszköz oldalának megnyitása"
 
 #: lib/ui.inc.php:185
-#, fuzzy
 msgid "Open console"
-msgstr "Konzol megnyitása új lapon"
+msgstr "Konzol megnyitása"
 
 #: lib/ui.inc.php:187
 msgid "Firmware upgrade"
-msgstr ""
+msgstr "Firmware frissítése"
 
 #: lib/ui.inc.php:197
-#, fuzzy, php-format
+#, php-format
 msgid "Delete %s?"
-msgstr "Törlés"
+msgstr "Törli ezt: %s?"
 
 #: lib/ui.inc.php:198
 msgid "This also deletes its backups."
-msgstr ""
+msgstr "Az eszköz biztonsági mentései is törlődnek."
 
 #: lib/ui.inc.php:207
 msgid "Never"
-msgstr ""
+msgstr "Soha"
 
 #: lib/ui.inc.php:210
 msgid "Just now"
-msgstr ""
+msgstr "Épp most"
 
 #: lib/ui.inc.php:212
 #, php-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d perce"
+msgstr[1] "%d perce"
 
 #: lib/ui.inc.php:215
 #, php-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d órája"
+msgstr[1] "%d órája"
 
 #: lib/ui.inc.php:217
 #, php-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d napja"
+msgstr[1] "%d napja"
 
 #: lib/ui.inc.php:265 listbackups.php:198
-#, fuzzy, php-format
+#, php-format
 msgid "%d backup"
 msgid_plural "%d backups"
-msgstr[0] "Mentés"
-msgstr[1] "Mentés"
+msgstr[0] "%d mentés"
+msgstr[1] "%d mentés"
 
 #: lib/ui.inc.php:289
 msgid "Already in the list"
-msgstr ""
+msgstr "Már szerepel a listában"
 
 #: lib/ui.inc.php:293
 #, php-format
 msgid "In the list as %1$s at %2$s"
-msgstr ""
+msgstr "A listában %1$s néven szerepel, címe %2$s"
 
 #: lib/ui.inc.php:322
 msgid "Enter a broker first."
-msgstr ""
+msgstr "Először adjon meg egy brókert."
 
 #: lib/ui.inc.php:326
 #, php-format
 msgid "Cannot reach %1$s: %2$s"
-msgstr ""
+msgstr "%1$s nem érhető el: %2$s"
 
 #: lib/ui.inc.php:331
 msgid "The broker refused the username or password."
-msgstr ""
+msgstr "A bróker elutasította a felhasználónevet vagy a jelszót."
 
 #: lib/ui.inc.php:332 settings.php:253
 msgid "The broker did not answer."
-msgstr ""
+msgstr "A bróker nem válaszolt."
 
 #: lib/ui.inc.php:334
 msgid "Connected."
-msgstr ""
+msgstr "Csatlakoztatva."
 
 #: lib/ui.inc.php:366
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: a device that is not in the list answers at %2$s."
-msgstr "%s: Ez az eszköz már létezik az adatbázisban!"
+msgstr "%1$s: a(z) %2$s címen olyan eszköz válaszol, amely nincs a listában."
 
 #: lib/ui.inc.php:369
-#, fuzzy, php-format
+#, php-format
 msgid "%s: backup failed"
-msgstr "A mentés sikertelen"
+msgstr "%s: a biztonsági mentés sikertelen"
 
 #: lib/ui.inc.php:370
 #, php-format
 msgid "%s: backed up"
-msgstr ""
+msgstr "%s: a biztonsági mentés elkészült"
 
 #: lib/ui.inc.php:373 lib/ui.inc.php:417 listbackups.php:98
-#, fuzzy
 msgid "This device is not in the list."
-msgstr "%s: Ez az eszköz már létezik az adatbázisban!"
+msgstr "Ez az eszköz nem szerepel a listában."
 
 #: lib/ui.inc.php:378
 #, php-format
 msgid "%1$s now has the address %2$s, so nothing was done."
-msgstr ""
+msgstr "A(z) %2$s cím most a következőé: %1$s, ezért nem történt semmi."
 
 #: lib/ui.inc.php:385
 msgid "All devices are already being backed up."
-msgstr ""
+msgstr "Az összes eszköz mentése már folyamatban van."
 
 #: lib/ui.inc.php:388
-#, fuzzy
 msgid "All backups are up to date"
-msgstr "Minden mentés naprakész"
+msgstr "Minden biztonsági mentés naprakész"
 
 #: lib/ui.inc.php:391
-#, fuzzy, php-format
+#, php-format
 msgid "%d backup completed successfully!"
 msgid_plural "All %d backups completed successfully!"
-msgstr[0] "Mind a(z) %d mentés sikeresen befejeződött!"
-msgstr[1] "Mind a(z) %d mentés sikeresen befejeződött!"
+msgstr[0] "%d biztonsági mentés sikeresen elkészült!"
+msgstr[1] "Az összes (%d) biztonsági mentés sikeresen elkészült!"
 
 #: lib/ui.inc.php:394
-#, fuzzy, php-format
+#, php-format
 msgid "%1$d of %2$d backups failed."
-msgstr "A mentés sikertelen"
+msgstr "Sikertelen biztonsági mentések: %1$d, összesen: %2$d."
 
 #: lib/ui.inc.php:411
-#, fuzzy, php-format
+#, php-format
 msgid "%s deleted successfully from the database."
-msgstr "A(z) %s sikeresen törölve az adatbázisból."
+msgstr "%s törölve az adatbázisból."
 
 #: lib/ui.inc.php:413
 #, php-format
 msgid "%s has locked backups. Unlock them first."
-msgstr ""
+msgstr "%s: zárolt biztonsági mentései vannak. Előbb oldja fel őket."
 
 #: lib/ui.inc.php:414
-#, fuzzy, php-format
+#, php-format
 msgid "Error deleting %s"
-msgstr "Hiba a(z) %s törlésekor"
+msgstr "Hiba történt %s törlésekor"
 
 #: lib/ui.inc.php:429
 msgid "A device needs an address."
-msgstr ""
+msgstr "Az eszköznek szüksége van egy címre."
 
 #: lib/ui.inc.php:443
-#, fuzzy, php-format
+#, php-format
 msgid "%s updated successfully"
 msgstr "%s sikeresen frissítve"
 
 #: lib/ui.inc.php:445
-#, fuzzy, php-format
+#, php-format
 msgid "Error updating record for %1$s %2$s"
-msgstr "Hiba a(z) %1$s %2$s rekordjának frissítésekor"
+msgstr "Hiba történt a bejegyzés frissítésekor: %1$s %2$s"
 
 #: listbackups.php:20
-#, fuzzy
 msgid "You didn't select any backups."
-msgstr "Nem választott ki egyetlen eszközt sem."
+msgstr "Nem jelölt ki egyetlen biztonsági mentést sem."
 
 #: listbackups.php:38 listbackups.php:179
 msgid "Locked backups cannot be deleted"
-msgstr ""
+msgstr "A zárolt biztonsági mentések nem törölhetők"
 
 #: listbackups.php:41
-#, fuzzy
 msgid "Backup deleted"
-msgstr "A mentés sikertelen"
+msgstr "Biztonsági mentés törölve"
 
 #: listbackups.php:58
 #, php-format
 msgid "%d locked backup was not deleted."
 msgid_plural "%d locked backups were not deleted."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d zárolt biztonsági mentés nem lett törölve."
+msgstr[1] "%d zárolt biztonsági mentés nem lett törölve."
 
 #: listbackups.php:85
 #, php-format
 msgid "Restore sent to %s and applied"
-msgstr ""
+msgstr "Visszaállítás elküldve és alkalmazva: %s"
 
 #: listbackups.php:86
 #, php-format
 msgid "Restore sent to %s, the device reboots to apply it"
-msgstr ""
+msgstr "Visszaállítás elküldve: %s, az eszköz újraindul az alkalmazásához"
 
 #: listbackups.php:89
 #, php-format
 msgid "Restore to %s failed, the device did not accept the upload"
-msgstr ""
+msgstr "A visszaállítás sikertelen: %s, az eszköz nem fogadta el a feltöltést"
 
 #: listbackups.php:130
 msgid "Hostname"
-msgstr ""
+msgstr "Gépnév"
 
 #: listbackups.php:135
 msgid "None"
-msgstr ""
+msgstr "Nincs"
 
 #: listbackups.php:135 listbackups.php:206 settings.php:250
-#, fuzzy
 msgid "Password"
-msgstr "jelszó"
+msgstr "Jelszó"
 
 #: listbackups.php:135
-#, fuzzy
 msgid "Saved"
-msgstr "Mentés"
+msgstr "Mentve"
 
 #: listbackups.php:139
 msgid "Back up now to make the first one."
-msgstr ""
+msgstr "Az elsőt a Mentés most gombbal készítheti el."
 
 #: listbackups.php:139
 msgid "No backups yet"
-msgstr ""
+msgstr "Még nincsenek biztonsági mentések"
 
 #: listbackups.php:150 listbackups.php:176
 msgid "Lock"
-msgstr ""
+msgstr "Zárolás"
 
 #: listbackups.php:151 listbackups.php:175
 msgid "Unlock"
-msgstr ""
+msgstr "Feloldás"
 
 #: listbackups.php:152
 msgid "Delete the selected backups?"
-msgstr ""
+msgstr "Törli a kijelölt biztonsági mentéseket?"
 
 #: listbackups.php:152
-#, fuzzy
 msgid "Locked backups are kept."
-msgstr "Minden mentés naprakész"
+msgstr "A zárolt biztonsági mentések megmaradnak."
 
 #: listbackups.php:157
-#, fuzzy
 msgid "Backup"
-msgstr "Mentés"
+msgstr "Biztonsági mentés"
 
 #: listbackups.php:157
-#, fuzzy
 msgid "Version"
 msgstr "Verzió"
 
 #: listbackups.php:165
 #, php-format
 msgid "Restore this backup to %s?"
-msgstr ""
+msgstr "Visszaállítja ezt a biztonsági mentést erre: %s?"
 
 #: listbackups.php:166
 #, php-format
@@ -613,600 +585,293 @@ msgid ""
 "The device gets the settings from the backup of %s. Its current settings are "
 "lost."
 msgstr ""
+"Az eszköz a következő mentés beállításait kapja meg: %s. A jelenlegi "
+"beállításai elvesznek."
 
 #: listbackups.php:168 listbackups.php:172 listbackups.php:194
-#, fuzzy
 msgid "Restore"
 msgstr "Visszaállítás"
 
 #: listbackups.php:181
 msgid "Delete this backup?"
-msgstr ""
+msgstr "Törli ezt a biztonsági mentést?"
 
 #: listbackups.php:192
-#, fuzzy
 msgid "Locked"
-msgstr "Letöltés"
+msgstr "Zárolva"
 
 #: listbackups.php:194
-#, fuzzy
 msgid "Restoring..."
-msgstr "Feldolgozás..."
+msgstr "Visszaállítás..."
 
 #: listbackups.php:200
-#, fuzzy, php-format
+#, php-format
 msgid "Edit %s"
-msgstr "Szerkesztés"
+msgstr "%s szerkesztése"
 
 #: listbackups.php:207 settings.php:203
-#, fuzzy
 msgid "Save"
 msgstr "Mentés"
 
 #: listbackups.php:207
-#, fuzzy
 msgid "Saving..."
-msgstr "Feldolgozás..."
+msgstr "Mentés..."
 
 #: scan.php:31
 #, php-format
 msgid "Enter an address or a range like %s"
-msgstr ""
+msgstr "Adjon meg egy címet vagy egy tartományt, például: %s"
 
 #: scan.php:36
 #, php-format
 msgid "A scan takes at most %d addresses."
-msgstr ""
+msgstr "Egy keresés legfeljebb %d címre terjedhet ki."
 
 #: scan.php:41
 #, php-format
 msgid "Could not connect to the MQTT broker %s"
-msgstr ""
+msgstr "Nem sikerült csatlakozni az MQTT-brókerhez: %s"
 
 #: scan.php:55
-#, fuzzy
 msgid "Scan results"
-msgstr "A vizsgálat eredményei"
+msgstr "Keresési eredmények"
 
 #: scan.php:109
 #, php-format
 msgid "%d device added"
 msgid_plural "%d devices added"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d eszköz hozzáadva"
+msgstr[1] "%d eszköz hozzáadva"
 
 #: scan.php:112
-#, fuzzy
 msgid "No new devices found"
-msgstr "Nincs találat"
+msgstr "Nem található új eszköz"
 
 #: scan.php:113
-#, fuzzy, php-format
+#, php-format
 msgid "%d new device found"
 msgid_plural "%d new devices found"
-msgstr[0] "%s: Az eszköz nem található."
-msgstr[1] "%s: Az eszköz nem található."
+msgstr[0] "%d új eszköz található"
+msgstr[1] "%d új eszköz található"
 
 #: scan.php:123
 #, php-format
 msgid "Add %d selected"
-msgstr ""
+msgstr "Kijelöltek hozzáadása (%d)"
 
 #: scan.php:123
-#, fuzzy
 msgid "Adding..."
-msgstr "Betöltés..."
+msgstr "Hozzáadás..."
 
 #: settings.php:184
-#, fuzzy
 msgid "Automatic"
-msgstr "Automatikus (böngésző)"
+msgstr "Automatikus"
 
 #: settings.php:184
 msgid "Light"
-msgstr ""
+msgstr "Világos"
 
 #: settings.php:185
 msgid "Dark"
-msgstr ""
+msgstr "Sötét"
 
 #: settings.php:189
-#, fuzzy
 msgid "Automatic (browser)"
 msgstr "Automatikus (böngésző)"
 
 #: settings.php:198
-#, fuzzy
 msgid "Settings saved"
-msgstr "Beállítások"
+msgstr "Beállítások mentve"
 
 #: settings.php:204
 msgid "Appearance"
-msgstr ""
+msgstr "Megjelenés"
 
 #: settings.php:206
 msgid "Theme"
-msgstr ""
+msgstr "Téma"
 
 #: settings.php:207
 msgid "Automatic follows the Home Assistant theme"
-msgstr ""
+msgstr "Az automatikus a Home Assistant témáját követi"
 
 #: settings.php:208
 msgid "Automatic follows your system"
-msgstr ""
+msgstr "Az automatikus a rendszer témáját követi"
 
 #: settings.php:209
-#, fuzzy
 msgid "Language"
 msgstr "Nyelv"
 
 #: settings.php:210
-#, fuzzy
 msgid "Sort devices by"
-msgstr "Eszközök exportálása"
+msgstr "Eszközök rendezése"
 
 #: settings.php:213
 msgid "Show hostname"
-msgstr ""
+msgstr "Gépnév megjelenítése"
 
 #: settings.php:214
 msgid "Show MAC address"
-msgstr ""
+msgstr "MAC-cím megjelenítése"
 
 #: settings.php:219
-#, fuzzy
 msgid "Back up every"
-msgstr "Mentés"
+msgstr "Biztonsági mentés"
 
 #: settings.php:219
 msgid "hours"
-msgstr ""
+msgstr "óránként"
 
 #: settings.php:220
 msgid "0 turns scheduled backups off"
-msgstr ""
+msgstr "A 0 kikapcsolja az ütemezett biztonsági mentéseket"
 
 #: settings.php:221
 msgid "Keep for"
-msgstr ""
+msgstr "Megőrzés"
 
 #: settings.php:221
 msgid "days"
-msgstr ""
+msgstr "napig"
 
 #: settings.php:222
 msgid "Empty keeps them forever. Locked backups always stay."
 msgstr ""
+"Ha üres, örökre megmaradnak. A zárolt biztonsági mentések mindig megmaradnak."
 
 #: settings.php:223
 msgid "Keep at most"
-msgstr ""
+msgstr "Megőrzés legfeljebb"
 
 #: settings.php:224
-#, fuzzy
 msgid "per device"
-msgstr "Eszközök exportálása"
+msgstr "eszközönként"
 
 #: settings.php:225
 msgid ""
 "With days set too, only backups older than that are deleted, and at least "
 "this many stay."
 msgstr ""
+"Ha napok is meg vannak adva, csak a régebbi mentések törlődnek, és legalább "
+"ennyi megmarad."
 
 #: settings.php:231
-#, fuzzy
 msgid "Default password"
-msgstr "jelszó"
+msgstr "Alapértelmezett jelszó"
 
 #: settings.php:232
 msgid "Name devices by"
-msgstr ""
+msgstr "Eszközök elnevezése"
 
 #: settings.php:233
 msgid "Device name"
-msgstr ""
+msgstr "Eszköznév"
 
 #: settings.php:233
-#, fuzzy
 msgid "MQTT topic"
-msgstr "MQTT témakör"
+msgstr "MQTT topic"
 
 #: settings.php:234
-#, fuzzy
 msgid "Full MQTT topic"
-msgstr "MQTT témakör"
+msgstr "Teljes MQTT topic"
 
 #: settings.php:235
 msgid "Update names on backup"
-msgstr ""
+msgstr "Nevek frissítése mentéskor"
 
 #: settings.php:236
 msgid "Add new devices automatically"
-msgstr ""
+msgstr "Új eszközök automatikus hozzáadása"
 
 #: settings.php:237
 msgid "Sends the default password to devices found over MQTT."
-msgstr ""
+msgstr "Elküldi az alapértelmezett jelszót az MQTT-n talált eszközöknek."
 
 #: settings.php:238
-#, fuzzy
 msgid "Export devices"
 msgstr "Eszközök exportálása"
 
 #: settings.php:239
-#, fuzzy
 msgid "CSV"
 msgstr "CSV"
 
 #: settings.php:240
 msgid "Includes the saved passwords."
-msgstr ""
+msgstr "Tartalmazza a mentett jelszavakat."
 
 #: settings.php:245
 msgid "Use MQTT"
-msgstr ""
+msgstr "MQTT használata"
 
 #: settings.php:246
 msgid "Finds Tasmota devices through your broker."
-msgstr ""
+msgstr "Tasmota eszközöket keres a brókeren keresztül."
 
 #: settings.php:247
 msgid "Broker"
-msgstr ""
+msgstr "Bróker"
 
 #: settings.php:248
-#, fuzzy
 msgid "Port"
-msgstr "MQTT port"
+msgstr "Port"
 
 #: settings.php:249
-#, fuzzy
 msgid "Username"
-msgstr "MQTT felhasználónév"
+msgstr "Felhasználónév"
 
 #: settings.php:254
 msgid "Test connection"
-msgstr ""
+msgstr "Kapcsolat tesztelése"
 
 #: settings.php:254
-#, fuzzy
 msgid "Testing..."
-msgstr "Feldolgozás..."
+msgstr "Tesztelés..."
 
 #: settings.php:257
 msgid "Advanced"
-msgstr ""
+msgstr "Speciális beállítások"
 
 #: settings.php:259
 msgid "Include Berry scripts"
-msgstr ""
+msgstr "Berry szkriptek mentése"
 
 #: settings.php:260
 msgid "ESP32 devices only"
-msgstr ""
+msgstr "Csak ESP32 eszközök"
 
 #: settings.php:261
-#, fuzzy
 msgid "Backup folder"
-msgstr "Mentés"
+msgstr "Biztonsági mentések mappája"
 
 #: settings.php:262
-#, fuzzy
 msgid "MQTT group topic"
-msgstr "MQTT témakör"
+msgstr "MQTT csoport topic"
 
 #: settings.php:263
-#, fuzzy
 msgid "MQTT topic format"
-msgstr "MQTT témakör formátuma"
+msgstr "MQTT topic formátuma"
 
 #: settings.php:265
 msgid "Allow public IP addresses"
-msgstr ""
+msgstr "Nyilvános IP-címek engedélyezése"
 
 #: settings.php:266
 msgid "When off, MQTT only finds devices on private and link-local addresses."
-msgstr ""
+msgstr "Kikapcsolva az MQTT csak privát és link-local című eszközöket talál."
 
 #: settings.php:268
 msgid "Debug log"
-msgstr ""
+msgstr "Hibakeresési napló"
 
 #: settings.php:269
 msgid "Written to the container log."
-msgstr ""
+msgstr "A konténer naplójába kerül."
 
 #: upgrade.php:36
-#, fuzzy
 msgid "Upgrade"
 msgstr "Frissítés"
 
 #: upgrade.php:37
-#, fuzzy
 msgid "Upgrade complete"
 msgstr "A frissítés befejeződött"
-
-#, fuzzy, php-format
-#~ msgid "%1$d backups failed out of %2$d backups attempted."
-#~ msgstr "A megkísérelt %2$d mentésből %1$d sikertelen volt."
-
-#, fuzzy
-#~ msgid "List Backups"
-#~ msgstr "Mentések listázása"
-
-#, fuzzy, php-format
-#~ msgid "Restore %s?"
-#~ msgstr "Visszaállítás"
-
-#, fuzzy
-#~ msgid "No data available in table"
-#~ msgstr "Nincs megjeleníthető adat a táblázatban"
-
-#, fuzzy
-#~ msgid "Showing _START_ to _END_ of _TOTAL_ entries"
-#~ msgstr "Találatok: _START_ - _END_, összesen _TOTAL_ bejegyzés"
-
-#, fuzzy
-#~ msgid "Showing 0 to 0 of 0 entries"
-#~ msgstr "Találatok: 0 - 0, összesen 0 bejegyzés"
-
-#, fuzzy
-#~ msgid "(filtered from _MAX_ total entries)"
-#~ msgstr "(szűrve összesen _MAX_ bejegyzésből)"
-
-#, fuzzy
-#~ msgid "Show _MENU_ entries"
-#~ msgstr "_MENU_ bejegyzés megjelenítése"
-
-#, fuzzy
-#~ msgid "Loading..."
-#~ msgstr "Betöltés..."
-
-#, fuzzy
-#~ msgid "Processing..."
-#~ msgstr "Feldolgozás..."
-
-#, fuzzy
-#~ msgid "Search:"
-#~ msgstr "Keresés:"
-
-#, fuzzy
-#~ msgid "First"
-#~ msgstr "Első"
-
-#, fuzzy
-#~ msgid "Last"
-#~ msgstr "Utolsó"
-
-#, fuzzy
-#~ msgid "Next"
-#~ msgstr "Következő"
-
-#, fuzzy
-#~ msgid "Previous"
-#~ msgstr "Előző"
-
-#, fuzzy
-#~ msgid ": activate to sort column ascending"
-#~ msgstr ": aktiválja az oszlop növekvő sorrendbe rendezéséhez"
-
-#, fuzzy
-#~ msgid ": activate to sort column descending"
-#~ msgstr ": aktiválja az oszlop csökkenő sorrendbe rendezéséhez"
-
-#, fuzzy
-#~ msgid "All backups completed successfully!"
-#~ msgstr "Minden mentés sikeresen befejeződött!"
-
-#, fuzzy
-#~ msgid "Not all backups completed successfully!"
-#~ msgstr "Nem minden mentés fejeződött be sikeresen!"
-
-#, fuzzy
-#~ msgid "AUTH"
-#~ msgstr "HITELESÍTÉS"
-
-#, fuzzy
-#~ msgid "IP"
-#~ msgstr "IP"
-
-#, fuzzy
-#~ msgid "NAME"
-#~ msgstr "NÉV"
-
-#, fuzzy
-#~ msgid "SUBMIT"
-#~ msgstr "KÜLDÉS"
-
-#, fuzzy
-#~ msgid "Submit"
-#~ msgstr "Küldés"
-
-#, fuzzy, php-format
-#~ msgid "Device not found: %s"
-#~ msgstr "Az eszköz nem található: %s"
-
-#, fuzzy
-#~ msgid "Backup completed successfully!"
-#~ msgstr "A mentés sikeresen befejeződött!"
-
-#, fuzzy
-#~ msgid "Are you sure you want to delete all selected devices"
-#~ msgstr "Biztosan törli a következőt: %s"
-
-#, fuzzy
-#~ msgid "FILES"
-#~ msgstr "FÁJLOK"
-
-#, fuzzy
-#~ msgid "HOSTNAME"
-#~ msgstr "GÉPNÉV"
-
-#, fuzzy
-#~ msgid "LAST BACKUP"
-#~ msgstr "UTOLSÓ MENTÉS"
-
-#, fuzzy
-#~ msgid "MAC"
-#~ msgstr "MAC"
-
-#, fuzzy
-#~ msgid "VERSION"
-#~ msgstr "VERZIÓ"
-
-#, fuzzy
-#~ msgid "Open upgrade in new tab"
-#~ msgstr "Frissítés megnyitása új lapon"
-
-#, fuzzy
-#~ msgid "List backups to download or restore"
-#~ msgstr "Mentések listázása letöltéshez vagy visszaállításhoz"
-
-#, fuzzy, php-format
-#~ msgid "Are you sure you want to delete %s"
-#~ msgstr "Biztosan törli a következőt: %s"
-
-#, fuzzy
-#~ msgid "Type"
-#~ msgstr "Típus"
-
-#, fuzzy
-#~ msgid "BuildTag"
-#~ msgstr "Build címke"
-
-#, fuzzy
-#~ msgid "Download Selected"
-#~ msgstr "Letöltés"
-
-#, fuzzy
-#~ msgid "Discover"
-#~ msgstr "Felderítés"
-
-#, fuzzy
-#~ msgid "MQTT Discover"
-#~ msgstr "MQTT felderítés"
-
-#, fuzzy
-#~ msgid "Are you sure you want to delete all selected backups"
-#~ msgstr "Biztosan törli a következőt: %s"
-
-#, fuzzy
-#~ msgid "DATE"
-#~ msgstr "DÁTUM"
-
-#, fuzzy
-#~ msgid "DELETE"
-#~ msgstr "TÖRLÉS"
-
-#, fuzzy
-#~ msgid "FILE"
-#~ msgstr "FÁJL"
-
-#, fuzzy
-#~ msgid "RESTORE"
-#~ msgstr "VISSZAÁLLÍTÁS"
-
-#, fuzzy, php-format
-#~ msgid "Are you sure you want to restore %s to this device"
-#~ msgstr "Biztosan visszaállítja a(z) %s fájlt erre az eszközre"
-
-#, fuzzy
-#~ msgid "Unlock Selected"
-#~ msgstr "Letöltés"
-
-#, fuzzy
-#~ msgid "Scan"
-#~ msgstr "Hálózatvizsgálat"
-
-#, fuzzy
-#~ msgid "ADD"
-#~ msgstr "HOZZÁADÁS"
-
-#, fuzzy
-#~ msgid "Unknown"
-#~ msgstr "Ismeretlen"
-
-#, fuzzy
-#~ msgid "Select All"
-#~ msgstr "Összes kijelölése"
-
-#, fuzzy
-#~ msgid "Setting"
-#~ msgstr "Beállítás"
-
-#, fuzzy
-#~ msgid "Value"
-#~ msgstr "Érték"
-
-#, fuzzy
-#~ msgid "Auth"
-#~ msgstr "Hitelesítés"
-
-#, fuzzy
-#~ msgid "Sort Column"
-#~ msgstr "Rendezési oszlop"
-
-#, fuzzy
-#~ msgid "Amount of Rows"
-#~ msgstr "Sorok száma"
-
-#, fuzzy
-#~ msgid "Theme (light or dark or auto)"
-#~ msgstr "Téma (light vagy dark vagy auto)"
-
-#, fuzzy
-#~ msgid "Tasmota Default Password for web login on devices"
-#~ msgstr "Tasmota alapértelmezett jelszó az eszközök webes bejelentkezéséhez"
-
-#, fuzzy
-#~ msgid "Update Device Name when doing Backups (Y or N)"
-#~ msgstr "Eszköznév frissítése mentéskor (Y vagy N)"
-
-#, fuzzy
-#~ msgid "Automatically Add New Devices (Y or N)"
-#~ msgstr "Új eszközök automatikus hozzáadása (Y vagy N)"
-
-#, fuzzy
-#~ msgid "Use MQTT Topic as Device Name (Y or N or F (Full))"
-#~ msgstr "MQTT témakör használata eszköznévként (Y vagy N vagy F (teljes))"
-
-#, fuzzy
-#~ msgid "Hide MAC Address column on index page (Y or N)"
-#~ msgstr "MAC-cím oszlop elrejtése a kezdőlapon (Y vagy N)"
-
-#, fuzzy
-#~ msgid "Hide Hostname column on index page (Y or N)"
-#~ msgstr "Gépnév oszlop elrejtése a kezdőlapon (Y vagy N)"
-
-#, fuzzy
-#~ msgid "MQTT Host"
-#~ msgstr "MQTT kiszolgáló"
-
-#, fuzzy
-#~ msgid "MQTT Password"
-#~ msgstr "MQTT jelszó"
-
-#, fuzzy
-#~ msgid "Backup-All Min Hours between backups"
-#~ msgstr "Összes mentése: minimális órák száma a mentések között"
-
-#, fuzzy
-#~ msgid "Backup Max Days Old to keep"
-#~ msgstr "Mentések megőrzése legfeljebb ennyi napig"
-
-#, fuzzy
-#~ msgid "Backup Max Count to keep"
-#~ msgstr "Megőrzendő mentések maximális száma"
-
-#, fuzzy
-#~ msgid "Backup Data Directory"
-#~ msgstr "Mentési adatkönyvtár"
-
-#, fuzzy
-#~ msgid "BACKUP"
-#~ msgstr "MENTÉS"
-
-#, fuzzy
-#~ msgid "EDIT"
-#~ msgstr "SZERKESZTÉS"

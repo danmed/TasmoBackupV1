@@ -1,6 +1,5 @@
 # Vietnamese translation for TasmoBackup.
-# Machine translated starting point, every entry is marked fuzzy and
-# is NOT used until a native speaker reviews it.
+# Corrections are welcome, see the bug address below.
 #
 msgid ""
 msgstr ""
@@ -15,52 +14,50 @@ msgstr ""
 
 #: backupall.php:35
 msgid "Scheduled backups are turned off."
-msgstr ""
+msgstr "Sao lưu theo lịch đang tắt."
 
 #: index.php:22
-#, fuzzy
 msgid "You didn't select any devices."
 msgstr "Bạn chưa chọn thiết bị nào."
 
 #: index.php:58 listbackups.php:16
 msgid "None of the selected backups could be found."
-msgstr ""
+msgstr "Không tìm thấy bản sao lưu nào trong số đã chọn."
 
 #: index.php:85
 #, php-format
 msgid "%s: latest backup locked"
-msgstr ""
+msgstr "%s: đã khóa bản sao lưu mới nhất"
 
 #: index.php:86
 #, php-format
 msgid "%s: no backup to lock yet"
-msgstr ""
+msgstr "%s: chưa có bản sao lưu nào để khóa"
 
 #: index.php:95
 msgid "No backups were available for the selected devices."
-msgstr ""
+msgstr "Các thiết bị đã chọn không có bản sao lưu nào."
 
 #: index.php:103
 msgid "Enter a command to send."
-msgstr ""
+msgstr "Nhập lệnh cần gửi."
 
 #: index.php:109
 #, php-format
 msgid "%s: WLED devices do not support console commands."
-msgstr ""
+msgstr "%s: thiết bị WLED không hỗ trợ dòng lệnh."
 
 #: index.php:116
 #, php-format
 msgid "%s: command sent"
-msgstr ""
+msgstr "%s: đã gửi lệnh"
 
 #: index.php:117
 #, php-format
 msgid "%s: command failed"
-msgstr ""
+msgstr "%s: lệnh không thành công"
 
 #: index.php:153 index.php:170 index.php:221 scan.php:123
-#, fuzzy
 msgid "Add devices"
 msgstr "Thêm thiết bị"
 
@@ -69,536 +66,509 @@ msgid ""
 "Find the Tasmota, WLED and OpenBeken devices on your network to start "
 "backing them up."
 msgstr ""
+"Tìm các thiết bị Tasmota, WLED và OpenBeken trong mạng của bạn để bắt đầu "
+"sao lưu."
 
 #: index.php:153
 msgid "No devices yet"
-msgstr ""
+msgstr "Chưa có thiết bị nào"
 
 #: index.php:159
-#, fuzzy
 msgid "Search"
-msgstr "Tìm kiếm:"
+msgstr "Tìm kiếm"
 
 #: index.php:161
 #, php-format
 msgid "All %d"
-msgstr ""
+msgstr "Tất cả %d"
 
 #: index.php:163
 #, php-format
 msgid "Overdue %d"
-msgstr ""
+msgstr "Quá hạn %d"
 
 #: index.php:165
 #, php-format
 msgid "Never backed up %d"
-msgstr ""
+msgstr "Chưa sao lưu %d"
 
 #: index.php:169
-#, fuzzy
 msgid "Back up all"
 msgstr "Sao lưu tất cả"
 
 #: index.php:169 listbackups.php:122
-#, fuzzy
 msgid "Backing up..."
-msgstr "Sao lưu"
+msgstr "Đang sao lưu..."
 
 #: index.php:172
 msgid "Send a command"
-msgstr ""
+msgstr "Gửi lệnh"
 
 #: index.php:173
 msgid "Console command"
-msgstr ""
+msgstr "Lệnh cần chạy"
 
 #: index.php:173
 msgid "Runs on every selected Tasmota and OpenBeken device."
-msgstr ""
+msgstr "Chạy trên mọi thiết bị Tasmota và OpenBeken đã chọn."
 
 #: index.php:174
 msgid "Send"
-msgstr ""
+msgstr "Gửi"
 
 #: index.php:174
-#, fuzzy
 msgid "Sending..."
-msgstr "Đang tải..."
+msgstr "Đang gửi..."
 
 #: index.php:178 listbackups.php:147
-#, fuzzy, php-format
+#, php-format
 msgid "%d selected"
-msgstr "Tải xuống"
+msgstr "Đã chọn %d"
 
 #: index.php:179 index.php:188 listbackups.php:148 listbackups.php:157
 #: scan.php:128
-#, fuzzy
 msgid "Select all"
 msgstr "Chọn tất cả"
 
 #: index.php:180 listbackups.php:149 listbackups.php:173 listbackups.php:194
-#, fuzzy
 msgid "Download"
 msgstr "Tải xuống"
 
 #: index.php:181
-#, fuzzy
 msgid "Lock latest"
-msgstr "Sao lưu gần nhất"
+msgstr "Khóa bản mới nhất"
 
 #: index.php:182
 msgid "Command"
-msgstr ""
+msgstr "Lệnh"
 
 #: index.php:183 lib/ui.inc.php:194 lib/ui.inc.php:199 listbackups.php:152
 #: listbackups.php:177 listbackups.php:182
-#, fuzzy
 msgid "Delete"
 msgstr "Xóa"
 
 #: index.php:183
 msgid "Delete the selected devices?"
-msgstr ""
+msgstr "Xóa các thiết bị đã chọn?"
 
 #: index.php:183
 msgid "This also deletes their backups."
-msgstr ""
+msgstr "Các bản sao lưu của chúng cũng bị xóa."
 
 #: index.php:184 listbackups.php:153
 msgid "Clear selection"
-msgstr ""
+msgstr "Bỏ chọn"
 
 #: index.php:188 listbackups.php:204 scan.php:128 settings.php:211
-#, fuzzy
 msgid "Name"
 msgstr "Tên"
 
 #: index.php:189 listbackups.php:128 listbackups.php:205 scan.php:128
 #: settings.php:211
 msgid "IP address"
-msgstr ""
+msgstr "Địa chỉ IP"
 
 #: index.php:190 listbackups.php:132
 msgid "MAC address"
-msgstr ""
+msgstr "Địa chỉ MAC"
 
 #: index.php:191 listbackups.php:134 scan.php:128 settings.php:211
 msgid "Firmware"
-msgstr ""
+msgstr "Firmware"
 
 #: index.php:192 listbackups.php:97 listbackups.php:142 settings.php:217
-#, fuzzy
 msgid "Backups"
-msgstr "Sao lưu"
+msgstr "Bản sao lưu"
 
 #: index.php:192 listbackups.php:136 settings.php:212
-#, fuzzy
 msgid "Last backup"
-msgstr "Sao lưu gần nhất"
+msgstr "Lần sao lưu cuối"
 
 #: index.php:199 listbackups.php:122
-#, fuzzy
 msgid "Back up now"
-msgstr "Sao lưu"
+msgstr "Sao lưu ngay"
 
 #: index.php:202 listbackups.php:121 listbackups.php:124
-#, fuzzy
 msgid "Edit"
-msgstr "Sửa"
+msgstr "Chỉnh sửa"
 
 #: index.php:205 lib/ui.inc.php:302 listbackups.php:191
-#, fuzzy, php-format
+#, php-format
 msgid "Select %s"
-msgstr "Chọn tất cả"
+msgstr "Chọn %s"
 
 #: index.php:213 listbackups.php:123 listbackups.php:194
-#, fuzzy, php-format
+#, php-format
 msgid "Actions for %s"
-msgstr "Danh sách của %s"
+msgstr "Thao tác cho %s"
 
 #: index.php:217
-#, fuzzy, php-format
+#, php-format
 msgid "%d device"
 msgid_plural "%d devices"
-msgstr[0] "Sửa thiết bị"
+msgstr[0] "%d thiết bị"
 
 #: index.php:226
 msgid "Ask over MQTT"
-msgstr ""
+msgstr "Hỏi qua MQTT"
 
 #: index.php:226
 msgid "Scan the network"
-msgstr ""
+msgstr "Quét mạng"
 
 #: index.php:230
 msgid "Address or range"
-msgstr ""
+msgstr "Địa chỉ hoặc dải địa chỉ"
 
 #: index.php:230
-#, fuzzy, php-format
+#, php-format
 msgid "For example %1$s or %2$s"
-msgstr "Lỗi khi xóa %1$s : %2$s"
+msgstr "Ví dụ: %1$s hoặc %2$s"
 
 #: index.php:232
 msgid "Group topic"
-msgstr ""
+msgstr "Chủ đề nhóm"
 
 #: index.php:234
-#, fuzzy
 msgid "Device password"
-msgstr "mật khẩu"
+msgstr "Mật khẩu thiết bị"
 
 #: index.php:234
 msgid "Leave empty to use the default password from the settings."
-msgstr ""
+msgstr "Để trống để dùng mật khẩu mặc định trong phần cài đặt."
 
 #: index.php:235
-#, fuzzy
 msgid "Find devices"
-msgstr "Thêm thiết bị"
+msgstr "Tìm thiết bị"
 
 #: index.php:235 scan.php:61
-#, fuzzy
 msgid "Searching..."
-msgstr "Đang xử lý..."
+msgstr "Đang tìm..."
 
 #: lib/functions.inc.php:81
 msgid ""
 "This request did not come from a TasmoBackup page. Reload the page and try "
 "again."
 msgstr ""
+"Yêu cầu này không đến từ trang của TasmoBackup. Hãy tải lại trang và thử lại."
 
 #: lib/functions.inc.php:1900 lib/functions.inc.php:1973
 #: lib/functions.inc.php:2015
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: %2$s already exists in the database!"
-msgstr "%1$s: %2$s đã tồn tại trong cơ sở dữ liệu!"
+msgstr "%1$s: %2$s đã có trong cơ sở dữ liệu!"
 
 #: lib/functions.inc.php:1906
-#, fuzzy, php-format
+#, php-format
 msgid "%s: Device not found."
 msgstr "%s: Không tìm thấy thiết bị."
 
 #: lib/functions.inc.php:1919 lib/functions.inc.php:1988
-#, fuzzy, php-format
+#, php-format
 msgid "%s: Device not responding to status request."
-msgstr "%s: Thiết bị không phản hồi yêu cầu status."
+msgstr "%s: Thiết bị không phản hồi yêu cầu trạng thái."
 
 #: lib/functions.inc.php:1947
-#, fuzzy, php-format
+#, php-format
 msgid "%s: Device not responding to status5 request."
 msgstr "%s: Thiết bị không phản hồi yêu cầu status5."
 
 #: lib/functions.inc.php:1956
-#, fuzzy, php-format
+#, php-format
 msgid "%s: Device not responding to status2 request."
 msgstr "%s: Thiết bị không phản hồi yêu cầu status2."
 
 #: lib/functions.inc.php:1970 lib/functions.inc.php:2012
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s: Đã cập nhật thông tin của %2$s!"
 
 #: lib/functions.inc.php:1981 lib/functions.inc.php:2025
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s: Đã thêm %2$s thành công!"
 
 #: lib/functions.inc.php:1985
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: Error adding %2$s to the database."
-msgstr "%1$s: %2$s Lỗi khi thêm thiết bị vào cơ sở dữ liệu."
+msgstr "%1$s: Lỗi khi thêm %2$s vào cơ sở dữ liệu."
 
 #: lib/functions.inc.php:2030
-#, fuzzy, php-format
+#, php-format
 msgid "%s: This device already exists in the database!"
-msgstr "%s: Thiết bị này đã tồn tại trong cơ sở dữ liệu!"
+msgstr "%s: Thiết bị này đã có trong cơ sở dữ liệu!"
 
 #: lib/ui.inc.php:58
-#, fuzzy, php-format
+#, php-format
 msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
 #: lib/ui.inc.php:66 listbackups.php:100 listbackups.php:119 scan.php:57
 #: settings.php:229
-#, fuzzy
 msgid "Devices"
-msgstr "Thêm thiết bị"
+msgstr "Thiết bị"
 
 #: lib/ui.inc.php:66 settings.php:196 settings.php:203
-#, fuzzy
 msgid "Settings"
 msgstr "Cài đặt"
 
 #: lib/ui.inc.php:77
-#, fuzzy, php-format
+#, php-format
 msgid "TasmoBackup %s by Dan Medhurst"
 msgstr "TasmoBackup %s của Dan Medhurst"
 
 #: lib/ui.inc.php:78
 msgid "Cancel"
-msgstr ""
+msgstr "Hủy"
 
 #: lib/ui.inc.php:142
-#, fuzzy
 msgid "No matching records found"
-msgstr "Không tìm thấy bản ghi phù hợp"
+msgstr "Không tìm thấy kết quả phù hợp"
 
 #: lib/ui.inc.php:149
-#, fuzzy
 msgid "Close"
 msgstr "Đóng"
 
 #: lib/ui.inc.php:182
 msgid "Open device page"
-msgstr ""
+msgstr "Mở trang của thiết bị"
 
 #: lib/ui.inc.php:185
-#, fuzzy
 msgid "Open console"
-msgstr "Mở bảng điều khiển trong tab mới"
+msgstr "Mở dòng lệnh"
 
 #: lib/ui.inc.php:187
 msgid "Firmware upgrade"
-msgstr ""
+msgstr "Nâng cấp firmware"
 
 #: lib/ui.inc.php:197
-#, fuzzy, php-format
+#, php-format
 msgid "Delete %s?"
-msgstr "Xóa"
+msgstr "Xóa %s?"
 
 #: lib/ui.inc.php:198
 msgid "This also deletes its backups."
-msgstr ""
+msgstr "Các bản sao lưu của thiết bị cũng bị xóa."
 
 #: lib/ui.inc.php:207
 msgid "Never"
-msgstr ""
+msgstr "Chưa bao giờ"
 
 #: lib/ui.inc.php:210
 msgid "Just now"
-msgstr ""
+msgstr "Vừa xong"
 
 #: lib/ui.inc.php:212
 #, php-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
-msgstr[0] ""
+msgstr[0] "%d phút trước"
 
 #: lib/ui.inc.php:215
 #, php-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
-msgstr[0] ""
+msgstr[0] "%d giờ trước"
 
 #: lib/ui.inc.php:217
 #, php-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
-msgstr[0] ""
+msgstr[0] "%d ngày trước"
 
 #: lib/ui.inc.php:265 listbackups.php:198
-#, fuzzy, php-format
+#, php-format
 msgid "%d backup"
 msgid_plural "%d backups"
-msgstr[0] "Sao lưu"
+msgstr[0] "%d bản sao lưu"
 
 #: lib/ui.inc.php:289
 msgid "Already in the list"
-msgstr ""
+msgstr "Đã có trong danh sách"
 
 #: lib/ui.inc.php:293
 #, php-format
 msgid "In the list as %1$s at %2$s"
-msgstr ""
+msgstr "Có trong danh sách với tên %1$s tại %2$s"
 
 #: lib/ui.inc.php:322
 msgid "Enter a broker first."
-msgstr ""
+msgstr "Hãy nhập broker trước."
 
 #: lib/ui.inc.php:326
 #, php-format
 msgid "Cannot reach %1$s: %2$s"
-msgstr ""
+msgstr "Không thể kết nối tới %1$s: %2$s"
 
 #: lib/ui.inc.php:331
 msgid "The broker refused the username or password."
-msgstr ""
+msgstr "Broker đã từ chối tên người dùng hoặc mật khẩu."
 
 #: lib/ui.inc.php:332 settings.php:253
 msgid "The broker did not answer."
-msgstr ""
+msgstr "Broker không trả lời."
 
 #: lib/ui.inc.php:334
 msgid "Connected."
-msgstr ""
+msgstr "Đã kết nối."
 
 #: lib/ui.inc.php:366
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: a device that is not in the list answers at %2$s."
-msgstr "%s: Thiết bị này đã tồn tại trong cơ sở dữ liệu!"
+msgstr "%1$s: một thiết bị không có trong danh sách trả lời tại %2$s."
 
 #: lib/ui.inc.php:369
-#, fuzzy, php-format
+#, php-format
 msgid "%s: backup failed"
-msgstr "Sao lưu thất bại"
+msgstr "%s: sao lưu không thành công"
 
 #: lib/ui.inc.php:370
 #, php-format
 msgid "%s: backed up"
-msgstr ""
+msgstr "%s: đã sao lưu"
 
 #: lib/ui.inc.php:373 lib/ui.inc.php:417 listbackups.php:98
-#, fuzzy
 msgid "This device is not in the list."
-msgstr "%s: Thiết bị này đã tồn tại trong cơ sở dữ liệu!"
+msgstr "Thiết bị này không có trong danh sách."
 
 #: lib/ui.inc.php:378
 #, php-format
 msgid "%1$s now has the address %2$s, so nothing was done."
-msgstr ""
+msgstr "%1$s hiện có địa chỉ %2$s, nên không có gì được thực hiện."
 
 #: lib/ui.inc.php:385
 msgid "All devices are already being backed up."
-msgstr ""
+msgstr "Đang sao lưu tất cả thiết bị rồi."
 
 #: lib/ui.inc.php:388
-#, fuzzy
 msgid "All backups are up to date"
-msgstr "Tất cả bản sao lưu đều đã được cập nhật"
+msgstr "Tất cả thiết bị đều đã có bản sao lưu mới"
 
 #: lib/ui.inc.php:391
-#, fuzzy, php-format
+#, php-format
 msgid "%d backup completed successfully!"
 msgid_plural "All %d backups completed successfully!"
-msgstr[0] "Đã hoàn tất thành công tất cả %d bản sao lưu!"
+msgstr[0] "Đã hoàn tất thành công %d bản sao lưu!"
 
 #: lib/ui.inc.php:394
-#, fuzzy, php-format
+#, php-format
 msgid "%1$d of %2$d backups failed."
-msgstr "Sao lưu thất bại"
+msgstr "%1$d trong số %2$d bản sao lưu không thành công."
 
 #: lib/ui.inc.php:411
-#, fuzzy, php-format
+#, php-format
 msgid "%s deleted successfully from the database."
-msgstr "Đã xóa %s khỏi cơ sở dữ liệu thành công."
+msgstr "Đã xóa %s khỏi cơ sở dữ liệu."
 
 #: lib/ui.inc.php:413
 #, php-format
 msgid "%s has locked backups. Unlock them first."
-msgstr ""
+msgstr "%s có bản sao lưu đã khóa. Hãy mở khóa chúng trước."
 
 #: lib/ui.inc.php:414
-#, fuzzy, php-format
+#, php-format
 msgid "Error deleting %s"
 msgstr "Lỗi khi xóa %s"
 
 #: lib/ui.inc.php:429
 msgid "A device needs an address."
-msgstr ""
+msgstr "Thiết bị cần có địa chỉ."
 
 #: lib/ui.inc.php:443
-#, fuzzy, php-format
+#, php-format
 msgid "%s updated successfully"
-msgstr "Đã cập nhật %s thành công"
+msgstr "Đã cập nhật %s"
 
 #: lib/ui.inc.php:445
-#, fuzzy, php-format
+#, php-format
 msgid "Error updating record for %1$s %2$s"
-msgstr "Lỗi khi cập nhật bản ghi cho %1$s %2$s"
+msgstr "Lỗi khi cập nhật bản ghi của %1$s %2$s"
 
 #: listbackups.php:20
-#, fuzzy
 msgid "You didn't select any backups."
-msgstr "Bạn chưa chọn thiết bị nào."
+msgstr "Bạn chưa chọn bản sao lưu nào."
 
 #: listbackups.php:38 listbackups.php:179
 msgid "Locked backups cannot be deleted"
-msgstr ""
+msgstr "Không thể xóa bản sao lưu đã khóa"
 
 #: listbackups.php:41
-#, fuzzy
 msgid "Backup deleted"
-msgstr "Sao lưu thất bại"
+msgstr "Đã xóa bản sao lưu"
 
 #: listbackups.php:58
 #, php-format
 msgid "%d locked backup was not deleted."
 msgid_plural "%d locked backups were not deleted."
-msgstr[0] ""
+msgstr[0] "%d bản sao lưu đã khóa không bị xóa."
 
 #: listbackups.php:85
 #, php-format
 msgid "Restore sent to %s and applied"
-msgstr ""
+msgstr "Đã gửi bản sao lưu tới %s và áp dụng"
 
 #: listbackups.php:86
 #, php-format
 msgid "Restore sent to %s, the device reboots to apply it"
-msgstr ""
+msgstr "Đã gửi bản sao lưu tới %s, thiết bị khởi động lại để áp dụng"
 
 #: listbackups.php:89
 #, php-format
 msgid "Restore to %s failed, the device did not accept the upload"
-msgstr ""
+msgstr "Khôi phục %s không thành công, thiết bị không chấp nhận tệp tải lên"
 
 #: listbackups.php:130
 msgid "Hostname"
-msgstr ""
+msgstr "Tên máy chủ"
 
 #: listbackups.php:135
 msgid "None"
-msgstr ""
+msgstr "Không có"
 
 #: listbackups.php:135 listbackups.php:206 settings.php:250
-#, fuzzy
 msgid "Password"
-msgstr "mật khẩu"
+msgstr "Mật khẩu"
 
 #: listbackups.php:135
-#, fuzzy
 msgid "Saved"
-msgstr "Lưu"
+msgstr "Đã lưu"
 
 #: listbackups.php:139
 msgid "Back up now to make the first one."
-msgstr ""
+msgstr "Hãy sao lưu ngay để tạo bản đầu tiên."
 
 #: listbackups.php:139
 msgid "No backups yet"
-msgstr ""
+msgstr "Chưa có bản sao lưu nào"
 
 #: listbackups.php:150 listbackups.php:176
 msgid "Lock"
-msgstr ""
+msgstr "Khóa"
 
 #: listbackups.php:151 listbackups.php:175
 msgid "Unlock"
-msgstr ""
+msgstr "Mở khóa"
 
 #: listbackups.php:152
 msgid "Delete the selected backups?"
-msgstr ""
+msgstr "Xóa các bản sao lưu đã chọn?"
 
 #: listbackups.php:152
-#, fuzzy
 msgid "Locked backups are kept."
-msgstr "Tất cả bản sao lưu đều đã được cập nhật"
+msgstr "Các bản sao lưu đã khóa được giữ lại."
 
 #: listbackups.php:157
-#, fuzzy
 msgid "Backup"
-msgstr "Sao lưu"
+msgstr "Bản sao lưu"
 
 #: listbackups.php:157
-#, fuzzy
 msgid "Version"
 msgstr "Phiên bản"
 
 #: listbackups.php:165
 #, php-format
 msgid "Restore this backup to %s?"
-msgstr ""
+msgstr "Khôi phục bản sao lưu này cho %s?"
 
 #: listbackups.php:166
 #, php-format
@@ -606,58 +576,54 @@ msgid ""
 "The device gets the settings from the backup of %s. Its current settings are "
 "lost."
 msgstr ""
+"Thiết bị sẽ nhận cài đặt từ bản sao lưu %s. Cài đặt hiện tại của thiết bị sẽ "
+"bị mất."
 
 #: listbackups.php:168 listbackups.php:172 listbackups.php:194
-#, fuzzy
 msgid "Restore"
 msgstr "Khôi phục"
 
 #: listbackups.php:181
 msgid "Delete this backup?"
-msgstr ""
+msgstr "Xóa bản sao lưu này?"
 
 #: listbackups.php:192
-#, fuzzy
 msgid "Locked"
-msgstr "Tải xuống"
+msgstr "Đã khóa"
 
 #: listbackups.php:194
-#, fuzzy
 msgid "Restoring..."
-msgstr "Đang xử lý..."
+msgstr "Đang khôi phục..."
 
 #: listbackups.php:200
-#, fuzzy, php-format
+#, php-format
 msgid "Edit %s"
-msgstr "Sửa"
+msgstr "Chỉnh sửa %s"
 
 #: listbackups.php:207 settings.php:203
-#, fuzzy
 msgid "Save"
 msgstr "Lưu"
 
 #: listbackups.php:207
-#, fuzzy
 msgid "Saving..."
-msgstr "Đang xử lý..."
+msgstr "Đang lưu..."
 
 #: scan.php:31
 #, php-format
 msgid "Enter an address or a range like %s"
-msgstr ""
+msgstr "Nhập địa chỉ hoặc dải địa chỉ, ví dụ %s"
 
 #: scan.php:36
 #, php-format
 msgid "A scan takes at most %d addresses."
-msgstr ""
+msgstr "Mỗi lần quét tối đa %d địa chỉ."
 
 #: scan.php:41
 #, php-format
 msgid "Could not connect to the MQTT broker %s"
-msgstr ""
+msgstr "Không thể kết nối tới MQTT broker %s"
 
 #: scan.php:55
-#, fuzzy
 msgid "Scan results"
 msgstr "Kết quả quét"
 
@@ -665,539 +631,235 @@ msgstr "Kết quả quét"
 #, php-format
 msgid "%d device added"
 msgid_plural "%d devices added"
-msgstr[0] ""
+msgstr[0] "Đã thêm %d thiết bị"
 
 #: scan.php:112
-#, fuzzy
 msgid "No new devices found"
-msgstr "Không tìm thấy bản ghi phù hợp"
+msgstr "Không tìm thấy thiết bị mới nào"
 
 #: scan.php:113
-#, fuzzy, php-format
+#, php-format
 msgid "%d new device found"
 msgid_plural "%d new devices found"
-msgstr[0] "%s: Không tìm thấy thiết bị."
+msgstr[0] "Đã tìm thấy %d thiết bị mới"
 
 #: scan.php:123
 #, php-format
 msgid "Add %d selected"
-msgstr ""
+msgstr "Thêm %d mục đã chọn"
 
 #: scan.php:123
-#, fuzzy
 msgid "Adding..."
-msgstr "Đang tải..."
+msgstr "Đang thêm..."
 
 #: settings.php:184
-#, fuzzy
 msgid "Automatic"
-msgstr "Tự động (trình duyệt)"
+msgstr "Tự động"
 
 #: settings.php:184
 msgid "Light"
-msgstr ""
+msgstr "Sáng"
 
 #: settings.php:185
 msgid "Dark"
-msgstr ""
+msgstr "Tối"
 
 #: settings.php:189
-#, fuzzy
 msgid "Automatic (browser)"
 msgstr "Tự động (trình duyệt)"
 
 #: settings.php:198
-#, fuzzy
 msgid "Settings saved"
-msgstr "Cài đặt"
+msgstr "Đã lưu cài đặt"
 
 #: settings.php:204
 msgid "Appearance"
-msgstr ""
+msgstr "Hiển thị"
 
 #: settings.php:206
 msgid "Theme"
-msgstr ""
+msgstr "Giao diện"
 
 #: settings.php:207
 msgid "Automatic follows the Home Assistant theme"
-msgstr ""
+msgstr "Tự động theo giao diện của Home Assistant"
 
 #: settings.php:208
 msgid "Automatic follows your system"
-msgstr ""
+msgstr "Tự động theo hệ thống của bạn"
 
 #: settings.php:209
-#, fuzzy
 msgid "Language"
 msgstr "Ngôn ngữ"
 
 #: settings.php:210
-#, fuzzy
 msgid "Sort devices by"
-msgstr "Xuất thiết bị"
+msgstr "Sắp xếp thiết bị theo"
 
 #: settings.php:213
 msgid "Show hostname"
-msgstr ""
+msgstr "Hiện tên máy chủ"
 
 #: settings.php:214
 msgid "Show MAC address"
-msgstr ""
+msgstr "Hiện địa chỉ MAC"
 
 #: settings.php:219
-#, fuzzy
 msgid "Back up every"
-msgstr "Sao lưu"
+msgstr "Sao lưu mỗi"
 
 #: settings.php:219
 msgid "hours"
-msgstr ""
+msgstr "giờ"
 
 #: settings.php:220
 msgid "0 turns scheduled backups off"
-msgstr ""
+msgstr "0 sẽ tắt sao lưu theo lịch"
 
 #: settings.php:221
 msgid "Keep for"
-msgstr ""
+msgstr "Giữ trong"
 
 #: settings.php:221
 msgid "days"
-msgstr ""
+msgstr "ngày"
 
 #: settings.php:222
 msgid "Empty keeps them forever. Locked backups always stay."
-msgstr ""
+msgstr "Để trống để giữ mãi mãi. Các bản sao lưu đã khóa luôn được giữ lại."
 
 #: settings.php:223
 msgid "Keep at most"
-msgstr ""
+msgstr "Giữ tối đa"
 
 #: settings.php:224
-#, fuzzy
 msgid "per device"
-msgstr "Xuất thiết bị"
+msgstr "mỗi thiết bị"
 
 #: settings.php:225
 msgid ""
 "With days set too, only backups older than that are deleted, and at least "
 "this many stay."
 msgstr ""
+"Nếu cũng đặt số ngày, chỉ các bản sao lưu cũ hơn bị xóa và ít nhất chừng này "
+"bản được giữ lại."
 
 #: settings.php:231
-#, fuzzy
 msgid "Default password"
-msgstr "mật khẩu"
+msgstr "Mật khẩu mặc định"
 
 #: settings.php:232
 msgid "Name devices by"
-msgstr ""
+msgstr "Đặt tên thiết bị theo"
 
 #: settings.php:233
 msgid "Device name"
-msgstr ""
+msgstr "Tên thiết bị"
 
 #: settings.php:233
-#, fuzzy
 msgid "MQTT topic"
 msgstr "Chủ đề MQTT"
 
 #: settings.php:234
-#, fuzzy
 msgid "Full MQTT topic"
-msgstr "Chủ đề MQTT"
+msgstr "Chủ đề MQTT đầy đủ"
 
 #: settings.php:235
 msgid "Update names on backup"
-msgstr ""
+msgstr "Cập nhật tên khi sao lưu"
 
 #: settings.php:236
 msgid "Add new devices automatically"
-msgstr ""
+msgstr "Tự động thêm thiết bị mới"
 
 #: settings.php:237
 msgid "Sends the default password to devices found over MQTT."
-msgstr ""
+msgstr "Gửi mật khẩu mặc định tới các thiết bị tìm thấy qua MQTT."
 
 #: settings.php:238
-#, fuzzy
 msgid "Export devices"
 msgstr "Xuất thiết bị"
 
 #: settings.php:239
-#, fuzzy
 msgid "CSV"
 msgstr "CSV"
 
 #: settings.php:240
 msgid "Includes the saved passwords."
-msgstr ""
+msgstr "Bao gồm các mật khẩu đã lưu."
 
 #: settings.php:245
 msgid "Use MQTT"
-msgstr ""
+msgstr "Dùng MQTT"
 
 #: settings.php:246
 msgid "Finds Tasmota devices through your broker."
-msgstr ""
+msgstr "Tìm thiết bị Tasmota qua broker của bạn."
 
 #: settings.php:247
 msgid "Broker"
-msgstr ""
+msgstr "Broker"
 
 #: settings.php:248
-#, fuzzy
 msgid "Port"
-msgstr "Cổng MQTT"
+msgstr "Cổng"
 
 #: settings.php:249
-#, fuzzy
 msgid "Username"
-msgstr "Tên đăng nhập MQTT"
+msgstr "Tên người dùng"
 
 #: settings.php:254
 msgid "Test connection"
-msgstr ""
+msgstr "Kiểm tra kết nối"
 
 #: settings.php:254
-#, fuzzy
 msgid "Testing..."
-msgstr "Đang xử lý..."
+msgstr "Đang kiểm tra..."
 
 #: settings.php:257
 msgid "Advanced"
-msgstr ""
+msgstr "Nâng cao"
 
 #: settings.php:259
 msgid "Include Berry scripts"
-msgstr ""
+msgstr "Bao gồm các tập lệnh Berry"
 
 #: settings.php:260
 msgid "ESP32 devices only"
-msgstr ""
+msgstr "Chỉ thiết bị ESP32"
 
 #: settings.php:261
-#, fuzzy
 msgid "Backup folder"
-msgstr "Sao lưu"
+msgstr "Thư mục sao lưu"
 
 #: settings.php:262
-#, fuzzy
 msgid "MQTT group topic"
-msgstr "Chủ đề MQTT"
+msgstr "Chủ đề nhóm MQTT"
 
 #: settings.php:263
-#, fuzzy
 msgid "MQTT topic format"
 msgstr "Định dạng chủ đề MQTT"
 
 #: settings.php:265
 msgid "Allow public IP addresses"
-msgstr ""
+msgstr "Cho phép địa chỉ IP công cộng"
 
 #: settings.php:266
 msgid "When off, MQTT only finds devices on private and link-local addresses."
-msgstr ""
+msgstr "Khi tắt, MQTT chỉ tìm thiết bị có địa chỉ riêng và link-local."
 
 #: settings.php:268
 msgid "Debug log"
-msgstr ""
+msgstr "Nhật ký gỡ lỗi"
 
 #: settings.php:269
 msgid "Written to the container log."
-msgstr ""
+msgstr "Được ghi vào nhật ký của container."
 
 #: upgrade.php:36
-#, fuzzy
 msgid "Upgrade"
 msgstr "Nâng cấp"
 
 #: upgrade.php:37
-#, fuzzy
 msgid "Upgrade complete"
 msgstr "Nâng cấp hoàn tất"
-
-#, fuzzy, php-format
-#~ msgid "%1$d backups failed out of %2$d backups attempted."
-#~ msgstr "%1$d bản sao lưu thất bại trong tổng số %2$d bản sao lưu đã thử."
-
-#, fuzzy
-#~ msgid "List Backups"
-#~ msgstr "Danh sách bản sao lưu"
-
-#, fuzzy, php-format
-#~ msgid "Restore %s?"
-#~ msgstr "Khôi phục"
-
-#, fuzzy
-#~ msgid "No data available in table"
-#~ msgstr "Không có dữ liệu trong bảng"
-
-#, fuzzy
-#~ msgid "Showing _START_ to _END_ of _TOTAL_ entries"
-#~ msgstr "Đang hiển thị _START_ đến _END_ trong tổng số _TOTAL_ mục"
-
-#, fuzzy
-#~ msgid "Showing 0 to 0 of 0 entries"
-#~ msgstr "Đang hiển thị 0 đến 0 trong tổng số 0 mục"
-
-#, fuzzy
-#~ msgid "(filtered from _MAX_ total entries)"
-#~ msgstr "(được lọc từ tổng số _MAX_ mục)"
-
-#, fuzzy
-#~ msgid "Show _MENU_ entries"
-#~ msgstr "Hiển thị _MENU_ mục"
-
-#, fuzzy
-#~ msgid "Loading..."
-#~ msgstr "Đang tải..."
-
-#, fuzzy
-#~ msgid "Processing..."
-#~ msgstr "Đang xử lý..."
-
-#, fuzzy
-#~ msgid "Search:"
-#~ msgstr "Tìm kiếm:"
-
-#, fuzzy
-#~ msgid "First"
-#~ msgstr "Đầu"
-
-#, fuzzy
-#~ msgid "Last"
-#~ msgstr "Cuối"
-
-#, fuzzy
-#~ msgid "Next"
-#~ msgstr "Tiếp"
-
-#, fuzzy
-#~ msgid "Previous"
-#~ msgstr "Trước"
-
-#, fuzzy
-#~ msgid ": activate to sort column ascending"
-#~ msgstr ": kích hoạt để sắp xếp cột tăng dần"
-
-#, fuzzy
-#~ msgid ": activate to sort column descending"
-#~ msgstr ": kích hoạt để sắp xếp cột giảm dần"
-
-#, fuzzy
-#~ msgid "All backups completed successfully!"
-#~ msgstr "Đã hoàn tất thành công tất cả bản sao lưu!"
-
-#, fuzzy
-#~ msgid "Not all backups completed successfully!"
-#~ msgstr "Không phải tất cả bản sao lưu đều hoàn tất thành công!"
-
-#, fuzzy
-#~ msgid "AUTH"
-#~ msgstr "XÁC THỰC"
-
-#, fuzzy
-#~ msgid "IP"
-#~ msgstr "IP"
-
-#, fuzzy
-#~ msgid "NAME"
-#~ msgstr "TÊN"
-
-#, fuzzy
-#~ msgid "SUBMIT"
-#~ msgstr "GỬI"
-
-#, fuzzy
-#~ msgid "Submit"
-#~ msgstr "Gửi"
-
-#, fuzzy, php-format
-#~ msgid "Device not found: %s"
-#~ msgstr "Không tìm thấy thiết bị: %s"
-
-#, fuzzy
-#~ msgid "Backup completed successfully!"
-#~ msgstr "Đã hoàn tất sao lưu thành công!"
-
-#, fuzzy
-#~ msgid "Are you sure you want to delete all selected devices"
-#~ msgstr "Bạn có chắc chắn muốn xóa %s không"
-
-#, fuzzy
-#~ msgid "FILES"
-#~ msgstr "TỆP"
-
-#, fuzzy
-#~ msgid "HOSTNAME"
-#~ msgstr "TÊN MÁY"
-
-#, fuzzy
-#~ msgid "LAST BACKUP"
-#~ msgstr "SAO LƯU GẦN NHẤT"
-
-#, fuzzy
-#~ msgid "MAC"
-#~ msgstr "MAC"
-
-#, fuzzy
-#~ msgid "VERSION"
-#~ msgstr "PHIÊN BẢN"
-
-#, fuzzy
-#~ msgid "Open upgrade in new tab"
-#~ msgstr "Mở trang nâng cấp trong tab mới"
-
-#, fuzzy
-#~ msgid "List backups to download or restore"
-#~ msgstr "Liệt kê bản sao lưu để tải xuống hoặc khôi phục"
-
-#, fuzzy, php-format
-#~ msgid "Are you sure you want to delete %s"
-#~ msgstr "Bạn có chắc chắn muốn xóa %s không"
-
-#, fuzzy
-#~ msgid "Type"
-#~ msgstr "Loại"
-
-#, fuzzy
-#~ msgid "BuildTag"
-#~ msgstr "Thẻ bản dựng"
-
-#, fuzzy
-#~ msgid "Download Selected"
-#~ msgstr "Tải xuống"
-
-#, fuzzy
-#~ msgid "Discover"
-#~ msgstr "Dò tìm"
-
-#, fuzzy
-#~ msgid "MQTT Discover"
-#~ msgstr "Dò tìm qua MQTT"
-
-#, fuzzy
-#~ msgid "Are you sure you want to delete all selected backups"
-#~ msgstr "Bạn có chắc chắn muốn xóa %s không"
-
-#, fuzzy
-#~ msgid "DATE"
-#~ msgstr "NGÀY"
-
-#, fuzzy
-#~ msgid "DELETE"
-#~ msgstr "XÓA"
-
-#, fuzzy
-#~ msgid "FILE"
-#~ msgstr "TỆP"
-
-#, fuzzy
-#~ msgid "RESTORE"
-#~ msgstr "KHÔI PHỤC"
-
-#, fuzzy, php-format
-#~ msgid "Are you sure you want to restore %s to this device"
-#~ msgstr "Bạn có chắc chắn muốn khôi phục %s vào thiết bị này không"
-
-#, fuzzy
-#~ msgid "Unlock Selected"
-#~ msgstr "Tải xuống"
-
-#, fuzzy
-#~ msgid "Scan"
-#~ msgstr "Quét"
-
-#, fuzzy
-#~ msgid "ADD"
-#~ msgstr "THÊM"
-
-#, fuzzy
-#~ msgid "Unknown"
-#~ msgstr "Không rõ"
-
-#, fuzzy
-#~ msgid "Select All"
-#~ msgstr "Chọn tất cả"
-
-#, fuzzy
-#~ msgid "Setting"
-#~ msgstr "Thiết lập"
-
-#, fuzzy
-#~ msgid "Value"
-#~ msgstr "Giá trị"
-
-#, fuzzy
-#~ msgid "Auth"
-#~ msgstr "Xác thực"
-
-#, fuzzy
-#~ msgid "Sort Column"
-#~ msgstr "Cột sắp xếp"
-
-#, fuzzy
-#~ msgid "Amount of Rows"
-#~ msgstr "Số lượng hàng"
-
-#, fuzzy
-#~ msgid "Theme (light or dark or auto)"
-#~ msgstr "Giao diện (light hoặc dark hoặc auto)"
-
-#, fuzzy
-#~ msgid "Tasmota Default Password for web login on devices"
-#~ msgstr "Mật khẩu Tasmota mặc định để đăng nhập web trên thiết bị"
-
-#, fuzzy
-#~ msgid "Update Device Name when doing Backups (Y or N)"
-#~ msgstr "Cập nhật tên thiết bị khi sao lưu (Y hoặc N)"
-
-#, fuzzy
-#~ msgid "Automatically Add New Devices (Y or N)"
-#~ msgstr "Tự động thêm thiết bị mới (Y hoặc N)"
-
-#, fuzzy
-#~ msgid "Use MQTT Topic as Device Name (Y or N or F (Full))"
-#~ msgstr "Dùng chủ đề MQTT làm tên thiết bị (Y hoặc N hoặc F (Đầy đủ))"
-
-#, fuzzy
-#~ msgid "Hide MAC Address column on index page (Y or N)"
-#~ msgstr "Ẩn cột địa chỉ MAC trên trang chính (Y hoặc N)"
-
-#, fuzzy
-#~ msgid "Hide Hostname column on index page (Y or N)"
-#~ msgstr "Ẩn cột tên máy trên trang chính (Y hoặc N)"
-
-#, fuzzy
-#~ msgid "MQTT Host"
-#~ msgstr "Máy chủ MQTT"
-
-#, fuzzy
-#~ msgid "MQTT Password"
-#~ msgstr "Mật khẩu MQTT"
-
-#, fuzzy
-#~ msgid "Backup-All Min Hours between backups"
-#~ msgstr "Sao lưu tất cả: số giờ tối thiểu giữa các lần sao lưu"
-
-#, fuzzy
-#~ msgid "Backup Max Days Old to keep"
-#~ msgstr "Số ngày tối đa giữ lại bản sao lưu"
-
-#, fuzzy
-#~ msgid "Backup Max Count to keep"
-#~ msgstr "Số lượng bản sao lưu tối đa giữ lại"
-
-#, fuzzy
-#~ msgid "Backup Data Directory"
-#~ msgstr "Thư mục dữ liệu sao lưu"
-
-#, fuzzy
-#~ msgid "BACKUP"
-#~ msgstr "SAO LƯU"
-
-#, fuzzy
-#~ msgid "EDIT"
-#~ msgstr "SỬA"

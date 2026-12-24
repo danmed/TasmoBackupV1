@@ -1,6 +1,5 @@
 # Hebrew translation for TasmoBackup.
-# Machine translated starting point, every entry is marked fuzzy and
-# is NOT used until a native speaker reviews it.
+# Corrections are welcome, see the bug address below.
 #
 msgid ""
 msgstr ""
@@ -11,56 +10,54 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
 
 #: backupall.php:35
 msgid "Scheduled backups are turned off."
-msgstr ""
+msgstr "הגיבויים המתוזמנים כבויים."
 
 #: index.php:22
-#, fuzzy
 msgid "You didn't select any devices."
-msgstr "לא בחרת אף מכשיר."
+msgstr "לא נבחרו מכשירים."
 
 #: index.php:58 listbackups.php:16
 msgid "None of the selected backups could be found."
-msgstr ""
+msgstr "אף אחד מהגיבויים שנבחרו לא נמצא."
 
 #: index.php:85
 #, php-format
 msgid "%s: latest backup locked"
-msgstr ""
+msgstr "%s: הגיבוי האחרון ננעל"
 
 #: index.php:86
 #, php-format
 msgid "%s: no backup to lock yet"
-msgstr ""
+msgstr "%s: אין עדיין גיבוי שאפשר לנעול"
 
 #: index.php:95
 msgid "No backups were available for the selected devices."
-msgstr ""
+msgstr "אין גיבויים עבור המכשירים שנבחרו."
 
 #: index.php:103
 msgid "Enter a command to send."
-msgstr ""
+msgstr "יש להזין פקודה לשליחה."
 
 #: index.php:109
 #, php-format
 msgid "%s: WLED devices do not support console commands."
-msgstr ""
+msgstr "%s: מכשירי WLED אינם תומכים בפקודות קונסול."
 
 #: index.php:116
 #, php-format
 msgid "%s: command sent"
-msgstr ""
+msgstr "%s: הפקודה נשלחה"
 
 #: index.php:117
 #, php-format
 msgid "%s: command failed"
-msgstr ""
+msgstr "%s: הפקודה נכשלה"
 
 #: index.php:153 index.php:170 index.php:221 scan.php:123
-#, fuzzy
 msgid "Add devices"
 msgstr "הוספת מכשירים"
 
@@ -69,602 +66,575 @@ msgid ""
 "Find the Tasmota, WLED and OpenBeken devices on your network to start "
 "backing them up."
 msgstr ""
+"יש לחפש את מכשירי Tasmota, WLED ו-OpenBeken ברשת שלך כדי להתחיל לגבות אותם."
 
 #: index.php:153
 msgid "No devices yet"
-msgstr ""
+msgstr "אין עדיין מכשירים"
 
 #: index.php:159
-#, fuzzy
 msgid "Search"
-msgstr "חיפוש:"
+msgstr "חיפוש"
 
 #: index.php:161
 #, php-format
 msgid "All %d"
-msgstr ""
+msgstr "הכול %d"
 
 #: index.php:163
 #, php-format
 msgid "Overdue %d"
-msgstr ""
+msgstr "באיחור %d"
 
 #: index.php:165
 #, php-format
 msgid "Never backed up %d"
-msgstr ""
+msgstr "ללא גיבוי %d"
 
 #: index.php:169
-#, fuzzy
 msgid "Back up all"
 msgstr "גיבוי הכול"
 
 #: index.php:169 listbackups.php:122
-#, fuzzy
 msgid "Backing up..."
-msgstr "גיבוי"
+msgstr "מתבצע גיבוי..."
 
 #: index.php:172
 msgid "Send a command"
-msgstr ""
+msgstr "שליחת פקודה"
 
 #: index.php:173
 msgid "Console command"
-msgstr ""
+msgstr "פקודת קונסול"
 
 #: index.php:173
 msgid "Runs on every selected Tasmota and OpenBeken device."
-msgstr ""
+msgstr "הפקודה תפעל בכל מכשיר Tasmota ו-OpenBeken שנבחר."
 
 #: index.php:174
 msgid "Send"
-msgstr ""
+msgstr "שליחה"
 
 #: index.php:174
-#, fuzzy
 msgid "Sending..."
-msgstr "טוען..."
+msgstr "מתבצעת שליחה..."
 
 #: index.php:178 listbackups.php:147
-#, fuzzy, php-format
+#, php-format
 msgid "%d selected"
-msgstr "הורדה"
+msgstr "נבחרו: %d"
 
 #: index.php:179 index.php:188 listbackups.php:148 listbackups.php:157
 #: scan.php:128
-#, fuzzy
 msgid "Select all"
-msgstr "בחר הכול"
+msgstr "בחירת הכול"
 
 #: index.php:180 listbackups.php:149 listbackups.php:173 listbackups.php:194
-#, fuzzy
 msgid "Download"
 msgstr "הורדה"
 
 #: index.php:181
-#, fuzzy
 msgid "Lock latest"
-msgstr "גיבוי אחרון"
+msgstr "נעילת האחרון"
 
 #: index.php:182
 msgid "Command"
-msgstr ""
+msgstr "פקודה"
 
 #: index.php:183 lib/ui.inc.php:194 lib/ui.inc.php:199 listbackups.php:152
 #: listbackups.php:177 listbackups.php:182
-#, fuzzy
 msgid "Delete"
 msgstr "מחיקה"
 
 #: index.php:183
 msgid "Delete the selected devices?"
-msgstr ""
+msgstr "למחוק את המכשירים שנבחרו?"
 
 #: index.php:183
 msgid "This also deletes their backups."
-msgstr ""
+msgstr "גם הגיבויים שלהם יימחקו."
 
 #: index.php:184 listbackups.php:153
 msgid "Clear selection"
-msgstr ""
+msgstr "ניקוי הבחירה"
 
 #: index.php:188 listbackups.php:204 scan.php:128 settings.php:211
-#, fuzzy
 msgid "Name"
 msgstr "שם"
 
 #: index.php:189 listbackups.php:128 listbackups.php:205 scan.php:128
 #: settings.php:211
 msgid "IP address"
-msgstr ""
+msgstr "כתובת IP"
 
 #: index.php:190 listbackups.php:132
 msgid "MAC address"
-msgstr ""
+msgstr "כתובת MAC"
 
 #: index.php:191 listbackups.php:134 scan.php:128 settings.php:211
 msgid "Firmware"
-msgstr ""
+msgstr "קושחה"
 
 #: index.php:192 listbackups.php:97 listbackups.php:142 settings.php:217
-#, fuzzy
 msgid "Backups"
-msgstr "גיבוי"
+msgstr "גיבויים"
 
 #: index.php:192 listbackups.php:136 settings.php:212
-#, fuzzy
 msgid "Last backup"
 msgstr "גיבוי אחרון"
 
 #: index.php:199 listbackups.php:122
-#, fuzzy
 msgid "Back up now"
-msgstr "גיבוי"
+msgstr "גיבוי עכשיו"
 
 #: index.php:202 listbackups.php:121 listbackups.php:124
-#, fuzzy
 msgid "Edit"
 msgstr "עריכה"
 
 #: index.php:205 lib/ui.inc.php:302 listbackups.php:191
-#, fuzzy, php-format
+#, php-format
 msgid "Select %s"
-msgstr "בחר הכול"
+msgstr "בחירת %s"
 
 #: index.php:213 listbackups.php:123 listbackups.php:194
-#, fuzzy, php-format
+#, php-format
 msgid "Actions for %s"
-msgstr "רשימה עבור %s"
+msgstr "פעולות עבור %s"
 
 #: index.php:217
-#, fuzzy, php-format
+#, php-format
 msgid "%d device"
 msgid_plural "%d devices"
-msgstr[0] "עריכת מכשיר"
-msgstr[1] "עריכת מכשיר"
+msgstr[0] "מכשיר אחד"
+msgstr[1] "שני מכשירים"
+msgstr[2] "%d מכשירים"
 
 #: index.php:226
 msgid "Ask over MQTT"
-msgstr ""
+msgstr "שאילתה דרך MQTT"
 
 #: index.php:226
 msgid "Scan the network"
-msgstr ""
+msgstr "סריקת הרשת"
 
 #: index.php:230
 msgid "Address or range"
-msgstr ""
+msgstr "כתובת או טווח"
 
 #: index.php:230
-#, fuzzy, php-format
+#, php-format
 msgid "For example %1$s or %2$s"
-msgstr "שגיאה במחיקת %1$s : %2$s"
+msgstr "לדוגמה, %1$s או %2$s"
 
 #: index.php:232
 msgid "Group topic"
-msgstr ""
+msgstr "נושא קבוצתי"
 
 #: index.php:234
-#, fuzzy
 msgid "Device password"
-msgstr "סיסמה"
+msgstr "סיסמת המכשיר"
 
 #: index.php:234
 msgid "Leave empty to use the default password from the settings."
-msgstr ""
+msgstr "יש להשאיר ריק כדי להשתמש בסיסמת ברירת המחדל מההגדרות."
 
 #: index.php:235
-#, fuzzy
 msgid "Find devices"
-msgstr "הוספת מכשירים"
+msgstr "חיפוש מכשירים"
 
 #: index.php:235 scan.php:61
-#, fuzzy
 msgid "Searching..."
-msgstr "מעבד..."
+msgstr "מתבצע חיפוש..."
 
 #: lib/functions.inc.php:81
 msgid ""
 "This request did not come from a TasmoBackup page. Reload the page and try "
 "again."
 msgstr ""
+"הבקשה הזו לא הגיעה מדף של TasmoBackup. יש לטעון מחדש את הדף ולנסות שוב."
 
 #: lib/functions.inc.php:1900 lib/functions.inc.php:1973
 #: lib/functions.inc.php:2015
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: %2$s already exists in the database!"
 msgstr "%1$s: %2$s כבר קיים במסד הנתונים!"
 
 #: lib/functions.inc.php:1906
-#, fuzzy, php-format
+#, php-format
 msgid "%s: Device not found."
 msgstr "%s: המכשיר לא נמצא."
 
 #: lib/functions.inc.php:1919 lib/functions.inc.php:1988
-#, fuzzy, php-format
+#, php-format
 msgid "%s: Device not responding to status request."
 msgstr "%s: המכשיר אינו מגיב לבקשת הסטטוס."
 
 #: lib/functions.inc.php:1947
-#, fuzzy, php-format
+#, php-format
 msgid "%s: Device not responding to status5 request."
 msgstr "%s: המכשיר אינו מגיב לבקשת status5."
 
 #: lib/functions.inc.php:1956
-#, fuzzy, php-format
+#, php-format
 msgid "%s: Device not responding to status2 request."
 msgstr "%s: המכשיר אינו מגיב לבקשת status2."
 
 #: lib/functions.inc.php:1970 lib/functions.inc.php:2012
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s: המידע של %2$s עודכן!"
 
 #: lib/functions.inc.php:1981 lib/functions.inc.php:2025
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s: %2$s נוסף בהצלחה!"
 
 #: lib/functions.inc.php:1985
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: Error adding %2$s to the database."
-msgstr "%1$s: %2$s שגיאה בהוספת המכשיר למסד הנתונים."
+msgstr "%1$s: שגיאה בהוספת %2$s למסד הנתונים."
 
 #: lib/functions.inc.php:2030
-#, fuzzy, php-format
+#, php-format
 msgid "%s: This device already exists in the database!"
-msgstr "%s: מכשיר זה כבר קיים במסד הנתונים!"
+msgstr "%s: המכשיר הזה כבר קיים במסד הנתונים!"
 
 #: lib/ui.inc.php:58
-#, fuzzy, php-format
+#, php-format
 msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
 #: lib/ui.inc.php:66 listbackups.php:100 listbackups.php:119 scan.php:57
 #: settings.php:229
-#, fuzzy
 msgid "Devices"
-msgstr "הוספת מכשירים"
+msgstr "מכשירים"
 
 #: lib/ui.inc.php:66 settings.php:196 settings.php:203
-#, fuzzy
 msgid "Settings"
 msgstr "הגדרות"
 
 #: lib/ui.inc.php:77
-#, fuzzy, php-format
+#, php-format
 msgid "TasmoBackup %s by Dan Medhurst"
 msgstr "TasmoBackup %s מאת Dan Medhurst"
 
 #: lib/ui.inc.php:78
 msgid "Cancel"
-msgstr ""
+msgstr "ביטול"
 
 #: lib/ui.inc.php:142
-#, fuzzy
 msgid "No matching records found"
-msgstr "לא נמצאו רשומות תואמות"
+msgstr "לא נמצאו תוצאות"
 
 #: lib/ui.inc.php:149
-#, fuzzy
 msgid "Close"
 msgstr "סגירה"
 
 #: lib/ui.inc.php:182
 msgid "Open device page"
-msgstr ""
+msgstr "פתיחת דף המכשיר"
 
 #: lib/ui.inc.php:185
-#, fuzzy
 msgid "Open console"
-msgstr "פתיחת המסוף בלשונית חדשה"
+msgstr "פתיחת הקונסול"
 
 #: lib/ui.inc.php:187
 msgid "Firmware upgrade"
-msgstr ""
+msgstr "שדרוג קושחה"
 
 #: lib/ui.inc.php:197
-#, fuzzy, php-format
+#, php-format
 msgid "Delete %s?"
-msgstr "מחיקה"
+msgstr "למחוק את %s?"
 
 #: lib/ui.inc.php:198
 msgid "This also deletes its backups."
-msgstr ""
+msgstr "גם הגיבויים של המכשיר יימחקו."
 
 #: lib/ui.inc.php:207
 msgid "Never"
-msgstr ""
+msgstr "אף פעם"
 
 #: lib/ui.inc.php:210
 msgid "Just now"
-msgstr ""
+msgstr "ממש עכשיו"
 
 #: lib/ui.inc.php:212
 #, php-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "לפני דקה"
+msgstr[1] "לפני שתי דקות"
+msgstr[2] "לפני %d דקות"
 
 #: lib/ui.inc.php:215
 #, php-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "לפני שעה"
+msgstr[1] "לפני שעתיים"
+msgstr[2] "לפני %d שעות"
 
 #: lib/ui.inc.php:217
 #, php-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "לפני יום"
+msgstr[1] "לפני יומיים"
+msgstr[2] "לפני %d ימים"
 
 #: lib/ui.inc.php:265 listbackups.php:198
-#, fuzzy, php-format
+#, php-format
 msgid "%d backup"
 msgid_plural "%d backups"
-msgstr[0] "גיבוי"
-msgstr[1] "גיבוי"
+msgstr[0] "גיבוי אחד"
+msgstr[1] "שני גיבויים"
+msgstr[2] "%d גיבויים"
 
 #: lib/ui.inc.php:289
 msgid "Already in the list"
-msgstr ""
+msgstr "כבר ברשימה"
 
 #: lib/ui.inc.php:293
 #, php-format
 msgid "In the list as %1$s at %2$s"
-msgstr ""
+msgstr "ברשימה בשם %1$s בכתובת %2$s"
 
 #: lib/ui.inc.php:322
 msgid "Enter a broker first."
-msgstr ""
+msgstr "יש להזין תחילה ברוקר."
 
 #: lib/ui.inc.php:326
 #, php-format
 msgid "Cannot reach %1$s: %2$s"
-msgstr ""
+msgstr "לא ניתן להתחבר אל %1$s: %2$s"
 
 #: lib/ui.inc.php:331
 msgid "The broker refused the username or password."
-msgstr ""
+msgstr "הברוקר דחה את שם המשתמש או את הסיסמה."
 
 #: lib/ui.inc.php:332 settings.php:253
 msgid "The broker did not answer."
-msgstr ""
+msgstr "הברוקר לא ענה."
 
 #: lib/ui.inc.php:334
 msgid "Connected."
-msgstr ""
+msgstr "מחובר."
 
 #: lib/ui.inc.php:366
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: a device that is not in the list answers at %2$s."
-msgstr "%s: מכשיר זה כבר קיים במסד הנתונים!"
+msgstr "%1$s: בכתובת %2$s עונה מכשיר שאינו ברשימה."
 
 #: lib/ui.inc.php:369
-#, fuzzy, php-format
+#, php-format
 msgid "%s: backup failed"
-msgstr "הגיבוי נכשל"
+msgstr "%s: הגיבוי נכשל"
 
 #: lib/ui.inc.php:370
 #, php-format
 msgid "%s: backed up"
-msgstr ""
+msgstr "%s: הגיבוי הושלם"
 
 #: lib/ui.inc.php:373 lib/ui.inc.php:417 listbackups.php:98
-#, fuzzy
 msgid "This device is not in the list."
-msgstr "%s: מכשיר זה כבר קיים במסד הנתונים!"
+msgstr "המכשיר הזה אינו ברשימה."
 
 #: lib/ui.inc.php:378
 #, php-format
 msgid "%1$s now has the address %2$s, so nothing was done."
-msgstr ""
+msgstr "הכתובת %2$s שייכת כעת ל-%1$s, ולכן לא בוצעה שום פעולה."
 
 #: lib/ui.inc.php:385
 msgid "All devices are already being backed up."
-msgstr ""
+msgstr "כבר מתבצע גיבוי של כל המכשירים."
 
 #: lib/ui.inc.php:388
-#, fuzzy
 msgid "All backups are up to date"
 msgstr "כל הגיבויים מעודכנים"
 
 #: lib/ui.inc.php:391
-#, fuzzy, php-format
+#, php-format
 msgid "%d backup completed successfully!"
 msgid_plural "All %d backups completed successfully!"
-msgstr[0] "%d גיבוי הושלם בהצלחה!"
-msgstr[1] "כל %d הגיבויים הושלמו בהצלחה!"
+msgstr[0] "גיבוי אחד הושלם בהצלחה!"
+msgstr[1] "שני הגיבויים הושלמו בהצלחה!"
+msgstr[2] "כל %d הגיבויים הושלמו בהצלחה!"
 
 #: lib/ui.inc.php:394
-#, fuzzy, php-format
+#, php-format
 msgid "%1$d of %2$d backups failed."
-msgstr "הגיבוי נכשל"
+msgstr "גיבויים שנכשלו: %1$d מתוך %2$d."
 
 #: lib/ui.inc.php:411
-#, fuzzy, php-format
+#, php-format
 msgid "%s deleted successfully from the database."
-msgstr "%s נמחק בהצלחה ממסד הנתונים."
+msgstr "%s נמחק ממסד הנתונים."
 
 #: lib/ui.inc.php:413
 #, php-format
 msgid "%s has locked backups. Unlock them first."
-msgstr ""
+msgstr "ל-%s יש גיבויים נעולים. יש לבטל את הנעילה שלהם תחילה."
 
 #: lib/ui.inc.php:414
-#, fuzzy, php-format
+#, php-format
 msgid "Error deleting %s"
 msgstr "שגיאה במחיקת %s"
 
 #: lib/ui.inc.php:429
 msgid "A device needs an address."
-msgstr ""
+msgstr "למכשיר חייבת להיות כתובת."
 
 #: lib/ui.inc.php:443
-#, fuzzy, php-format
+#, php-format
 msgid "%s updated successfully"
 msgstr "%s עודכן בהצלחה"
 
 #: lib/ui.inc.php:445
-#, fuzzy, php-format
+#, php-format
 msgid "Error updating record for %1$s %2$s"
-msgstr "שגיאה בעדכון הרשומה עבור %1$s %2$s"
+msgstr "שגיאה בעדכון הרשומה של %1$s %2$s"
 
 #: listbackups.php:20
-#, fuzzy
 msgid "You didn't select any backups."
-msgstr "לא בחרת אף מכשיר."
+msgstr "לא נבחרו גיבויים."
 
 #: listbackups.php:38 listbackups.php:179
 msgid "Locked backups cannot be deleted"
-msgstr ""
+msgstr "לא ניתן למחוק גיבויים נעולים"
 
 #: listbackups.php:41
-#, fuzzy
 msgid "Backup deleted"
-msgstr "הגיבוי נכשל"
+msgstr "הגיבוי נמחק"
 
 #: listbackups.php:58
 #, php-format
 msgid "%d locked backup was not deleted."
 msgid_plural "%d locked backups were not deleted."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "גיבוי נעול אחד לא נמחק."
+msgstr[1] "שני גיבויים נעולים לא נמחקו."
+msgstr[2] "%d גיבויים נעולים לא נמחקו."
 
 #: listbackups.php:85
 #, php-format
 msgid "Restore sent to %s and applied"
-msgstr ""
+msgstr "השחזור נשלח אל %s והוחל"
 
 #: listbackups.php:86
 #, php-format
 msgid "Restore sent to %s, the device reboots to apply it"
-msgstr ""
+msgstr "השחזור נשלח אל %s, המכשיר מופעל מחדש כדי להחיל אותו"
 
 #: listbackups.php:89
 #, php-format
 msgid "Restore to %s failed, the device did not accept the upload"
-msgstr ""
+msgstr "השחזור של %s נכשל, המכשיר לא קיבל את ההעלאה"
 
 #: listbackups.php:130
 msgid "Hostname"
-msgstr ""
+msgstr "שם המארח"
 
 #: listbackups.php:135
 msgid "None"
-msgstr ""
+msgstr "אין"
 
 #: listbackups.php:135 listbackups.php:206 settings.php:250
-#, fuzzy
 msgid "Password"
 msgstr "סיסמה"
 
 #: listbackups.php:135
-#, fuzzy
 msgid "Saved"
-msgstr "שמירה"
+msgstr "שמורה"
 
 #: listbackups.php:139
 msgid "Back up now to make the first one."
-msgstr ""
+msgstr "לחיצה על גיבוי עכשיו תיצור את הראשון."
 
 #: listbackups.php:139
 msgid "No backups yet"
-msgstr ""
+msgstr "אין עדיין גיבויים"
 
 #: listbackups.php:150 listbackups.php:176
 msgid "Lock"
-msgstr ""
+msgstr "נעילה"
 
 #: listbackups.php:151 listbackups.php:175
 msgid "Unlock"
-msgstr ""
+msgstr "ביטול נעילה"
 
 #: listbackups.php:152
 msgid "Delete the selected backups?"
-msgstr ""
+msgstr "למחוק את הגיבויים שנבחרו?"
 
 #: listbackups.php:152
-#, fuzzy
 msgid "Locked backups are kept."
-msgstr "כל הגיבויים מעודכנים"
+msgstr "גיבויים נעולים נשמרים."
 
 #: listbackups.php:157
-#, fuzzy
 msgid "Backup"
 msgstr "גיבוי"
 
 #: listbackups.php:157
-#, fuzzy
 msgid "Version"
 msgstr "גרסה"
 
 #: listbackups.php:165
 #, php-format
 msgid "Restore this backup to %s?"
-msgstr ""
+msgstr "לשחזר את הגיבוי הזה אל %s?"
 
 #: listbackups.php:166
 #, php-format
 msgid ""
 "The device gets the settings from the backup of %s. Its current settings are "
 "lost."
-msgstr ""
+msgstr "המכשיר יקבל את ההגדרות מהגיבוי של %s. ההגדרות הנוכחיות שלו יאבדו."
 
 #: listbackups.php:168 listbackups.php:172 listbackups.php:194
-#, fuzzy
 msgid "Restore"
 msgstr "שחזור"
 
 #: listbackups.php:181
 msgid "Delete this backup?"
-msgstr ""
+msgstr "למחוק את הגיבוי הזה?"
 
 #: listbackups.php:192
-#, fuzzy
 msgid "Locked"
-msgstr "הורדה"
+msgstr "נעול"
 
 #: listbackups.php:194
-#, fuzzy
 msgid "Restoring..."
-msgstr "מעבד..."
+msgstr "משחזר..."
 
 #: listbackups.php:200
-#, fuzzy, php-format
+#, php-format
 msgid "Edit %s"
-msgstr "עריכה"
+msgstr "עריכת %s"
 
 #: listbackups.php:207 settings.php:203
-#, fuzzy
 msgid "Save"
 msgstr "שמירה"
 
 #: listbackups.php:207
-#, fuzzy
 msgid "Saving..."
-msgstr "מעבד..."
+msgstr "מתבצעת שמירה..."
 
 #: scan.php:31
 #, php-format
 msgid "Enter an address or a range like %s"
-msgstr ""
+msgstr "יש להזין כתובת או טווח כמו %s"
 
 #: scan.php:36
 #, php-format
 msgid "A scan takes at most %d addresses."
-msgstr ""
+msgstr "סריקה מוגבלת ל-%d כתובות לכל היותר."
 
 #: scan.php:41
 #, php-format
 msgid "Could not connect to the MQTT broker %s"
-msgstr ""
+msgstr "לא ניתן להתחבר לברוקר MQTT %s"
 
 #: scan.php:55
-#, fuzzy
 msgid "Scan results"
 msgstr "תוצאות הסריקה"
 
@@ -672,541 +642,238 @@ msgstr "תוצאות הסריקה"
 #, php-format
 msgid "%d device added"
 msgid_plural "%d devices added"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "נוסף מכשיר אחד"
+msgstr[1] "נוספו שני מכשירים"
+msgstr[2] "נוספו %d מכשירים"
 
 #: scan.php:112
-#, fuzzy
 msgid "No new devices found"
-msgstr "לא נמצאו רשומות תואמות"
+msgstr "לא נמצאו מכשירים חדשים"
 
 #: scan.php:113
-#, fuzzy, php-format
+#, php-format
 msgid "%d new device found"
 msgid_plural "%d new devices found"
-msgstr[0] "%s: המכשיר לא נמצא."
-msgstr[1] "%s: המכשיר לא נמצא."
+msgstr[0] "נמצא מכשיר חדש אחד"
+msgstr[1] "נמצאו שני מכשירים חדשים"
+msgstr[2] "נמצאו %d מכשירים חדשים"
 
 #: scan.php:123
 #, php-format
 msgid "Add %d selected"
-msgstr ""
+msgstr "הוספת הנבחרים (%d)"
 
 #: scan.php:123
-#, fuzzy
 msgid "Adding..."
-msgstr "טוען..."
+msgstr "מתבצעת הוספה..."
 
 #: settings.php:184
-#, fuzzy
 msgid "Automatic"
-msgstr "אוטומטי (דפדפן)"
+msgstr "אוטומטי"
 
 #: settings.php:184
 msgid "Light"
-msgstr ""
+msgstr "בהיר"
 
 #: settings.php:185
 msgid "Dark"
-msgstr ""
+msgstr "כהה"
 
 #: settings.php:189
-#, fuzzy
 msgid "Automatic (browser)"
 msgstr "אוטומטי (דפדפן)"
 
 #: settings.php:198
-#, fuzzy
 msgid "Settings saved"
-msgstr "הגדרות"
+msgstr "ההגדרות נשמרו"
 
 #: settings.php:204
 msgid "Appearance"
-msgstr ""
+msgstr "מראה"
 
 #: settings.php:206
 msgid "Theme"
-msgstr ""
+msgstr "ערכת נושא"
 
 #: settings.php:207
 msgid "Automatic follows the Home Assistant theme"
-msgstr ""
+msgstr "אוטומטי: לפי ערכת הנושא של Home Assistant"
 
 #: settings.php:208
 msgid "Automatic follows your system"
-msgstr ""
+msgstr "אוטומטי: לפי המערכת שלך"
 
 #: settings.php:209
-#, fuzzy
 msgid "Language"
 msgstr "שפה"
 
 #: settings.php:210
-#, fuzzy
 msgid "Sort devices by"
-msgstr "ייצוא מכשירים"
+msgstr "מיון מכשירים לפי"
 
 #: settings.php:213
 msgid "Show hostname"
-msgstr ""
+msgstr "הצגת שם המארח"
 
 #: settings.php:214
 msgid "Show MAC address"
-msgstr ""
+msgstr "הצגת כתובת MAC"
 
 #: settings.php:219
-#, fuzzy
 msgid "Back up every"
-msgstr "גיבוי"
+msgstr "גיבוי כל"
 
 #: settings.php:219
 msgid "hours"
-msgstr ""
+msgstr "שעות"
 
 #: settings.php:220
 msgid "0 turns scheduled backups off"
-msgstr ""
+msgstr "הערך 0 מכבה את הגיבויים המתוזמנים"
 
 #: settings.php:221
 msgid "Keep for"
-msgstr ""
+msgstr "שמירה למשך"
 
 #: settings.php:221
 msgid "days"
-msgstr ""
+msgstr "ימים"
 
 #: settings.php:222
 msgid "Empty keeps them forever. Locked backups always stay."
-msgstr ""
+msgstr "יש להשאיר ריק כדי לשמור אותם לתמיד. גיבויים נעולים נשמרים תמיד."
 
 #: settings.php:223
 msgid "Keep at most"
-msgstr ""
+msgstr "שמירה של עד"
 
 #: settings.php:224
-#, fuzzy
 msgid "per device"
-msgstr "ייצוא מכשירים"
+msgstr "לכל מכשיר"
 
 #: settings.php:225
 msgid ""
 "With days set too, only backups older than that are deleted, and at least "
 "this many stay."
-msgstr ""
+msgstr "אם הוגדרו גם ימים, נמחקים רק גיבויים ישנים יותר, ולפחות מספר זה נשמר."
 
 #: settings.php:231
-#, fuzzy
 msgid "Default password"
-msgstr "סיסמה"
+msgstr "סיסמת ברירת מחדל"
 
 #: settings.php:232
 msgid "Name devices by"
-msgstr ""
+msgstr "שמות המכשירים לפי"
 
 #: settings.php:233
 msgid "Device name"
-msgstr ""
+msgstr "שם המכשיר"
 
 #: settings.php:233
-#, fuzzy
 msgid "MQTT topic"
 msgstr "נושא MQTT"
 
 #: settings.php:234
-#, fuzzy
 msgid "Full MQTT topic"
-msgstr "נושא MQTT"
+msgstr "נושא MQTT מלא"
 
 #: settings.php:235
 msgid "Update names on backup"
-msgstr ""
+msgstr "עדכון שמות בעת גיבוי"
 
 #: settings.php:236
 msgid "Add new devices automatically"
-msgstr ""
+msgstr "הוספה אוטומטית של מכשירים חדשים"
 
 #: settings.php:237
 msgid "Sends the default password to devices found over MQTT."
-msgstr ""
+msgstr "שולח את סיסמת ברירת המחדל למכשירים שנמצאו דרך MQTT."
 
 #: settings.php:238
-#, fuzzy
 msgid "Export devices"
 msgstr "ייצוא מכשירים"
 
 #: settings.php:239
-#, fuzzy
 msgid "CSV"
 msgstr "CSV"
 
 #: settings.php:240
 msgid "Includes the saved passwords."
-msgstr ""
+msgstr "כולל את הסיסמאות השמורות."
 
 #: settings.php:245
 msgid "Use MQTT"
-msgstr ""
+msgstr "שימוש ב-MQTT"
 
 #: settings.php:246
 msgid "Finds Tasmota devices through your broker."
-msgstr ""
+msgstr "מוצא מכשירי Tasmota דרך הברוקר שלך."
 
 #: settings.php:247
 msgid "Broker"
-msgstr ""
+msgstr "ברוקר"
 
 #: settings.php:248
-#, fuzzy
 msgid "Port"
-msgstr "פורט MQTT"
+msgstr "פורט"
 
 #: settings.php:249
-#, fuzzy
 msgid "Username"
-msgstr "שם משתמש MQTT"
+msgstr "שם משתמש"
 
 #: settings.php:254
 msgid "Test connection"
-msgstr ""
+msgstr "בדיקת החיבור"
 
 #: settings.php:254
-#, fuzzy
 msgid "Testing..."
-msgstr "מעבד..."
+msgstr "מתבצעת בדיקה..."
 
 #: settings.php:257
 msgid "Advanced"
-msgstr ""
+msgstr "מתקדם"
 
 #: settings.php:259
 msgid "Include Berry scripts"
-msgstr ""
+msgstr "לכלול סקריפטים של Berry"
 
 #: settings.php:260
 msgid "ESP32 devices only"
-msgstr ""
+msgstr "רק במכשירי ESP32"
 
 #: settings.php:261
-#, fuzzy
 msgid "Backup folder"
-msgstr "גיבוי"
+msgstr "תיקיית הגיבויים"
 
 #: settings.php:262
-#, fuzzy
 msgid "MQTT group topic"
-msgstr "נושא MQTT"
+msgstr "נושא קבוצתי של MQTT"
 
 #: settings.php:263
-#, fuzzy
 msgid "MQTT topic format"
 msgstr "תבנית נושא MQTT"
 
 #: settings.php:265
 msgid "Allow public IP addresses"
-msgstr ""
+msgstr "לאפשר כתובות IP ציבוריות"
 
 #: settings.php:266
 msgid "When off, MQTT only finds devices on private and link-local addresses."
 msgstr ""
+"כשהאפשרות כבויה, MQTT מוצא רק מכשירים בכתובות פרטיות ובכתובות link-local."
 
 #: settings.php:268
 msgid "Debug log"
-msgstr ""
+msgstr "יומן ניפוי באגים"
 
 #: settings.php:269
 msgid "Written to the container log."
-msgstr ""
+msgstr "נכתב ליומן הקונטיינר."
 
 #: upgrade.php:36
-#, fuzzy
 msgid "Upgrade"
 msgstr "שדרוג"
 
 #: upgrade.php:37
-#, fuzzy
 msgid "Upgrade complete"
 msgstr "השדרוג הושלם"
-
-#, fuzzy, php-format
-#~ msgid "%1$d backups failed out of %2$d backups attempted."
-#~ msgstr "%1$d גיבויים נכשלו מתוך %2$d גיבויים שנוסו."
-
-#, fuzzy
-#~ msgid "List Backups"
-#~ msgstr "רשימת גיבויים"
-
-#, fuzzy, php-format
-#~ msgid "Restore %s?"
-#~ msgstr "שחזור"
-
-#, fuzzy
-#~ msgid "No data available in table"
-#~ msgstr "אין נתונים זמינים בטבלה"
-
-#, fuzzy
-#~ msgid "Showing _START_ to _END_ of _TOTAL_ entries"
-#~ msgstr "מציג _START_ עד _END_ מתוך _TOTAL_ רשומות"
-
-#, fuzzy
-#~ msgid "Showing 0 to 0 of 0 entries"
-#~ msgstr "מציג 0 עד 0 מתוך 0 רשומות"
-
-#, fuzzy
-#~ msgid "(filtered from _MAX_ total entries)"
-#~ msgstr "(מסונן מתוך _MAX_ רשומות בסך הכול)"
-
-#, fuzzy
-#~ msgid "Show _MENU_ entries"
-#~ msgstr "הצג _MENU_ רשומות"
-
-#, fuzzy
-#~ msgid "Loading..."
-#~ msgstr "טוען..."
-
-#, fuzzy
-#~ msgid "Processing..."
-#~ msgstr "מעבד..."
-
-#, fuzzy
-#~ msgid "Search:"
-#~ msgstr "חיפוש:"
-
-#, fuzzy
-#~ msgid "First"
-#~ msgstr "ראשון"
-
-#, fuzzy
-#~ msgid "Last"
-#~ msgstr "אחרון"
-
-#, fuzzy
-#~ msgid "Next"
-#~ msgstr "הבא"
-
-#, fuzzy
-#~ msgid "Previous"
-#~ msgstr "הקודם"
-
-#, fuzzy
-#~ msgid ": activate to sort column ascending"
-#~ msgstr ": הפעל למיון העמודה בסדר עולה"
-
-#, fuzzy
-#~ msgid ": activate to sort column descending"
-#~ msgstr ": הפעל למיון העמודה בסדר יורד"
-
-#, fuzzy
-#~ msgid "All backups completed successfully!"
-#~ msgstr "כל הגיבויים הושלמו בהצלחה!"
-
-#, fuzzy
-#~ msgid "Not all backups completed successfully!"
-#~ msgstr "לא כל הגיבויים הושלמו בהצלחה!"
-
-#, fuzzy
-#~ msgid "AUTH"
-#~ msgstr "אימות"
-
-#, fuzzy
-#~ msgid "IP"
-#~ msgstr "IP"
-
-#, fuzzy
-#~ msgid "NAME"
-#~ msgstr "שם"
-
-#, fuzzy
-#~ msgid "SUBMIT"
-#~ msgstr "שליחה"
-
-#, fuzzy
-#~ msgid "Submit"
-#~ msgstr "שליחה"
-
-#, fuzzy, php-format
-#~ msgid "Device not found: %s"
-#~ msgstr "המכשיר לא נמצא: %s"
-
-#, fuzzy
-#~ msgid "Backup completed successfully!"
-#~ msgstr "הגיבוי הושלם בהצלחה!"
-
-#, fuzzy
-#~ msgid "Are you sure you want to delete all selected devices"
-#~ msgstr "האם אתה בטוח שברצונך למחוק את %s"
-
-#, fuzzy
-#~ msgid "FILES"
-#~ msgstr "קבצים"
-
-#, fuzzy
-#~ msgid "HOSTNAME"
-#~ msgstr "שם מארח"
-
-#, fuzzy
-#~ msgid "LAST BACKUP"
-#~ msgstr "גיבוי אחרון"
-
-#, fuzzy
-#~ msgid "MAC"
-#~ msgstr "MAC"
-
-#, fuzzy
-#~ msgid "VERSION"
-#~ msgstr "גרסה"
-
-#, fuzzy
-#~ msgid "Open upgrade in new tab"
-#~ msgstr "פתיחת השדרוג בלשונית חדשה"
-
-#, fuzzy
-#~ msgid "List backups to download or restore"
-#~ msgstr "רשימת גיבויים להורדה או לשחזור"
-
-#, fuzzy, php-format
-#~ msgid "Are you sure you want to delete %s"
-#~ msgstr "האם אתה בטוח שברצונך למחוק את %s"
-
-#, fuzzy
-#~ msgid "Type"
-#~ msgstr "סוג"
-
-#, fuzzy
-#~ msgid "BuildTag"
-#~ msgstr "תג בנייה"
-
-#, fuzzy
-#~ msgid "Download Selected"
-#~ msgstr "הורדה"
-
-#, fuzzy
-#~ msgid "Discover"
-#~ msgstr "גילוי"
-
-#, fuzzy
-#~ msgid "MQTT Discover"
-#~ msgstr "גילוי MQTT"
-
-#, fuzzy
-#~ msgid "Are you sure you want to delete all selected backups"
-#~ msgstr "האם אתה בטוח שברצונך למחוק את %s"
-
-#, fuzzy
-#~ msgid "DATE"
-#~ msgstr "תאריך"
-
-#, fuzzy
-#~ msgid "DELETE"
-#~ msgstr "מחיקה"
-
-#, fuzzy
-#~ msgid "FILE"
-#~ msgstr "קובץ"
-
-#, fuzzy
-#~ msgid "RESTORE"
-#~ msgstr "שחזור"
-
-#, fuzzy, php-format
-#~ msgid "Are you sure you want to restore %s to this device"
-#~ msgstr "האם אתה בטוח שברצונך לשחזר את %s למכשיר זה"
-
-#, fuzzy
-#~ msgid "Unlock Selected"
-#~ msgstr "הורדה"
-
-#, fuzzy
-#~ msgid "Scan"
-#~ msgstr "סריקה"
-
-#, fuzzy
-#~ msgid "ADD"
-#~ msgstr "הוספה"
-
-#, fuzzy
-#~ msgid "Unknown"
-#~ msgstr "לא ידוע"
-
-#, fuzzy
-#~ msgid "Select All"
-#~ msgstr "בחר הכול"
-
-#, fuzzy
-#~ msgid "Setting"
-#~ msgstr "הגדרה"
-
-#, fuzzy
-#~ msgid "Value"
-#~ msgstr "ערך"
-
-#, fuzzy
-#~ msgid "Auth"
-#~ msgstr "אימות"
-
-#, fuzzy
-#~ msgid "Sort Column"
-#~ msgstr "עמודת מיון"
-
-#, fuzzy
-#~ msgid "Amount of Rows"
-#~ msgstr "מספר שורות"
-
-#, fuzzy
-#~ msgid "Theme (light or dark or auto)"
-#~ msgstr "ערכת נושא (light או dark או auto)"
-
-#, fuzzy
-#~ msgid "Tasmota Default Password for web login on devices"
-#~ msgstr "סיסמת ברירת המחדל של Tasmota לכניסה לממשק האינטרנט במכשירים"
-
-#, fuzzy
-#~ msgid "Update Device Name when doing Backups (Y or N)"
-#~ msgstr "עדכון שם המכשיר בעת ביצוע גיבויים (Y או N)"
-
-#, fuzzy
-#~ msgid "Automatically Add New Devices (Y or N)"
-#~ msgstr "הוספה אוטומטית של מכשירים חדשים (Y או N)"
-
-#, fuzzy
-#~ msgid "Use MQTT Topic as Device Name (Y or N or F (Full))"
-#~ msgstr "שימוש בנושא MQTT כשם המכשיר (Y או N או F (מלא))"
-
-#, fuzzy
-#~ msgid "Hide MAC Address column on index page (Y or N)"
-#~ msgstr "הסתרת עמודת כתובת MAC בעמוד הראשי (Y או N)"
-
-#, fuzzy
-#~ msgid "Hide Hostname column on index page (Y or N)"
-#~ msgstr "הסתרת עמודת שם המארח בעמוד הראשי (Y או N)"
-
-#, fuzzy
-#~ msgid "MQTT Host"
-#~ msgstr "מארח MQTT"
-
-#, fuzzy
-#~ msgid "MQTT Password"
-#~ msgstr "סיסמת MQTT"
-
-#, fuzzy
-#~ msgid "Backup-All Min Hours between backups"
-#~ msgstr "מינימום שעות בין גיבויים בגיבוי הכול"
-
-#, fuzzy
-#~ msgid "Backup Max Days Old to keep"
-#~ msgstr "גיל מרבי בימים לשמירת גיבויים"
-
-#, fuzzy
-#~ msgid "Backup Max Count to keep"
-#~ msgstr "מספר מרבי של גיבויים לשמירה"
-
-#, fuzzy
-#~ msgid "Backup Data Directory"
-#~ msgstr "תיקיית נתוני הגיבוי"
-
-#, fuzzy
-#~ msgid "BACKUP"
-#~ msgstr "גיבוי"
-
-#, fuzzy
-#~ msgid "EDIT"
-#~ msgstr "עריכה"

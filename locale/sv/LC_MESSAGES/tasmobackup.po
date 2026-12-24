@@ -1,6 +1,5 @@
 # Swedish translation for TasmoBackup.
-# Machine translated starting point, every entry is marked fuzzy and
-# is NOT used until a native speaker reviews it.
+# Corrections are welcome, see the bug address below.
 #
 msgid ""
 msgstr ""
@@ -15,52 +14,50 @@ msgstr ""
 
 #: backupall.php:35
 msgid "Scheduled backups are turned off."
-msgstr ""
+msgstr "Schemalagda säkerhetskopieringar är avstängda."
 
 #: index.php:22
-#, fuzzy
 msgid "You didn't select any devices."
-msgstr "Du valde inga enheter."
+msgstr "Du har inte valt några enheter."
 
 #: index.php:58 listbackups.php:16
 msgid "None of the selected backups could be found."
-msgstr ""
+msgstr "Ingen av de valda säkerhetskopiorna hittades."
 
 #: index.php:85
 #, php-format
 msgid "%s: latest backup locked"
-msgstr ""
+msgstr "%s: senaste säkerhetskopian har låsts"
 
 #: index.php:86
 #, php-format
 msgid "%s: no backup to lock yet"
-msgstr ""
+msgstr "%s: det finns ingen säkerhetskopia att låsa ännu"
 
 #: index.php:95
 msgid "No backups were available for the selected devices."
-msgstr ""
+msgstr "Det finns inga säkerhetskopior för de valda enheterna."
 
 #: index.php:103
 msgid "Enter a command to send."
-msgstr ""
+msgstr "Ange ett kommando att skicka."
 
 #: index.php:109
 #, php-format
 msgid "%s: WLED devices do not support console commands."
-msgstr ""
+msgstr "%s: WLED-enheter stöder inte konsolkommandon."
 
 #: index.php:116
 #, php-format
 msgid "%s: command sent"
-msgstr ""
+msgstr "%s: kommandot har skickats"
 
 #: index.php:117
 #, php-format
 msgid "%s: command failed"
-msgstr ""
+msgstr "%s: kommandot misslyckades"
 
 #: index.php:153 index.php:170 index.php:221 scan.php:123
-#, fuzzy
 msgid "Add devices"
 msgstr "Lägg till enheter"
 
@@ -69,543 +66,519 @@ msgid ""
 "Find the Tasmota, WLED and OpenBeken devices on your network to start "
 "backing them up."
 msgstr ""
+"Hitta Tasmota-, WLED- och OpenBeken-enheterna i ditt nätverk för att börja "
+"säkerhetskopiera dem."
 
 #: index.php:153
 msgid "No devices yet"
-msgstr ""
+msgstr "Inga enheter ännu"
 
 #: index.php:159
-#, fuzzy
 msgid "Search"
-msgstr "Sök:"
+msgstr "Sök"
 
 #: index.php:161
 #, php-format
 msgid "All %d"
-msgstr ""
+msgstr "Alla %d"
 
 #: index.php:163
 #, php-format
 msgid "Overdue %d"
-msgstr ""
+msgstr "Försenade %d"
 
 #: index.php:165
 #, php-format
 msgid "Never backed up %d"
-msgstr ""
+msgstr "Utan säkerhetskopia %d"
 
 #: index.php:169
-#, fuzzy
 msgid "Back up all"
 msgstr "Säkerhetskopiera alla"
 
 #: index.php:169 listbackups.php:122
-#, fuzzy
 msgid "Backing up..."
-msgstr "Säkerhetskopiera"
+msgstr "Säkerhetskopierar..."
 
 #: index.php:172
 msgid "Send a command"
-msgstr ""
+msgstr "Skicka ett kommando"
 
 #: index.php:173
 msgid "Console command"
-msgstr ""
+msgstr "Konsolkommando"
 
 #: index.php:173
 msgid "Runs on every selected Tasmota and OpenBeken device."
-msgstr ""
+msgstr "Körs på alla valda Tasmota- och OpenBeken-enheter."
 
 #: index.php:174
 msgid "Send"
-msgstr ""
+msgstr "Skicka"
 
 #: index.php:174
-#, fuzzy
 msgid "Sending..."
-msgstr "Läser in..."
+msgstr "Skickar..."
 
 #: index.php:178 listbackups.php:147
-#, fuzzy, php-format
+#, php-format
 msgid "%d selected"
-msgstr "Ladda ner"
+msgstr "%d valda"
 
 #: index.php:179 index.php:188 listbackups.php:148 listbackups.php:157
 #: scan.php:128
-#, fuzzy
 msgid "Select all"
-msgstr "Markera alla"
+msgstr "Välj alla"
 
 #: index.php:180 listbackups.php:149 listbackups.php:173 listbackups.php:194
-#, fuzzy
 msgid "Download"
 msgstr "Ladda ner"
 
 #: index.php:181
-#, fuzzy
 msgid "Lock latest"
-msgstr "Senaste säkerhetskopia"
+msgstr "Lås senaste"
 
 #: index.php:182
 msgid "Command"
-msgstr ""
+msgstr "Kommando"
 
 #: index.php:183 lib/ui.inc.php:194 lib/ui.inc.php:199 listbackups.php:152
 #: listbackups.php:177 listbackups.php:182
-#, fuzzy
 msgid "Delete"
-msgstr "Ta bort"
+msgstr "Radera"
 
 #: index.php:183
 msgid "Delete the selected devices?"
-msgstr ""
+msgstr "Radera de valda enheterna?"
 
 #: index.php:183
 msgid "This also deletes their backups."
-msgstr ""
+msgstr "Då raderas även deras säkerhetskopior."
 
 #: index.php:184 listbackups.php:153
 msgid "Clear selection"
-msgstr ""
+msgstr "Rensa val"
 
 #: index.php:188 listbackups.php:204 scan.php:128 settings.php:211
-#, fuzzy
 msgid "Name"
 msgstr "Namn"
 
 #: index.php:189 listbackups.php:128 listbackups.php:205 scan.php:128
 #: settings.php:211
 msgid "IP address"
-msgstr ""
+msgstr "IP-adress"
 
 #: index.php:190 listbackups.php:132
 msgid "MAC address"
-msgstr ""
+msgstr "MAC-adress"
 
 #: index.php:191 listbackups.php:134 scan.php:128 settings.php:211
 msgid "Firmware"
-msgstr ""
+msgstr "Firmware"
 
 #: index.php:192 listbackups.php:97 listbackups.php:142 settings.php:217
-#, fuzzy
 msgid "Backups"
-msgstr "Säkerhetskopiera"
+msgstr "Säkerhetskopior"
 
 #: index.php:192 listbackups.php:136 settings.php:212
-#, fuzzy
 msgid "Last backup"
 msgstr "Senaste säkerhetskopia"
 
 #: index.php:199 listbackups.php:122
-#, fuzzy
 msgid "Back up now"
 msgstr "Säkerhetskopiera"
 
 #: index.php:202 listbackups.php:121 listbackups.php:124
-#, fuzzy
 msgid "Edit"
 msgstr "Redigera"
 
 #: index.php:205 lib/ui.inc.php:302 listbackups.php:191
-#, fuzzy, php-format
+#, php-format
 msgid "Select %s"
-msgstr "Markera alla"
+msgstr "Välj %s"
 
 #: index.php:213 listbackups.php:123 listbackups.php:194
-#, fuzzy, php-format
+#, php-format
 msgid "Actions for %s"
-msgstr "Lista för %s"
+msgstr "Åtgärder för %s"
 
 #: index.php:217
-#, fuzzy, php-format
+#, php-format
 msgid "%d device"
 msgid_plural "%d devices"
-msgstr[0] "Redigera enhet"
-msgstr[1] "Redigera enhet"
+msgstr[0] "%d enhet"
+msgstr[1] "%d enheter"
 
 #: index.php:226
 msgid "Ask over MQTT"
-msgstr ""
+msgstr "Fråga via MQTT"
 
 #: index.php:226
 msgid "Scan the network"
-msgstr ""
+msgstr "Skanna nätverket"
 
 #: index.php:230
 msgid "Address or range"
-msgstr ""
+msgstr "Adress eller intervall"
 
 #: index.php:230
-#, fuzzy, php-format
+#, php-format
 msgid "For example %1$s or %2$s"
-msgstr "Fel vid borttagning av %1$s : %2$s"
+msgstr "Till exempel %1$s eller %2$s"
 
 #: index.php:232
 msgid "Group topic"
-msgstr ""
+msgstr "Gruppämne"
 
 #: index.php:234
-#, fuzzy
 msgid "Device password"
-msgstr "lösenord"
+msgstr "Enhetens lösenord"
 
 #: index.php:234
 msgid "Leave empty to use the default password from the settings."
-msgstr ""
+msgstr "Lämna tomt för att använda standardlösenordet från inställningarna."
 
 #: index.php:235
-#, fuzzy
 msgid "Find devices"
-msgstr "Lägg till enheter"
+msgstr "Sök efter enheter"
 
 #: index.php:235 scan.php:61
-#, fuzzy
 msgid "Searching..."
-msgstr "Bearbetar..."
+msgstr "Söker..."
 
 #: lib/functions.inc.php:81
 msgid ""
 "This request did not come from a TasmoBackup page. Reload the page and try "
 "again."
 msgstr ""
+"Den här begäran kom inte från en TasmoBackup-sida. Ladda om sidan och försök "
+"igen."
 
 #: lib/functions.inc.php:1900 lib/functions.inc.php:1973
 #: lib/functions.inc.php:2015
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: %2$s already exists in the database!"
 msgstr "%1$s: %2$s finns redan i databasen!"
 
 #: lib/functions.inc.php:1906
-#, fuzzy, php-format
+#, php-format
 msgid "%s: Device not found."
 msgstr "%s: Enheten hittades inte."
 
 #: lib/functions.inc.php:1919 lib/functions.inc.php:1988
-#, fuzzy, php-format
+#, php-format
 msgid "%s: Device not responding to status request."
 msgstr "%s: Enheten svarar inte på statusbegäran."
 
 #: lib/functions.inc.php:1947
-#, fuzzy, php-format
+#, php-format
 msgid "%s: Device not responding to status5 request."
 msgstr "%s: Enheten svarar inte på status5-begäran."
 
 #: lib/functions.inc.php:1956
-#, fuzzy, php-format
+#, php-format
 msgid "%s: Device not responding to status2 request."
 msgstr "%s: Enheten svarar inte på status2-begäran."
 
 #: lib/functions.inc.php:1970 lib/functions.inc.php:2012
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s: informationen för %2$s har uppdaterats!"
 
 #: lib/functions.inc.php:1981 lib/functions.inc.php:2025
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s: %2$s har lagts till!"
 
 #: lib/functions.inc.php:1985
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: Error adding %2$s to the database."
-msgstr "%1$s: %2$s Fel vid tillägg av enheten i databasen."
+msgstr "%1$s: Det gick inte att lägga till %2$s i databasen."
 
 #: lib/functions.inc.php:2030
-#, fuzzy, php-format
+#, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s: Den här enheten finns redan i databasen!"
 
 #: lib/ui.inc.php:58
-#, fuzzy, php-format
+#, php-format
 msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
 #: lib/ui.inc.php:66 listbackups.php:100 listbackups.php:119 scan.php:57
 #: settings.php:229
-#, fuzzy
 msgid "Devices"
-msgstr "Lägg till enheter"
+msgstr "Enheter"
 
 #: lib/ui.inc.php:66 settings.php:196 settings.php:203
-#, fuzzy
 msgid "Settings"
 msgstr "Inställningar"
 
 #: lib/ui.inc.php:77
-#, fuzzy, php-format
+#, php-format
 msgid "TasmoBackup %s by Dan Medhurst"
 msgstr "TasmoBackup %s av Dan Medhurst"
 
 #: lib/ui.inc.php:78
 msgid "Cancel"
-msgstr ""
+msgstr "Avbryt"
 
 #: lib/ui.inc.php:142
-#, fuzzy
 msgid "No matching records found"
 msgstr "Inga matchande poster hittades"
 
 #: lib/ui.inc.php:149
-#, fuzzy
 msgid "Close"
 msgstr "Stäng"
 
 #: lib/ui.inc.php:182
 msgid "Open device page"
-msgstr ""
+msgstr "Öppna enhetens sida"
 
 #: lib/ui.inc.php:185
-#, fuzzy
 msgid "Open console"
-msgstr "Öppna konsolen i en ny flik"
+msgstr "Öppna konsolen"
 
 #: lib/ui.inc.php:187
 msgid "Firmware upgrade"
-msgstr ""
+msgstr "Uppgradera firmware"
 
 #: lib/ui.inc.php:197
-#, fuzzy, php-format
+#, php-format
 msgid "Delete %s?"
-msgstr "Ta bort"
+msgstr "Radera %s?"
 
 #: lib/ui.inc.php:198
 msgid "This also deletes its backups."
-msgstr ""
+msgstr "Då raderas även enhetens säkerhetskopior."
 
 #: lib/ui.inc.php:207
 msgid "Never"
-msgstr ""
+msgstr "Aldrig"
 
 #: lib/ui.inc.php:210
 msgid "Just now"
-msgstr ""
+msgstr "Just nu"
 
 #: lib/ui.inc.php:212
 #, php-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d minut sedan"
+msgstr[1] "%d minuter sedan"
 
 #: lib/ui.inc.php:215
 #, php-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d timme sedan"
+msgstr[1] "%d timmar sedan"
 
 #: lib/ui.inc.php:217
 #, php-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d dag sedan"
+msgstr[1] "%d dagar sedan"
 
 #: lib/ui.inc.php:265 listbackups.php:198
-#, fuzzy, php-format
+#, php-format
 msgid "%d backup"
 msgid_plural "%d backups"
-msgstr[0] "Säkerhetskopiera"
-msgstr[1] "Säkerhetskopiera"
+msgstr[0] "%d säkerhetskopia"
+msgstr[1] "%d säkerhetskopior"
 
 #: lib/ui.inc.php:289
 msgid "Already in the list"
-msgstr ""
+msgstr "Finns redan i listan"
 
 #: lib/ui.inc.php:293
 #, php-format
 msgid "In the list as %1$s at %2$s"
-msgstr ""
+msgstr "Finns i listan som %1$s på %2$s"
 
 #: lib/ui.inc.php:322
 msgid "Enter a broker first."
-msgstr ""
+msgstr "Ange en broker först."
 
 #: lib/ui.inc.php:326
 #, php-format
 msgid "Cannot reach %1$s: %2$s"
-msgstr ""
+msgstr "Kan inte nå %1$s: %2$s"
 
 #: lib/ui.inc.php:331
 msgid "The broker refused the username or password."
-msgstr ""
+msgstr "Brokern avvisade användarnamnet eller lösenordet."
 
 #: lib/ui.inc.php:332 settings.php:253
 msgid "The broker did not answer."
-msgstr ""
+msgstr "Brokern svarade inte."
 
 #: lib/ui.inc.php:334
 msgid "Connected."
-msgstr ""
+msgstr "Ansluten."
 
 #: lib/ui.inc.php:366
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: a device that is not in the list answers at %2$s."
-msgstr "%s: Den här enheten finns redan i databasen!"
+msgstr "%1$s: på %2$s svarar en enhet som inte finns i listan."
 
 #: lib/ui.inc.php:369
-#, fuzzy, php-format
+#, php-format
 msgid "%s: backup failed"
-msgstr "Säkerhetskopieringen misslyckades"
+msgstr "%s: säkerhetskopieringen misslyckades"
 
 #: lib/ui.inc.php:370
 #, php-format
 msgid "%s: backed up"
-msgstr ""
+msgstr "%s: säkerhetskopian är klar"
 
 #: lib/ui.inc.php:373 lib/ui.inc.php:417 listbackups.php:98
-#, fuzzy
 msgid "This device is not in the list."
-msgstr "%s: Den här enheten finns redan i databasen!"
+msgstr "Den här enheten finns inte i listan."
 
 #: lib/ui.inc.php:378
 #, php-format
 msgid "%1$s now has the address %2$s, so nothing was done."
-msgstr ""
+msgstr "%1$s har nu adressen %2$s, så inget gjordes."
 
 #: lib/ui.inc.php:385
 msgid "All devices are already being backed up."
-msgstr ""
+msgstr "Alla enheter håller redan på att säkerhetskopieras."
 
 #: lib/ui.inc.php:388
-#, fuzzy
 msgid "All backups are up to date"
-msgstr "Alla säkerhetskopior är uppdaterade"
+msgstr "Alla säkerhetskopior är aktuella"
 
 #: lib/ui.inc.php:391
-#, fuzzy, php-format
+#, php-format
 msgid "%d backup completed successfully!"
 msgid_plural "All %d backups completed successfully!"
-msgstr[0] "%d säkerhetskopia slutfördes utan fel!"
-msgstr[1] "Alla %d säkerhetskopior slutfördes utan fel!"
+msgstr[0] "%d säkerhetskopiering lyckades!"
+msgstr[1] "Alla %d säkerhetskopieringar lyckades!"
 
 #: lib/ui.inc.php:394
-#, fuzzy, php-format
+#, php-format
 msgid "%1$d of %2$d backups failed."
-msgstr "Säkerhetskopieringen misslyckades"
+msgstr "%1$d av %2$d säkerhetskopieringar misslyckades."
 
 #: lib/ui.inc.php:411
-#, fuzzy, php-format
+#, php-format
 msgid "%s deleted successfully from the database."
-msgstr "%s togs bort från databasen."
+msgstr "%s har raderats från databasen."
 
 #: lib/ui.inc.php:413
 #, php-format
 msgid "%s has locked backups. Unlock them first."
-msgstr ""
+msgstr "%s har låsta säkerhetskopior. Lås upp dem först."
 
 #: lib/ui.inc.php:414
-#, fuzzy, php-format
+#, php-format
 msgid "Error deleting %s"
-msgstr "Fel vid borttagning av %s"
+msgstr "Det gick inte att radera %s"
 
 #: lib/ui.inc.php:429
 msgid "A device needs an address."
-msgstr ""
+msgstr "En enhet behöver en adress."
 
 #: lib/ui.inc.php:443
-#, fuzzy, php-format
+#, php-format
 msgid "%s updated successfully"
 msgstr "%s har uppdaterats"
 
 #: lib/ui.inc.php:445
-#, fuzzy, php-format
+#, php-format
 msgid "Error updating record for %1$s %2$s"
-msgstr "Fel vid uppdatering av posten för %1$s %2$s"
+msgstr "Det gick inte att uppdatera posten för %1$s %2$s"
 
 #: listbackups.php:20
-#, fuzzy
 msgid "You didn't select any backups."
-msgstr "Du valde inga enheter."
+msgstr "Du har inte valt några säkerhetskopior."
 
 #: listbackups.php:38 listbackups.php:179
 msgid "Locked backups cannot be deleted"
-msgstr ""
+msgstr "Låsta säkerhetskopior kan inte raderas"
 
 #: listbackups.php:41
-#, fuzzy
 msgid "Backup deleted"
-msgstr "Säkerhetskopieringen misslyckades"
+msgstr "Säkerhetskopian har raderats"
 
 #: listbackups.php:58
 #, php-format
 msgid "%d locked backup was not deleted."
 msgid_plural "%d locked backups were not deleted."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d låst säkerhetskopia raderades inte."
+msgstr[1] "%d låsta säkerhetskopior raderades inte."
 
 #: listbackups.php:85
 #, php-format
 msgid "Restore sent to %s and applied"
-msgstr ""
+msgstr "Återställningen skickades till %s och tillämpades"
 
 #: listbackups.php:86
 #, php-format
 msgid "Restore sent to %s, the device reboots to apply it"
 msgstr ""
+"Återställningen skickades till %s, enheten startar om för att tillämpa den"
 
 #: listbackups.php:89
 #, php-format
 msgid "Restore to %s failed, the device did not accept the upload"
 msgstr ""
+"Återställningen av %s misslyckades, enheten tog inte emot uppladdningen"
 
 #: listbackups.php:130
 msgid "Hostname"
-msgstr ""
+msgstr "Värdnamn"
 
 #: listbackups.php:135
 msgid "None"
-msgstr ""
+msgstr "Inget"
 
 #: listbackups.php:135 listbackups.php:206 settings.php:250
-#, fuzzy
 msgid "Password"
-msgstr "lösenord"
+msgstr "Lösenord"
 
 #: listbackups.php:135
-#, fuzzy
 msgid "Saved"
-msgstr "Spara"
+msgstr "Sparat"
 
 #: listbackups.php:139
 msgid "Back up now to make the first one."
-msgstr ""
+msgstr "Säkerhetskopiera nu för att skapa den första."
 
 #: listbackups.php:139
 msgid "No backups yet"
-msgstr ""
+msgstr "Inga säkerhetskopior ännu"
 
 #: listbackups.php:150 listbackups.php:176
 msgid "Lock"
-msgstr ""
+msgstr "Lås"
 
 #: listbackups.php:151 listbackups.php:175
 msgid "Unlock"
-msgstr ""
+msgstr "Lås upp"
 
 #: listbackups.php:152
 msgid "Delete the selected backups?"
-msgstr ""
+msgstr "Radera de valda säkerhetskopiorna?"
 
 #: listbackups.php:152
-#, fuzzy
 msgid "Locked backups are kept."
-msgstr "Alla säkerhetskopior är uppdaterade"
+msgstr "Låsta säkerhetskopior behålls."
 
 #: listbackups.php:157
-#, fuzzy
 msgid "Backup"
-msgstr "Säkerhetskopiera"
+msgstr "Säkerhetskopia"
 
 #: listbackups.php:157
-#, fuzzy
 msgid "Version"
 msgstr "Version"
 
 #: listbackups.php:165
 #, php-format
 msgid "Restore this backup to %s?"
-msgstr ""
+msgstr "Återställa den här säkerhetskopian till %s?"
 
 #: listbackups.php:166
 #, php-format
@@ -613,58 +586,54 @@ msgid ""
 "The device gets the settings from the backup of %s. Its current settings are "
 "lost."
 msgstr ""
+"Enheten får inställningarna från %s. De nuvarande inställningarna går "
+"förlorade."
 
 #: listbackups.php:168 listbackups.php:172 listbackups.php:194
-#, fuzzy
 msgid "Restore"
 msgstr "Återställ"
 
 #: listbackups.php:181
 msgid "Delete this backup?"
-msgstr ""
+msgstr "Radera den här säkerhetskopian?"
 
 #: listbackups.php:192
-#, fuzzy
 msgid "Locked"
-msgstr "Ladda ner"
+msgstr "Låst"
 
 #: listbackups.php:194
-#, fuzzy
 msgid "Restoring..."
-msgstr "Bearbetar..."
+msgstr "Återställer..."
 
 #: listbackups.php:200
-#, fuzzy, php-format
+#, php-format
 msgid "Edit %s"
-msgstr "Redigera"
+msgstr "Redigera %s"
 
 #: listbackups.php:207 settings.php:203
-#, fuzzy
 msgid "Save"
 msgstr "Spara"
 
 #: listbackups.php:207
-#, fuzzy
 msgid "Saving..."
-msgstr "Bearbetar..."
+msgstr "Sparar..."
 
 #: scan.php:31
 #, php-format
 msgid "Enter an address or a range like %s"
-msgstr ""
+msgstr "Ange en adress eller ett intervall som %s"
 
 #: scan.php:36
 #, php-format
 msgid "A scan takes at most %d addresses."
-msgstr ""
+msgstr "En skanning tar högst %d adresser."
 
 #: scan.php:41
 #, php-format
 msgid "Could not connect to the MQTT broker %s"
-msgstr ""
+msgstr "Det gick inte att ansluta till MQTT-brokern %s"
 
 #: scan.php:55
-#, fuzzy
 msgid "Scan results"
 msgstr "Skanningsresultat"
 
@@ -672,542 +641,240 @@ msgstr "Skanningsresultat"
 #, php-format
 msgid "%d device added"
 msgid_plural "%d devices added"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d enhet har lagts till"
+msgstr[1] "%d enheter har lagts till"
 
 #: scan.php:112
-#, fuzzy
 msgid "No new devices found"
-msgstr "Inga matchande poster hittades"
+msgstr "Inga nya enheter hittades"
 
 #: scan.php:113
-#, fuzzy, php-format
+#, php-format
 msgid "%d new device found"
 msgid_plural "%d new devices found"
-msgstr[0] "%s: Enheten hittades inte."
-msgstr[1] "%s: Enheten hittades inte."
+msgstr[0] "%d ny enhet hittades"
+msgstr[1] "%d nya enheter hittades"
 
 #: scan.php:123
 #, php-format
 msgid "Add %d selected"
-msgstr ""
+msgstr "Lägg till %d valda"
 
 #: scan.php:123
-#, fuzzy
 msgid "Adding..."
-msgstr "Läser in..."
+msgstr "Lägger till..."
 
 #: settings.php:184
-#, fuzzy
 msgid "Automatic"
-msgstr "Automatiskt (webbläsare)"
+msgstr "Automatiskt"
 
 #: settings.php:184
 msgid "Light"
-msgstr ""
+msgstr "Ljust"
 
 #: settings.php:185
 msgid "Dark"
-msgstr ""
+msgstr "Mörkt"
 
 #: settings.php:189
-#, fuzzy
 msgid "Automatic (browser)"
-msgstr "Automatiskt (webbläsare)"
+msgstr "Automatiskt (webbläsaren)"
 
 #: settings.php:198
-#, fuzzy
 msgid "Settings saved"
-msgstr "Inställningar"
+msgstr "Inställningarna har sparats"
 
 #: settings.php:204
 msgid "Appearance"
-msgstr ""
+msgstr "Utseende"
 
 #: settings.php:206
 msgid "Theme"
-msgstr ""
+msgstr "Tema"
 
 #: settings.php:207
 msgid "Automatic follows the Home Assistant theme"
-msgstr ""
+msgstr "Automatiskt följer temat i Home Assistant"
 
 #: settings.php:208
 msgid "Automatic follows your system"
-msgstr ""
+msgstr "Automatiskt följer ditt system"
 
 #: settings.php:209
-#, fuzzy
 msgid "Language"
 msgstr "Språk"
 
 #: settings.php:210
-#, fuzzy
 msgid "Sort devices by"
-msgstr "Exportera enheter"
+msgstr "Sortera enheter efter"
 
 #: settings.php:213
 msgid "Show hostname"
-msgstr ""
+msgstr "Visa värdnamn"
 
 #: settings.php:214
 msgid "Show MAC address"
-msgstr ""
+msgstr "Visa MAC-adress"
 
 #: settings.php:219
-#, fuzzy
 msgid "Back up every"
-msgstr "Säkerhetskopiera"
+msgstr "Tid mellan säkerhetskopior"
 
 #: settings.php:219
 msgid "hours"
-msgstr ""
+msgstr "timmar"
 
 #: settings.php:220
 msgid "0 turns scheduled backups off"
-msgstr ""
+msgstr "0 stänger av schemalagda säkerhetskopieringar"
 
 #: settings.php:221
 msgid "Keep for"
-msgstr ""
+msgstr "Behåll i"
 
 #: settings.php:221
 msgid "days"
-msgstr ""
+msgstr "dagar"
 
 #: settings.php:222
 msgid "Empty keeps them forever. Locked backups always stay."
 msgstr ""
+"Lämna tomt för att behålla dem för alltid. Låsta säkerhetskopior blir alltid "
+"kvar."
 
 #: settings.php:223
 msgid "Keep at most"
-msgstr ""
+msgstr "Behåll högst"
 
 #: settings.php:224
-#, fuzzy
 msgid "per device"
-msgstr "Exportera enheter"
+msgstr "per enhet"
 
 #: settings.php:225
 msgid ""
 "With days set too, only backups older than that are deleted, and at least "
 "this many stay."
 msgstr ""
+"Om dagar också är angivna raderas bara äldre säkerhetskopior, och minst så "
+"här många blir kvar."
 
 #: settings.php:231
-#, fuzzy
 msgid "Default password"
-msgstr "lösenord"
+msgstr "Standardlösenord"
 
 #: settings.php:232
 msgid "Name devices by"
-msgstr ""
+msgstr "Namnge enheter efter"
 
 #: settings.php:233
 msgid "Device name"
-msgstr ""
+msgstr "Enhetsnamn"
 
 #: settings.php:233
-#, fuzzy
 msgid "MQTT topic"
 msgstr "MQTT-ämne"
 
 #: settings.php:234
-#, fuzzy
 msgid "Full MQTT topic"
-msgstr "MQTT-ämne"
+msgstr "Fullständigt MQTT-ämne"
 
 #: settings.php:235
 msgid "Update names on backup"
-msgstr ""
+msgstr "Uppdatera namn vid säkerhetskopiering"
 
 #: settings.php:236
 msgid "Add new devices automatically"
-msgstr ""
+msgstr "Lägg till nya enheter automatiskt"
 
 #: settings.php:237
 msgid "Sends the default password to devices found over MQTT."
-msgstr ""
+msgstr "Skickar standardlösenordet till enheter som hittas via MQTT."
 
 #: settings.php:238
-#, fuzzy
 msgid "Export devices"
 msgstr "Exportera enheter"
 
 #: settings.php:239
-#, fuzzy
 msgid "CSV"
 msgstr "CSV"
 
 #: settings.php:240
 msgid "Includes the saved passwords."
-msgstr ""
+msgstr "Innehåller de sparade lösenorden."
 
 #: settings.php:245
 msgid "Use MQTT"
-msgstr ""
+msgstr "Använd MQTT"
 
 #: settings.php:246
 msgid "Finds Tasmota devices through your broker."
-msgstr ""
+msgstr "Hittar Tasmota-enheter via din broker."
 
 #: settings.php:247
 msgid "Broker"
-msgstr ""
+msgstr "Broker"
 
 #: settings.php:248
-#, fuzzy
 msgid "Port"
-msgstr "MQTT-port"
+msgstr "Port"
 
 #: settings.php:249
-#, fuzzy
 msgid "Username"
-msgstr "MQTT-användarnamn"
+msgstr "Användarnamn"
 
 #: settings.php:254
 msgid "Test connection"
-msgstr ""
+msgstr "Testa anslutningen"
 
 #: settings.php:254
-#, fuzzy
 msgid "Testing..."
-msgstr "Bearbetar..."
+msgstr "Testar..."
 
 #: settings.php:257
 msgid "Advanced"
-msgstr ""
+msgstr "Avancerat"
 
 #: settings.php:259
 msgid "Include Berry scripts"
-msgstr ""
+msgstr "Ta med Berry-skript"
 
 #: settings.php:260
 msgid "ESP32 devices only"
-msgstr ""
+msgstr "Endast ESP32-enheter"
 
 #: settings.php:261
-#, fuzzy
 msgid "Backup folder"
-msgstr "Säkerhetskopiera"
+msgstr "Mapp för säkerhetskopior"
 
 #: settings.php:262
-#, fuzzy
 msgid "MQTT group topic"
-msgstr "MQTT-ämne"
+msgstr "MQTT-gruppämne"
 
 #: settings.php:263
-#, fuzzy
 msgid "MQTT topic format"
-msgstr "MQTT-ämnesformat"
+msgstr "Format för MQTT-ämne"
 
 #: settings.php:265
 msgid "Allow public IP addresses"
-msgstr ""
+msgstr "Tillåt offentliga IP-adresser"
 
 #: settings.php:266
 msgid "When off, MQTT only finds devices on private and link-local addresses."
 msgstr ""
+"När det är av hittar MQTT bara enheter på privata och länklokala adresser."
 
 #: settings.php:268
 msgid "Debug log"
-msgstr ""
+msgstr "Felsökningslogg"
 
 #: settings.php:269
 msgid "Written to the container log."
-msgstr ""
+msgstr "Skrivs till containerns logg."
 
 #: upgrade.php:36
-#, fuzzy
 msgid "Upgrade"
-msgstr "Uppgradera"
+msgstr "Uppgradering"
 
 #: upgrade.php:37
-#, fuzzy
 msgid "Upgrade complete"
 msgstr "Uppgraderingen är klar"
-
-#, fuzzy, php-format
-#~ msgid "%1$d backups failed out of %2$d backups attempted."
-#~ msgstr "%1$d av %2$d försökta säkerhetskopior misslyckades."
-
-#, fuzzy
-#~ msgid "List Backups"
-#~ msgstr "Visa säkerhetskopior"
-
-#, fuzzy, php-format
-#~ msgid "Restore %s?"
-#~ msgstr "Återställ"
-
-#, fuzzy
-#~ msgid "No data available in table"
-#~ msgstr "Inga data tillgängliga i tabellen"
-
-#, fuzzy
-#~ msgid "Showing _START_ to _END_ of _TOTAL_ entries"
-#~ msgstr "Visar _START_ till _END_ av _TOTAL_ poster"
-
-#, fuzzy
-#~ msgid "Showing 0 to 0 of 0 entries"
-#~ msgstr "Visar 0 till 0 av 0 poster"
-
-#, fuzzy
-#~ msgid "(filtered from _MAX_ total entries)"
-#~ msgstr "(filtrerat från totalt _MAX_ poster)"
-
-#, fuzzy
-#~ msgid "Show _MENU_ entries"
-#~ msgstr "Visa _MENU_ poster"
-
-#, fuzzy
-#~ msgid "Loading..."
-#~ msgstr "Läser in..."
-
-#, fuzzy
-#~ msgid "Processing..."
-#~ msgstr "Bearbetar..."
-
-#, fuzzy
-#~ msgid "Search:"
-#~ msgstr "Sök:"
-
-#, fuzzy
-#~ msgid "First"
-#~ msgstr "Första"
-
-#, fuzzy
-#~ msgid "Last"
-#~ msgstr "Sista"
-
-#, fuzzy
-#~ msgid "Next"
-#~ msgstr "Nästa"
-
-#, fuzzy
-#~ msgid "Previous"
-#~ msgstr "Föregående"
-
-#, fuzzy
-#~ msgid ": activate to sort column ascending"
-#~ msgstr ": aktivera för att sortera kolumnen stigande"
-
-#, fuzzy
-#~ msgid ": activate to sort column descending"
-#~ msgstr ": aktivera för att sortera kolumnen fallande"
-
-#, fuzzy
-#~ msgid "All backups completed successfully!"
-#~ msgstr "Alla säkerhetskopior slutfördes utan fel!"
-
-#, fuzzy
-#~ msgid "Not all backups completed successfully!"
-#~ msgstr "Alla säkerhetskopior slutfördes inte utan fel!"
-
-#, fuzzy
-#~ msgid "AUTH"
-#~ msgstr "AUTENTISERING"
-
-#, fuzzy
-#~ msgid "IP"
-#~ msgstr "IP"
-
-#, fuzzy
-#~ msgid "NAME"
-#~ msgstr "NAMN"
-
-#, fuzzy
-#~ msgid "SUBMIT"
-#~ msgstr "SKICKA"
-
-#, fuzzy
-#~ msgid "Submit"
-#~ msgstr "Skicka"
-
-#, fuzzy, php-format
-#~ msgid "Device not found: %s"
-#~ msgstr "Enheten hittades inte: %s"
-
-#, fuzzy
-#~ msgid "Backup completed successfully!"
-#~ msgstr "Säkerhetskopieringen slutfördes utan fel!"
-
-#, fuzzy
-#~ msgid "Are you sure you want to delete all selected devices"
-#~ msgstr "Är du säker på att du vill ta bort %s"
-
-#, fuzzy
-#~ msgid "FILES"
-#~ msgstr "FILER"
-
-#, fuzzy
-#~ msgid "HOSTNAME"
-#~ msgstr "VÄRDNAMN"
-
-#, fuzzy
-#~ msgid "LAST BACKUP"
-#~ msgstr "SENASTE SÄKERHETSKOPIA"
-
-#, fuzzy
-#~ msgid "MAC"
-#~ msgstr "MAC"
-
-#, fuzzy
-#~ msgid "VERSION"
-#~ msgstr "VERSION"
-
-#, fuzzy
-#~ msgid "Open upgrade in new tab"
-#~ msgstr "Öppna uppgraderingen i en ny flik"
-
-#, fuzzy
-#~ msgid "List backups to download or restore"
-#~ msgstr "Visa säkerhetskopior att ladda ner eller återställa"
-
-#, fuzzy, php-format
-#~ msgid "Are you sure you want to delete %s"
-#~ msgstr "Är du säker på att du vill ta bort %s"
-
-#, fuzzy
-#~ msgid "Type"
-#~ msgstr "Typ"
-
-#, fuzzy
-#~ msgid "BuildTag"
-#~ msgstr "Byggtagg"
-
-#, fuzzy
-#~ msgid "Download Selected"
-#~ msgstr "Ladda ner"
-
-#, fuzzy
-#~ msgid "Discover"
-#~ msgstr "Sök enheter"
-
-#, fuzzy
-#~ msgid "MQTT Discover"
-#~ msgstr "Sök enheter via MQTT"
-
-#, fuzzy
-#~ msgid "Are you sure you want to delete all selected backups"
-#~ msgstr "Är du säker på att du vill ta bort %s"
-
-#, fuzzy
-#~ msgid "DATE"
-#~ msgstr "DATUM"
-
-#, fuzzy
-#~ msgid "DELETE"
-#~ msgstr "TA BORT"
-
-#, fuzzy
-#~ msgid "FILE"
-#~ msgstr "FIL"
-
-#, fuzzy
-#~ msgid "RESTORE"
-#~ msgstr "ÅTERSTÄLL"
-
-#, fuzzy, php-format
-#~ msgid "Are you sure you want to restore %s to this device"
-#~ msgstr "Är du säker på att du vill återställa %s till den här enheten"
-
-#, fuzzy
-#~ msgid "Unlock Selected"
-#~ msgstr "Ladda ner"
-
-#, fuzzy
-#~ msgid "Scan"
-#~ msgstr "Skanna"
-
-#, fuzzy
-#~ msgid "ADD"
-#~ msgstr "LÄGG TILL"
-
-#, fuzzy
-#~ msgid "Unknown"
-#~ msgstr "Okänd"
-
-#, fuzzy
-#~ msgid "Select All"
-#~ msgstr "Markera alla"
-
-#, fuzzy
-#~ msgid "Setting"
-#~ msgstr "Inställning"
-
-#, fuzzy
-#~ msgid "Value"
-#~ msgstr "Värde"
-
-#, fuzzy
-#~ msgid "Auth"
-#~ msgstr "Autentisering"
-
-#, fuzzy
-#~ msgid "Sort Column"
-#~ msgstr "Sorteringskolumn"
-
-#, fuzzy
-#~ msgid "Amount of Rows"
-#~ msgstr "Antal rader"
-
-#, fuzzy
-#~ msgid "Theme (light or dark or auto)"
-#~ msgstr "Tema (light eller dark eller auto)"
-
-#, fuzzy
-#~ msgid "Tasmota Default Password for web login on devices"
-#~ msgstr "Tasmota standardlösenord för webbinloggning på enheter"
-
-#, fuzzy
-#~ msgid "Update Device Name when doing Backups (Y or N)"
-#~ msgstr "Uppdatera enhetsnamn vid säkerhetskopiering (Y eller N)"
-
-#, fuzzy
-#~ msgid "Automatically Add New Devices (Y or N)"
-#~ msgstr "Lägg till nya enheter automatiskt (Y eller N)"
-
-#, fuzzy
-#~ msgid "Use MQTT Topic as Device Name (Y or N or F (Full))"
-#~ msgstr "Använd MQTT-ämne som enhetsnamn (Y eller N eller F (fullständigt))"
-
-#, fuzzy
-#~ msgid "Hide MAC Address column on index page (Y or N)"
-#~ msgstr "Dölj kolumnen MAC-adress på startsidan (Y eller N)"
-
-#, fuzzy
-#~ msgid "Hide Hostname column on index page (Y or N)"
-#~ msgstr "Dölj kolumnen Värdnamn på startsidan (Y eller N)"
-
-#, fuzzy
-#~ msgid "MQTT Host"
-#~ msgstr "MQTT-värd"
-
-#, fuzzy
-#~ msgid "MQTT Password"
-#~ msgstr "MQTT-lösenord"
-
-#, fuzzy
-#~ msgid "Backup-All Min Hours between backups"
-#~ msgstr ""
-#~ "Minsta antal timmar mellan säkerhetskopior vid Säkerhetskopiera alla"
-
-#, fuzzy
-#~ msgid "Backup Max Days Old to keep"
-#~ msgstr "Högsta ålder i dagar för säkerhetskopior som ska behållas"
-
-#, fuzzy
-#~ msgid "Backup Max Count to keep"
-#~ msgstr "Högsta antal säkerhetskopior som ska behållas"
-
-#, fuzzy
-#~ msgid "Backup Data Directory"
-#~ msgstr "Katalog för säkerhetskopior"
-
-#, fuzzy
-#~ msgid "BACKUP"
-#~ msgstr "SÄKERHETSKOPIERA"
-
-#, fuzzy
-#~ msgid "EDIT"
-#~ msgstr "REDIGERA"

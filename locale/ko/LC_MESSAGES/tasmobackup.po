@@ -1,6 +1,5 @@
 # Korean translation for TasmoBackup.
-# Machine translated starting point, every entry is marked fuzzy and
-# is NOT used until a native speaker reviews it.
+# Corrections are welcome, see the bug address below.
 #
 msgid ""
 msgstr ""
@@ -15,649 +14,613 @@ msgstr ""
 
 #: backupall.php:35
 msgid "Scheduled backups are turned off."
-msgstr ""
+msgstr "예약 백업이 꺼져 있습니다."
 
 #: index.php:22
-#, fuzzy
 msgid "You didn't select any devices."
-msgstr "선택한 장치가 없습니다."
+msgstr "선택한 기기가 없습니다."
 
 #: index.php:58 listbackups.php:16
 msgid "None of the selected backups could be found."
-msgstr ""
+msgstr "선택한 백업을 찾을 수 없습니다."
 
 #: index.php:85
 #, php-format
 msgid "%s: latest backup locked"
-msgstr ""
+msgstr "%s: 마지막 백업을 잠갔습니다"
 
 #: index.php:86
 #, php-format
 msgid "%s: no backup to lock yet"
-msgstr ""
+msgstr "%s: 아직 잠글 백업이 없습니다"
 
 #: index.php:95
 msgid "No backups were available for the selected devices."
-msgstr ""
+msgstr "선택한 기기의 백업이 없습니다."
 
 #: index.php:103
 msgid "Enter a command to send."
-msgstr ""
+msgstr "보낼 명령을 입력하세요."
 
 #: index.php:109
 #, php-format
 msgid "%s: WLED devices do not support console commands."
-msgstr ""
+msgstr "%s: WLED 기기는 콘솔 명령을 지원하지 않습니다."
 
 #: index.php:116
 #, php-format
 msgid "%s: command sent"
-msgstr ""
+msgstr "%s: 명령을 보냈습니다"
 
 #: index.php:117
 #, php-format
 msgid "%s: command failed"
-msgstr ""
+msgstr "%s: 명령에 실패했습니다"
 
 #: index.php:153 index.php:170 index.php:221 scan.php:123
-#, fuzzy
 msgid "Add devices"
-msgstr "장치 추가"
+msgstr "기기 추가"
 
 #: index.php:153
 msgid ""
 "Find the Tasmota, WLED and OpenBeken devices on your network to start "
 "backing them up."
-msgstr ""
+msgstr "네트워크에서 Tasmota, WLED, OpenBeken 기기를 찾아 백업을 시작하세요."
 
 #: index.php:153
 msgid "No devices yet"
-msgstr ""
+msgstr "아직 기기가 없습니다"
 
 #: index.php:159
-#, fuzzy
 msgid "Search"
-msgstr "검색:"
+msgstr "검색"
 
 #: index.php:161
 #, php-format
 msgid "All %d"
-msgstr ""
+msgstr "전체 %d"
 
 #: index.php:163
 #, php-format
 msgid "Overdue %d"
-msgstr ""
+msgstr "기한 지남 %d"
 
 #: index.php:165
 #, php-format
 msgid "Never backed up %d"
-msgstr ""
+msgstr "백업 없음 %d"
 
 #: index.php:169
-#, fuzzy
 msgid "Back up all"
-msgstr "전체 백업"
+msgstr "모두 백업"
 
 #: index.php:169 listbackups.php:122
-#, fuzzy
 msgid "Backing up..."
-msgstr "백업"
+msgstr "백업 중..."
 
 #: index.php:172
 msgid "Send a command"
-msgstr ""
+msgstr "명령 보내기"
 
 #: index.php:173
 msgid "Console command"
-msgstr ""
+msgstr "콘솔 명령"
 
 #: index.php:173
 msgid "Runs on every selected Tasmota and OpenBeken device."
-msgstr ""
+msgstr "선택한 모든 Tasmota 및 OpenBeken 기기에서 실행됩니다."
 
 #: index.php:174
 msgid "Send"
-msgstr ""
+msgstr "보내기"
 
 #: index.php:174
-#, fuzzy
 msgid "Sending..."
-msgstr "로드 중..."
+msgstr "보내는 중..."
 
 #: index.php:178 listbackups.php:147
-#, fuzzy, php-format
+#, php-format
 msgid "%d selected"
-msgstr "다운로드"
+msgstr "%d개 선택됨"
 
 #: index.php:179 index.php:188 listbackups.php:148 listbackups.php:157
 #: scan.php:128
-#, fuzzy
 msgid "Select all"
-msgstr "전체 선택"
+msgstr "모두 선택"
 
 #: index.php:180 listbackups.php:149 listbackups.php:173 listbackups.php:194
-#, fuzzy
 msgid "Download"
 msgstr "다운로드"
 
 #: index.php:181
-#, fuzzy
 msgid "Lock latest"
-msgstr "마지막 백업"
+msgstr "마지막 백업 잠금"
 
 #: index.php:182
 msgid "Command"
-msgstr ""
+msgstr "명령"
 
 #: index.php:183 lib/ui.inc.php:194 lib/ui.inc.php:199 listbackups.php:152
 #: listbackups.php:177 listbackups.php:182
-#, fuzzy
 msgid "Delete"
 msgstr "삭제"
 
 #: index.php:183
 msgid "Delete the selected devices?"
-msgstr ""
+msgstr "선택한 기기를 삭제할까요?"
 
 #: index.php:183
 msgid "This also deletes their backups."
-msgstr ""
+msgstr "해당 기기의 백업도 삭제됩니다."
 
 #: index.php:184 listbackups.php:153
 msgid "Clear selection"
-msgstr ""
+msgstr "선택 해제"
 
 #: index.php:188 listbackups.php:204 scan.php:128 settings.php:211
-#, fuzzy
 msgid "Name"
 msgstr "이름"
 
 #: index.php:189 listbackups.php:128 listbackups.php:205 scan.php:128
 #: settings.php:211
 msgid "IP address"
-msgstr ""
+msgstr "IP 주소"
 
 #: index.php:190 listbackups.php:132
 msgid "MAC address"
-msgstr ""
+msgstr "MAC 주소"
 
 #: index.php:191 listbackups.php:134 scan.php:128 settings.php:211
 msgid "Firmware"
-msgstr ""
+msgstr "펌웨어"
 
 #: index.php:192 listbackups.php:97 listbackups.php:142 settings.php:217
-#, fuzzy
 msgid "Backups"
 msgstr "백업"
 
 #: index.php:192 listbackups.php:136 settings.php:212
-#, fuzzy
 msgid "Last backup"
 msgstr "마지막 백업"
 
 #: index.php:199 listbackups.php:122
-#, fuzzy
 msgid "Back up now"
-msgstr "백업"
+msgstr "지금 백업"
 
 #: index.php:202 listbackups.php:121 listbackups.php:124
-#, fuzzy
 msgid "Edit"
 msgstr "편집"
 
 #: index.php:205 lib/ui.inc.php:302 listbackups.php:191
-#, fuzzy, php-format
+#, php-format
 msgid "Select %s"
-msgstr "전체 선택"
+msgstr "%s 선택"
 
 #: index.php:213 listbackups.php:123 listbackups.php:194
-#, fuzzy, php-format
+#, php-format
 msgid "Actions for %s"
-msgstr "%s의 백업 목록"
+msgstr "%s 작업"
 
 #: index.php:217
-#, fuzzy, php-format
+#, php-format
 msgid "%d device"
 msgid_plural "%d devices"
-msgstr[0] "장치 편집"
+msgstr[0] "기기 %d개"
 
 #: index.php:226
 msgid "Ask over MQTT"
-msgstr ""
+msgstr "MQTT로 묻기"
 
 #: index.php:226
 msgid "Scan the network"
-msgstr ""
+msgstr "네트워크 스캔"
 
 #: index.php:230
 msgid "Address or range"
-msgstr ""
+msgstr "주소 또는 범위"
 
 #: index.php:230
-#, fuzzy, php-format
+#, php-format
 msgid "For example %1$s or %2$s"
-msgstr "%1$s 삭제 중 오류가 발생했습니다: %2$s"
+msgstr "예: %1$s 또는 %2$s"
 
 #: index.php:232
 msgid "Group topic"
-msgstr ""
+msgstr "그룹 토픽"
 
 #: index.php:234
-#, fuzzy
 msgid "Device password"
-msgstr "비밀번호"
+msgstr "기기 비밀번호"
 
 #: index.php:234
 msgid "Leave empty to use the default password from the settings."
-msgstr ""
+msgstr "비워 두면 설정의 기본 비밀번호를 사용합니다."
 
 #: index.php:235
-#, fuzzy
 msgid "Find devices"
-msgstr "장치 추가"
+msgstr "기기 찾기"
 
 #: index.php:235 scan.php:61
-#, fuzzy
 msgid "Searching..."
-msgstr "처리 중..."
+msgstr "검색 중..."
 
 #: lib/functions.inc.php:81
 msgid ""
 "This request did not come from a TasmoBackup page. Reload the page and try "
 "again."
 msgstr ""
+"이 요청은 TasmoBackup 페이지에서 보낸 것이 아닙니다. 페이지를 새로 고친 후 다"
+"시 시도하세요."
 
 #: lib/functions.inc.php:1900 lib/functions.inc.php:1973
 #: lib/functions.inc.php:2015
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: %2$s already exists in the database!"
-msgstr "%1$s: %2$s이(가) 이미 데이터베이스에 있습니다!"
+msgstr "%1$s: 데이터베이스에 이미 있는 기기입니다: %2$s!"
 
 #: lib/functions.inc.php:1906
-#, fuzzy, php-format
+#, php-format
 msgid "%s: Device not found."
-msgstr "%s: 장치를 찾을 수 없습니다."
+msgstr "%s: 기기를 찾을 수 없습니다."
 
 #: lib/functions.inc.php:1919 lib/functions.inc.php:1988
-#, fuzzy, php-format
+#, php-format
 msgid "%s: Device not responding to status request."
-msgstr "%s: 장치가 status 요청에 응답하지 않습니다."
+msgstr "%s: 기기가 상태 요청에 응답하지 않습니다."
 
 #: lib/functions.inc.php:1947
-#, fuzzy, php-format
+#, php-format
 msgid "%s: Device not responding to status5 request."
-msgstr "%s: 장치가 status5 요청에 응답하지 않습니다."
+msgstr "%s: 기기가 status5 요청에 응답하지 않습니다."
 
 #: lib/functions.inc.php:1956
-#, fuzzy, php-format
+#, php-format
 msgid "%s: Device not responding to status2 request."
-msgstr "%s: 장치가 status2 요청에 응답하지 않습니다."
+msgstr "%s: 기기가 status2 요청에 응답하지 않습니다."
 
 #: lib/functions.inc.php:1970 lib/functions.inc.php:2012
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: %2$s information has been updated!"
-msgstr "%1$s: %2$s 정보가 업데이트되었습니다!"
+msgstr "%1$s: %2$s 정보를 업데이트했습니다!"
 
 #: lib/functions.inc.php:1981 lib/functions.inc.php:2025
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: %2$s Added Successfully!"
-msgstr "%1$s: %2$s이(가) 성공적으로 추가되었습니다!"
+msgstr "%1$s: %2$s 추가 완료!"
 
 #: lib/functions.inc.php:1985
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: Error adding %2$s to the database."
-msgstr "%1$s: %2$s 장치를 데이터베이스에 추가하는 중 오류가 발생했습니다."
+msgstr "%1$s: %2$s 기기를 데이터베이스에 추가하지 못했습니다."
 
 #: lib/functions.inc.php:2030
-#, fuzzy, php-format
+#, php-format
 msgid "%s: This device already exists in the database!"
-msgstr "%s: 이 장치는 이미 데이터베이스에 있습니다!"
+msgstr "%s: 이 기기는 이미 데이터베이스에 있습니다!"
 
 #: lib/ui.inc.php:58
-#, fuzzy, php-format
+#, php-format
 msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
 #: lib/ui.inc.php:66 listbackups.php:100 listbackups.php:119 scan.php:57
 #: settings.php:229
-#, fuzzy
 msgid "Devices"
-msgstr "장치 추가"
+msgstr "기기"
 
 #: lib/ui.inc.php:66 settings.php:196 settings.php:203
-#, fuzzy
 msgid "Settings"
 msgstr "설정"
 
 #: lib/ui.inc.php:77
-#, fuzzy, php-format
+#, php-format
 msgid "TasmoBackup %s by Dan Medhurst"
-msgstr "TasmoBackup %s, 제작 Dan Medhurst"
+msgstr "TasmoBackup %s, 제작: Dan Medhurst"
 
 #: lib/ui.inc.php:78
 msgid "Cancel"
-msgstr ""
+msgstr "취소"
 
 #: lib/ui.inc.php:142
-#, fuzzy
 msgid "No matching records found"
-msgstr "일치하는 레코드가 없습니다"
+msgstr "일치하는 항목이 없습니다"
 
 #: lib/ui.inc.php:149
-#, fuzzy
 msgid "Close"
 msgstr "닫기"
 
 #: lib/ui.inc.php:182
 msgid "Open device page"
-msgstr ""
+msgstr "기기 페이지 열기"
 
 #: lib/ui.inc.php:185
-#, fuzzy
 msgid "Open console"
-msgstr "새 탭에서 콘솔 열기"
+msgstr "콘솔 열기"
 
 #: lib/ui.inc.php:187
 msgid "Firmware upgrade"
-msgstr ""
+msgstr "펌웨어 업그레이드"
 
 #: lib/ui.inc.php:197
-#, fuzzy, php-format
+#, php-format
 msgid "Delete %s?"
-msgstr "삭제"
+msgstr "%s 기기를 삭제할까요?"
 
 #: lib/ui.inc.php:198
 msgid "This also deletes its backups."
-msgstr ""
+msgstr "이 기기의 백업도 삭제됩니다."
 
 #: lib/ui.inc.php:207
 msgid "Never"
-msgstr ""
+msgstr "없음"
 
 #: lib/ui.inc.php:210
 msgid "Just now"
-msgstr ""
+msgstr "방금 전"
 
 #: lib/ui.inc.php:212
 #, php-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
-msgstr[0] ""
+msgstr[0] "%d분 전"
 
 #: lib/ui.inc.php:215
 #, php-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
-msgstr[0] ""
+msgstr[0] "%d시간 전"
 
 #: lib/ui.inc.php:217
 #, php-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
-msgstr[0] ""
+msgstr[0] "%d일 전"
 
 #: lib/ui.inc.php:265 listbackups.php:198
-#, fuzzy, php-format
+#, php-format
 msgid "%d backup"
 msgid_plural "%d backups"
-msgstr[0] "백업"
+msgstr[0] "백업 %d개"
 
 #: lib/ui.inc.php:289
 msgid "Already in the list"
-msgstr ""
+msgstr "이미 목록에 있음"
 
 #: lib/ui.inc.php:293
 #, php-format
 msgid "In the list as %1$s at %2$s"
-msgstr ""
+msgstr "목록에 %1$s(%2$s)(으)로 있음"
 
 #: lib/ui.inc.php:322
 msgid "Enter a broker first."
-msgstr ""
+msgstr "먼저 브로커를 입력하세요."
 
 #: lib/ui.inc.php:326
 #, php-format
 msgid "Cannot reach %1$s: %2$s"
-msgstr ""
+msgstr "%1$s에 연결할 수 없습니다: %2$s"
 
 #: lib/ui.inc.php:331
 msgid "The broker refused the username or password."
-msgstr ""
+msgstr "브로커가 사용자 이름 또는 비밀번호를 거부했습니다."
 
 #: lib/ui.inc.php:332 settings.php:253
 msgid "The broker did not answer."
-msgstr ""
+msgstr "브로커가 응답하지 않았습니다."
 
 #: lib/ui.inc.php:334
 msgid "Connected."
-msgstr ""
+msgstr "연결되었습니다."
 
 #: lib/ui.inc.php:366
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s: a device that is not in the list answers at %2$s."
-msgstr "%s: 이 장치는 이미 데이터베이스에 있습니다!"
+msgstr "%1$s: %2$s에서 목록에 없는 기기가 응답합니다."
 
 #: lib/ui.inc.php:369
-#, fuzzy, php-format
+#, php-format
 msgid "%s: backup failed"
-msgstr "백업 실패"
+msgstr "%s: 백업에 실패했습니다"
 
 #: lib/ui.inc.php:370
 #, php-format
 msgid "%s: backed up"
-msgstr ""
+msgstr "%s: 백업했습니다"
 
 #: lib/ui.inc.php:373 lib/ui.inc.php:417 listbackups.php:98
-#, fuzzy
 msgid "This device is not in the list."
-msgstr "%s: 이 장치는 이미 데이터베이스에 있습니다!"
+msgstr "이 기기는 목록에 없습니다."
 
 #: lib/ui.inc.php:378
 #, php-format
 msgid "%1$s now has the address %2$s, so nothing was done."
-msgstr ""
+msgstr "%2$s 주소는 이제 %1$s에서 사용 중이므로 아무 작업도 하지 않았습니다."
 
 #: lib/ui.inc.php:385
 msgid "All devices are already being backed up."
-msgstr ""
+msgstr "이미 모든 기기를 백업하고 있습니다."
 
 #: lib/ui.inc.php:388
-#, fuzzy
 msgid "All backups are up to date"
 msgstr "모든 백업이 최신 상태입니다"
 
 #: lib/ui.inc.php:391
-#, fuzzy, php-format
+#, php-format
 msgid "%d backup completed successfully!"
 msgid_plural "All %d backups completed successfully!"
-msgstr[0] "%d개의 백업이 모두 성공적으로 완료되었습니다!"
+msgstr[0] "백업 %d개를 완료했습니다!"
 
 #: lib/ui.inc.php:394
-#, fuzzy, php-format
+#, php-format
 msgid "%1$d of %2$d backups failed."
-msgstr "백업 실패"
+msgstr "백업 %2$d개 중 %1$d개가 실패했습니다."
 
 #: lib/ui.inc.php:411
-#, fuzzy, php-format
+#, php-format
 msgid "%s deleted successfully from the database."
-msgstr "%s이(가) 데이터베이스에서 성공적으로 삭제되었습니다."
+msgstr "%s 기기를 데이터베이스에서 삭제했습니다."
 
 #: lib/ui.inc.php:413
 #, php-format
 msgid "%s has locked backups. Unlock them first."
-msgstr ""
+msgstr "%s에 잠긴 백업이 있습니다. 먼저 잠금을 해제하세요."
 
 #: lib/ui.inc.php:414
-#, fuzzy, php-format
+#, php-format
 msgid "Error deleting %s"
-msgstr "%s 삭제 중 오류가 발생했습니다"
+msgstr "%s 기기를 삭제하지 못했습니다"
 
 #: lib/ui.inc.php:429
 msgid "A device needs an address."
-msgstr ""
+msgstr "기기에는 주소가 필요합니다."
 
 #: lib/ui.inc.php:443
-#, fuzzy, php-format
+#, php-format
 msgid "%s updated successfully"
-msgstr "%s이(가) 성공적으로 업데이트되었습니다"
+msgstr "%s 기기를 업데이트했습니다"
 
 #: lib/ui.inc.php:445
-#, fuzzy, php-format
+#, php-format
 msgid "Error updating record for %1$s %2$s"
-msgstr "%1$s %2$s 레코드를 업데이트하는 중 오류가 발생했습니다"
+msgstr "%1$s %2$s 기기의 정보를 업데이트하지 못했습니다"
 
 #: listbackups.php:20
-#, fuzzy
 msgid "You didn't select any backups."
-msgstr "선택한 장치가 없습니다."
+msgstr "선택한 백업이 없습니다."
 
 #: listbackups.php:38 listbackups.php:179
 msgid "Locked backups cannot be deleted"
-msgstr ""
+msgstr "잠긴 백업은 삭제할 수 없습니다"
 
 #: listbackups.php:41
-#, fuzzy
 msgid "Backup deleted"
-msgstr "백업 실패"
+msgstr "백업을 삭제했습니다"
 
 #: listbackups.php:58
 #, php-format
 msgid "%d locked backup was not deleted."
 msgid_plural "%d locked backups were not deleted."
-msgstr[0] ""
+msgstr[0] "잠긴 백업 %d개는 삭제되지 않았습니다."
 
 #: listbackups.php:85
 #, php-format
 msgid "Restore sent to %s and applied"
-msgstr ""
+msgstr "%s에 백업을 보내 적용했습니다"
 
 #: listbackups.php:86
 #, php-format
 msgid "Restore sent to %s, the device reboots to apply it"
-msgstr ""
+msgstr "%s에 백업을 보냈습니다. 적용하기 위해 기기가 재시작됩니다"
 
 #: listbackups.php:89
 #, php-format
 msgid "Restore to %s failed, the device did not accept the upload"
-msgstr ""
+msgstr "%s 복원에 실패했습니다. 기기가 업로드를 받아들이지 않았습니다"
 
 #: listbackups.php:130
 msgid "Hostname"
-msgstr ""
+msgstr "호스트 이름"
 
 #: listbackups.php:135
 msgid "None"
-msgstr ""
+msgstr "없음"
 
 #: listbackups.php:135 listbackups.php:206 settings.php:250
-#, fuzzy
 msgid "Password"
 msgstr "비밀번호"
 
 #: listbackups.php:135
-#, fuzzy
 msgid "Saved"
-msgstr "저장"
+msgstr "저장됨"
 
 #: listbackups.php:139
 msgid "Back up now to make the first one."
-msgstr ""
+msgstr "지금 백업하여 첫 번째 백업을 만드세요."
 
 #: listbackups.php:139
 msgid "No backups yet"
-msgstr ""
+msgstr "아직 백업이 없습니다"
 
 #: listbackups.php:150 listbackups.php:176
 msgid "Lock"
-msgstr ""
+msgstr "잠금"
 
 #: listbackups.php:151 listbackups.php:175
 msgid "Unlock"
-msgstr ""
+msgstr "잠금 해제"
 
 #: listbackups.php:152
 msgid "Delete the selected backups?"
-msgstr ""
+msgstr "선택한 백업을 삭제할까요?"
 
 #: listbackups.php:152
-#, fuzzy
 msgid "Locked backups are kept."
-msgstr "모든 백업이 최신 상태입니다"
+msgstr "잠긴 백업은 유지됩니다."
 
 #: listbackups.php:157
-#, fuzzy
 msgid "Backup"
 msgstr "백업"
 
 #: listbackups.php:157
-#, fuzzy
 msgid "Version"
 msgstr "버전"
 
 #: listbackups.php:165
 #, php-format
 msgid "Restore this backup to %s?"
-msgstr ""
+msgstr "이 백업을 %s 기기에 복원할까요?"
 
 #: listbackups.php:166
 #, php-format
 msgid ""
 "The device gets the settings from the backup of %s. Its current settings are "
 "lost."
-msgstr ""
+msgstr "기기에 %s 백업의 설정이 적용됩니다. 현재 설정은 사라집니다."
 
 #: listbackups.php:168 listbackups.php:172 listbackups.php:194
-#, fuzzy
 msgid "Restore"
 msgstr "복원"
 
 #: listbackups.php:181
 msgid "Delete this backup?"
-msgstr ""
+msgstr "이 백업을 삭제할까요?"
 
 #: listbackups.php:192
-#, fuzzy
 msgid "Locked"
-msgstr "다운로드"
+msgstr "잠김"
 
 #: listbackups.php:194
-#, fuzzy
 msgid "Restoring..."
-msgstr "처리 중..."
+msgstr "복원 중..."
 
 #: listbackups.php:200
-#, fuzzy, php-format
+#, php-format
 msgid "Edit %s"
-msgstr "편집"
+msgstr "%s 편집"
 
 #: listbackups.php:207 settings.php:203
-#, fuzzy
 msgid "Save"
 msgstr "저장"
 
 #: listbackups.php:207
-#, fuzzy
 msgid "Saving..."
-msgstr "처리 중..."
+msgstr "저장 중..."
 
 #: scan.php:31
 #, php-format
 msgid "Enter an address or a range like %s"
-msgstr ""
+msgstr "주소 또는 %s 같은 범위를 입력하세요"
 
 #: scan.php:36
 #, php-format
 msgid "A scan takes at most %d addresses."
-msgstr ""
+msgstr "한 번에 최대 %d개의 주소를 스캔할 수 있습니다."
 
 #: scan.php:41
 #, php-format
 msgid "Could not connect to the MQTT broker %s"
-msgstr ""
+msgstr "MQTT 브로커 %s에 연결할 수 없습니다"
 
 #: scan.php:55
-#, fuzzy
 msgid "Scan results"
 msgstr "스캔 결과"
 
@@ -665,539 +628,234 @@ msgstr "스캔 결과"
 #, php-format
 msgid "%d device added"
 msgid_plural "%d devices added"
-msgstr[0] ""
+msgstr[0] "기기 %d개를 추가했습니다"
 
 #: scan.php:112
-#, fuzzy
 msgid "No new devices found"
-msgstr "일치하는 레코드가 없습니다"
+msgstr "새 기기를 찾지 못했습니다"
 
 #: scan.php:113
-#, fuzzy, php-format
+#, php-format
 msgid "%d new device found"
 msgid_plural "%d new devices found"
-msgstr[0] "%s: 장치를 찾을 수 없습니다."
+msgstr[0] "새 기기 %d개를 찾았습니다"
 
 #: scan.php:123
 #, php-format
 msgid "Add %d selected"
-msgstr ""
+msgstr "선택한 %d개 추가"
 
 #: scan.php:123
-#, fuzzy
 msgid "Adding..."
-msgstr "로드 중..."
+msgstr "추가 중..."
 
 #: settings.php:184
-#, fuzzy
 msgid "Automatic"
-msgstr "자동 (브라우저)"
+msgstr "자동"
 
 #: settings.php:184
 msgid "Light"
-msgstr ""
+msgstr "밝게"
 
 #: settings.php:185
 msgid "Dark"
-msgstr ""
+msgstr "어둡게"
 
 #: settings.php:189
-#, fuzzy
 msgid "Automatic (browser)"
 msgstr "자동 (브라우저)"
 
 #: settings.php:198
-#, fuzzy
 msgid "Settings saved"
-msgstr "설정"
+msgstr "설정을 저장했습니다"
 
 #: settings.php:204
 msgid "Appearance"
-msgstr ""
+msgstr "모양"
 
 #: settings.php:206
 msgid "Theme"
-msgstr ""
+msgstr "테마"
 
 #: settings.php:207
 msgid "Automatic follows the Home Assistant theme"
-msgstr ""
+msgstr "자동은 Home Assistant 테마를 따릅니다"
 
 #: settings.php:208
 msgid "Automatic follows your system"
-msgstr ""
+msgstr "자동은 시스템 설정을 따릅니다"
 
 #: settings.php:209
-#, fuzzy
 msgid "Language"
 msgstr "언어"
 
 #: settings.php:210
-#, fuzzy
 msgid "Sort devices by"
-msgstr "장치 내보내기"
+msgstr "기기 정렬 기준"
 
 #: settings.php:213
 msgid "Show hostname"
-msgstr ""
+msgstr "호스트 이름 표시"
 
 #: settings.php:214
 msgid "Show MAC address"
-msgstr ""
+msgstr "MAC 주소 표시"
 
 #: settings.php:219
-#, fuzzy
 msgid "Back up every"
-msgstr "백업"
+msgstr "백업 주기"
 
 #: settings.php:219
 msgid "hours"
-msgstr ""
+msgstr "시간"
 
 #: settings.php:220
 msgid "0 turns scheduled backups off"
-msgstr ""
+msgstr "0으로 설정하면 예약 백업이 꺼집니다"
 
 #: settings.php:221
 msgid "Keep for"
-msgstr ""
+msgstr "보관 기간"
 
 #: settings.php:221
 msgid "days"
-msgstr ""
+msgstr "일"
 
 #: settings.php:222
 msgid "Empty keeps them forever. Locked backups always stay."
-msgstr ""
+msgstr "비워 두면 계속 보관합니다. 잠긴 백업은 항상 유지됩니다."
 
 #: settings.php:223
 msgid "Keep at most"
-msgstr ""
+msgstr "기기당 최대 보관 수"
 
 #: settings.php:224
-#, fuzzy
 msgid "per device"
-msgstr "장치 내보내기"
+msgstr "개"
 
 #: settings.php:225
 msgid ""
 "With days set too, only backups older than that are deleted, and at least "
 "this many stay."
 msgstr ""
+"일수도 설정하면 그보다 오래된 백업만 삭제되고, 최소한 이 개수는 남습니다."
 
 #: settings.php:231
-#, fuzzy
 msgid "Default password"
-msgstr "비밀번호"
+msgstr "기본 비밀번호"
 
 #: settings.php:232
 msgid "Name devices by"
-msgstr ""
+msgstr "기기 이름 지정 기준"
 
 #: settings.php:233
 msgid "Device name"
-msgstr ""
+msgstr "기기 이름"
 
 #: settings.php:233
-#, fuzzy
 msgid "MQTT topic"
 msgstr "MQTT 토픽"
 
 #: settings.php:234
-#, fuzzy
 msgid "Full MQTT topic"
-msgstr "MQTT 토픽"
+msgstr "전체 MQTT 토픽"
 
 #: settings.php:235
 msgid "Update names on backup"
-msgstr ""
+msgstr "백업할 때 이름 업데이트"
 
 #: settings.php:236
 msgid "Add new devices automatically"
-msgstr ""
+msgstr "새 기기 자동 추가"
 
 #: settings.php:237
 msgid "Sends the default password to devices found over MQTT."
-msgstr ""
+msgstr "MQTT로 찾은 기기에 기본 비밀번호를 보냅니다."
 
 #: settings.php:238
-#, fuzzy
 msgid "Export devices"
-msgstr "장치 내보내기"
+msgstr "기기 내보내기"
 
 #: settings.php:239
-#, fuzzy
 msgid "CSV"
 msgstr "CSV"
 
 #: settings.php:240
 msgid "Includes the saved passwords."
-msgstr ""
+msgstr "저장된 비밀번호가 포함됩니다."
 
 #: settings.php:245
 msgid "Use MQTT"
-msgstr ""
+msgstr "MQTT 사용"
 
 #: settings.php:246
 msgid "Finds Tasmota devices through your broker."
-msgstr ""
+msgstr "브로커를 통해 Tasmota 기기를 찾습니다."
 
 #: settings.php:247
 msgid "Broker"
-msgstr ""
+msgstr "브로커"
 
 #: settings.php:248
-#, fuzzy
 msgid "Port"
-msgstr "MQTT 포트"
+msgstr "포트"
 
 #: settings.php:249
-#, fuzzy
 msgid "Username"
-msgstr "MQTT 사용자 이름"
+msgstr "사용자 이름"
 
 #: settings.php:254
 msgid "Test connection"
-msgstr ""
+msgstr "연결 테스트"
 
 #: settings.php:254
-#, fuzzy
 msgid "Testing..."
-msgstr "처리 중..."
+msgstr "테스트 중..."
 
 #: settings.php:257
 msgid "Advanced"
-msgstr ""
+msgstr "고급"
 
 #: settings.php:259
 msgid "Include Berry scripts"
-msgstr ""
+msgstr "Berry 스크립트 포함"
 
 #: settings.php:260
 msgid "ESP32 devices only"
-msgstr ""
+msgstr "ESP32 기기만 해당"
 
 #: settings.php:261
-#, fuzzy
 msgid "Backup folder"
-msgstr "백업"
+msgstr "백업 폴더"
 
 #: settings.php:262
-#, fuzzy
 msgid "MQTT group topic"
-msgstr "MQTT 토픽"
+msgstr "MQTT 그룹 토픽"
 
 #: settings.php:263
-#, fuzzy
 msgid "MQTT topic format"
 msgstr "MQTT 토픽 형식"
 
 #: settings.php:265
 msgid "Allow public IP addresses"
-msgstr ""
+msgstr "공인 IP 주소 허용"
 
 #: settings.php:266
 msgid "When off, MQTT only finds devices on private and link-local addresses."
-msgstr ""
+msgstr "끄면 MQTT는 사설 주소와 링크 로컬 주소의 기기만 찾습니다."
 
 #: settings.php:268
 msgid "Debug log"
-msgstr ""
+msgstr "디버그 로그"
 
 #: settings.php:269
 msgid "Written to the container log."
-msgstr ""
+msgstr "컨테이너 로그에 기록됩니다."
 
 #: upgrade.php:36
-#, fuzzy
 msgid "Upgrade"
 msgstr "업그레이드"
 
 #: upgrade.php:37
-#, fuzzy
 msgid "Upgrade complete"
 msgstr "업그레이드 완료"
-
-#, fuzzy, php-format
-#~ msgid "%1$d backups failed out of %2$d backups attempted."
-#~ msgstr "시도한 백업 %2$d개 중 %1$d개가 실패했습니다."
-
-#, fuzzy
-#~ msgid "List Backups"
-#~ msgstr "백업 목록"
-
-#, fuzzy, php-format
-#~ msgid "Restore %s?"
-#~ msgstr "복원"
-
-#, fuzzy
-#~ msgid "No data available in table"
-#~ msgstr "테이블에 데이터가 없습니다"
-
-#, fuzzy
-#~ msgid "Showing _START_ to _END_ of _TOTAL_ entries"
-#~ msgstr "전체 _TOTAL_개 항목 중 _START_에서 _END_까지 표시"
-
-#, fuzzy
-#~ msgid "Showing 0 to 0 of 0 entries"
-#~ msgstr "전체 0개 항목 중 0에서 0까지 표시"
-
-#, fuzzy
-#~ msgid "(filtered from _MAX_ total entries)"
-#~ msgstr "(전체 _MAX_개 항목에서 필터링됨)"
-
-#, fuzzy
-#~ msgid "Show _MENU_ entries"
-#~ msgstr "_MENU_개 항목 표시"
-
-#, fuzzy
-#~ msgid "Loading..."
-#~ msgstr "로드 중..."
-
-#, fuzzy
-#~ msgid "Processing..."
-#~ msgstr "처리 중..."
-
-#, fuzzy
-#~ msgid "Search:"
-#~ msgstr "검색:"
-
-#, fuzzy
-#~ msgid "First"
-#~ msgstr "처음"
-
-#, fuzzy
-#~ msgid "Last"
-#~ msgstr "마지막"
-
-#, fuzzy
-#~ msgid "Next"
-#~ msgstr "다음"
-
-#, fuzzy
-#~ msgid "Previous"
-#~ msgstr "이전"
-
-#, fuzzy
-#~ msgid ": activate to sort column ascending"
-#~ msgstr ": 열을 오름차순으로 정렬하려면 클릭하십시오"
-
-#, fuzzy
-#~ msgid ": activate to sort column descending"
-#~ msgstr ": 열을 내림차순으로 정렬하려면 클릭하십시오"
-
-#, fuzzy
-#~ msgid "All backups completed successfully!"
-#~ msgstr "모든 백업이 성공적으로 완료되었습니다!"
-
-#, fuzzy
-#~ msgid "Not all backups completed successfully!"
-#~ msgstr "일부 백업이 성공적으로 완료되지 않았습니다!"
-
-#, fuzzy
-#~ msgid "AUTH"
-#~ msgstr "인증"
-
-#, fuzzy
-#~ msgid "IP"
-#~ msgstr "IP"
-
-#, fuzzy
-#~ msgid "NAME"
-#~ msgstr "이름"
-
-#, fuzzy
-#~ msgid "SUBMIT"
-#~ msgstr "제출"
-
-#, fuzzy
-#~ msgid "Submit"
-#~ msgstr "제출"
-
-#, fuzzy, php-format
-#~ msgid "Device not found: %s"
-#~ msgstr "장치를 찾을 수 없습니다: %s"
-
-#, fuzzy
-#~ msgid "Backup completed successfully!"
-#~ msgstr "백업이 성공적으로 완료되었습니다!"
-
-#, fuzzy
-#~ msgid "Are you sure you want to delete all selected devices"
-#~ msgstr "%s을(를) 삭제하시겠습니까"
-
-#, fuzzy
-#~ msgid "FILES"
-#~ msgstr "파일"
-
-#, fuzzy
-#~ msgid "HOSTNAME"
-#~ msgstr "호스트 이름"
-
-#, fuzzy
-#~ msgid "LAST BACKUP"
-#~ msgstr "마지막 백업"
-
-#, fuzzy
-#~ msgid "MAC"
-#~ msgstr "MAC"
-
-#, fuzzy
-#~ msgid "VERSION"
-#~ msgstr "버전"
-
-#, fuzzy
-#~ msgid "Open upgrade in new tab"
-#~ msgstr "새 탭에서 업그레이드 열기"
-
-#, fuzzy
-#~ msgid "List backups to download or restore"
-#~ msgstr "다운로드하거나 복원할 백업 목록 보기"
-
-#, fuzzy, php-format
-#~ msgid "Are you sure you want to delete %s"
-#~ msgstr "%s을(를) 삭제하시겠습니까"
-
-#, fuzzy
-#~ msgid "Type"
-#~ msgstr "유형"
-
-#, fuzzy
-#~ msgid "BuildTag"
-#~ msgstr "빌드 태그"
-
-#, fuzzy
-#~ msgid "Download Selected"
-#~ msgstr "다운로드"
-
-#, fuzzy
-#~ msgid "Discover"
-#~ msgstr "장치 검색"
-
-#, fuzzy
-#~ msgid "MQTT Discover"
-#~ msgstr "MQTT 검색"
-
-#, fuzzy
-#~ msgid "Are you sure you want to delete all selected backups"
-#~ msgstr "%s을(를) 삭제하시겠습니까"
-
-#, fuzzy
-#~ msgid "DATE"
-#~ msgstr "날짜"
-
-#, fuzzy
-#~ msgid "DELETE"
-#~ msgstr "삭제"
-
-#, fuzzy
-#~ msgid "FILE"
-#~ msgstr "파일"
-
-#, fuzzy
-#~ msgid "RESTORE"
-#~ msgstr "복원"
-
-#, fuzzy, php-format
-#~ msgid "Are you sure you want to restore %s to this device"
-#~ msgstr "%s을(를) 이 장치에 복원하시겠습니까"
-
-#, fuzzy
-#~ msgid "Unlock Selected"
-#~ msgstr "다운로드"
-
-#, fuzzy
-#~ msgid "Scan"
-#~ msgstr "스캔"
-
-#, fuzzy
-#~ msgid "ADD"
-#~ msgstr "추가"
-
-#, fuzzy
-#~ msgid "Unknown"
-#~ msgstr "알 수 없음"
-
-#, fuzzy
-#~ msgid "Select All"
-#~ msgstr "전체 선택"
-
-#, fuzzy
-#~ msgid "Setting"
-#~ msgstr "설정 항목"
-
-#, fuzzy
-#~ msgid "Value"
-#~ msgstr "값"
-
-#, fuzzy
-#~ msgid "Auth"
-#~ msgstr "인증"
-
-#, fuzzy
-#~ msgid "Sort Column"
-#~ msgstr "정렬 열"
-
-#, fuzzy
-#~ msgid "Amount of Rows"
-#~ msgstr "행 개수"
-
-#, fuzzy
-#~ msgid "Theme (light or dark or auto)"
-#~ msgstr "테마 (light 또는 dark 또는 auto)"
-
-#, fuzzy
-#~ msgid "Tasmota Default Password for web login on devices"
-#~ msgstr "장치 웹 로그인용 Tasmota 기본 비밀번호"
-
-#, fuzzy
-#~ msgid "Update Device Name when doing Backups (Y or N)"
-#~ msgstr "백업할 때 장치 이름 업데이트 (Y 또는 N)"
-
-#, fuzzy
-#~ msgid "Automatically Add New Devices (Y or N)"
-#~ msgstr "새 장치 자동 추가 (Y 또는 N)"
-
-#, fuzzy
-#~ msgid "Use MQTT Topic as Device Name (Y or N or F (Full))"
-#~ msgstr "MQTT 토픽을 장치 이름으로 사용 (Y 또는 N 또는 F (전체))"
-
-#, fuzzy
-#~ msgid "Hide MAC Address column on index page (Y or N)"
-#~ msgstr "인덱스 페이지에서 MAC 주소 열 숨기기 (Y 또는 N)"
-
-#, fuzzy
-#~ msgid "Hide Hostname column on index page (Y or N)"
-#~ msgstr "인덱스 페이지에서 호스트 이름 열 숨기기 (Y 또는 N)"
-
-#, fuzzy
-#~ msgid "MQTT Host"
-#~ msgstr "MQTT 호스트"
-
-#, fuzzy
-#~ msgid "MQTT Password"
-#~ msgstr "MQTT 비밀번호"
-
-#, fuzzy
-#~ msgid "Backup-All Min Hours between backups"
-#~ msgstr "전체 백업 시 백업 간 최소 시간"
-
-#, fuzzy
-#~ msgid "Backup Max Days Old to keep"
-#~ msgstr "백업 보관 최대 일수"
-
-#, fuzzy
-#~ msgid "Backup Max Count to keep"
-#~ msgstr "보관할 백업 최대 개수"
-
-#, fuzzy
-#~ msgid "Backup Data Directory"
-#~ msgstr "백업 데이터 디렉터리"
-
-#, fuzzy
-#~ msgid "BACKUP"
-#~ msgstr "백업"
-
-#, fuzzy
-#~ msgid "EDIT"
-#~ msgstr "편집"

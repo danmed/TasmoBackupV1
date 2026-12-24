@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-24 15:27+0000\n"
+"POT-Creation-Date: 2026-12-24 16:21+0000\n"
 "Language: vi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -252,48 +252,48 @@ msgid ""
 msgstr ""
 "Yêu cầu này không đến từ trang của TasmoBackup. Hãy tải lại trang và thử lại."
 
-#: lib/functions.inc.php:2309 lib/functions.inc.php:2382
-#: lib/functions.inc.php:2424
+#: lib/functions.inc.php:2312 lib/functions.inc.php:2385
+#: lib/functions.inc.php:2427
 #, php-format
 msgid "%1$s: %2$s already exists in the database!"
 msgstr "%1$s: %2$s đã có trong cơ sở dữ liệu!"
 
-#: lib/functions.inc.php:2315
+#: lib/functions.inc.php:2318
 #, php-format
 msgid "%s: Device not found."
 msgstr "%s: Không tìm thấy thiết bị."
 
-#: lib/functions.inc.php:2328 lib/functions.inc.php:2397
+#: lib/functions.inc.php:2331 lib/functions.inc.php:2400
 #, php-format
 msgid "%s: Device not responding to status request."
 msgstr "%s: Thiết bị không phản hồi yêu cầu trạng thái."
 
-#: lib/functions.inc.php:2356
+#: lib/functions.inc.php:2359
 #, php-format
 msgid "%s: Device not responding to status5 request."
 msgstr "%s: Thiết bị không phản hồi yêu cầu status5."
 
-#: lib/functions.inc.php:2365
+#: lib/functions.inc.php:2368
 #, php-format
 msgid "%s: Device not responding to status2 request."
 msgstr "%s: Thiết bị không phản hồi yêu cầu status2."
 
-#: lib/functions.inc.php:2379 lib/functions.inc.php:2421
+#: lib/functions.inc.php:2382 lib/functions.inc.php:2424
 #, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s: Đã cập nhật thông tin của %2$s!"
 
-#: lib/functions.inc.php:2390 lib/functions.inc.php:2434
+#: lib/functions.inc.php:2393 lib/functions.inc.php:2437
 #, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s: Đã thêm %2$s thành công!"
 
-#: lib/functions.inc.php:2394
+#: lib/functions.inc.php:2397
 #, php-format
 msgid "%1$s: Error adding %2$s to the database."
 msgstr "%1$s: Lỗi khi thêm %2$s vào cơ sở dữ liệu."
 
-#: lib/functions.inc.php:2439
+#: lib/functions.inc.php:2442
 #, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s: Thiết bị này đã có trong cơ sở dữ liệu!"

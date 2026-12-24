@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-24 15:27+0000\n"
+"POT-Creation-Date: 2026-12-24 16:21+0000\n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -254,48 +254,48 @@ msgstr ""
 "Dit verzoek kwam niet van een TasmoBackup-pagina. Laad de pagina opnieuw en "
 "probeer het nog eens."
 
-#: lib/functions.inc.php:2309 lib/functions.inc.php:2382
-#: lib/functions.inc.php:2424
+#: lib/functions.inc.php:2312 lib/functions.inc.php:2385
+#: lib/functions.inc.php:2427
 #, php-format
 msgid "%1$s: %2$s already exists in the database!"
 msgstr "%1$s: %2$s staat al in de database!"
 
-#: lib/functions.inc.php:2315
+#: lib/functions.inc.php:2318
 #, php-format
 msgid "%s: Device not found."
 msgstr "%s: Apparaat niet gevonden."
 
-#: lib/functions.inc.php:2328 lib/functions.inc.php:2397
+#: lib/functions.inc.php:2331 lib/functions.inc.php:2400
 #, php-format
 msgid "%s: Device not responding to status request."
 msgstr "%s: Apparaat reageert niet op het statusverzoek."
 
-#: lib/functions.inc.php:2356
+#: lib/functions.inc.php:2359
 #, php-format
 msgid "%s: Device not responding to status5 request."
 msgstr "%s: Apparaat reageert niet op het status5-verzoek."
 
-#: lib/functions.inc.php:2365
+#: lib/functions.inc.php:2368
 #, php-format
 msgid "%s: Device not responding to status2 request."
 msgstr "%s: Apparaat reageert niet op het status2-verzoek."
 
-#: lib/functions.inc.php:2379 lib/functions.inc.php:2421
+#: lib/functions.inc.php:2382 lib/functions.inc.php:2424
 #, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s: informatie van %2$s is bijgewerkt!"
 
-#: lib/functions.inc.php:2390 lib/functions.inc.php:2434
+#: lib/functions.inc.php:2393 lib/functions.inc.php:2437
 #, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s: %2$s is toegevoegd!"
 
-#: lib/functions.inc.php:2394
+#: lib/functions.inc.php:2397
 #, php-format
 msgid "%1$s: Error adding %2$s to the database."
 msgstr "%1$s: Fout bij het toevoegen van %2$s aan de database."
 
-#: lib/functions.inc.php:2439
+#: lib/functions.inc.php:2442
 #, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s: Dit apparaat staat al in de database!"

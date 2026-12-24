@@ -1,5 +1,6 @@
 .dockerignore
 .git
+.github
 .gitignore
 .htaccess
 .work*
@@ -15,11 +16,9 @@ docker-compose.yml
 docker
 docs
 examples
-hooks
-Makefile
-TasmoBackup.png
-multi-arch-manifest.yaml
 qemu-*-static
+Makefile*
+TasmoBackup.png
 repository.*
 tests
 *~

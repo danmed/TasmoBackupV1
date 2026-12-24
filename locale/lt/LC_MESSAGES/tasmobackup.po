@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-24 15:27+0000\n"
+"POT-Creation-Date: 2026-12-24 16:21+0000\n"
 "Language: lt\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -257,48 +257,48 @@ msgstr ""
 "Ši užklausa atėjo ne iš TasmoBackup puslapio. Įkelkite puslapį iš naujo ir "
 "bandykite dar kartą."
 
-#: lib/functions.inc.php:2309 lib/functions.inc.php:2382
-#: lib/functions.inc.php:2424
+#: lib/functions.inc.php:2312 lib/functions.inc.php:2385
+#: lib/functions.inc.php:2427
 #, php-format
 msgid "%1$s: %2$s already exists in the database!"
 msgstr "%1$s: %2$s jau yra duomenų bazėje!"
 
-#: lib/functions.inc.php:2315
+#: lib/functions.inc.php:2318
 #, php-format
 msgid "%s: Device not found."
 msgstr "%s: Įrenginys nerastas."
 
-#: lib/functions.inc.php:2328 lib/functions.inc.php:2397
+#: lib/functions.inc.php:2331 lib/functions.inc.php:2400
 #, php-format
 msgid "%s: Device not responding to status request."
 msgstr "%s: Įrenginys neatsako į būsenos užklausą."
 
-#: lib/functions.inc.php:2356
+#: lib/functions.inc.php:2359
 #, php-format
 msgid "%s: Device not responding to status5 request."
 msgstr "%s: Įrenginys neatsako į status5 užklausą."
 
-#: lib/functions.inc.php:2365
+#: lib/functions.inc.php:2368
 #, php-format
 msgid "%s: Device not responding to status2 request."
 msgstr "%s: Įrenginys neatsako į status2 užklausą."
 
-#: lib/functions.inc.php:2379 lib/functions.inc.php:2421
+#: lib/functions.inc.php:2382 lib/functions.inc.php:2424
 #, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s: %2$s informacija atnaujinta!"
 
-#: lib/functions.inc.php:2390 lib/functions.inc.php:2434
+#: lib/functions.inc.php:2393 lib/functions.inc.php:2437
 #, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s: %2$s sėkmingai pridėtas!"
 
-#: lib/functions.inc.php:2394
+#: lib/functions.inc.php:2397
 #, php-format
 msgid "%1$s: Error adding %2$s to the database."
 msgstr "%1$s: Klaida pridedant %2$s į duomenų bazę."
 
-#: lib/functions.inc.php:2439
+#: lib/functions.inc.php:2442
 #, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s: Šis įrenginys jau yra duomenų bazėje!"

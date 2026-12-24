@@ -90,22 +90,35 @@ use ($app) {
     assertTrue(count($app['arch']) > 0);
     assertSame(array(), array_values(array_diff($app['arch'],
         array('aarch64', 'amd64'))));
-    foreach (array('hooks/.config', 'hooks/.config.buildx') as $f) {
-        assertSame(1, preg_match('/^build_architectures=\(([^)]*)\)/m',
-            tb_file($f), $m), $f);
-        $built = preg_split('/\s+/', trim($m[1]));
-        sort($built);
-        $said = $app['arch'];
-        sort($said);
-        assertSame($said, $built, $f.' builds something else');
-    }
+    // Docker says arm64.
+    $said = str_replace('aarch64', 'arm64', $app['arch']);
+    sort($said);
+    preg_match('/^ARCHS \?= (.*)$/m', tb_file('Makefile'), $m);
+    $made = explode(' ', $m[1]);
+    sort($made);
+    assertSame($said, $made, 'the Makefile builds something else');
+    preg_match_all('/\{arch: (\w+), runner:/',
+        tb_file('.github/workflows/build.yml'), $m);
+    $made = array_values(array_unique($m[1]));
+    sort($made);
+    assertSame($said, $made, 'the workflow builds something else');
+});
+
+test('the tests run on every php that the readme names', function () {
+    preg_match('/php: \[(.*)\]/', tb_file('.github/workflows/build.yml'), $m);
+    $all = explode(', ', str_replace("'", '', $m[1]));
+    assertTrue(count($all) > 1);
+    assertTrue(strpos(tb_file('README.md'), 'PHP '.$all[0].' or newer')
+        !== false);
+    preg_match('/^ARG PHP=(\d)(\d)$/m', tb_file('Dockerfile'), $m);
+    assertSame($m[1].'.'.$m[2], end($all), 'the one in the image');
 });
 
 test('the app has what the supervisor asks for', function () use ($app) {
     foreach (array('name', 'version', 'slug', 'description', 'arch',
             'startup', 'boot', 'options', 'schema') as $key)
         assertTrue(!empty($app[$key]), $key.' is missing');
-    // The tag of the image, hooks/push makes one for each part of it.
+    // The tag of the image, the Makefile makes one for each part of it.
     assertSame(1, preg_match('/^\d+\.\d\d\.\d\d$/', $app['version']));
     foreach ($app['options'] as $name => $v)
         assertTrue(isset($app['schema'][$name]), $name.' has no type');
@@ -171,8 +184,12 @@ $docs = array('README.md', 'docker-compose.yml',
 test('#63 the image has the same valid name everywhere', function () use (
     $app, $docs) {
     // Docker refuses a name with a capital letter in it.
-    $name = $app['image'];
-    assertSame(1, preg_match('#^[a-z0-9]+/[a-z0-9]+$#', $name), $name);
+    $name = 'danmed/tasmobackupv1';
+    assertSame($name, $app['image']);
+    preg_match('/^REPOS \?= (.*)$/m', tb_file('Makefile'), $m);
+    assertSame($app['image'], $m[1]);
+    assertTrue(strpos(tb_file('.github/workflows/build.yml'),
+        ' TO='.$app['image']."\n") !== false, 'another one is published');
     foreach ($docs as $f) {
         $n = preg_match_all('#(?:image: |<Repository>|^docker run .* )'.
             '(\S*tasmobackup\S*?)(?:</Repository>)?$#mi', tb_file($f), $m);
@@ -184,7 +201,7 @@ test('#63 the image has the same valid name everywhere', function () use (
 
 test('a tag in an example is one of the current release', function () use (
     $docs) {
-    // hooks/push makes 2, 2.00 and 2.00.00 out of 2.00.00.
+    // The Makefile makes 2, 2.00 and 2.00.00 out of 2.00.00.
     preg_match('/^##v(\S+)/', tb_file('changelog.log'), $m);
     foreach ($docs as $f) {
         preg_match_all('#image: danmed/tasmobackupv1:(\S+)#', tb_file($f), $t);

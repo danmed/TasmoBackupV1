@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-24 15:27+0000\n"
+"POT-Creation-Date: 2026-12-24 16:21+0000\n"
 "Language: zh-Hans\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -249,48 +249,48 @@ msgid ""
 "again."
 msgstr "此请求并非来自 TasmoBackup 页面。请重新加载页面后重试。"
 
-#: lib/functions.inc.php:2309 lib/functions.inc.php:2382
-#: lib/functions.inc.php:2424
+#: lib/functions.inc.php:2312 lib/functions.inc.php:2385
+#: lib/functions.inc.php:2427
 #, php-format
 msgid "%1$s: %2$s already exists in the database!"
 msgstr "%1$s：%2$s 已存在于数据库中！"
 
-#: lib/functions.inc.php:2315
+#: lib/functions.inc.php:2318
 #, php-format
 msgid "%s: Device not found."
 msgstr "%s：未找到设备。"
 
-#: lib/functions.inc.php:2328 lib/functions.inc.php:2397
+#: lib/functions.inc.php:2331 lib/functions.inc.php:2400
 #, php-format
 msgid "%s: Device not responding to status request."
 msgstr "%s：设备未响应状态请求。"
 
-#: lib/functions.inc.php:2356
+#: lib/functions.inc.php:2359
 #, php-format
 msgid "%s: Device not responding to status5 request."
 msgstr "%s：设备未响应 status5 请求。"
 
-#: lib/functions.inc.php:2365
+#: lib/functions.inc.php:2368
 #, php-format
 msgid "%s: Device not responding to status2 request."
 msgstr "%s：设备未响应 status2 请求。"
 
-#: lib/functions.inc.php:2379 lib/functions.inc.php:2421
+#: lib/functions.inc.php:2382 lib/functions.inc.php:2424
 #, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s：%2$s 的信息已更新！"
 
-#: lib/functions.inc.php:2390 lib/functions.inc.php:2434
+#: lib/functions.inc.php:2393 lib/functions.inc.php:2437
 #, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s：%2$s 添加成功！"
 
-#: lib/functions.inc.php:2394
+#: lib/functions.inc.php:2397
 #, php-format
 msgid "%1$s: Error adding %2$s to the database."
 msgstr "%1$s：将 %2$s 添加到数据库时出错。"
 
-#: lib/functions.inc.php:2439
+#: lib/functions.inc.php:2442
 #, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s：此设备已存在于数据库中！"

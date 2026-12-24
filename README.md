@@ -292,30 +292,68 @@ device that is not in the list answers.
 ![The device list on a phone](https://raw.githubusercontent.com/danmed/TasmoBackupV1/master/docs/phone.png)
 
 # Development
+`make help` lists all commands. They need docker 28 or newer with buildx, bash,
+git and curl on Linux.
 
 ## Tests
 
-    make test        the offline test suite, runs in the same php image the container ships
-    make test-live    read only checks against real devices on your network, nothing is
-                       written or restored, see tests/test_live.php for TB_LIVE_RANGE /
-                       TB_LIVE_DEVICE
-    tests/image/run.sh <image>
-                     tests of a built image in its own docker networks, about
-                     80 seconds: IPv4 and IPv6 setups, upgrades from
-                     old releases, start modes, what the web server hands out
-    tests/ui/run.sh <image>
-                     the interface in Chrome, every language on a desktop
-                     and on a phone
-    tests/image/kubernetes.sh <image> [ipv4|ipv6|dual]
-                     examples/kubernetes.yaml on a local cluster, needs kind
+    make build            the image for your machine, the next three test it
+    make test-image       in docker networks of its own, about 80 seconds:
+                          IPv4 and IPv6 setups, upgrades from old releases,
+                          start modes, what the web server hands out
+    make test-ui          the interface in Chrome, every language on four widths,
+                          needs Chrome and node 22 or newer
+    make test-kubernetes  examples/kubernetes.yaml on local clusters, needs kind
+                          and kubectl
+    make test             the PHP tests, on PHP 8.5. PHP=8.0 picks another one
+    make test-live        read only checks against real devices on your network,
+                          nothing is written or restored, see tests/test_live.php
 
-## Building
+GitHub runs all but the last one for every push. It uses every PHP from 8.0 to
+8.5, and the image tests run on amd64 and arm64. In a fork, turn the workflows on
+in its Actions tab first.
 
-    make build     cross builds with qemu-user-static, the original method
-    make buildx    cross builds with docker buildx --platform, no qemu binaries needed
+## Releases
+1. Raise the version in `HA_addon/config.yaml`, write what is new into
+   `changelog.log` and `HA_addon/CHANGELOG.md`, and commit.
+2. Push the branch to your fork and wait for the tests.
+3. Tag the commit with the same version, such as `git tag 2.00.00`, and run
+   `make release`. It needs the GitHub command line, `gh`, with your login.
+   * It pushes the tag to origin, your fork, and stops when the tag differs from
+     the version in `HA_addon/config.yaml`.
+   * GitHub tests it and publishes the images under the names of your fork, on
+     Docker Hub and ghcr.io. Try them.
+   * Approve the production job on the Actions page. It copies the same images to
+     `danmed/tasmobackupv1` on Docker Hub.
+   * Then `make release` opens the pull request. You can stop it while it waits
+     and run it again later.
+4. Merge the pull request with "Create a merge commit". Home Assistant offers the
+   new version from then on. GitHub builds and tests it there once more and
+   publishes to `ghcr.io/danmed/tasmobackupv1`. That package is private until the
+   owner of the repository changes it.
+5. `git push upstream 2.00.00` puts the tag there too.
 
-Both produce the same per-architecture images and tags, see the Makefile
-and hooks/ for details.
+Home Assistant offers the version that is on the master branch, so do not merge a
+raised version in any other way. It would come before its image.
+
+If a test only failed by chance, run the failed jobs again on the Actions page,
+and `make release` after it. If the version itself is wrong and you have not
+approved it, reject the production job, take the tag back with
+`git push origin :refs/tags/2.00.00 :refs/heads/release-2.00.00` and
+`git tag -d 2.00.00`, and start again with the fix. After the approval, raise the
+version instead.
+
+Your fork needs this once, in its settings:
+
+* Workflows turned on, in the Actions tab.
+* Under Secrets and variables, Actions: the variable `DOCKERHUB_USERNAME` and the
+  secret `DOCKERHUB_TOKEN`, an access token that can read and write. The account
+  has to be a collaborator of `danmed/tasmobackupv1`.
+* Under Environments: one called `production` with you as the required reviewer.
+  Without a reviewer nothing waits for you.
+
+`make publish` builds on your own machine instead and pushes to
+`danmed/tasmobackupv1`.
 
 # Translations
 
@@ -347,8 +385,8 @@ to `locale/<lang>/LC_MESSAGES/tasmobackup.po` and translate from there.
 
 The docker image compiles the catalogues during the build, so a normal
 install needs none of the above. Wrap new user facing strings in `t()`,
-or `tn()` when they count something, and run `make pot`. `make test`
-fails if the template has drifted from the source.
+or `tn()` when they count something, and run `make update-po`. `make test`
+fails when a string is missing in the template.
 
 # To-Do
 * Parse backup configs

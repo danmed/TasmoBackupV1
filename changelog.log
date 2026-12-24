@@ -22,6 +22,7 @@
 * Remove Bootstrap, jQuery and DataTables, the menus need a browser from 2024 or newer
 * Only ask GitHub for Tasmota releases when a device page is opened
 * Turn on all 28 languages, please report what reads wrong
+* Build, test and release with GitHub Actions, the Makefile is part of the repository now
 * Add one device by its address or name, IPv6 too
 * The upgrade link of a Tasmota opens its upgrade page, before it started the upgrade at once
 * Fix saving, adding and backups failing with database is locked while all devices are backed up

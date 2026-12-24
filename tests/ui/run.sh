@@ -7,8 +7,9 @@
 #
 # Everything it starts is called tbui-<number>-* and is removed again.
 set -eu
-cd "$(dirname "$0")/.."
 image=$1 pictures=${2:-}
+[ -z "$pictures" ] || { mkdir -p "$pictures"; pictures=$(cd "$pictures" && pwd); }
+cd "$(dirname "$0")/.."
 run=tbui-$$ work=$(mktemp -d)
 a=$(($$ % 200 + 20))
 trap 'docker rm -f $(docker ps -aq --filter name=^$run-) > /dev/null 2>&1; docker network rm $run-net > /dev/null 2>&1; true' EXIT

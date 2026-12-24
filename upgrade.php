@@ -1,7 +1,31 @@
 <?php
+/*
+ * Creates the database, or brings it up to date. Every page does the same
+ * when it finds an old schema_version. This one checks all of it again,
+ * and on the command line it waits for a mysql server that is starting.
+ */
+global $settings;
 global $db_upgrade;
+global $db_wait;
 
 $db_upgrade = true;
+
+if (PHP_SAPI === 'cli') {
+    chdir(__DIR__);
+    $db_wait = 60;
+    require_once(__DIR__.'/lib/functions.inc.php');
+    // A config from 1.x has the values of its first start in it. Say so
+    // when somebody has changed the environment and wonders.
+    foreach (array('DBTYPE' => $DBType, 'DBNAME' => $DBName ?? '') + ($DBType === 'mysql'
+            ? array('MYSQL_SERVER' => $DBServer) : array()) as $name => $value)
+        if ((string)getenv($name) !== '' &&
+                strcasecmp(getenv($name), (string)$value) !== 0)
+            error_log('TasmoBackup [db] '.$name.' is "'.getenv($name).
+                '" but data/config.inc.php says "'.$value.'" and is used. '.
+                'Delete that file to use the environment.');
+    echo "The database is up to date\n";
+    exit(0);
+}
 
 require_once(__DIR__.'/lib/functions.inc.php');
 

@@ -1,0 +1,119 @@
+# TasmoBackup on Kubernetes, without root and with a read only root file
+# system. It meets the "restricted" pod security standard.
+#
+# For mysql set DBTYPE to mysql, DBNAME to the name of the database, and add
+# MYSQL_SERVER, MYSQL_USERNAME and MYSQL_PASSWORD, the last one from a Secret.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: tasmobackup
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tasmobackup
+  labels:
+    app: tasmobackup
+spec:
+  # The sqlite file and the backups are on one volume, for one pod.
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: tasmobackup
+  template:
+    metadata:
+      labels:
+        app: tasmobackup
+    spec:
+      enableServiceLinks: false
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 82
+        runAsGroup: 82
+        # Makes the volume writable for the group. Storage that ignores
+        # this, such as NFS, needs its folder to belong to 82:82.
+        fsGroup: 82
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: tasmobackup
+          image: danmed/tasmobackupv1:2
+          env:
+            - name: DBTYPE
+              value: sqlite
+            - name: DBNAME
+              value: data/tasmobackup
+            # Not every cluster lets a user other than root open port 80.
+            - name: HTTP_PORT
+              value: "8080"
+            - name: TZ
+              value: Etc/UTC
+          ports:
+            - name: web
+              containerPort: 8080
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          # Up to a minute of waiting for mysql comes before the web server.
+          startupProbe:
+            httpGet:
+              path: /health.php
+              port: web
+            periodSeconds: 5
+            failureThreshold: 24
+            timeoutSeconds: 15
+          # Not ready while the database is away. A restart would not help
+          # with that, so the liveness probe does not ask for it.
+          readinessProbe:
+            httpGet:
+              path: /health.php
+              port: web
+            periodSeconds: 30
+            timeoutSeconds: 15
+          livenessProbe:
+            tcpSocket:
+              port: web
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi
+            limits:
+              memory: 512Mi
+          volumeMounts:
+            - name: data
+              mountPath: /var/www/html/data
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: tasmobackup
+        - name: tmp
+          emptyDir: {}
+---
+# TasmoBackup has no login. Put an ingress with one in front of this service
+# before anyone outside the cluster can reach it.
+apiVersion: v1
+kind: Service
+metadata:
+  name: tasmobackup
+spec:
+  ipFamilyPolicy: PreferDualStack
+  selector:
+    app: tasmobackup
+  ports:
+    - name: web
+      port: 80
+      targetPort: web

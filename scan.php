@@ -30,7 +30,7 @@ if ($task === 'scan') {
             '192.168.1.1-255');
 }
 if ($task === 'mqtt' && tbUseMqtt()) {
-    $mqtt=setupMQTT($settings['mqtt_host'], $settings['mqtt_port'], $settings['mqtt_user'], $settings['mqtt_password']);
+    $mqtt=mqttFromSettings();
     if ($mqtt === false)
         $error = sprintf(t('Could not connect to the MQTT broker %s'),
             $settings['mqtt_host'].':'.$settings['mqtt_port']);
@@ -80,7 +80,7 @@ if ($task === 'scan' && $error === '') {
 }
 
 if ($task === 'mqtt' && $error === '' && isset($mqtt)) {
-    if(!isset($mqtt_topic)) $mqtt_topic=$settings['mqtt_topic'];
+    if(!isset($mqtt_topic)) $mqtt_topic=mqttGroupTopic();
     foreach (getTasmotaMQTTScan($mqtt,$mqtt_topic,$user,$password,false) as $d)
         tbFound($d['ip'], isset($d['name']) ? $d['name'] : '', 0,
             isset($d['version']) ? $d['version'] : '',

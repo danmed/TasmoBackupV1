@@ -6,253 +6,253 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-24 04:12+0000\n"
+"POT-Creation-Date: 2026-12-24 12:52+0000\n"
 "Language: vi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: backupall.php:11
+#: backupall.php:28
 msgid "Scheduled backups are turned off."
 msgstr ""
 
-#: index.php:21
+#: index.php:22
 #, fuzzy
 msgid "You didn't select any devices."
 msgstr "Bạn chưa chọn thiết bị nào."
 
-#: index.php:50 listbackups.php:12
+#: index.php:51 listbackups.php:12
 msgid "None of the selected backups could be found."
-msgstr ""
-
-#: index.php:77
-#, php-format
-msgid "%s: latest backup locked"
 msgstr ""
 
 #: index.php:78
 #, php-format
+msgid "%s: latest backup locked"
+msgstr ""
+
+#: index.php:79
+#, php-format
 msgid "%s: no backup to lock yet"
 msgstr ""
 
-#: index.php:87
+#: index.php:88
 msgid "No backups were available for the selected devices."
 msgstr ""
 
-#: index.php:95
+#: index.php:96
 msgid "Enter a command to send."
 msgstr ""
 
-#: index.php:101
+#: index.php:102
 #, php-format
 msgid "%s: WLED devices do not support console commands."
 msgstr ""
 
-#: index.php:108
+#: index.php:109
 #, php-format
 msgid "%s: command sent"
 msgstr ""
 
-#: index.php:109
+#: index.php:110
 #, php-format
 msgid "%s: command failed"
 msgstr ""
 
-#: index.php:145 index.php:161 index.php:211 scan.php:107
+#: index.php:146 index.php:162 index.php:212 scan.php:107
 #, fuzzy
 msgid "Add devices"
 msgstr "Thêm thiết bị"
 
-#: index.php:145
+#: index.php:146
 msgid ""
 "Find the Tasmota, WLED and OpenBeken devices on your network to start "
 "backing them up."
 msgstr ""
 
-#: index.php:145
+#: index.php:146
 msgid "No devices yet"
 msgstr ""
 
-#: index.php:150
+#: index.php:151
 #, fuzzy
 msgid "Search"
 msgstr "Tìm kiếm:"
 
-#: index.php:152
+#: index.php:153
 #, php-format
 msgid "All %d"
 msgstr ""
 
-#: index.php:154
+#: index.php:155
 #, php-format
 msgid "Overdue %d"
 msgstr ""
 
-#: index.php:156
+#: index.php:157
 #, php-format
 msgid "Never backed up %d"
 msgstr ""
 
-#: index.php:160
+#: index.php:161
 #, fuzzy
 msgid "Back up all"
 msgstr "Sao lưu tất cả"
 
-#: index.php:160 index.php:191 listbackups.php:109
+#: index.php:161 index.php:192 listbackups.php:109
 #, fuzzy
 msgid "Backing up..."
 msgstr "Sao lưu"
 
-#: index.php:163
+#: index.php:164
 msgid "Send a command"
 msgstr ""
 
-#: index.php:164
+#: index.php:165
 msgid "Console command"
 msgstr ""
 
-#: index.php:164
+#: index.php:165
 msgid "Runs on every selected Tasmota and OpenBeken device."
 msgstr ""
 
-#: index.php:165
+#: index.php:166
 msgid "Send"
 msgstr ""
 
-#: index.php:165
+#: index.php:166
 #, fuzzy
 msgid "Sending..."
 msgstr "Đang tải..."
 
-#: index.php:169 listbackups.php:129
+#: index.php:170 listbackups.php:129
 #, fuzzy, php-format
 msgid "%d selected"
 msgstr "Tải xuống"
 
-#: index.php:170 index.php:178 listbackups.php:130 listbackups.php:141
+#: index.php:171 index.php:179 listbackups.php:130 listbackups.php:141
 #: scan.php:112
 #, fuzzy
 msgid "Select all"
 msgstr "Chọn tất cả"
 
-#: index.php:171 listbackups.php:131 listbackups.php:157 listbackups.php:178
+#: index.php:172 listbackups.php:131 listbackups.php:157 listbackups.php:178
 #, fuzzy
 msgid "Download"
 msgstr "Tải xuống"
 
-#: index.php:172
+#: index.php:173
 #, fuzzy
 msgid "Lock latest"
 msgstr "Sao lưu gần nhất"
 
-#: index.php:173
+#: index.php:174
 msgid "Command"
 msgstr ""
 
-#: index.php:174 lib/ui.inc.php:173 lib/ui.inc.php:178 listbackups.php:134
+#: index.php:175 lib/ui.inc.php:173 lib/ui.inc.php:178 listbackups.php:134
 #: listbackups.php:161 listbackups.php:166
 #, fuzzy
 msgid "Delete"
 msgstr "Xóa"
 
-#: index.php:174
+#: index.php:175
 msgid "Delete the selected devices?"
 msgstr ""
 
-#: index.php:174
+#: index.php:175
 msgid "This also deletes their backups, except locked ones."
 msgstr ""
 
-#: index.php:175 listbackups.php:135
+#: index.php:176 listbackups.php:135
 msgid "Clear selection"
 msgstr ""
 
-#: index.php:178 listbackups.php:188 scan.php:112 settings.php:206
+#: index.php:179 listbackups.php:188 scan.php:112 settings.php:206
 #, fuzzy
 msgid "Name"
 msgstr "Tên"
 
-#: index.php:179 listbackups.php:115 listbackups.php:189 scan.php:112
+#: index.php:180 listbackups.php:115 listbackups.php:189 scan.php:112
 #: settings.php:206
 msgid "IP address"
 msgstr ""
 
-#: index.php:180 listbackups.php:119
+#: index.php:181 listbackups.php:119
 msgid "MAC address"
 msgstr ""
 
-#: index.php:181 listbackups.php:121 scan.php:112 settings.php:206
+#: index.php:182 listbackups.php:121 scan.php:112 settings.php:206
 msgid "Firmware"
 msgstr ""
 
-#: index.php:182 settings.php:212
+#: index.php:183 settings.php:212
 #, fuzzy
 msgid "Backups"
 msgstr "Sao lưu"
 
-#: index.php:182 listbackups.php:123 settings.php:207
+#: index.php:183 listbackups.php:123 settings.php:207
 #, fuzzy
 msgid "Last backup"
 msgstr "Sao lưu gần nhất"
 
-#: index.php:189 listbackups.php:109
+#: index.php:190 listbackups.php:109
 #, fuzzy
 msgid "Back up now"
 msgstr "Sao lưu"
 
-#: index.php:192 listbackups.php:108 listbackups.php:111
+#: index.php:193 listbackups.php:108 listbackups.php:111
 #, fuzzy
 msgid "Edit"
 msgstr "Sửa"
 
-#: index.php:195 lib/ui.inc.php:280 listbackups.php:175
+#: index.php:196 lib/ui.inc.php:280 listbackups.php:175
 #, fuzzy, php-format
 msgid "Select %s"
 msgstr "Chọn tất cả"
 
-#: index.php:203 listbackups.php:110 listbackups.php:178
+#: index.php:204 listbackups.php:110 listbackups.php:178
 #, fuzzy, php-format
 msgid "Actions for %s"
 msgstr "Danh sách của %s"
 
-#: index.php:207
+#: index.php:208
 #, fuzzy, php-format
 msgid "%d device"
 msgid_plural "%d devices"
 msgstr[0] "Sửa thiết bị"
 
-#: index.php:216
+#: index.php:217
 msgid "Ask over MQTT"
 msgstr ""
 
-#: index.php:216
+#: index.php:217
 msgid "Scan the network"
 msgstr ""
 
-#: index.php:220
+#: index.php:221
 msgid "Address range"
 msgstr ""
 
-#: index.php:222
+#: index.php:223
 msgid "Group topic"
-msgstr ""
-
-#: index.php:224
-#, fuzzy
-msgid "Device password"
-msgstr "mật khẩu"
-
-#: index.php:224
-msgid "Leave empty to use the default password from the settings."
 msgstr ""
 
 #: index.php:225
 #, fuzzy
+msgid "Device password"
+msgstr "mật khẩu"
+
+#: index.php:225
+msgid "Leave empty to use the default password from the settings."
+msgstr ""
+
+#: index.php:226
+#, fuzzy
 msgid "Find devices"
 msgstr "Thêm thiết bị"
 
-#: index.php:225 scan.php:54
+#: index.php:226 scan.php:54
 #, fuzzy
 msgid "Searching..."
 msgstr "Đang xử lý..."
@@ -406,74 +406,74 @@ msgstr ""
 msgid "In the list as %1$s at %2$s"
 msgstr ""
 
-#: lib/ui.inc.php:299
+#: lib/ui.inc.php:300
 msgid "Enter a broker first."
 msgstr ""
 
-#: lib/ui.inc.php:305
+#: lib/ui.inc.php:306
 #, php-format
 msgid "Cannot reach %1$s: %2$s"
 msgstr ""
 
-#: lib/ui.inc.php:310
+#: lib/ui.inc.php:311
 msgid "The broker refused the username or password."
 msgstr ""
 
-#: lib/ui.inc.php:312
+#: lib/ui.inc.php:313
 msgid "Connected."
 msgstr ""
 
-#: lib/ui.inc.php:341
+#: lib/ui.inc.php:342
 #, fuzzy, php-format
 msgid "%s: backup failed"
 msgstr "Sao lưu thất bại"
 
-#: lib/ui.inc.php:342
+#: lib/ui.inc.php:343
 #, php-format
 msgid "%s: backed up"
 msgstr ""
 
-#: lib/ui.inc.php:345 lib/ui.inc.php:379 listbackups.php:85
+#: lib/ui.inc.php:346 lib/ui.inc.php:380 listbackups.php:85
 #, fuzzy
 msgid "This device is not in the list."
 msgstr "%s: Thiết bị này đã tồn tại trong cơ sở dữ liệu!"
 
-#: lib/ui.inc.php:352
+#: lib/ui.inc.php:353
 #, fuzzy
 msgid "All backups are up to date"
 msgstr "Tất cả bản sao lưu đều đã được cập nhật"
 
-#: lib/ui.inc.php:355
+#: lib/ui.inc.php:356
 #, fuzzy, php-format
 msgid "All %d backup completed successfully!"
 msgid_plural "All %d backups completed successfully!"
 msgstr[0] "Đã hoàn tất thành công tất cả %d bản sao lưu!"
 
-#: lib/ui.inc.php:358
+#: lib/ui.inc.php:359
 #, fuzzy, php-format
 msgid "%1$d backups failed out of %2$d backups attempted."
 msgstr "%1$d bản sao lưu thất bại trong tổng số %2$d bản sao lưu đã thử."
 
-#: lib/ui.inc.php:375
+#: lib/ui.inc.php:376
 #, fuzzy, php-format
 msgid "%s deleted successfully from the database."
 msgstr "Đã xóa %s khỏi cơ sở dữ liệu thành công."
 
-#: lib/ui.inc.php:376
+#: lib/ui.inc.php:377
 #, fuzzy, php-format
 msgid "Error deleting %s"
 msgstr "Lỗi khi xóa %s"
 
-#: lib/ui.inc.php:389
+#: lib/ui.inc.php:390
 msgid "A device needs an address."
 msgstr ""
 
-#: lib/ui.inc.php:396
+#: lib/ui.inc.php:397
 #, fuzzy, php-format
 msgid "%s updated successfully"
 msgstr "Đã cập nhật %s thành công"
 
-#: lib/ui.inc.php:398
+#: lib/ui.inc.php:399
 #, fuzzy, php-format
 msgid "Error updating record for %1$s %2$s"
 msgstr "Lỗi khi cập nhật bản ghi cho %1$s %2$s"
@@ -870,12 +870,12 @@ msgstr ""
 msgid "Written to the container log."
 msgstr ""
 
-#: upgrade.php:8
+#: upgrade.php:32
 #, fuzzy
 msgid "Upgrade"
 msgstr "Nâng cấp"
 
-#: upgrade.php:9
+#: upgrade.php:33
 #, fuzzy
 msgid "Upgrade Complete"
 msgstr "Nâng cấp hoàn tất"

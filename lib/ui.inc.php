@@ -294,12 +294,13 @@ function tbFound($ip, $name, $type, $version, $mac, $hostname)
 function tbTestMqtt($host, $port, $user, $password)
 {
     require_once(__DIR__.'/mqtt.inc.php');
+    require_once(__DIR__.'/connect.inc.php');
 
     if ($host === '')
         return array('ok' => false, 'text' => t('Enter a broker first.'));
     // A port that stays silent would keep the mqtt client waiting.
-    set_time_limit(10);
-    $s = @stream_socket_client('tcp://'.$host.':'.$port, $errno, $why, 5);
+    set_time_limit(25);
+    $s = tbStreamConnect('tcp', $host, $port, array(), $why);
     if ($s === false)
         return array('ok' => false, 'text' => sprintf(
             t('Cannot reach %1$s: %2$s'), $host.':'.$port, $why));

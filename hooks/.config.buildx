@@ -11,18 +11,16 @@
 # Unlike hooks/.config this does not put ./docker on the PATH, buildx needs
 # a current docker cli, not the vendored one.
 
-#declare -A build_from_prefix_map=( ["aarch64"]="arm64v8/" ["armv7"]="arm32v7/" ["armhf"]="arm32v6/" ["armel"]="arm32v5/" ["i386"]="i386/" ["amd64"]="amd64/" )
-declare -A build_from_prefix_map=( ["aarch64"]="-aarch64" ["armv7"]="-armv7" ["armhf"]="-armhf" ["armel"]="-armel" ["i386"]="-i386" ["amd64"]="-amd64" )
+declare -A docker_qemu_arch_map=( ["aarch64"]="aarch64" ["i386"]="i386" ["amd64"]="x86_64" )
 
-declare -A docker_qemu_arch_map=( ["aarch64"]="aarch64" ["armv7"]="arm" ["armhf"]="arm" ["armel"]="arm" ["i386"]="i386" ["amd64"]="x86_64" )
-
-declare -A docker_to_manifest_map=( ["aarch64"]="arm64" ["armv7"]="arm" ["armhf"]="arm" ["armel"]="arm" ["i386"]="386" ["amd64"]="amd64" )
-declare -A docker_to_variant_map=( ["aarch64"]="v8" ["armv7"]="v7" ["armhf"]="v6" ["armel"]="v5" ["i386"]="" ["amd64"]="" )
+declare -A docker_to_manifest_map=( ["aarch64"]="arm64" ["i386"]="386" ["amd64"]="amd64" )
+declare -A docker_to_variant_map=( ["aarch64"]="v8" ["i386"]="" ["amd64"]="" )
 
 # buildx --platform values, this replaces the qemu binaries
-declare -A docker_platform_map=( ["aarch64"]="linux/arm64" ["armv7"]="linux/arm/v7" ["armhf"]="linux/arm/v6" ["armel"]="linux/arm/v5" ["i386"]="linux/386" ["amd64"]="linux/amd64" )
+declare -A docker_platform_map=( ["aarch64"]="linux/arm64" ["i386"]="linux/386" ["amd64"]="linux/amd64" )
 
-build_architectures=(amd64 i386 aarch64 armv7 armhf)
+# i386 builds too when it is added here.
+build_architectures=(amd64 aarch64)
 
 # BUILDX_ARCHS="amd64 aarch64" builds just those, ex: make buildx BUILDX_ARCHS=amd64
 if [[ ${BUILDX_ARCHS-x} != x ]]; then

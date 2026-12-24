@@ -1574,12 +1574,12 @@ function backupAll($docker=false, $minage=0)
     if ($docker && isset($settings['autoadd_scan']) && $settings['autoadd_scan']=='Y') { // auto scan on schedule
         if(tbUseMqtt()) {
             require_once(__DIR__.'/mqtt.inc.php');
-            $mqtt=setupMQTT($settings['mqtt_host'], $settings['mqtt_port'], $settings['mqtt_user'], $settings['mqtt_password']);
+            $mqtt=mqttFromSettings();
             $username='admin';
             if(isset($settings['tasmota_username'])) $username=$settings['tasmota_username'];
             $password='';
             if(isset($settings['tasmota_password'])) $password=$settings['tasmota_password'];
-            if($mqtt) getTasmotaMQTTScan($mqtt,$settings['mqtt_topic'],$username,$password,true);
+            if($mqtt) getTasmotaMQTTScan($mqtt,mqttGroupTopic(),$username,$password,true);
         }
     }
     tbDebug('backupall', ($docker?'scheduled':'manual').
@@ -1838,50 +1838,56 @@ function tbCsvRow($row)
     return $row;
 }
 
+/*
+ * The Tasmota releases as tag_name and html_url. Asked for once a day.
+ * The answer from github is 10 MB, only these two are kept.
+ */
 function getGithubTasmotaReleaseData()
 {
     global $settings;
 
-    // put the releases json in the backup_folder
-    $backupfolder = $settings['backup_folder'];
-    $get_new_version = false;
+    $folder = $settings['backup_folder'];
+    $file = $folder.'github-tasmota-release-data.json';
+    if (!is_dir($folder))
+        return array();
+    $list = file_exists($file)
+        ? json_decode((string)file_get_contents($file), true) : null;
+    $slim = is_array($list) && (!$list || (is_array(reset($list)) &&
+        count(reset($list)) === 2));
 
-    $github_tasmota_release_data_file = $backupfolder . "/github-tasmota-release-data.json";
-    // check if file exists
-    if ( file_exists($github_tasmota_release_data_file) === true ) {
-        $_mtime = filemtime($github_tasmota_release_data_file);
-        $yesterday = strtotime("-1 days");
-        if ( $_mtime <= $yesterday ) {
-            $get_new_version = true;
-        }
-    } else {
-        $get_new_version = true;
-    }
-
-    if ( $get_new_version ) {
-        // get Tasmota release data from github - but only if it is the next calendar day
-        $opts = [
-            'http' => [
-                'method' => 'GET',
-                'timeout' => 10,
-                'header' => [
-                    'User-Agent: PHP'
-                ]
-            ]
-        ];
-        $context = stream_context_create($opts);
-        $github_tasmota_version_release_details = file_get_contents("https://api.github.com/repos/arendst/Tasmota/releases", false, $context);
-        if ( is_array(json_decode((string)$github_tasmota_version_release_details, true)) ) {
-            file_put_contents($github_tasmota_release_data_file, $github_tasmota_version_release_details);
+    if (!file_exists($file) || filemtime($file) <= time() - 86400) {
+        $ch = curl_init('https://api.github.com/repos/arendst/Tasmota/releases');
+        curl_setopt_array($ch, array(
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_FAILONERROR => true,
+            CURLOPT_CONNECTTIMEOUT => 5,
+            CURLOPT_TIMEOUT => 10,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_USERAGENT => 'TasmoBackup',
+        ));
+        $new = json_decode((string)curl_exec($ch), true);
+        unset($ch);
+        if (is_array($new)) {
+            $list = $new;
+            $slim = false;
         } else {
-            // keep the last good list and try again tomorrow
-            touch($github_tasmota_release_data_file);
-            $github_tasmota_version_release_details = file_get_contents($github_tasmota_release_data_file);
+            touch($file); // keep the last good list and try tomorrow
         }
-    } else {
-        $github_tasmota_version_release_details = file_get_contents($github_tasmota_release_data_file);
     }
-    $github_tasmota_release_data = json_decode($github_tasmota_version_release_details, true);
-
-    return is_array($github_tasmota_release_data) ? $github_tasmota_release_data : array();
+    if (!is_array($list))
+        return array();
+    if (!$slim) {
+        $out = array();
+        foreach ($list as $r) {
+            if (isset($r['tag_name'], $r['html_url']))
+                $out[] = array('tag_name' => $r['tag_name'],
+                    'html_url' => $r['html_url']);
+        }
+        $list = $out;
+        $seen = file_exists($file) ? filemtime($file) : time();
+        file_put_contents($file, json_encode($list));
+        if (!isset($new) || !is_array($new))
+            touch($file, $seen);
+    }
+    return $list;
 }

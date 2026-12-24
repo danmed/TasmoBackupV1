@@ -1,5 +1,6 @@
 <?php
 require_once(__DIR__.'/lib/functions.inc.php');
+require_once(__DIR__.'/lib/mqtt.inc.php');
 
 global $settings;
 
@@ -219,7 +220,7 @@ if (count($devices) === 0) {
 <?php } ?>
 <label class="f" data-for="scan"><?php echo t('Address range'); ?><input class="in num" name="range" required autofocus placeholder="192.168.1.1-255"></label>
 <?php if ($mqtt) { ?>
-<label class="f" data-for="mqtt" hidden><?php echo t('Group topic'); ?><input class="in" name="mqtt_topic" disabled value="<?php echo tbHtml(isset($settings['mqtt_topic']) ? $settings['mqtt_topic'] : 'tasmotas'); ?>"></label>
+<label class="f" data-for="mqtt" hidden><?php echo t('Group topic'); ?><input class="in" name="mqtt_topic" disabled value="<?php echo tbHtml(mqttGroupTopic()); ?>"></label>
 <?php } ?>
 <label class="f"><?php echo t('Device password'); ?><input class="in" type="password" name="password" autocomplete="new-password"><small><?php echo t('Leave empty to use the default password from the settings.'); ?></small></label>
 <button class="b main" data-busy="<?php echo tbHtml(t('Searching...')); ?>"><?php echo tbIcon('search').'<span>'.t('Find devices').'</span>'; ?></button></form></dialog>

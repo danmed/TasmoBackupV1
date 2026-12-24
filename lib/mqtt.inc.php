@@ -8,8 +8,10 @@ $mqtt_found=[];
 
 function setupMQTT($server, $port, $user, $password)
 {
-    $mqtt = new phpMQTT($server, $port, 'TasmoBackup');
-    //$mqtt = new Bluerhinos\phpMQTT($server, $port, 'TasmoBackup');
+    // A broker drops the older of two clients with the same name, a scan
+    // by hand would end the scheduled one.
+    $mqtt = new phpMQTT($server, $port, 'TasmoBackup-'.
+        bin2hex(random_bytes(4)));
 
     if(!$mqtt->connect(true, NULL, $user, $password)) {
         tbDebug('mqtt', 'connect to '.$server.':'.$port.' FAILED'.
@@ -18,6 +20,24 @@ function setupMQTT($server, $port, $user, $password)
     }
     tbDebug('mqtt', 'connected to '.$server.':'.$port);
     return $mqtt;
+}
+
+function mqttFromSettings()
+{
+    global $settings;
+
+    return setupMQTT($settings['mqtt_host'], $settings['mqtt_port'],
+        isset($settings['mqtt_user']) ? $settings['mqtt_user'] : '',
+        isset($settings['mqtt_password']) ? $settings['mqtt_password'] : '');
+}
+
+/* The topic every device listens to. */
+function mqttGroupTopic()
+{
+    global $settings;
+
+    return isset($settings['mqtt_topic']) && $settings['mqtt_topic'] !== ''
+        ? $settings['mqtt_topic'] : 'tasmotas';
 }
 
 /*

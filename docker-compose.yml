@@ -1,22 +1,18 @@
-version: '2'
 services:
     tasmobackup:
+        image: danmed/tasmobackupv1
+        container_name: TasmoBackup
+        restart: unless-stopped
         ports:
             - '8259:80'
         volumes:
             - ./data:/var/www/html/data
         environment:
-            # MYSQL env's are not needed if you are using sqlite
-            - MYSQL_SERVER=IPADDRESS
-            - MYSQL_USERNAME=USERNAME
-            - MYSQL_PASSWORD=PASSWORD
-            # change below to mysql if you don't want to use sqlite
-            # you will need to have a mysql server (set above) with a blank database already created.
             - DBTYPE=sqlite
-            # if using Mysql remove the data/ from the below line
-            # if using Sqlite the data/ is required!
+            # sqlite needs the data/ in front of the name
             - DBNAME=data/tasmobackup
-            # Optional timezone
+            # Optional
             #- TZ=America/New_York
-        container_name: TasmoBackup
-        image: 'danmed/tasmobackupv1'
+            # The owner of the files in ./data, 82:82 when not set
+            #- PUID=1000
+            #- PGID=1000

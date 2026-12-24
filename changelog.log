@@ -12,6 +12,13 @@
 * Send a Content-Security-Policy, scripts only run from our own files
 * The saved default password is no longer part of the device list page
 * Remove the Amount of Rows setting, the list shows every device
+* New small image on Alpine with PHP 8.5, 38 MB instead of 138
+* Works on networks with only IPv4, only IPv6, or both when one of them is broken
+* Wait for a database that starts later, and copy the sqlite file before an upgrade
+* Run as another user with PUID and PGID, read only, or as a normal user in Kubernetes
+* Fix PHP crashing on Kubernetes nodes with huge pages, reported by Errol Sancaktar in #90
+* Remove the images for 32-bit systems, armv7, armhf and i386 stay on 1.09
+* NGINX variables have no effect any more
 * Remove Bootstrap, jQuery and DataTables, the menus need a browser from 2024 or newer
 * Only ask GitHub for Tasmota releases when a device page is opened
 

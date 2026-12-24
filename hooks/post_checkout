@@ -56,15 +56,8 @@ done
 if [ ${NEED_QEMU} -gt 0 ]; then
   echo "✅ Copy qemu binaries into docker build context"
   echo "⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯"
-  # The current setup copies the qemu binary into the image (see Dockerfile)
-  # Pro:
-  #      - it's easy to run non-amd64 images on amd64 systems for debugging
-  # Contra:
-  #      - it's dead weight in the "destination" architecture and consumes space
-  # Alternative:
-  #      - use a multistage Dockerfile (no RUN in the last stage possible of course)
-  #      - wait for https://github.com/moby/moby/issues/14080
-  #
+  # hooks/.config looks for these files to see what can be built. They stay
+  # out of the image, hooks/pre_build loads the emulators into the kernel.
   docker create --name=qemu multiarch/qemu-user-static
   docker export qemu | tar -vx --wildcards 'usr/bin/qemu*'
   for arch in ${build_architectures[@]}; do

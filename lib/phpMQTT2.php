@@ -134,22 +134,12 @@ class phpMQTT
 			$this->password = $password;
 		}
 
-		if ($this->cafile) {
-			$socketContext = stream_context_create(
-				[
-					'ssl' => [
-						'verify_peer_name' => true,
-						'cafile' => $this->cafile
-					]
-				]
-			);
-			$this->socket = stream_socket_client('tls://' . $this->address . ':' . $this->port, $errno, $errstr, 60, STREAM_CLIENT_CONNECT, $socketContext);
-		} else {
-			$this->socket = stream_socket_client('tcp://' . $this->address . ':' . $this->port, $errno, $errstr, 60, STREAM_CLIENT_CONNECT);
-		}
+		$this->socket = $this->cafile
+			? tbStreamConnect('tls', $this->address, $this->port, ['verify_peer_name' => true, 'cafile' => $this->cafile], $errstr)
+			: tbStreamConnect('tcp', $this->address, $this->port, [], $errstr);
 
 		if (!$this->socket) {
-			$this->_errorMessage("stream_socket_create() $errno, $errstr");
+			$this->_errorMessage("stream_socket_client() $errstr");
 			return false;
 		}
 

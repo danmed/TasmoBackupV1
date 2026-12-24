@@ -1,0 +1,32 @@
+# TasmoBackup with a database server of its own. Put the password in a file
+# called .env next to this one, as MYSQL_PASSWORD=...
+services:
+    tasmobackup:
+        image: danmed/tasmobackupv1
+        restart: unless-stopped
+        ports:
+            - '8259:80'
+        volumes:
+            # The backups are files, also with mysql.
+            - ./data:/var/www/html/data
+        environment:
+            - DBTYPE=mysql
+            - MYSQL_SERVER=mysql
+            - MYSQL_USERNAME=tasmobackup
+            - MYSQL_PASSWORD=${MYSQL_PASSWORD}
+            # No data/ in front of the name here
+            - DBNAME=tasmobackup
+        # TasmoBackup waits for mysql by itself, this only sets the order.
+        depends_on:
+            - mysql
+
+    mysql:
+        image: mariadb:11
+        restart: unless-stopped
+        volumes:
+            - ./mysql:/var/lib/mysql
+        environment:
+            - MARIADB_RANDOM_ROOT_PASSWORD=1
+            - MARIADB_DATABASE=tasmobackup
+            - MARIADB_USER=tasmobackup
+            - MARIADB_PASSWORD=${MYSQL_PASSWORD}

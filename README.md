@@ -90,32 +90,37 @@ Scroll down near the bottom and locate TasmoBackup
 
 More info at: https://www.home-assistant.io/hassio/installing_third_party_addons/
 
+The add-on runs on amd64 and aarch64. Version 1.09 is the last one for armv7,
+armhf and i386.
+
 # Install via Docker-compose
 ```yaml
-version: '2'
 services:
     tasmobackup:
+        image: danmed/tasmobackupv1
+        container_name: TasmoBackup
+        restart: unless-stopped
         ports:
             - '8259:80'
         volumes:
             - ./data:/var/www/html/data
         environment:
-            # MYSQL env's are not needed if you are using sqlite
-            - MYSQL_SERVER=IPADDRESS
-            - MYSQL_USERNAME=USERNAME
-            - MYSQL_PASSWORD=PASSWORD
-            # change below to mysql if you don't want to use sqlite
-            # you will need to have a mysql server (set above) with a blank database already created.
             - DBTYPE=sqlite
-            # if using Mysql remove the data/ from the below line
-            # if using Sqlite the data/ is required!
+            # sqlite needs the data/ in front of the name
             - DBNAME=data/tasmobackup
-        container_name: TasmoBackup
-        image: 'danmed/tasmobackupv1'
+            # Optional
+            #- TZ=America/New_York
+            # The owner of the files in ./data, 82:82 when not set
+            #- PUID=1000
+            #- PGID=1000
 ```
+
+[examples/docker-compose.mysql.yml](examples/docker-compose.mysql.yml) adds a
+MySQL server.
+
 # Docker Run
 
-SQLITE: 
+SQLITE:
 ```
 docker run -d -p 8259:80 -v ./data:/var/www/html/data -e DBTYPE=sqlite -e DBNAME=data/tasmobackup --name TasmoBackup danmed/tasmobackupv1
 ```
@@ -123,8 +128,59 @@ Note : pay attention to the difference's between the sqlite and mysql database n
 
 MYSQL:
 ```
-docker run -d -p 8259:80 -v ./data:/var/www/html/data -e DBTYPE=mysql -e MYSQL_SERVER=192.168.2.10 -e MYSQL_USERNAME=root -e MYSQL_PASSWORD=password -e DBNAME=tasmobackup --name TasmoBackup danmed/tasmobackupv1
+docker run -d -p 8259:80 -v ./data:/var/www/html/data -e DBTYPE=mysql -e MYSQL_SERVER=192.0.2.10 -e MYSQL_USERNAME=root -e MYSQL_PASSWORD=password -e DBNAME=tasmobackup --name TasmoBackup danmed/tasmobackupv1
 ```
+
+# Unraid
+Copy [examples/unraid.xml](examples/unraid.xml) to
+`/boot/config/plugins/dockerMan/templates-user/my-TasmoBackup.xml` and pick it
+under Docker, Add Container, Template. It sets PUID 99 and PGID 100, so the
+backups belong to nobody:users like the rest of appdata.
+
+# Kubernetes
+```
+kubectl apply -f examples/kubernetes.yaml
+```
+[The example](examples/kubernetes.yaml) runs as uid 82 with a read only root
+file system and no capabilities. Keep it at one replica with sqlite.
+
+# Container settings
+
+| Variable | Default | |
+|---|---|---|
+| `DBTYPE` | `sqlite` | `sqlite` or `mysql` |
+| `DBNAME` | `data/tasmobackup` | The sqlite file without `.sqlite3`, or the name of the mysql database |
+| `MYSQL_SERVER` | | A name or an address, IPv4 or IPv6. Another port goes behind it, `db.example.org;port=3307` |
+| `MYSQL_USERNAME`, `MYSQL_PASSWORD` | | |
+| `TZ` | `UTC` | Such as `Europe/Berlin` |
+| `PUID`, `PGID` | `82`, `82` | Who the app runs as and who owns the files in the data folder |
+| `HTTP_PORT` | `80` | The port inside the container |
+
+The container writes these into `data/config.inc.php` on its first start, as
+references to the variables. A config that is already there wins over them, and
+the log says so when the two differ. In Home Assistant the add-on options win.
+
+The container starts as root to set the owner of the data folder, then
+everything runs as PUID. To start without root, use `--user` with the uid that
+owns the folder. With `--read-only` add `--tmpfs /tmp`.
+
+It needs no particular IP version. It listens on IPv4 and IPv6, or on the one
+the network has. When a name has an address of each kind and only one of them
+works, it finds that one.
+
+`/health.php` answers 200, or 503 while the database is away. Docker's health
+check uses it.
+
+# Upgrading to 2.0
+Start the new version on your data folder or your MySQL database. It works from
+any 1.x version, and the first start brings the database up to date.
+
+* Before it changes a sqlite file it saves a copy next to it, as
+  `tasmobackup-schema0-<date>.sqlite3`. To go back to 1.x, stop the container,
+  put that copy back under its old name and start the old version.
+* For MySQL make a dump yourself first.
+* There is no image for 32-bit arm and i386 any more. Stay on 1.09 there.
+* The `NGINX_*` variables do nothing now, there is no nginx in the image.
 
 # Install via Raw PHP
 ```
@@ -147,8 +203,8 @@ that from the .htaccess file when AllowOverride permits it. For nginx add
 location ^~ /data/ { deny all; }
 ```
 
-Run the upgrade.php script to initialize your new database, or to upgrade
-your existing one when changing versions.
+The first page you open creates the database, and upgrades it when you change
+versions. `php upgrade.php` does the same from the command line.
 
 # Security
 TasmoBackup has no login of its own. Anyone who can open the web port can read
@@ -162,7 +218,8 @@ unless you allow public ones in the settings. Give the broker a login, and TLS i
 your devices can do it.
 
 # Scheduled Backups
-* backupall.php exists to do literally that.. Schedule this with your chosen means (nodered, curl, scheduled tasks etc)
+* The container and the Home Assistant add-on do this by themselves, 8 minutes past every hour. A device gets a new backup when its last one is older than Backup-All Min Hours in the settings.
+* On your own web server, schedule `php backupall.php --scheduled` in cron, or open backupall.php with your chosen means (nodered, curl, scheduled tasks etc)
 
 # Screenshots
 
@@ -179,6 +236,10 @@ your devices can do it.
     make test-live    read only checks against real devices on your network, nothing is
                        written or restored, see tests/test_live.php for TB_LIVE_RANGE /
                        TB_LIVE_DEVICE
+    tests/image/run.sh <image>
+                     tests of a built image in its own docker networks, about
+                     80 seconds: IPv4 and IPv6 setups, upgrades from
+                     old releases, start modes, what the web server hands out
 
 ## Building
 

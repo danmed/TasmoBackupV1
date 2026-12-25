@@ -8,10 +8,16 @@
  * data- attributes.
  */
 
-/* Home Assistant's proxy sets this header, nothing else does. */
+/*
+ * Home Assistant's proxy sets these. The first one is gone from 2027.12 on, and
+ * the second one comes from other proxies too.
+ */
 function tbInHomeAssistant()
 {
-    return isset($_SERVER['HTTP_X_INGRESS_PATH']);
+    return isset($_SERVER['HTTP_X_INGRESS_PATH']) ||
+        (isset($_SERVER['HTTP_X_FORWARDED_PREFIX']) &&
+        strpos($_SERVER['HTTP_X_FORWARDED_PREFIX'],
+            '/api/hassio_ingress/') === 0);
 }
 
 /*

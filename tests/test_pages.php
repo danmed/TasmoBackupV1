@@ -451,8 +451,11 @@ function () {
 
 test('home assistant mode follows its proxy header', function () {
     assertTrue(strpos(tb_web('index.php'), ' data-ha>') === false);
-    assertTrue(strpos(tb_web('index.php', null,
-        array('X-Ingress-Path: /api/hassio_ingress/x')), ' data-ha>') !== false);
+    foreach (array('X-Ingress-Path: /api/hassio_ingress/x' => true,
+            'X-Forwarded-Prefix: /api/hassio_ingress/x' => true,
+            'X-Forwarded-Prefix: /tasmobackup' => false) as $header => $is)
+        assertSame($is, strpos(tb_web('index.php', null, array($header)),
+            ' data-ha>') !== false, $header);
 });
 
 test('mqtt can be switched off without losing the broker', function () {

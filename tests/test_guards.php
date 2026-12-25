@@ -546,4 +546,21 @@ test('long names are cut to what the columns take', function () {
         str_repeat('h', 200)));
 });
 
+test('a device only moves when it is gone from its old address', function () {
+    global $addr;
+    $new = str_replace('127.0.0.1', 'localhost', $addr);
+    foreach (array($addr => $addr, '127.0.0.1:1' => $new) as $old => $now) {
+        foreach (array(false, true) as $known) { // is the new address in use
+            $id = tb_device(array('hostname' => 'lamp'));
+            dbDeviceUpdate($id, null, $old, null, 'own', '02:00:00:00:00:01');
+            if ($known)
+                dbDeviceAdd('Other', $new, '1', '', '02:00:00:00:00:08');
+            addTasmotaDevice($new, 'admin', 'default', true, false, 0);
+            assertSame(array($now, $now === $old ? 'own' : 'default'), array(
+                dbDeviceId($id)['ip'], dbDeviceId($id)['password']), $old);
+            assertCount($known ? 2 : 1, dbDevices());
+        }
+    }
+});
+
 tb_test_exit();

@@ -376,4 +376,20 @@ test('the example config works as it is', function () {
     assertFileExists($dir.'/data/tasmobackup.sqlite3');
 });
 
+test('the .htaccess keeps the whole data folder closed', function () {
+    preg_match_all('/^RedirectMatch 403 (\S+)/m', tb_file('.htaccess'), $m);
+    $closed = function ($url) use ($m) {
+        foreach ($m[1] as $re)
+            if (preg_match('#'.$re.'#', $url))
+                return true;
+        return false;
+    };
+    // The backup folder can have another name in the settings.
+    foreach (array('/data/backups/Lamp/a.dmp', '/data/mine/Lamp/a.zip',
+            '/tasmo/data/tasmobackup.sqlite3', '/data/config.inc.php') as $url)
+        assertTrue($closed($url), $url);
+    foreach (array('/', '/index.php', '/resources/app.css') as $url)
+        assertFalse($closed($url), $url);
+});
+
 tb_test_exit();

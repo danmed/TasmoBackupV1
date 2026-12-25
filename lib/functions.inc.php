@@ -1057,8 +1057,11 @@ function downloadZipOf($entries, $zipnameprefix, $description)
     header("Content-Type: application/zip",true);
     header("Content-Transfer-Encoding: binary",true);
     header('Content-Length: '. filesize($tmpfile),true);
-    readfile($tmpfile);
+    // Gone from the folder before the first byte is sent. When the browser
+    // stops the download, the script ends right there.
+    $fp = fopen($tmpfile, 'rb');
     @unlink($tmpfile);
+    fpassthru($fp);
     exit(0);
 }
 

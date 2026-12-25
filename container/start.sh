@@ -92,7 +92,9 @@ upgrade=
 # Still there after a power cut or a kill, and the number in it can belong
 # to another process by now. Apache would not start.
 rm -f /tmp/httpd.pid
-httpd -D FOREGROUND -f /etc/tasmobackup/httpd.conf & web=$!
+ha=
+[ ! -e /data/options.json ] || ha="-D HomeAssistant"
+httpd -D FOREGROUND $ha -f /etc/tasmobackup/httpd.conf & web=$!
 supercronic -no-reap -quiet -passthrough-logs /etc/tasmobackup/crontab & cron=$!
 # A signal that came between the two has only reached the first.
 [ -z "$stopping" ] || stop

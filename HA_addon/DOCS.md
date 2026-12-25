@@ -33,6 +33,8 @@ old one are not copied.
 Only administrators see TasmoBackup in the sidebar. Supervisor 2026.10.2 and
 newer refuse everybody else, older ones only hide the entry.
 
+Other apps cannot open it over the internal network of Home Assistant.
+
 The port under Network is off. When you set one, anybody who can reach it can
 read the device passwords and restore configs, there is no login.
 

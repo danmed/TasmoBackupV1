@@ -158,6 +158,7 @@ dialog label.f small { font-weight: 400; color: var(--tb-muted); }
 .swap { display: inline-grid; } .swap > * { grid-area: 1 / 1; } .swap > :last-child, .busy .swap > :first-child { visibility: hidden; } .busy .swap > :last-child { visibility: visible; }
 .top { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: minmax(0, 1fr); background: var(--tb-bg); padding-block: 8px; margin-block: -8px 8px; } .top > * { grid-area: 1 / 1; margin: 0; } .top > .off { visibility: hidden; }
 .t.set-widths { table-layout: fixed; } .t.set-widths td { overflow-wrap: anywhere; }
+.b.icon.busy { color: var(--tb-accent); } .busy .st { white-space: normal; } .busy .st::before { visibility: hidden; width: 0; margin-inline-end: -8px; }
 .busy svg { animation: turn 1s linear infinite; } @keyframes turn { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .busy svg { animation-duration: 4s; } .sw::after { transition: none; } }
 

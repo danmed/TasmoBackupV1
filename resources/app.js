@@ -36,6 +36,21 @@
     button.classList.add('busy');
     // After the submit, a disabled button would not be sent.
     setTimeout(function () { button.disabled = true; }, 0);
+    var menu = button.closest('.menu');
+    if (menu)
+      busyRow(menu, button);
+  }
+
+  // The menu closes with the click, so its row has to show the work.
+  function busyRow(menu, item) {
+    var opener = menu.previousElementSibling;
+    var last = menu.closest('tr').querySelector('.last');
+    opener.querySelector('use').setAttribute('href',
+      item.querySelector('use').getAttribute('href'));
+    opener.classList.add('busy');
+    opener.disabled = true;
+    last.classList.add('busy');
+    last.firstElementChild.textContent = item.dataset.busy;
   }
 
   document.addEventListener('click', function (e) {

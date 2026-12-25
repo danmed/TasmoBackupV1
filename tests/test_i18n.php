@@ -186,12 +186,4 @@ function () {
     assertSame('', tbFormatDateTime('   '));
 });
 
-test('the datatables language block is valid json', function () {
-    tbSetupLocale('en');
-    $j = json_decode(tbDataTablesLanguage(), true);
-    assertTrue(is_array($j), 'not decodable');
-    assertTrue(isset($j['paginate']['next']), 'paginate missing');
-    assertTrue(isset($j['search']), 'search missing');
-});
-
 tb_test_exit();

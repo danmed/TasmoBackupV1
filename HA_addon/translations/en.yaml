@@ -1,0 +1,16 @@
+configuration:
+  DBTYPE:
+    name: Database
+    description: sqlite needs nothing else. mysql is for a MySQL or MariaDB server, fill in the fields below.
+  DBNAME:
+    name: Database name
+    description: The name on the MySQL server. For sqlite it is a file, leave it as it is.
+  MYSQL_SERVER:
+    name: MySQL server
+    description: Name or address, core-mariadb for the MariaDB app.
+  MYSQL_USERNAME:
+    name: MySQL user
+  MYSQL_PASSWORD:
+    name: MySQL password
+network:
+  80/tcp: Web page without a login. Leave it empty to only use the sidebar.

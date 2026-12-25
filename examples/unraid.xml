@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!-- Save as /boot/config/plugins/dockerMan/templates-user/my-TasmoBackup.xml,
+     then pick it under Docker, Add Container, Template. -->
+<Container version="2">
+  <Name>TasmoBackup</Name>
+  <Repository>danmed/tasmobackupv1</Repository>
+  <Registry>https://hub.docker.com/r/danmed/tasmobackupv1</Registry>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/danmed/TasmoBackupV1/issues</Support>
+  <Project>https://github.com/danmed/TasmoBackupV1</Project>
+  <Overview>Backs up the configuration of Tasmota, WLED and OpenBeken devices, by hand and on a schedule, and restores it.</Overview>
+  <Category>HomeAutomation: Backup:</Category>
+  <WebUI>http://[IP]:[PORT:80]/</WebUI>
+  <Icon>https://raw.githubusercontent.com/danmed/TasmoBackupV1/master/TasmoBackup.png</Icon>
+  <Config Name="Web port" Target="80" Default="8259" Mode="tcp" Description="Port of the web page" Type="Port" Display="always" Required="true" Mask="false">8259</Config>
+  <Config Name="Data" Target="/var/www/html/data" Default="/mnt/user/appdata/tasmobackup" Mode="rw" Description="The database, the config and the backups" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/tasmobackup</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User that owns the files in Data" Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group that owns the files in Data" Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+  <Config Name="Database type" Target="DBTYPE" Default="sqlite|mysql" Mode="" Description="sqlite is a file in Data. mysql needs a server with an empty database." Type="Variable" Display="always" Required="true" Mask="false">sqlite</Config>
+  <Config Name="Database name" Target="DBNAME" Default="data/tasmobackup" Mode="" Description="data/tasmobackup for sqlite. For mysql the name of the database, without data/." Type="Variable" Display="always" Required="true" Mask="false">data/tasmobackup</Config>
+  <Config Name="MySQL server" Target="MYSQL_SERVER" Default="" Mode="" Description="Only for mysql" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="MySQL user" Target="MYSQL_USERNAME" Default="" Mode="" Description="Only for mysql" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="MySQL password" Target="MYSQL_PASSWORD" Default="" Mode="" Description="Only for mysql" Type="Variable" Display="advanced" Required="false" Mask="true"/>
+</Container>

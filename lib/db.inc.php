@@ -2,179 +2,220 @@
 
 require_once(__DIR__.'/../data/config.inc.php');
 require_once(__DIR__.'/debug.inc.php');
+require_once(__DIR__.'/connect.inc.php');
 
 global $db_handle;
 global $settings;
-global $db_upgrade;
+global $db_upgrade; // true: check every migration, whatever the version says
+global $db_wait;    // seconds to wait for a mysql server that is starting
 
-if ($DBType=='mysql') {
-    $db_handle = new \PDO('mysql:host='.$DBServer.';dbname='.$DBName, $DBUser, $DBPassword);
-    $GLOBALS['DBType']='mysql';
-}
-if ($DBType=='sqlite') {
-    if (!isset($DBName)) {
-        $DBName = 'data/tasmobackupdb';
-    }
-    if (substr_compare($DBName,'data/',0,5)==0) {
-        $DBName = __DIR__.'/../'.$DBName;
-    }
-    $db_handle = new \PDO('sqlite:'.$DBName.'.sqlite3');
-    $GLOBALS['DBType']='sqlite';
-}
+// The number of the newest migration in schema.inc.php.
+define('TB_SCHEMA_VERSION', 6);
 
-if ($db_handle && $db_upgrade) {
-    if ($GLOBALS['DBType']=='mysql') {
-        $db_handle->exec("CREATE TABLE IF NOT EXISTS devices (
-            id int(11) AUTO_INCREMENT PRIMARY KEY NOT NULL,
-            name varchar(128) NOT NULL,
-            ip varchar(64) NOT NULL,
-            mac varchar(32) NOT NULL,
-            hostname varchar(128) NOT NULL DEFAULT '',
-            type int(4) NOT NULL DEFAULT 0,
-            version varchar(128) NOT NULL,
-            lastbackup datetime DEFAULT NULL,
-            noofbackups int(11) DEFAULT NULL,
-            password varchar(128) DEFAULT NULL )
-        ");
+$DBType = empty($DBType) ? 'sqlite' : strtolower($DBType);
+$GLOBALS['DBType'] = $DBType;
 
-        $db_handle->exec("CREATE TABLE IF NOT EXISTS backups (
-            id bigint(20) AUTO_INCREMENT PRIMARY KEY NOT NULL,
-            deviceid int(11) NOT NULL,
-            name varchar(128) NOT NULL,
-            version varchar(128) NOT NULL,
-            date datetime DEFAULT NULL,
-            filename varchar(1080),
-            data text,
-            locked int(1) NOT NULL DEFAULT 0,
-            INDEX (deviceid,date) )
-        ");
+/*
+ * The mysql connection. $server goes into the dsn as it is, so
+ * "db.example.org;port=3307" works.
+ */
+function dbOpenMysql($server, $name, $user, $password)
+{
+    $part = explode(';', $server, 2);
+    $host = trim($part[0], '[]');
+    $rest = (isset($part[1]) ? ';'.$part[1] : '').';dbname='.$name;
+    $open = function ($to) use ($rest, $user, $password) {
+        return @new \PDO('mysql:host='.tbBracketIp($to).$rest, $user,
+            $password, array(\PDO::ATTR_TIMEOUT => 5));
+    };
 
-        $db_handle->exec("CREATE TABLE IF NOT EXISTS settings (
-            name varchar(128) PRIMARY KEY NOT NULL,
-            value varchar(255) NOT NULL )
-        ");
+    // localhost means the unix socket to the mysql driver.
+    if ($host === 'localhost' || filter_var($host, FILTER_VALIDATE_IP))
+        return $open($host);
 
-        $stm=$db_handle->prepare("SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='".$GLOBALS['DBName']."' AND TABLE_NAME='devices' AND COLUMN_NAME='mac';");
-        $stm->execute();
-        $cnt=intval($stm->fetchColumn());
-        if($cnt<1) {
-            $db_handle->exec("ALTER TABLE devices ADD COLUMN mac varchar(32) NOT NULL DEFAULT '' AFTER ip;");
-        }
-
-        $stm=$db_handle->prepare("SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='".$GLOBALS['DBName']."' AND TABLE_NAME='devices' AND COLUMN_NAME='type';");
-        $stm->execute();
-        $cnt=intval($stm->fetchColumn());
-        if($cnt<1) {
-            $db_handle->exec("ALTER TABLE devices ADD COLUMN type int(3) NOT NULL DEFAULT 0 AFTER mac;");
-        }
-
-        $stm=$db_handle->prepare("SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='".$GLOBALS['DBName']."' AND TABLE_NAME='devices' AND COLUMN_NAME='hostname';");
-        $stm->execute();
-        $cnt=intval($stm->fetchColumn());
-        if($cnt<1) {
-            $db_handle->exec("ALTER TABLE devices ADD COLUMN hostname varchar(128) NOT NULL DEFAULT '' AFTER mac;");
-        }
-
-        $stm=$db_handle->prepare("SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='".$GLOBALS['DBName']."' AND TABLE_NAME='backups' AND COLUMN_NAME='locked';");
-        $stm->execute();
-        $cnt=intval($stm->fetchColumn());
-        if($cnt<1) {
-            $db_handle->exec("ALTER TABLE backups ADD COLUMN locked int(1) NOT NULL DEFAULT 0;");
+    // Written below when only one of the addresses works, so that not
+    // every page has to wait for the dead one first.
+    $memo = __DIR__.'/../data/mysql-address.json';
+    $known = is_file($memo) && filemtime($memo) > time() - 3600
+        ? json_decode((string)file_get_contents($memo), true) : null;
+    if (isset($known['host'], $known['ip']) && $known['host'] === $server) {
+        try {
+            return $open($known['ip']);
+        } catch (\PDOException $e) {
+            // Another server can have this address by now.
+            @unlink($memo);
         }
     }
-
-    if ($GLOBALS['DBType']=='sqlite') {
-        $db_handle->exec("CREATE TABLE IF NOT EXISTS devices (
-            id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-            name varchar(128) NOT NULL,
-            ip varchar(64) NOT NULL,
-            mac varchar(32) NOT NULL,
-	    hostname varchar(128) NOT NULL DEFAULT '',
-	    type INTEGER NOT NULL DEFAULT 0,
-	    version varchar(128) NOT NULL,
-	    lastbackup datetime DEFAULT NULL,
-	    noofbackups INTEGER DEFAULT NULL,
-	    password varchar(128) DEFAULT NULL )
-        ");
-
-        $db_handle->exec("CREATE TABLE IF NOT EXISTS backups (
-            id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-            deviceid INTEGER NOT NULL,
-            name varchar(128) NOT NULL,
-            version varchar(128) NOT NULL,
-            date datetime DEFAULT NULL,
-            filename varchar(1080),
-            data text,
-            locked INTEGER NOT NULL DEFAULT 0 )
-        ");
-
-        $db_handle->exec("CREATE INDEX IF NOT EXISTS backupsdeviceid
-            ON backups(deviceid, date)
-        ");
-
-        $db_handle->exec("CREATE TABLE IF NOT EXISTS settings (
-            name varchar(128) PRIMARY KEY NOT NULL,
-            value varchar(255) NOT NULL )
-        ");
-
-        $curstate = error_reporting();
-        error_reporting(0);
-        // php8 defaults PDO to ERRMODE_EXCEPTION, so a column that is
-        // already there throws instead of just warning
-        try {
-            @$db_handle->exec("ALTER TABLE devices ADD COLUMN mac varchar(32) NOT NULL DEFAULT ''");
-        } catch (PDOException $e) {
-        }
-        try {
-            @$db_handle->exec("ALTER TABLE devices ADD COLUMN type INTEGER NOT NULL DEFAULT 0");
-        } catch (PDOException $e) {
-        }
-        try {
-            @$db_handle->exec("ALTER TABLE devices ADD COLUMN hostname varchar(128) NOT NULL DEFAULT ''");
-        } catch (PDOException $e) {
-        }
-        try {
-            @$db_handle->exec("ALTER TABLE backups ADD COLUMN locked INTEGER NOT NULL DEFAULT 0");
-        } catch (PDOException $e) {
-        }
-        error_reporting($curstate);
-    }
-
-    // Rows written before macs were normalised can hold any spelling,
-    // aa-bb-cc-dd-ee-ff or aabbccddeeff. Lookups fold case but cannot
-    // fold separators in portable sql, so bring the stored values into
-    // the one shape now. Cheap, only runs on the upgrade path.
-    if ($db_handle) {
-        $stm=$db_handle->prepare("select id,mac from devices where mac <> ''");
-        if($stm->execute()) {
-            $fix=array();
-            while($row=$stm->fetch(PDO::FETCH_ASSOC)) {
-                $norm=dbNormalizeMac($row['mac']);
-                if($norm !== '' && $norm !== $row['mac'])
-                    $fix[$row['id']]=$norm;
-            }
-            if(count($fix)>0) {
-                $upd=$db_handle->prepare("update devices set mac = :mac where id = :id");
-                foreach($fix as $id => $norm) {
-                    $upd->bindValue(':mac',$norm,PDO::PARAM_STR);
-                    $upd->bindValue(':id',$id,PDO::PARAM_INT);
-                    $upd->execute();
-                }
-            }
-        }
+    try {
+        return $open($host);
+    } catch (\PDOException $e) {
+        if ($e->getCode() != 2002)
+            throw $e;
+        $ip = tbReachableIp($host,
+            preg_match('/;port=(\d+)/', $rest, $m) ? $m[1] : 3306);
+        if ($ip === '')
+            throw $e;
+        $db = $open($ip);
+        @file_put_contents($memo,
+            json_encode(array('host' => $server, 'ip' => $ip)));
+        return $db;
     }
 }
 
-if ($db_handle) {
-    $stm = $db_handle->prepare("select name,value from settings");
-    if($stm && $stm->execute()) {
-        while($result=$stm->fetch(PDO::FETCH_ASSOC)) {
-            $settings[$result['name']]=$result['value'];
-        }
+function dbOpenSqlite($name)
+{
+    $root = dirname(__DIR__).'/';
+    if (empty($name))
+        $name = 'data/tasmobackupdb';
+    // A bare name is a file next to the pages. Those are read only in the
+    // container, and lost with it, so there it belongs into data too.
+    if (strpos($name, '/') === false && !is_writable($root) &&
+            !file_exists($root.$name.'.sqlite3'))
+        $name = 'data/'.$name;
+    if (strncmp($name, 'data/', 5) === 0)
+        $name = $root.$name;
+    $GLOBALS['db_file'] = $name.'.sqlite3';
+    return new \PDO('sqlite:'.$name.'.sqlite3');
+}
+
+/* The settings table as an array, empty when there is no table yet. */
+function dbLoadSettings()
+{
+    global $db_handle;
+
+    $found = array();
+    try {
+        $stm = $db_handle->query('select name,value from settings');
+        while ($stm && $row = $stm->fetch(PDO::FETCH_ASSOC))
+            $found[$row['name']] = $row['value'];
+    } catch (PDOException $e) {
+        // sqlite says HY000 for every error, mysql 42S02 for this one
+        if ($GLOBALS['DBType'] === 'mysql' && $e->getCode() !== '42S02')
+            throw $e;
+        if ($GLOBALS['DBType'] === 'sqlite' &&
+                strpos($e->getMessage(), 'no such table') === false)
+            throw $e;
+    }
+    return $found;
+}
+
+/*
+ * A lock that every container on the same mysql database shares, released
+ * by dbUnlock() or with the connection. Sqlite has its own for writers.
+ */
+function dbLockName($what)
+{
+    global $db_handle;
+
+    // The server has one namespace, of 64 characters, for all databases.
+    return $db_handle->quote('tasmobackup_'.$what.'_'.md5((string)
+        $db_handle->query('select database()')->fetchColumn()));
+}
+
+function dbLock($what, $seconds)
+{
+    global $db_handle;
+
+    if ($GLOBALS['DBType'] !== 'mysql')
+        return true;
+    try {
+        return $db_handle->query('select get_lock('.dbLockName($what).', '.
+            intval($seconds).')')->fetchColumn() == 1;
+    } catch (PDOException $e) {
+        return true; // Galera has no get_lock
     }
 }
 
-if(!isset($settings['backup_folder']))
+function dbUnlock($what)
+{
+    global $db_handle;
+
+    if ($GLOBALS['DBType'] !== 'mysql')
+        return;
+    try {
+        $db_handle->query('select release_lock('.dbLockName($what).')');
+    } catch (PDOException $e) {
+        // The connection is gone, and the lock with it.
+    }
+}
+
+/*
+ * Nothing works without the database. Say so in the log and on the page,
+ * the next request tries again.
+ */
+function dbUnavailable($e)
+{
+    global $DBType, $DBServer;
+
+    error_log('TasmoBackup [db] '.($DBType === 'mysql'
+        ? 'mysql at '.$DBServer : (isset($GLOBALS['db_file'])
+        ? 'sqlite file '.$GLOBALS['db_file'] : 'config')).
+        ': '.$e->getMessage());
+    if (PHP_SAPI === 'cli')
+        exit(1);
+    if (!headers_sent()) {
+        while (ob_get_level() > 0) // half a page
+            ob_end_clean();
+        http_response_code(503);
+        header('Content-Type: text/plain; charset=utf-8');
+        header('Retry-After: 10');
+    }
+    echo "TasmoBackup cannot use its database right now.\n".
+        "The reason is in the log. This page works again once the ".
+        "database does.\n";
+    exit;
+}
+
+// Also for a write that fails later, when the file is read only or the disk
+// is full.
+if (PHP_SAPI !== 'cli')
+    set_exception_handler(function ($e) {
+        if ($e instanceof PDOException)
+            dbUnavailable($e);
+        throw $e;
+    });
+
+if ($DBType !== 'sqlite' && $DBType !== 'mysql')
+    dbUnavailable(new Exception('the database type is "'.$DBType.
+        '", it has to be sqlite or mysql'));
+
+$db_until = time() + (int)$db_wait;
+while (true) {
+    try {
+        $db_handle = $DBType === 'mysql'
+            ? dbOpenMysql((string)$DBServer, $DBName, $DBUser, $DBPassword)
+            : dbOpenSqlite(isset($DBName) ? $DBName : '');
+        break;
+    } catch (PDOException $e) {
+        // 2002 no connection, 2006 lost it during the login, 1040 too
+        // many connections. Anything else does not get better by waiting.
+        if ($DBType !== 'mysql' || time() >= $db_until ||
+                !in_array($e->getCode(), array(2002, 2006, 1040)))
+            dbUnavailable($e);
+        if (empty($db_waiting))
+            error_log('TasmoBackup [db] waiting up to '.$db_wait.
+                ' seconds for mysql at '.$DBServer.': '.$e->getMessage());
+        $db_waiting = true;
+        sleep(2);
+    }
+}
+
+// The version is one of the settings every page loads anyway, so a
+// database that is behind gets its migrations from the first request that
+// reaches it. A mysql server that comes up late needs no restart.
+try {
+    $settings = dbLoadSettings();
+    if ($db_upgrade || !isset($settings['schema_version']) ||
+            intval($settings['schema_version']) < TB_SCHEMA_VERSION) {
+        require_once(__DIR__.'/schema.inc.php');
+        dbMigrate((bool)$db_upgrade);
+        $settings = dbLoadSettings();
+    }
+} catch (Exception $e) {
+    dbUnavailable($e);
+}
+
+if(!isset($settings['backup_folder']) || $settings['backup_folder'] === '')
     $settings['backup_folder']='data/backups/';
 else if(substr($settings['backup_folder'],-1) !== '/')
     $settings['backup_folder'] .= '/';
@@ -223,7 +264,17 @@ function dbNormalizeHostname($hostname)
 {
     if(!isset($hostname))
         return '';
-    return strtolower(trim($hostname," \t\n\r\0\x0B."));
+    return dbFit(strtolower(trim($hostname," \t\n\r\0\x0B.")));
+}
+
+/*
+ * What a device reports, cut to what a name, version or hostname column
+ * takes. Mysql refuses the whole row when it is longer.
+ */
+function dbFit($text)
+{
+    return preg_match('/^.{0,128}/us', (string)$text, $m) ? $m[0]
+        : substr((string)$text, 0, 128);
 }
 
 function dbDeviceFind($ip=NULL,$mac=NULL,$hostname=NULL)
@@ -369,13 +420,11 @@ function dbBackupList($id,$days=0)
     global $db_handle;
 
     $days=intval($days);
-    $datecond='';
-    if($days>0) {
-        $date = date('Y-m-d H:i:s',time()-(86400*$days));
-        $datecond = ' and date < "'.$date.'" ';
-    }
-    $stm = $db_handle->prepare("select * from backups where deviceid = :id ".$datecond." order by date desc");
+    $stm = $db_handle->prepare("select * from backups where deviceid = :id ".
+        ($days>0 ? "and date < :date " : "")."order by date desc");
     $stm->bindValue(':id', $id, PDO::PARAM_INT);
+    if($days>0)
+        $stm->bindValue(':date', date('Y-m-d H:i:s',time()-(86400*$days)), PDO::PARAM_STR);
     if (!$stm->execute()) {
         return false;
     }
@@ -506,12 +555,12 @@ function dbDeviceAdd($name, $ip, $version, $password, $mac, $type=0, $hostname='
 {
     global $db_handle;
     $stm = $db_handle->prepare("INSERT INTO devices (name,ip,mac,hostname,type,version,password) VALUES (:name, :ip, :mac, :hostname, :type, :version, :password)");
-    $stm->bindValue(':name', $name, PDO::PARAM_STR);
+    $stm->bindValue(':name', dbFit($name), PDO::PARAM_STR);
     $stm->bindValue(':ip', $ip, PDO::PARAM_STR);
     $stm->bindValue(':mac', dbNormalizeMac($mac), PDO::PARAM_STR);
     $stm->bindValue(':hostname', dbNormalizeHostname($hostname), PDO::PARAM_STR);
     $stm->bindValue(':type', $type, PDO::PARAM_INT);
-    $stm->bindValue(':version', $version, PDO::PARAM_STR);
+    $stm->bindValue(':version', dbFit($version), PDO::PARAM_STR);
     $stm->bindValue(':password', $password, PDO::PARAM_STR);
 
     return $stm->execute();
@@ -519,22 +568,33 @@ function dbDeviceAdd($name, $ip, $version, $password, $mac, $type=0, $hostname='
 
 function dbDeviceRename($oldip, $name, $ip, $password, $mac=NULL)
 {
-    global $db_handle;
-
     // Resolve a single row first. Updating straight off the address
     // rewrote every row that happened to share the old ip, and it
     // reported success even when it matched nothing at all.
     $id=dbDeviceFind($oldip,$mac,NULL);
-    if($id===false)
-        return false;
+    return $id!==false && dbDeviceUpdate($id,$name,$ip,NULL,$password);
+}
 
-    $stm = $db_handle->prepare("UPDATE devices SET name = :name, ip = :ip, password = :password WHERE id = :id");
-    $stm->bindValue(':name', $name, PDO::PARAM_STR);
-    $stm->bindValue(':ip', $ip, PDO::PARAM_STR);
-    $stm->bindValue(':password', $password, PDO::PARAM_STR);
-    $stm->bindValue(':id', $id, PDO::PARAM_INT);
+/* The user says that another board is this device now. */
+function dbDeviceNewBoard($id, $mac, $hostname)
+{
+    global $db_handle;
 
-    return $stm->execute();
+    $db_handle->prepare('update devices set mac = ?, hostname = ? where id = ?')
+        ->execute(array(dbNormalizeMac($mac), dbNormalizeHostname($hostname), $id));
+}
+
+/*
+ * Whether a Tasmota opens its console and upgrade page from a link of ours,
+ * '1' or '0' as it says, and '' when it did not say.
+ */
+function dbDeviceHttpApi($id, $value)
+{
+    global $db_handle;
+
+    $db_handle->prepare('update devices set http_api = ? where id = ?')
+        ->execute(array($value === '' ? null : ($value === '0' ? 0 : 1),
+        $id));
 }
 
 function dbDeviceDelById($id)
@@ -542,6 +602,9 @@ function dbDeviceDelById($id)
     global $db_handle;
     $id=intval($id);
     if($id==0)
+        return false;
+    // Without its device no page would show a locked backup any more.
+    if(dbBackupCount($id) > dbBackupCount($id,true))
         return false;
     dbBackupTrim($id,0,0,true);
     $stm = $db_handle->prepare("delete from devices where id = :id");
@@ -594,11 +657,11 @@ function dbDeviceUpdate($id=NULL,$name=NULL,$ip=NULL,$version=NULL,$password=NUL
     if(isset($id)) {
         $stm = $db_handle->prepare('UPDATE devices SET '.$setcond.' WHERE id = :id');
     } else if(isset($mac) && $mac !== '' && isset($ip)) {
-        $stm = $db_handle->prepare('UPDATE devices SET '.$setcond.' WHERE (upper(mac) = :mac ) or (ip = :ip and mac="")');
+        $stm = $db_handle->prepare('UPDATE devices SET '.$setcond.' WHERE (upper(mac) = :mac ) or (ip = :ip and mac = \'\')');
     }
     if(isset($stm)) {
         if(isset($version))
-            $stm->bindValue(':version', $version, PDO::PARAM_STR);
+            $stm->bindValue(':version', dbFit($version), PDO::PARAM_STR);
         if(isset($password))
             $stm->bindValue(':password', $password, PDO::PARAM_STR);
         if(isset($mac) && $mac !== '')
@@ -608,7 +671,7 @@ function dbDeviceUpdate($id=NULL,$name=NULL,$ip=NULL,$version=NULL,$password=NUL
         if(isset($type))
             $stm->bindValue(':type', $type, PDO::PARAM_INT);
         if(isset($name))
-            $stm->bindValue(':name', $name, PDO::PARAM_STR);
+            $stm->bindValue(':name', dbFit($name), PDO::PARAM_STR);
         if(isset($ip))
             $stm->bindValue(':ip', $ip, PDO::PARAM_STR);
         if(isset($id))
@@ -644,7 +707,7 @@ function dbDeviceBackups($id,$date=NULL,$version=NULL,$name=NULL,$mac=NULL,$type
     $set[]='noofbackups = :noofbackups';
     $stm = $db_handle->prepare('UPDATE devices SET '.implode(', ',$set).' WHERE id = :id');
     if(isset($version))
-        $stm->bindValue(':version', $version, PDO::PARAM_STR);
+        $stm->bindValue(':version', dbFit($version), PDO::PARAM_STR);
     if(isset($mac) && $mac !== '')
         $stm->bindValue(':mac', $mac, PDO::PARAM_STR);
     if(isset($hostname) && $hostname !== '')
@@ -652,7 +715,7 @@ function dbDeviceBackups($id,$date=NULL,$version=NULL,$name=NULL,$mac=NULL,$type
     if(isset($type))
         $stm->bindValue(':type', $type, PDO::PARAM_INT);
     if(isset($name))
-        $stm->bindValue(':name', $name, PDO::PARAM_STR);
+        $stm->bindValue(':name', dbFit($name), PDO::PARAM_STR);
     if(isset($date))
         $stm->bindValue(':date', $date, PDO::PARAM_STR);
     $stm->bindValue(':noofbackups', $count, PDO::PARAM_STR);
@@ -664,16 +727,26 @@ function dbNewBackup($id, $name, $version, $date, $noofbackups, $filename, $mac=
 {
     global $db_handle;
     if(!isset($version) || strlen($version)<2) { $version='Unknown'; }
-    $stm = $db_handle->prepare("INSERT INTO backups(deviceid,name,version,date,filename) VALUES(:deviceid, :name, :version, :date, :filename)");
-    $stm->bindValue(':deviceid', $id, PDO::PARAM_INT);
-    $stm->bindValue(':name', $name, PDO::PARAM_STR);
-    $stm->bindValue(':version', $version, PDO::PARAM_STR);
-    $stm->bindValue(':date', $date, PDO::PARAM_STR);
-    $stm->bindValue(':filename', $filename, PDO::PARAM_STR);
-    if (!$stm->execute()) {
-        trigger_error("insert error: ".$stm->errorInfo()[2], E_USER_NOTICE);
+    // Both or none, on false the caller deletes the file.
+    try {
+        $db_handle->beginTransaction();
+        $stm = $db_handle->prepare("INSERT INTO backups(deviceid,name,version,date,filename) VALUES(:deviceid, :name, :version, :date, :filename)");
+        $stm->bindValue(':deviceid', $id, PDO::PARAM_INT);
+        $stm->bindValue(':name', dbFit($name), PDO::PARAM_STR);
+        $stm->bindValue(':version', dbFit($version), PDO::PARAM_STR);
+        $stm->bindValue(':date', $date, PDO::PARAM_STR);
+        $stm->bindValue(':filename', $filename, PDO::PARAM_STR);
+        $stm->execute();
+        dbDeviceBackups($id,$date,$version,$name,$mac,$type,$hostname);
+        return $db_handle->commit();
+    } catch (PDOException $e) {
+        tbLog('db', $e->getMessage());
+        try {
+            $db_handle->rollBack();
+        } catch (PDOException $gone) {
+            // The connection went away, and what was not committed too.
+        }
         return false;
     }
-    return dbDeviceBackups($id,$date,$version,$name,$mac,$type,$hostname);
 }
 

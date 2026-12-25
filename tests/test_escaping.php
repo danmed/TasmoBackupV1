@@ -51,56 +51,58 @@ test('the device list escapes name, version and address', function () {
         'the address broke out of its attribute');
 });
 
-test('the delete question stays one javascript string', function () {
+test('the delete question keeps the name and stays one attribute',
+    function () {
     $html = tb_render('index');
-    assertTrue(preg_match("/onclick='return window\.confirm\(([^']*)\);'/",
-        $html, $m) === 1, 'no confirm found');
-    $text = json_decode(html_entity_decode($m[1], ENT_QUOTES, 'UTF-8'));
-    assertSame(sprintf('Are you sure you want to delete %s', TB_EVIL),
-        $text, 'the question lost or changed the name');
+    assertTrue(preg_match('/data-task="delete"[^>]*data-confirm="([^"]*)"/',
+        $html, $m) === 1, 'no question found');
+    assertSame(sprintf('Delete %s?', TB_EVIL),
+        html_entity_decode($m[1], ENT_QUOTES, 'UTF-8'),
+        'the question lost or changed the name');
 });
 
 test('the messages after an action escape the name', function () {
     $id = dbDeviceFind(null, 'AA:BB:CC:DD:EE:01');
     // The device list below shows the name too, so look at the message.
     $message = function ($html) {
-        return substr($html, strpos($html, 'id="myModal"'));
+        $start = strpos($html, '<div class="note');
+        assertTrue($start !== false, 'no message on the page');
+        return substr($html, $start, strpos($html, '</div></div>', $start) -
+            $start);
     };
     $html = $message(tb_render('index', array('task' => 'lockselected',
         'ids' => array($id))));
     tb_assert_escaped($html, 'lockselected');
-    dbDeviceAdd('Other', '192.0.2.1', '1', '', 'AA:BB:CC:DD:EE:02');
+    dbDeviceAdd(TB_EVIL, '192.0.2.1', '1', '', 'AA:BB:CC:DD:EE:02');
     $html = $message(tb_render('index', array('task' => 'delete',
         'ip' => '192.0.2.1', 'name' => TB_EVIL)));
     tb_assert_escaped($html, 'delete');
 });
 
 test('the edit form escapes the stored values', function () {
-    tb_assert_escaped(tb_render('edit', array('ip' => "10.0.0.1'><b>")),
-        'edit.php');
+    $html = tb_render('listbackups', array('id' =>
+        dbDeviceFind(null, 'AA:BB:CC:DD:EE:01')));
+    $form = substr($html, strpos($html, 'id="tb_edit"'));
+    tb_assert_escaped($form, 'the edit form');
+    assertTrue(strpos($form, "10.0.0.1'><b>") === false,
+        'the address broke out of its attribute');
 });
 
 test('the backup list escapes names from the url and the database',
     function () {
-    tb_assert_escaped(tb_render('listbackups', array(),
-        array('name' => TB_EVIL)), 'listbackups.php with a name in the url');
+    assertTrue(strpos(tb_render('listbackups', array(),
+        array('name' => TB_EVIL)), '<img src=x') === false,
+        'listbackups.php printed the name from the url');
     $id = dbDeviceFind(null, 'AA:BB:CC:DD:EE:01');
-    dbNewBackup($id, TB_EVIL, '1<img src=x>', '2026-01-01 00:00:00', 1,
+    // Under a name of its own, so the device name cannot stand in for it.
+    dbNewBackup($id, 'Old '.TB_EVIL, '1<img src=x>', '2026-01-01 00:00:00', 1,
         TB_TMP.'/data/backups/x.dmp', 'AA:BB:CC:DD:EE:01', 0, '');
-    tb_assert_escaped(tb_render('listbackups', array(),
-        array('id' => $id)), 'listbackups.php');
-});
-
-test('the scan page escapes the posted login', function () {
-    tb_assert_escaped(tb_render('scan', array('user' => TB_EVIL,
-        'password' => TB_EVIL)), 'scan.php');
-});
-
-test('the settings page keeps a password with quotes intact', function () {
-    dbSettingsUpdate('mqtt_password', "a'b\"c<d");
-    $html = tb_render('settings');
-    assertTrue(strpos($html, "value='a&#039;b&quot;c&lt;d'") !== false,
-        'the password would be cut off at the quote when saved again');
+    dbDeviceUpdate($id, 'Plain');
+    $html = tb_render('listbackups', array(), array('id' => $id));
+    tb_assert_escaped($html, 'listbackups.php');
+    assertTrue(strpos($html, 'Old '.TB_EVIL_HTML) !== false,
+        'the name of the backup is not on the page');
+    dbDeviceUpdate($id, TB_EVIL);
 });
 
 test('a hostile version cannot leave the backup folder', function () {

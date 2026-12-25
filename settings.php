@@ -5,15 +5,28 @@ require_once(__DIR__.'/lib/functions.inc.php');
 global $db_handle;
 global $settings;
 
+if (isset($_POST['testmqtt'])) {
+    header('Content-Type: application/json');
+    echo json_encode(tbTestMqtt(
+        isset($_POST['mqtt_host']) ? trim($_POST['mqtt_host']) : '',
+        isset($_POST['mqtt_port']) ? intval($_POST['mqtt_port']) : 1883,
+        isset($_POST['mqtt_user']) ? $_POST['mqtt_user'] : '',
+        !isset($_POST['mqtt_password']) ? ''
+        : ($_POST['mqtt_password'] !== TB_SAVED ? $_POST['mqtt_password']
+        : (isset($settings['mqtt_password']) ? $settings['mqtt_password'] : ''))));
+    exit;
+}
 if (isset($_POST["sortoption"])) {
     dbSettingsUpdate('sort',intval($_POST["sortoption"]));
 }
-
-if (isset($_POST["amountoption"])) {
-    dbSettingsUpdate('amount',intval($_POST["amountoption"]));
+if (isset($_POST['mqtt_enabled'])) {
+    if (in_array(strtolower($_POST['mqtt_enabled']),array('y','yes','true','t')))
+        dbSettingsUpdate('mqtt_enabled','Y');
+    else
+        dbSettingsUpdate('mqtt_enabled','N');
 }
 if (isset($_POST['mqtt_host'])) {
-    dbSettingsUpdate('mqtt_host',$_POST['mqtt_host']);
+    dbSettingsUpdate('mqtt_host',trim($_POST['mqtt_host']));
 }
 if (isset($_POST['mqtt_port'])) {
     dbSettingsUpdate('mqtt_port',intval($_POST['mqtt_port']));
@@ -21,7 +34,7 @@ if (isset($_POST['mqtt_port'])) {
 if (isset($_POST['mqtt_user'])) {
     dbSettingsUpdate('mqtt_user',$_POST['mqtt_user']);
 }
-if (isset($_POST['mqtt_password'])) {
+if (isset($_POST['mqtt_password']) && $_POST['mqtt_password'] !== TB_SAVED) {
     dbSettingsUpdate('mqtt_password',$_POST['mqtt_password']);
 }
 if (isset($_POST['mqtt_topic'])) {
@@ -31,7 +44,9 @@ if (isset($_POST['mqtt_topic_format'])) {
     dbSettingsUpdate('mqtt_topic_format',trim($_POST['mqtt_topic_format']," \t\n\r\0\v/"));
 }
 if (isset($_POST['backup_minhours'])) {
-    dbSettingsUpdate('backup_minhours',intval($_POST['backup_minhours']));
+    // Only a 0 turns the schedule off.
+    dbSettingsUpdate('backup_minhours',trim($_POST['backup_minhours']) === ''
+        ? 23 : intval($_POST['backup_minhours']));
 }
 if (isset($_POST['backup_maxdays'])) {
     dbSettingsUpdate('backup_maxdays',intval($_POST['backup_maxdays']));
@@ -40,9 +55,10 @@ if (isset($_POST['backup_maxcount'])) {
     dbSettingsUpdate('backup_maxcount',intval($_POST['backup_maxcount']));
 }
 if (isset($_POST['backup_folder'])) {
-    dbSettingsUpdate('backup_folder',$_POST['backup_folder']);
+    dbSettingsUpdate('backup_folder',trim($_POST['backup_folder']) === ''
+        ? 'data/backups/' : $_POST['backup_folder']);
 }
-if (isset($_POST['tasmota_password'])) {
+if (isset($_POST['tasmota_password']) && $_POST['tasmota_password'] !== TB_SAVED) {
     dbSettingsUpdate('tasmota_password',$_POST['tasmota_password']);
 }
 if (isset($_POST['autoupdate_name'])) {
@@ -108,84 +124,152 @@ if (isset($_POST['debug'])) {
 }
 
 
-TBHeader(t('Settings'),true,'
-$(document).ready(function() {
-        $(\'#status\').DataTable({
-        "order": [],
-        "pageLength": '. (isset($settings['amount'])?$settings['amount']:25) .',
-        "stateSave": true,
-        "autoWidth": false
-} );
-} );
-');
+function tbSetting($name, $default='')
+{
+    global $settings;
+    return isset($settings[$name]) ? $settings[$name] : $default;
+}
+
+function tbRow($label, $control, $help='', $class='')
+{
+    return '<div class="'.trim('row1 '.$class).'"><div>'.$label.($help === '' ? '' :
+        '<span class="sub">'.$help.'</span>').'</div><div>'.$control.
+        '</div></div>';
+}
+
+/* A switch. $on is the stored value that means switched on. */
+function tbSwitch($name, $label, $default, $help='', $on='Y', $class='')
+{
+    return '<label class="'.trim('row1 line '.$class).'"><div>'.$label.($help === '' ? '' :
+        '<span class="sub">'.$help.'</span>').'</div><div>'.
+        '<input type="hidden" name="'.$name.'" value="'.
+        ($on === 'Y' ? 'N' : 'Y').'"><input type="checkbox" role="switch" '.
+        'class="sw" name="'.$name.'" value="'.$on.'"'.
+        (tbSetting($name, $default) === $on ? ' checked' : '').
+        '></div></label>';
+}
+
+function tbText($name, $default='', $type='text')
+{
+    return '<input class="in" type="'.$type.'" name="'.$name.
+        '" autocomplete="'.($type === 'password' ? 'new-password' : 'off').
+        '" value="'.($type === 'password'
+        ? tbSavedPassword(tbSetting($name, $default))
+        : tbHtml(tbSetting($name, $default)).'"').'>';
+}
+
+/* A number with its unit. 0 shows as empty when that is what it means. */
+function tbNumber($name, $default, $unit='', $emptyzero=false)
+{
+    $value = tbSetting($name, $default);
+    if ($emptyzero && intval($value) === 0)
+        $value = '';
+    return '<span class="unit"><input class="in num short" type="number" '.
+        'min="0" name="'.$name.'" value="'.tbHtml($value).'">'.$unit.
+        '</span>';
+}
+
+function tbChoice($name, $choices, $current)
+{
+    $out = '<select class="in" name="'.$name.'">';
+    foreach ($choices as $value => $label)
+        $out .= '<option value="'.tbHtml($value).'"'.
+            ((string)$value === (string)$current ? ' selected' : '').'>'.
+            tbHtml($label).'</option>';
+    return $out.'</select>';
+}
+
+$theme = tbSetting('theme', 'auto');
+$seg = '<div class="seg">';
+foreach (array('auto' => t('Automatic'), 'light' => t('Light'),
+        'dark' => t('Dark')) as $value => $label)
+    $seg .= '<label><input type="radio" name="theme" value="'.$value.'"'.
+        ($theme === $value ? ' checked' : '').'>'.$label.'</label>';
+$seg .= '</div>';
+$languages = array('auto' => t('Automatic (browser)')) + tbLanguages();
+$language = strtolower(tbSetting('language', 'auto'));
+foreach (array_keys($languages) as $code) {
+    if (strtolower($code) === $language)
+        $language = $code;
+}
+
+TBHeader(t('Settings'), 'settings');
+if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'POST')
+    echo tbNote(t('Settings saved'));
 ?>
-  <body>
+<form method="POST" action="settings.php" class="set">
+<?php echo tbCsrfField(); ?>
 
-    <div class="container-fluid">
-        <center><h4><a href="index.php">TasmoBackup</a> - <?php echo t('Settings'); ?></h4></center>
-        <form method='POST' action='settings.php'>
-            <?php echo tbCsrfField(); ?>
-
-            <table class="table table-striped table-bordered" id="status" >
-                <thead>
-                    <tr><th><?php echo t('Setting'); ?></th><th><?php echo t('Value'); ?></th></tr>
-                </thead>
-                <tbody>
-                <tr valign='middle'><td align="right"><?php echo t('Sort Column'); ?></td><td><select name ="sortoption"><option value="0" <?php if(isset($settings['sort']) && $settings['sort']==0) { echo 'selected="selected"'; } ?>><?php echo t('Name'); ?></option><option value="1" <?php if(isset($settings['sort']) && $settings['sort']==1) { echo 'selected="selected"'; } ?>><?php echo t('IP'); ?></option><option value="2" <?php if(isset($settings['sort']) && $settings['sort']==2) { echo 'selected="selected"'; } ?>><?php echo t('Auth'); ?></option><option value="3" <?php if(isset($settings['sort']) && $settings['sort']==3) { echo 'selected="selected"'; } ?>><?php echo t('Version'); ?></option><option value="4" <?php if(isset($settings['sort']) && $settings['sort']==4) { echo 'selected="selected"'; } ?>><?php echo t('Last Backup'); ?></option></select></td></tr>
-                    <tr valign='middle'><td align="right"><?php echo t('Amount of Rows'); ?></td><td><input type='text' name='amountoption' value='<?php echo isset($settings['amount'])?$settings['amount']:100; ?>'></td></tr>
-                    <tr valign='middle'><td align="right"><?php echo t('Theme (light or dark or auto)'); ?></td><td><input type="text" name='theme' value='<?php echo isset($settings['theme'])?$settings['theme']:'auto'; ?>'></td></tr>
-                    <tr valign='middle'><td align="right"><?php echo t('Tasmota Default Password for web login on devices'); ?></td><td><input type="password" name='tasmota_password' value='<?php if(isset($settings['tasmota_password'])) echo tbHtml($settings['tasmota_password']); ?>'></td></tr>
-                    <tr valign='middle'><td align="right"><?php echo t('Update Device Name when doing Backups (Y or N)'); ?></td><td><input type="text" name='autoupdate_name' value='<?php echo isset($settings['autoupdate_name'])?$settings['autoupdate_name']:'Y'; ?>'></td></tr>
-                    <tr valign='middle'><td align="right"><?php echo t('Automatically Add New Devices (Y or N)'); ?></td><td><input type="text" name='autoadd_scan' value='<?php echo isset($settings['autoadd_scan'])?$settings['autoadd_scan']:'N'; ?>'></td></tr>
-                    <tr valign='middle'><td align="right"><?php echo t('Use MQTT Topic as Device Name (Y or N or F (Full))'); ?></td><td><input type="text" name='use_topic_as_name' value='<?php echo isset($settings['use_topic_as_name'])?$settings['use_topic_as_name']:'N'; ?>'></td></tr>
-                    <tr valign='middle'><td align="right"><?php echo t('Hide MAC Address column on index page (Y or N)'); ?></td><td><input type="text" name='hide_mac_column' value='<?php echo isset($settings['hide_mac_column'])?$settings['hide_mac_column']:'N'; ?>'></td></tr>
-                    <tr valign='middle'><td align="right"><?php echo t('Language'); ?></td><td><select name='language'>
+<div class="head stick"><h1><?php echo t('Settings'); ?></h1><span class="sp"></span><button class="b main"><?php echo tbIcon('check-lg').t('Save'); ?></button></div>
+<h2 class="first"><?php echo t('Appearance'); ?></h2><div class="box">
 <?php
-    $cur = isset($settings['language'])?strtolower($settings['language']):'auto';
-    echo "<option value='auto'".($cur==='auto'?" selected='selected'":"").">".
-        t('Automatic (browser)')."</option>";
-    foreach (tbLanguages() as $code => $label) {
-        echo "<option value='".tbHtml($code)."'".
-            ($cur===strtolower($code)?" selected='selected'":"").">".
-            tbHtml($label)."</option>";
-    }
+echo tbRow(t('Theme'), $seg, tbInHomeAssistant()
+        ? t('Automatic follows the Home Assistant theme')
+        : t('Automatic follows your system'));
+echo tbRow(t('Language'), tbChoice('language', $languages, $language));
+echo tbRow(t('Sort devices by'), tbChoice('sortoption', array(
+    0 => t('Name'), 1 => t('IP address'), 3 => t('Firmware'),
+    4 => t('Last backup')), tbSetting('sort', 0)));
+echo tbSwitch('hide_hostname_column', t('Show hostname'), 'N', '', 'N');
+echo tbSwitch('hide_mac_column', t('Show MAC address'), 'Y', '', 'N');
 ?>
-                    </select></td></tr>
-                    <tr valign='middle'><td align="right"><?php echo t('Hide Hostname column on index page (Y or N)'); ?></td><td><input type="text" name='hide_hostname_column' value='<?php echo isset($settings['hide_hostname_column'])?$settings['hide_hostname_column']:'N'; ?>'></td></tr>
-                    <tr valign='middle'><td align="right"><?php echo t('Backup Tasmota32 Berry scripts (Y or N)'); ?></td><td><input type="text" name='backup_berry' value='<?php echo isset($settings['backup_berry'])?$settings['backup_berry']:'Y'; ?>'></td></tr>
-                    <tr valign='middle'><td align="right"><?php echo t('Debug Logging to the container log (Y or N)'); ?></td><td><input type="text" name='debug' value='<?php echo isset($settings['debug'])?$settings['debug']:'N'; ?>'></td></tr>
-                    <tr valign='middle'><td align="right"><?php echo t('MQTT Host'); ?></td><td><input type="text" name='mqtt_host' value='<?php if(isset($settings['mqtt_host'])) echo tbHtml($settings['mqtt_host']); ?>'></td></tr>
-                    <tr valign='middle'><td align="right"><?php echo t('MQTT Port'); ?></td><td><input type="text" name='mqtt_port' value='<?php echo isset($settings['mqtt_port'])?$settings['mqtt_port']:1883; ?>'></td></tr>
-                    <tr valign='middle'><td align="right"><?php echo t('MQTT Username'); ?></td><td><input type="text" name='mqtt_user' value='<?php if(isset($settings['mqtt_user'])) echo tbHtml($settings['mqtt_user']); ?>'></td></tr>
-                    <tr valign='middle'><td align="right"><?php echo t('MQTT Password'); ?></td><td><input type="password" name='mqtt_password' value='<?php if(isset($settings['mqtt_password'])) echo tbHtml($settings['mqtt_password']); ?>'></td></tr>
-                    <tr valign='middle'><td align="right"><?php echo t('MQTT Topic'); ?></td><td><input type="text" name='mqtt_topic' value='<?php echo tbHtml(isset($settings['mqtt_topic'])?$settings['mqtt_topic']:'tasmotas'); ?>'></td></tr>
-                    <tr valign='middle'><td align="right"><?php echo t('MQTT Topic Format'); ?></td><td><input type="text" name='mqtt_topic_format' value='<?php echo tbHtml(isset($settings['mqtt_topic_format'])?$settings['mqtt_topic_format']:'%prefix%/%topic%'); ?>'></td></tr>
-                    <tr valign='middle'><td align="right"><?php echo t('Allow Public IP Addresses from MQTT Discovery (Y or N)'); ?></td><td><input type="text" name='mqtt_public_ip' value='<?php echo isset($settings['mqtt_public_ip'])?$settings['mqtt_public_ip']:'N'; ?>'></td></tr>
-                    <tr valign='middle'><td align="right"><?php echo t('Backup-All Min Hours between backups'); ?></td><td><input type="text" name='backup_minhours' value='<?php echo isset($settings['backup_minhours'])?$settings['backup_minhours']:'23'; ?>'></td></tr>
-                    <tr valign='middle'><td align="right"><?php echo t('Backup Max Days Old to keep'); ?></td><td><input type="text" name='backup_maxdays' value='<?php echo isset($settings['backup_maxdays'])?$settings['backup_maxdays']:''; ?>'></td></tr>
-                    <tr valign='middle'><td align="right"><?php echo t('Backup Max Count to keep'); ?></td><td><input type="text" name='backup_maxcount' value='<?php echo isset($settings['backup_maxcount'])?$settings['backup_maxcount']:''; ?>'></td></tr>
-                    <tr valign='middle'><td align="right"><?php echo t('Backup Data Directory'); ?></td><td><input type="text" name='backup_folder' value='<?php echo tbHtml($settings['backup_folder']); ?>'></td></tr>
-                </tbody>
-                <tfoot>
-                    <tr><td>&nbsp;</td><td><button type='submit' class='btn btn-sm btn-success'><?php echo t('Save'); ?></button></td></tr>
-                </tfoot>
-            </table>
-        </form>
-        <hr>
-        <table >
-            <tr valign='middle'>
-                <td><?php echo t('Export Devices'); ?></td>
-                <td style="padding-left:8px;">
-                    <form method='POST' action='export.php'>
-                        <?php echo tbCsrfField(); ?>
-
-                        <input type="hidden" name="export" value="export">
-                        <select name ="sortoption">
-                            <option value="0"><?php echo t('CSV'); ?></option>
-                </td>
-                <td style="padding-left:8px;"><button type='submit' class='btn btn-sm btn-success'><?php echo t('Submit'); ?></button></form></td>
-            </tr>
-        </table>
-    </div>
+</div>
+<h2><?php echo t('Backups'); ?></h2><div class="box">
+<?php
+echo tbRow(t('Back up every'), tbNumber('backup_minhours', 23, t('hours')),
+    t('0 turns scheduled backups off'));
+echo tbRow(t('Keep for'), tbNumber('backup_maxdays', '', t('days'), true),
+    t('Empty keeps them forever. Locked backups always stay.'));
+echo tbRow(t('Keep at most'), tbNumber('backup_maxcount', '',
+    t('per device'), true),
+    t('With days set too, only backups older than that are deleted, and at '.
+        'least this many stay.'));
+?>
+</div>
+<h2><?php echo t('Devices'); ?></h2><div class="box">
+<?php
+echo tbRow(t('Default password'), tbText('tasmota_password', '', 'password'));
+echo tbRow(t('Name devices by'), tbChoice('use_topic_as_name', array(
+    'N' => t('Device name'), 'Y' => t('MQTT topic'),
+    'F' => t('Full MQTT topic')), tbSetting('use_topic_as_name', 'N')));
+echo tbSwitch('autoupdate_name', t('Update names on backup'), 'Y');
+echo tbSwitch('autoadd_scan', t('Add new devices automatically'), 'N',
+    t('Sends the default password to devices found over MQTT.'));
+echo tbRow(t('Export devices'), '<button class="b" form="tb_export">'.
+    tbIcon('download').t('CSV').'</button>',
+    t('Includes the saved passwords.'));
+?>
+</div>
+<h2>MQTT</h2><div class="box">
+<?php
+echo tbSwitch('mqtt_enabled', t('Use MQTT'), tbUseMqtt() ? 'Y' : 'N',
+    t('Finds Tasmota devices through your broker.'));
+echo tbRow(t('Broker'), tbText('mqtt_host'), '', 'mq');
+echo tbRow(t('Port'), tbNumber('mqtt_port', 1883), '', 'mq');
+echo tbRow(t('Username'), tbText('mqtt_user'), '', 'mq');
+echo tbRow(t('Password'), tbText('mqtt_password', '', 'password'), '', 'mq');
+echo tbRow('<span class="sub" id="tb_mqtt_said" role="status"></span>',
+    '<button type="button" class="b" data-mqtt-test data-failed="'.
+    tbHtml(t('The broker did not answer.')).'">'.
+    tbSwap(t('Test connection'), t('Testing...')).'</button>', '', 'mq');
+?>
+</div>
+<details class="adv"><summary><?php echo t('Advanced'); ?></summary><div class="box">
+<?php
+echo tbSwitch('backup_berry', t('Include device files'), 'Y',
+    t('Scripts, apps and display settings of Tasmota32, LED maps and '.
+        'palettes of WLED, files of OpenBeken.'));
+echo tbRow(t('Backup folder'), tbText('backup_folder'));
+echo tbRow(t('MQTT group topic'), tbText('mqtt_topic', 'tasmotas'), '', 'mq');
+echo tbRow(t('MQTT topic format'),
+    tbText('mqtt_topic_format', '%prefix%/%topic%'), '', 'mq');
+echo tbSwitch('mqtt_public_ip', t('Allow public IP addresses'), 'N',
+    t('When off, MQTT only finds devices on private and link-local addresses.'),
+    'Y', 'mq');
+echo tbSwitch('debug', t('Debug log'), 'N',
+    t('Written to the container log.'));
+?>
+</div></details></form>
+<form method="POST" action="export.php" id="tb_export"><?php echo tbCsrfField(); ?><input type="hidden" name="export" value="export"></form>
 <?php
 TBFooter();

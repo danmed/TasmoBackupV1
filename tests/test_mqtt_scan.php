@@ -13,9 +13,11 @@ class tbFakeBroker
 {
     public $messages = array();
     public $published = array();
+    public $idle = true;
     private $topics;
 
     public function subscribe($topics) { $this->topics = $topics; }
+    public function close() { }
     public function publish($topic, $msg) { $this->published[] = $topic.' '.$msg; }
     public function proc($loop)
     {
@@ -130,6 +132,17 @@ function () {
             assertCount(1, array_keys($b->published,
                 $t.'/STATUS '.$n), $t.' '.$n);
     assertSame(array(), preg_grep('#(^|/)stat/#', $b->published));
+});
+
+test('an emptied topic format counts as none', function () {
+    global $settings, $mqtt_found;
+    $mqtt_found = array();
+    $settings['mqtt_topic_format'] = '';
+    $b = new tbFakeBroker();
+    getTasmotaMQTTScan($b, 'tasmotas', 'admin', 'pw', true);
+    assertTrue(count($b->published) > 0);
+    assertSame(array(), preg_grep('#^/#', $b->published));
+    unset($settings['mqtt_topic_format']);
 });
 
 test('the full topic survives when it is used as the name', function () {

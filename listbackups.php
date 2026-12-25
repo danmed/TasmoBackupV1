@@ -1,264 +1,216 @@
 <?php
+/* One device: its details, its backups and what can be done with both. */
 require_once(__DIR__.'/lib/functions.inc.php');
 
-global $db_handle;
-global $settings;
-
-// Reached by POST from the device list, but a refresh or a bookmarked
-// url arrives as a GET. Both were left undefined, which warned four
-// times and then rendered a listing with no device.
-$name = '';
-$id = 0;
-if (isset($_POST["name"])) {
-    $name = $_POST["name"];
-} else if (isset($_GET["name"])) {
-    $name = $_GET["name"];
-}
-if (isset($_POST["id"])) {
-    $id = intval($_POST["id"]);
-} else if (isset($_GET["id"])) {
-    $id = intval($_GET["id"]);
-}
+$id = isset($_POST['id']) ? intval($_POST['id'])
+    : (isset($_GET['id']) ? intval($_GET['id']) : 0);
+$task = isset($_POST['task']) ? strtolower($_POST['task']) : '';
+$backupid = isset($_POST['backupid']) ? intval($_POST['backupid']) : 0;
+$picked = isset($_POST['backupids']) && is_array($_POST['backupids'])
+    ? array_map('intval', $_POST['backupids']) : array();
 $device = dbDeviceId($id);
-if ($name === '' && isset($device['name']))
-    $name = $device['name'];
-$output = '';
-if (isset($_POST["task"])) {
-    switch(strtolower($_POST["task"])) {
-        case 'delbackup':
-            dbBackupDel(intval($_POST["backupid"]));
-            dbDeviceBackups($id);
-            break;
-        case 'lockbackup':
-            dbBackupSetLocked(intval($_POST["backupid"]), true);
-            break;
-        case 'unlockbackup':
-            dbBackupSetLocked(intval($_POST["backupid"]), false);
-            break;
-        case 'deleteselected':
-            if (!isset($_POST['backupids']) || !is_array($_POST['backupids']) ||
-                    count($_POST['backupids']) < 1) {
-                $output = t("You didn't select any backups.");
-            } else {
-                $skipped = 0;
-                foreach ($_POST['backupids'] as $bid) {
-                    if (!dbBackupDel(intval($bid)))
-                        $skipped++;
-                }
-                dbDeviceBackups($id);
-                if ($skipped > 0) {
-                    $output = sprintf(tn(
-                        '%d locked backup was not deleted.',
-                        '%d locked backups were not deleted.',
-                        $skipped), $skipped);
-                }
-            }
-            break;
-        case 'downloadselected':
-            if (!isset($_POST['backupids']) || !is_array($_POST['backupids']) ||
-                    count($_POST['backupids']) < 1) {
-                $output = t("You didn't select any backups.");
-            } else if (!downloadSelectedBackupVersions($_POST['backupids'])) {
-                // downloadSelectedBackupVersions exits on success, only
-                // a failure to produce anything reaches this line.
-                $output = t('None of the selected backups could be found.');
-            }
-            break;
-        case 'lockselected':
-            if (isset($_POST['backupids']) && is_array($_POST['backupids'])) {
-                foreach ($_POST['backupids'] as $bid)
-                    dbBackupSetLocked(intval($bid), true);
-            }
-            break;
-        case 'unlockselected':
-            if (isset($_POST['backupids']) && is_array($_POST['backupids'])) {
-                foreach ($_POST['backupids'] as $bid)
-                    dbBackupSetLocked(intval($bid), false);
-            }
-            break;
-        case 'restorebackup':
-            $device=dbDeviceId($id);
-            $backup=dbBackupId(intval($_POST["backupid"]));
-            if (!is_array($device) || !is_array($backup)) {
-                $output = t('None of the selected backups could be found.');
-                break;
-            }
-            $to=tbHtml($device['ip']);
-            if (restoreTasmotaBackup($device['ip'],'admin',$device['password'],$backup['filename'],$device['type'])) {
-                // Tasmota reboots to apply a restored config, OpenBeken
-                // applies pins and the startup command immediately.
-                if (intval($device['type'])===2) {
-                    $output = '<div class="alert alert-success">'
-                        .sprintf(t('Restore sent to %s and applied'), $to)
-                        .'</div>';
-                } else {
-                    $output = '<div class="alert alert-success">'
-                        .sprintf(t('Restore sent to %s, the device reboots to apply it'), $to)
-                        .'</div>';
-                }
-            } else {
-                $output = '<div class="alert alert-danger">'
-                    .sprintf(t('Restore to %s failed, the device did not accept the upload'), $to)
-                    .'</div>';
-            }
-            break;
-    }
+$mine = function ($bid) use ($id) { // false for a backup of another device
+    $b = dbBackupId($bid);
+    return $b !== false && intval($b['deviceid']) === $id ? $b : false;
+};
+$gone = array(false, t('None of the selected backups could be found.'));
+$result = null; // array(it worked, text or lines)
+
+if (substr($task, -8) === 'selected' && count($picked) === 0) {
+    $result = array(false, t("You didn't select any backups."));
+    $task = '';
 }
-
-TBHeader(t('List Backups'),true,'
-$(document).ready(function() {
-        $(\'#status\').DataTable({
-        "order": [[1, "desc" ]],
-        "pageLength": '. (isset($settings['amount'])?$settings['amount']:25) .',
-        "columnDefs": [
-            { "orderable": false, "searchable": false, "targets": [0] },
-            { "type": "version", "targets": [3] }
-            ],
-        "stateSave": true,
-        "autoWidth": false
-} );
-
-$(\'#tb_selectall\').on(\'change\', function() {
-    $(\'.tb_rowcheck\').prop(\'checked\', this.checked);
-    tb_updateBulkToolbar();
-});
-$(document).on(\'change\', \'.tb_rowcheck\', tb_updateBulkToolbar);
-
-$(\'#tb_bulkform\').on(\'submit\', function(e) {
-    var native = e.originalEvent;
-    var task = (native && native.submitter && native.submitter.name === \'task\')
-        ? native.submitter.value : \'\';
-    if (task === \'deleteselected\' &&
-            !window.confirm("'. addslashes(t('Are you sure you want to delete all selected backups')) .'")) {
-        e.preventDefault();
-        return false;
-    }
-} );
-} );
-
-function tb_updateBulkToolbar() {
-    var n = $(\'.tb_rowcheck:checked\').length;
-    $(\'#tb_bulkcount\').text(n);
-    $(\'#tb_bulktoolbar\').toggle(n > 0);
-    $(\'#tb_selectall\').prop(\'checked\',
-        n > 0 && n === $(\'.tb_rowcheck\').length);
-}
-');
-?>
-  <body>
-
-    <div class="container-fluid">
-	<center><h4><a href="index.php">TasmoBackup</a> - <?php echo tbHtml(sprintf(t('Listing for %s'), $name)); ?></h4></center>
-<?php if($output !== '') echo $output; ?>
-    <table class="table table-striped table-bordered" id="status">
-    <thead>
-		    <tr><th><center><input type='checkbox' id='tb_selectall' title='<?php echo tbHtml(t('Select all')); ?>'></center></th><th><b><?php echo t('DATE'); ?></b></th><th><center><b><?php echo t('NAME'); ?></b></center></th><th><center><b><?php echo t('VERSION'); ?></b></center></th><th><center><b><?php echo t('FILE'); ?></b></center></th><th><center><b><?php echo t('DELETE'); ?></b><center></th><th><center><b><?php echo t('LOCK'); ?></b></center></th><th><center><b><?php echo t('RESTORE'); ?></b></center></th></tr>
-    </thead>
-    <tbody>
-<?php
-
-    $type=0;
-    if(isset($device['type']))
-        $type=intval($device['type']);
-
-    $backups = dbBackupList($id);
-    foreach ($backups as $db_field) {
-        $backupid = $db_field['id'];
-        $name = tbHtml($db_field['name']);
-        $version = tbHtml($db_field['version']);
-        $date = $db_field['date'];
-        $filename = $db_field['filename'];
-        $locked = intval($db_field['locked'])===1;
-
-        if(($pos=strpos($version,'('))>0) {
-            $ver=substr($version,0,$pos);
-            $tag=substr($version,$pos);
-            $version=$ver.' <small>'.$tag.'</small>';
+$picked = array_filter($picked, $mine);
+switch ($task) {
+    case 'singlebackup':
+        $result = tbRunBackup(array_filter(array($device)));
+        break;
+    case 'edit':
+        if ($device !== false)
+            $result = tbRunEdit($id, $device['ip'],
+                isset($_POST['name']) ? $_POST['name'] : $device['name'],
+                isset($_POST['ip']) ? trim($_POST['ip']) : $device['ip'],
+                isset($_POST['password']) ? $_POST['password'] : NULL);
+        break;
+    case 'delbackup':
+        $backup = $mine($backupid);
+        if ($backup !== false && intval($backup['locked']) === 1)
+            $result = array(false, t('Locked backups cannot be deleted'));
+        else
+            $result = $backup !== false && dbBackupDel($backupid)
+                ? array(true, t('Backup deleted')) : $gone;
+        dbDeviceBackups($id);
+        break;
+    case 'lockbackup':
+    case 'unlockbackup':
+        if ($mine($backupid) !== false)
+            dbBackupSetLocked($backupid, $task === 'lockbackup');
+        break;
+    case 'deleteselected':
+        $kept = 0;
+        foreach ($picked as $bid) {
+            if (!dbBackupDel($bid))
+                $kept++;
         }
+        dbDeviceBackups($id);
+        if ($kept > 0)
+            $result = array(false, sprintf(tn(
+                '%d locked backup was not deleted.',
+                '%d locked backups were not deleted.', $kept), $kept));
+        break;
+    case 'downloadselected':
+        downloadSelectedBackupVersions($picked); // exits when it works
+        $result = $gone;
+        break;
+    case 'lockselected':
+    case 'unlockselected':
+        foreach ($picked as $bid)
+            dbBackupSetLocked($bid, $task === 'lockselected');
+        break;
+    case 'restorebackup':
+        $backup = $mine($backupid);
+        if ($device === false || $backup === false) {
+            $result = $gone;
+        } else if (($who = tbWhoAnswers($device)) !== false &&
+                $who['other'] !== false) {
+            $result = array(false,
+                tbMovedText($who['other']['id'], $device['ip']));
+        } else if ($who !== false && !tbWrongPins($backup, $device) &&
+                tbWrongPins($backup, $who + $device)) {
+            // It was updated after its last backup, so the question before
+            // this did not say it.
+            dbDeviceUpdate($id, NULL, NULL, $who['version']);
+            $result = array(false, tbWrongPinsText().' '.t('Nothing was '.
+                'restored yet, choose Restore again to do it anyway.'));
+        } else if (sleep(1) === 0 && restoreTasmotaBackup($device['ip'], 'admin',
+                $device['password'], $backup['filename'], $device['type'])) {
+            if ($who !== false && dbNormalizeMac($who['mac']) !== '' &&
+                    dbNormalizeMac($who['mac']) !== $device['mac'])
+                dbDeviceNewBoard($id, $who['mac'], $who['hostname']);
+            $result = array(true, sprintf(t('Restore sent to %s, the '.
+                'device reboots to apply it'), $device['ip']));
+        } else {
+            $result = array(false, sprintf(t('Restore to %s failed, the '.
+                'device did not accept the upload'), $device['ip']));
+        }
+        break;
+}
+
+$device = dbDeviceId($id);
+if ($device === false) {
+    TBHeader(t('Backups'), 'devices');
+    echo tbNote(t('This device is not in the list.'), false);
+    echo '<a class="b" href="index.php">'.tbIcon('chevron-left').
+        t('Devices').'</a>';
+    TBFooter();
+    return;
+}
+
+list($version, $tag) = tbVersionParts($device['version']);
+$firmware = tbHtml(trim(tbKind($device['type']).' '.$version.' '.
+    ($tag === 'tasmota' ? '' : $tag)));
+foreach (getGithubTasmotaReleaseData() as $release) {
+    if (intval($device['type']) === 0 &&
+            $release['tag_name'] === 'v'.$version)
+        $firmware = '<a href="'.tbHtml($release['html_url']).
+            '" target="_blank" rel="noopener">'.$firmware.'</a>';
+}
+// A WLED has no password, but a PIN that locks its settings.
+$secret = intval($device['type']) === 1 ? t('Settings PIN') : t('Password');
+$backups = dbBackupList($id);
+TBHeader($device['name'], 'devices');
+if ($result !== null)
+    echo tbNote($result[1], $result[0]);
 ?>
-<tr valign='middle'>
-  <td><center><input type='checkbox' class='tb_rowcheck' name='backupids[]' value='<?php echo $backupid; ?>' form='tb_bulkform'></center></td>
-  <td><?php echo $date; ?></td>
-  <td><center><?php echo $name; ?></center></td>
-  <td><center><?php echo $version; ?></center></td>
-  <td><center>
-    <form action='index.php' method='POST'>
-    <?php echo tbCsrfField(); ?>
-
-    <input type='hidden' name='task' value='download'>
-    <input type='hidden' name='backupid' value='<?php echo $backupid; ?>'>
-    <input type='hidden' name='id' value='<?php echo $id; ?>'>
-    <button type='submit' class='btn btn-sm btn-success'><?php echo t('Download'); ?></button>
-    </form>
-  </center></td>
-  <td><center>
-<?php if($locked) { ?>
-    <button type='button' class='btn btn-sm btn-danger' disabled title='<?php echo tbHtml(t('Locked backups cannot be deleted')); ?>'><?php echo t('Delete'); ?></button>
-<?php } else { ?>
-    <form action='listbackups.php' method='POST'>
-    <?php echo tbCsrfField(); ?>
-
-    <input type='hidden' name='task' value='delbackup'>
-    <input type='hidden' name='backupid' value='<?php echo $backupid; ?>'>
-    <input type='hidden' name='id' value='<?php echo $id; ?>'>
-    <input type='hidden' name='name' value='<?php echo $name; ?>'>
-    <button type='submit' onclick='return window.confirm(<?php echo tbJsString(sprintf(t('Are you sure you want to delete %s'), $filename)); ?>);' class='btn-sm btn-danger'><?php echo t('Delete'); ?></button>
-    </form>
+<a class="back" href="index.php"><?php echo tbIcon('chevron-left').t('Devices'); ?></a>
+<div class="head"><h1><?php echo tbHtml($device['name']); ?></h1><span class="sp"></span>
+<button type="button" class="b hide-s" data-open="tb_edit"><?php echo tbIcon('pencil').t('Edit'); ?></button>
+<button type="button" class="b main" data-task="singlebackup" data-id="<?php echo $id; ?>" data-busy><?php echo tbIcon('arrow-repeat').tbSwap(t('Back up now'), t('Backing up...')); ?></button>
+<div><?php echo tbMenu(sprintf(t('Actions for %s'), $device['name']),
+    array_merge(array(tbItem('pencil', t('Edit'),
+        array('data-open' => 'tb_edit'), 'only-s')),
+        tbDeviceLinks($device), array('<hr>', tbDeleteItem($device)))); ?></div></div>
+<div class="box facts">
+<div><span><?php echo t('IP address'); ?></span><a class="num" href="http://<?php echo tbHtml(tbUrlHost($device['ip'])); ?>/" target="_blank" rel="noopener"><?php echo tbHtml($device['ip']); ?></a></div>
+<?php if ((string)$device['hostname'] !== '') { ?>
+<div><span><?php echo t('Hostname'); ?></span><a href="http://<?php echo tbHtml($device['hostname']); ?>/" target="_blank" rel="noopener"><?php echo tbHtml($device['hostname']); ?></a></div>
+<?php } if ((string)$device['mac'] !== '') { ?>
+<div><span><?php echo t('MAC address'); ?></span><i class="num"><?php echo tbHtml($device['mac']); ?></i></div>
 <?php } ?>
-  </center></td>
-  <td><center>
-    <form action='listbackups.php' method='POST'>
-    <?php echo tbCsrfField(); ?>
+<div><span><?php echo t('Firmware'); ?></span><?php echo $firmware; ?></div>
+<div><span><?php echo $secret; ?></span><?php echo tbDevicePassword($device) !== '' ? t('Saved') : t('None'); ?></div>
+<div><span><?php echo t('Last backup'); ?></span><?php echo str_replace(array('<span', '</span>'), array('<i', '</i>'), tbLastBackup($device['lastbackup'])); ?></div>
+</div>
+<?php if (count($backups) === 0) { ?>
+<div class="box empty"><h2><?php echo t('No backups yet'); ?></h2><p><?php echo t('Back up now to make the first one.'); ?></p></div>
+<?php } else { ?>
+<div class="top">
+<div class="tools" id="tb_tools"><b><?php echo t('Backups'); ?></b></div>
+<form method="POST" action="listbackups.php?id=<?php echo $id; ?>" id="tb_bulk" class="tools sel off">
+<?php echo tbCsrfField(); ?>
 
-    <input type='hidden' name='task' value='<?php echo $locked?'unlockbackup':'lockbackup'; ?>'>
-    <input type='hidden' name='backupid' value='<?php echo $backupid; ?>'>
-    <input type='hidden' name='id' value='<?php echo $id; ?>'>
-    <input type='hidden' name='name' value='<?php echo $name; ?>'>
-    <button type='submit' class='btn btn-sm <?php echo $locked?'btn-warning':'btn-outline-secondary'; ?>'><?php echo $locked?t('Unlock'):t('Lock'); ?></button>
-    </form>
-  </center></td>
+<input type="hidden" name="id" value="<?php echo $id; ?>">
+<b data-count="<?php echo tbHtml(t('%d selected')); ?>"></b><span class="gap"></span>
+<button type="button" class="b sm only-s" data-all><?php echo t('Select all'); ?></button>
+<button class="b sm" name="task" value="downloadselected"><?php echo tbIcon('download').t('Download'); ?></button>
+<button class="b sm" name="task" value="lockselected"><?php echo tbIcon('lock-fill').t('Lock'); ?></button>
+<button class="b sm" name="task" value="unlockselected"><?php echo tbIcon('unlock').t('Unlock'); ?></button>
+<button class="b sm bad" name="task" value="deleteselected" data-names data-confirm="<?php echo tbHtml(t('Delete the selected backups?')); ?>" data-text="<?php echo tbHtml(t('Locked backups are kept.')); ?>" data-yes="<?php echo tbHtml(t('Delete')); ?>"><?php echo tbIcon('trash3').t('Delete'); ?></button>
+<button type="button" class="b icon" data-clear aria-label="<?php echo tbHtml(t('Clear selection')); ?>"><?php echo tbIcon('x-lg'); ?></button>
+</form>
+</div>
+<div class="box"><table class="t" data-list>
+<thead><tr><th class="c"><input type="checkbox" aria-label="<?php echo tbHtml(t('Select all')); ?>"></th><?php echo tbSortable(t('Backup'), 'descending').tbSortable(t('Version')); ?><th class="r"></th></tr></thead>
+<tbody>
 <?php
-        // All three device types can be restored now. WLED gained a
-        // restore path in this release, via POST /upload.
-        if(intval($type)===0 || intval($type)===1 || intval($type)===2) {
-?>  <td><center>
-    <form action='listbackups.php' method='POST'>
-    <?php echo tbCsrfField(); ?>
-
-    <input type='hidden' name='task' value='restorebackup'>
-    <input type='hidden' name='backupid' value='<?php echo $backupid; ?>'>
-    <input type='hidden' name='id' value='<?php echo $id; ?>'>
-    <input type='hidden' name='name' value='<?php echo $name; ?>'>
-    <button type='submit' onclick='return window.confirm(<?php echo tbJsString(sprintf(t('Are you sure you want to restore %s to this device'), $filename)); ?>);' class='btn btn-sm btn-danger'><?php echo t('Restore'); ?></button>
-    </form>
-  </center></td>
+    foreach ($backups as $b) {
+        $when = tbFormatDateTime($b['date']);
+        $locked = intval($b['locked']) === 1;
+        $by = array('data-id' => $id, 'data-backupid' => $b['id']);
+        $restore = $by + array('data-task' => 'restorebackup',
+            'data-confirm' => sprintf(t('Restore this backup to %s?'), $device['name']),
+            'data-text' => sprintf(t('The device gets the settings from '.
+                'the backup of %s. Its current settings are lost.'), $when).
+                (tbWrongPins($b, $device) ? ' '.tbWrongPinsText() : ''),
+            'data-yes' => t('Restore'), 'data-busy' => true);
+        $download = $by + array('data-task' => 'download',
+            'data-action' => 'index.php');
+        $menu = array(
+            tbItem('arrow-counterclockwise', t('Restore'), $restore, 'only-s'),
+            tbItem('download', t('Download'), $download, 'only-s'),
+            $locked
+                ? tbItem('unlock', t('Unlock'), $by + array('data-task' => 'unlockbackup'))
+                : tbItem('lock-fill', t('Lock'), $by + array('data-task' => 'lockbackup')),
+            tbItem('trash3', t('Delete'), $by + ($locked
+                ? array('disabled' => true,
+                    'title' => t('Locked backups cannot be deleted'))
+                : array('data-task' => 'delbackup',
+                    'data-confirm' => t('Delete this backup?'),
+                    'data-text' => $when, 'data-yes' => t('Delete'))), 'bad'));
+        $attr = function ($list) {
+            $out = '';
+            foreach ($list as $k => $v)
+                $out .= $v === true ? ' '.$k : ' '.$k.'="'.tbHtml($v).'"';
+            return $out;
+        };
+        list($version, $tag) = tbVersionParts($b['version']);
+?>
+<tr><td class="c"><input type="checkbox" name="backupids[]" value="<?php echo intval($b['id']); ?>" form="tb_bulk" aria-label="<?php echo tbHtml(sprintf(t('Select %s'), $when)); ?>"></td>
+<td class="n num" data-order="<?php echo tbHtml($b['date']); ?>"><b class="one"><?php echo tbHtml($when); ?></b><?php if ($locked) echo '<span class="sub lock">'.tbIcon('lock-fill').t('Locked').'</span>'; if ($b['name'] !== $device['name']) echo '<small class="sub">'.tbHtml($b['name']).'</small>'; ?></td>
+<td class="last num" data-order="<?php echo tbHtml($b['version']); ?>"><span class="sub inline same"><?php echo tbHtml(trim($version.' '.($tag === 'tasmota' ? '' : $tag))); ?></span></td>
+<td class="r go"><button type="button" class="b sm hide-s"<?php echo $attr($restore); ?>><?php echo tbIcon('arrow-counterclockwise').tbSwap(t('Restore'), t('Restoring...')); ?></button> <button type="button" class="b sm hide-s"<?php echo $attr($download); ?>><?php echo tbIcon('download').t('Download'); ?></button><?php echo tbMenu(sprintf(t('Actions for %s'), $when), $menu); ?></td></tr>
 <?php
-        } else { echo '<td>&nbsp;</td>'; }
-        echo "\r\n</tr>\r\n";
     }
-
 ?>
-    </tbody>
-    </table>
+</tbody></table><div class="foot"><?php echo tbHtml(sprintf(tn('%d backup', '%d backups', count($backups)), count($backups))); ?></div></div>
+<?php } ?>
+<dialog id="tb_edit" aria-labelledby="tb_edit_h"<?php if (isset($_GET['edit']) && $task === '') echo ' data-show'; ?>><?php echo tbDialogHead('tb_edit_h', sprintf(t('Edit %s'), $device['name'])); ?><form method="POST" action="listbackups.php?id=<?php echo $id; ?>" class="in-body">
+<?php echo tbCsrfField(); ?>
 
-    <form method='POST' action='listbackups.php' id='tb_bulkform'>
-    <?php echo tbCsrfField(); ?>
-
-    <input type='hidden' name='id' value='<?php echo $id; ?>'>
-    <input type='hidden' name='name' value='<?php echo isset($device['name'])?tbHtml($device['name']):''; ?>'>
-    <!-- Same spacing approach as index.php, margins not d-flex, so the
-         inline display:none from jQuery .toggle() still hides it. -->
-    <center id='tb_bulktoolbar' class='my-3' style='display:none'>
-      <span class='me-2 align-middle'><span id='tb_bulkcount'>0</span> <?php echo t('selected'); ?>:</span>
-      <button type='submit' name='task' value='deleteselected' class='btn btn-sm btn-danger me-2 mb-2'><?php echo t('Delete Selected'); ?></button>
-      <button type='submit' name='task' value='downloadselected' class='btn btn-sm btn-success me-2 mb-2'><?php echo t('Download Selected'); ?></button>
-      <button type='submit' name='task' value='lockselected' class='btn btn-sm btn-secondary me-2 mb-2'><?php echo t('Lock Selected'); ?></button>
-      <button type='submit' name='task' value='unlockselected' class='btn btn-sm btn-outline-secondary mb-2'><?php echo t('Unlock Selected'); ?></button>
-    </center>
-    </form>
-    </div>
-
-<?php TBFooter();
-?>
-</body>
-</html>
+<input type="hidden" name="task" value="edit"><input type="hidden" name="id" value="<?php echo $id; ?>">
+<label class="f"><?php echo t('Name'); ?><input class="in" name="name" required autofocus value="<?php echo tbHtml($device['name']); ?>"></label>
+<label class="f"><?php echo t('IP address'); ?><input class="in num" name="ip" required value="<?php echo tbHtml($device['ip']); ?>"></label>
+<label class="f"><?php echo $secret; ?><input class="in" type="password" name="password" autocomplete="new-password" value="<?php echo tbSavedPassword(tbDevicePassword($device)); ?>></label>
+<button class="b main" data-busy><?php echo tbIcon('check-lg').tbSwap(t('Save'), t('Saving...')); ?></button></form></dialog>
+<?php
+TBFooter();

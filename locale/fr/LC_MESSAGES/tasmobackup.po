@@ -1,756 +1,899 @@
 # French translation for TasmoBackup.
-# Machine translated starting point, every entry is marked fuzzy and
-# is NOT used until a native speaker reviews it.
+# Corrections are welcome, see the bug address below.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-24 01:27+0000\n"
+"POT-Creation-Date: 2026-12-24 16:21+0000\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: backupall.php:14 index.php:103
-#, fuzzy
-msgid "All backups are up to date"
-msgstr "Toutes les sauvegardes sont à jour"
+#: backupall.php:35
+msgid "Scheduled backups are turned off."
+msgstr "Les sauvegardes planifiées sont désactivées."
 
-#: backupall.php:18 index.php:106
-#, fuzzy, php-format
-msgid "All %d backup completed successfully!"
-msgid_plural "All %d backups completed successfully!"
-msgstr[0] "%d sauvegarde effectuée avec succès !"
-msgstr[1] "Les %d sauvegardes ont toutes été effectuées avec succès !"
-
-#: backupall.php:25 index.php:111
-#, fuzzy, php-format
-msgid "%1$d backups failed out of %2$d backups attempted."
-msgstr "%1$d sauvegardes ont échoué sur %2$d sauvegardes tentées."
-
-#: backupall.php:30 index.php:116
-#, fuzzy
-msgid "All backups completed successfully!"
-msgstr "Toutes les sauvegardes ont été effectuées avec succès !"
-
-#: backupall.php:33 index.php:119
-#, fuzzy
-msgid "Not all backups completed successfully!"
-msgstr "Toutes les sauvegardes n'ont pas été effectuées avec succès !"
-
-#: edit.php:10
-#, fuzzy
-msgid "Edit Device"
-msgstr "Modifier l'appareil"
-
-#: edit.php:23 index.php:440
-#, fuzzy
-msgid "Edit"
-msgstr "Modifier"
-
-#: edit.php:26 index.php:319
-#, fuzzy
-msgid "AUTH"
-msgstr "AUTH"
-
-#: edit.php:26 index.php:319 index.php:447 scan.php:70 settings.php:134
-#, fuzzy
-msgid "IP"
-msgstr "IP"
-
-#: edit.php:26 index.php:319 listbackups.php:151 scan.php:70
-#, fuzzy
-msgid "NAME"
-msgstr "NOM"
-
-#: edit.php:26
-#, fuzzy
-msgid "SUBMIT"
-msgstr "VALIDER"
-
-#: edit.php:48 settings.php:186
-#, fuzzy
-msgid "Submit"
-msgstr "Valider"
-
-#: index.php:38 index.php:143 index.php:170 index.php:191 index.php:206
-#, fuzzy
+#: index.php:22
 msgid "You didn't select any devices."
 msgstr "Vous n'avez sélectionné aucun appareil."
 
-#: index.php:62
-#, fuzzy, php-format
-msgid "%s updated successfully"
-msgstr "%s mis à jour avec succès"
+#: index.php:58 listbackups.php:16
+msgid "None of the selected backups could be found."
+msgstr "Aucune des sauvegardes sélectionnées n'a été trouvée."
 
-#: index.php:67
-#, fuzzy, php-format
-msgid "Error updating record for %1$s %2$s"
-msgstr "Erreur lors de la mise à jour de l'enregistrement pour %1$s %2$s"
-
-#: index.php:80
-#, fuzzy, php-format
-msgid "Device not found: %s"
-msgstr "Appareil introuvable : %s"
-
-#: index.php:88
-#, fuzzy
-msgid "Backup failed"
-msgstr "Échec de la sauvegarde"
-
-#: index.php:92
-#, fuzzy
-msgid "Backup completed successfully!"
-msgstr "Sauvegarde effectuée avec succès !"
-
-#: index.php:129 index.php:151
-#, fuzzy, php-format
-msgid "%s deleted successfully from the database."
-msgstr "%s supprimé avec succès de la base de données."
-
-#: index.php:131 index.php:154
-#, fuzzy, php-format
-msgid "Error deleting %s"
-msgstr "Erreur lors de la suppression de %s"
-
-#: index.php:134 index.php:158
-#, fuzzy, php-format
-msgid "Error deleting %1$s : %2$s"
-msgstr "Erreur lors de la suppression de %1$s : %2$s"
-
-#: index.php:177
+#: index.php:85
 #, php-format
 msgid "%s: latest backup locked"
-msgstr ""
+msgstr "%s : dernière sauvegarde verrouillée"
 
-#: index.php:180
+#: index.php:86
 #, php-format
 msgid "%s: no backup to lock yet"
-msgstr ""
+msgstr "%s : aucune sauvegarde à verrouiller pour le moment"
 
-#: index.php:196
+#: index.php:95
 msgid "No backups were available for the selected devices."
-msgstr ""
+msgstr "Aucune sauvegarde disponible pour les appareils sélectionnés."
 
-#: index.php:208 index.php:289
+#: index.php:103
 msgid "Enter a command to send."
-msgstr ""
+msgstr "Saisissez une commande à envoyer."
 
-#: index.php:215
+#: index.php:109
 #, php-format
 msgid "%s: WLED devices do not support console commands."
 msgstr ""
+"%s : les appareils WLED ne prennent pas en charge les commandes de console."
 
-#: index.php:221
+#: index.php:116
 #, php-format
 msgid "%s: command sent"
-msgstr ""
+msgstr "%s : commande envoyée"
 
-#: index.php:224
+#: index.php:117
 #, php-format
 msgid "%s: command failed"
+msgstr "%s : échec de la commande"
+
+#: index.php:153 index.php:170 index.php:221 scan.php:123
+msgid "Add devices"
+msgstr "Ajouter des appareils"
+
+#: index.php:153
+msgid ""
+"Find the Tasmota, WLED and OpenBeken devices on your network to start "
+"backing them up."
 msgstr ""
+"Recherchez les appareils Tasmota, WLED et OpenBeken de votre réseau pour "
+"commencer à les sauvegarder."
 
-#: index.php:283
-#, fuzzy
-msgid "Are you sure you want to delete all selected devices"
-msgstr "Voulez-vous vraiment supprimer %s"
+#: index.php:153
+msgid "No devices yet"
+msgstr "Pas encore d'appareils"
 
-#: index.php:319
-msgid "ACTIONS"
-msgstr ""
+#: index.php:159
+msgid "Search"
+msgstr "Rechercher"
 
-#: index.php:319
-#, fuzzy
-msgid "FILES"
-msgstr "FICHIERS"
+#: index.php:161
+#, php-format
+msgid "All %d"
+msgstr "Tous %d"
 
-#: index.php:319
-#, fuzzy
-msgid "HOSTNAME"
-msgstr "NOM D'HÔTE"
+#: index.php:163
+#, php-format
+msgid "Overdue %d"
+msgstr "En retard %d"
 
-#: index.php:319
-#, fuzzy
-msgid "LAST BACKUP"
-msgstr "DERNIÈRE SAUVEGARDE"
+#: index.php:165
+#, php-format
+msgid "Never backed up %d"
+msgstr "Sans sauvegarde %d"
 
-#: index.php:319 index.php:447
-#, fuzzy
-msgid "MAC"
-msgstr "MAC"
+#: index.php:169
+msgid "Back up all"
+msgstr "Tout sauvegarder"
 
-#: index.php:319 listbackups.php:151
-#, fuzzy
+#: index.php:169 listbackups.php:128
+msgid "Backing up..."
+msgstr "Sauvegarde..."
+
+#: index.php:172
+msgid "Send a command"
+msgstr "Envoyer une commande"
+
+#: index.php:173
+msgid "Console command"
+msgstr "Commande de console"
+
+#: index.php:173
+msgid "Runs on every selected Tasmota and OpenBeken device."
+msgstr "S'exécute sur chaque appareil Tasmota et OpenBeken sélectionné."
+
+#: index.php:174
+msgid "Send"
+msgstr "Envoyer"
+
+#: index.php:174
+msgid "Sending..."
+msgstr "Envoi en cours..."
+
+#: index.php:178 listbackups.php:153
+#, php-format
+msgid "%d selected"
+msgstr "Sélection : %d"
+
+#: index.php:179 index.php:188 listbackups.php:154 listbackups.php:163
+#: scan.php:128
 msgid "Select all"
 msgstr "Tout sélectionner"
 
-#: index.php:319 listbackups.php:151
-#, fuzzy
-msgid "VERSION"
-msgstr "VERSION"
+#: index.php:180 listbackups.php:155 listbackups.php:180 listbackups.php:201
+msgid "Download"
+msgstr "Télécharger"
 
-#: index.php:355 index.php:391
-#, fuzzy
-msgid "Open console in new tab"
-msgstr "Ouvrir la console dans un nouvel onglet"
+#: index.php:181
+msgid "Lock latest"
+msgstr "Verrouiller la dernière"
 
-#: index.php:433
-#, fuzzy
-msgid "Open upgrade in new tab"
-msgstr "Ouvrir la mise à niveau dans un nouvel onglet"
+#: index.php:182
+msgid "Command"
+msgstr "Commande"
 
-#: index.php:435
-#, fuzzy
-msgid "List backups to download or restore"
-msgstr "Lister les sauvegardes à télécharger ou à restaurer"
-
-#: index.php:437
-msgid "Actions"
-msgstr ""
-
-#: index.php:439
-#, fuzzy
-msgid "Backup"
-msgstr "Sauvegarder"
-
-#: index.php:442 listbackups.php:201
-#, fuzzy, php-format
-msgid "Are you sure you want to delete %s"
-msgstr "Voulez-vous vraiment supprimer %s"
-
-#: index.php:442 listbackups.php:192 listbackups.php:201
-#, fuzzy
+#: index.php:183 lib/ui.inc.php:226 lib/ui.inc.php:231 listbackups.php:158
+#: listbackups.php:184 listbackups.php:189
 msgid "Delete"
 msgstr "Supprimer"
 
-#: index.php:447 settings.php:134
-#, fuzzy
+#: index.php:183
+msgid "Delete the selected devices?"
+msgstr "Supprimer les appareils sélectionnés ?"
+
+#: index.php:183
+msgid "This also deletes their backups."
+msgstr "Leurs sauvegardes seront aussi supprimées."
+
+#: index.php:184 listbackups.php:159
+msgid "Clear selection"
+msgstr "Effacer la sélection"
+
+#: index.php:188 listbackups.php:211 scan.php:128 settings.php:211
 msgid "Name"
 msgstr "Nom"
 
-#: index.php:447
-#, fuzzy
-msgid "Type"
-msgstr "Type"
+#: index.php:189 listbackups.php:134 listbackups.php:212 scan.php:128
+#: settings.php:211
+msgid "IP address"
+msgstr "Adresse IP"
 
-#: index.php:447 settings.php:134
-#, fuzzy
-msgid "Version"
-msgstr "Version"
+#: index.php:190 listbackups.php:138
+msgid "MAC address"
+msgstr "Adresse MAC"
 
-#: index.php:449
-#, fuzzy
-msgid "BuildTag"
-msgstr "BuildTag"
+#: index.php:191 listbackups.php:140 scan.php:128 settings.php:211
+msgid "Firmware"
+msgstr "Firmware"
 
-#: index.php:450 settings.php:134
-#, fuzzy
-msgid "Last Backup"
+#: index.php:192 listbackups.php:101 listbackups.php:148 settings.php:217
+msgid "Backups"
+msgstr "Sauvegardes"
+
+#: index.php:192 listbackups.php:142 settings.php:212
+msgid "Last backup"
 msgstr "Dernière sauvegarde"
 
-#: index.php:451 index.php:537
-#, fuzzy
-msgid "Close"
-msgstr "Fermer"
+#: index.php:199 listbackups.php:128
+msgid "Back up now"
+msgstr "Sauvegarder"
 
-#: index.php:465 listbackups.php:248
-msgid "selected"
-msgstr ""
+#: index.php:202 listbackups.php:127 listbackups.php:130
+msgid "Edit"
+msgstr "Modifier"
 
-#: index.php:466 listbackups.php:249
-msgid "Delete Selected"
-msgstr ""
+#: index.php:205 lib/ui.inc.php:334 listbackups.php:198
+#, php-format
+msgid "Select %s"
+msgstr "Sélectionner %s"
 
-#: index.php:467 listbackups.php:250
-#, fuzzy
-msgid "Download Selected"
-msgstr "Télécharger"
+#: index.php:213 listbackups.php:129 listbackups.php:201
+#, php-format
+msgid "Actions for %s"
+msgstr "Actions pour %s"
 
-#: index.php:468
-#, fuzzy
-msgid "Lock Latest Backup"
-msgstr "Dernière sauvegarde"
+#: index.php:217
+#, php-format
+msgid "%d device"
+msgid_plural "%d devices"
+msgstr[0] "%d appareil"
+msgstr[1] "%d appareils"
 
-#: index.php:469
-msgid "Command (Tasmota/OpenBeken only)"
-msgstr ""
+#: index.php:226
+msgid "Ask over MQTT"
+msgstr "Interroger via MQTT"
 
-#: index.php:470
-msgid "Send Command"
-msgstr ""
+#: index.php:226
+msgid "Scan the network"
+msgstr "Scanner le réseau"
 
-#: index.php:474
-#, fuzzy
-msgid "Backup All"
-msgstr "Tout sauvegarder"
+#: index.php:230
+msgid "Address or range"
+msgstr "Adresse ou plage"
 
-#: index.php:475
-#, fuzzy
-msgid "Discover"
-msgstr "Découvrir"
+#: index.php:230
+#, php-format
+msgid "For example %1$s or %2$s"
+msgstr "Par exemple %1$s ou %2$s"
 
-#: index.php:475 index.php:478
-#, fuzzy
-msgid "password"
-msgstr "mot de passe"
+#: index.php:232
+msgid "Group topic"
+msgstr "Topic de groupe"
 
-#: index.php:478
-#, fuzzy
-msgid "MQTT Discover"
-msgstr "Découverte MQTT"
+#: index.php:234
+msgid "Device password"
+msgstr "Mot de passe de l'appareil"
 
-#: lib/functions.inc.php:91
+#: index.php:234
+msgid "Leave empty to use the default password from the settings."
+msgstr "Laissez vide pour utiliser le mot de passe par défaut des paramètres."
+
+#: index.php:235
+msgid "Find devices"
+msgstr "Rechercher des appareils"
+
+#: index.php:235 scan.php:61
+msgid "Searching..."
+msgstr "Recherche en cours..."
+
+#: lib/functions.inc.php:108
 msgid ""
 "This request did not come from a TasmoBackup page. Reload the page and try "
 "again."
 msgstr ""
+"Cette requête ne provient pas d'une page de TasmoBackup. Actualisez la page "
+"et réessayez."
 
-#: lib/functions.inc.php:1651
-#, fuzzy, php-format
-msgid "%s: Device not found."
-msgstr "%s : appareil introuvable."
-
-#: lib/functions.inc.php:1676
-#, fuzzy, php-format
-msgid "%s: Device not responding to status5 request."
-msgstr "%s : l'appareil ne répond pas à la requête status5."
-
-#: lib/functions.inc.php:1685
-#, fuzzy, php-format
-msgid "%s: Device not responding to status2 request."
-msgstr "%s : l'appareil ne répond pas à la requête status2."
-
-#: lib/functions.inc.php:1699 lib/functions.inc.php:1741
-#, fuzzy, php-format
-msgid "%1$s: %2$s information has been updated!"
-msgstr "%1$s : les informations de %2$s ont été mises à jour !"
-
-#: lib/functions.inc.php:1702 lib/functions.inc.php:1744
-#, fuzzy, php-format
+#: lib/functions.inc.php:2312 lib/functions.inc.php:2385
+#: lib/functions.inc.php:2427
+#, php-format
 msgid "%1$s: %2$s already exists in the database!"
-msgstr "%1$s : %2$s existe déjà dans la base de données !"
+msgstr "%1$s : %2$s existe déjà dans la base de données !"
 
-#: lib/functions.inc.php:1710 lib/functions.inc.php:1754
-#, fuzzy, php-format
-msgid "%1$s: %2$s Added Successfully!"
-msgstr "%1$s : %2$s ajouté avec succès !"
+#: lib/functions.inc.php:2318
+#, php-format
+msgid "%s: Device not found."
+msgstr "%s : appareil introuvable."
 
-#: lib/functions.inc.php:1714
-#, fuzzy, php-format
-msgid "%1$s: %2$s Error adding device to database."
-msgstr "%1$s : %2$s Erreur lors de l'ajout de l'appareil à la base de données."
-
-#: lib/functions.inc.php:1717
-#, fuzzy, php-format
+#: lib/functions.inc.php:2331 lib/functions.inc.php:2400
+#, php-format
 msgid "%s: Device not responding to status request."
-msgstr "%s : l'appareil ne répond pas à la requête status."
+msgstr "%s : l'appareil ne répond pas à la requête d'état."
 
-#: lib/functions.inc.php:1759
-#, fuzzy, php-format
+#: lib/functions.inc.php:2359
+#, php-format
+msgid "%s: Device not responding to status5 request."
+msgstr "%s : l'appareil ne répond pas à la requête status5."
+
+#: lib/functions.inc.php:2368
+#, php-format
+msgid "%s: Device not responding to status2 request."
+msgstr "%s : l'appareil ne répond pas à la requête status2."
+
+#: lib/functions.inc.php:2382 lib/functions.inc.php:2424
+#, php-format
+msgid "%1$s: %2$s information has been updated!"
+msgstr "%1$s : les informations de %2$s ont été mises à jour !"
+
+#: lib/functions.inc.php:2393 lib/functions.inc.php:2437
+#, php-format
+msgid "%1$s: %2$s Added Successfully!"
+msgstr "%1$s : %2$s a été ajouté !"
+
+#: lib/functions.inc.php:2397
+#, php-format
+msgid "%1$s: Error adding %2$s to the database."
+msgstr "%1$s : erreur lors de l'ajout de %2$s à la base de données."
+
+#: lib/functions.inc.php:2442
+#, php-format
 msgid "%s: This device already exists in the database!"
-msgstr "%s : cet appareil existe déjà dans la base de données !"
+msgstr "%s : cet appareil existe déjà dans la base de données !"
 
-#: lib/functions.inc.php:1844
-#, fuzzy, php-format
+#: lib/ui.inc.php:65
+#, php-format
 msgid "TasmoBackup: %s"
-msgstr "TasmoBackup : %s"
+msgstr "TasmoBackup : %s"
 
-#: lib/functions.inc.php:1886
-#, fuzzy, php-format
-msgid "TasmoBackup %s by Dan Medhurst"
-msgstr "TasmoBackup %s par Dan Medhurst"
+#: lib/ui.inc.php:73 listbackups.php:104 listbackups.php:125 scan.php:57
+#: settings.php:229
+msgid "Devices"
+msgstr "Appareils"
 
-#: lib/i18n.inc.php:277
-#, fuzzy
-msgid "No data available in table"
-msgstr "Aucune donnée disponible dans le tableau"
-
-#: lib/i18n.inc.php:278
-#, fuzzy
-msgid "Showing _START_ to _END_ of _TOTAL_ entries"
-msgstr "Affichage de _START_ à _END_ sur _TOTAL_ entrées"
-
-#: lib/i18n.inc.php:279
-#, fuzzy
-msgid "Showing 0 to 0 of 0 entries"
-msgstr "Affichage de 0 à 0 sur 0 entrée"
-
-#: lib/i18n.inc.php:280
-#, fuzzy
-msgid "(filtered from _MAX_ total entries)"
-msgstr "(filtré à partir de _MAX_ entrées au total)"
-
-#: lib/i18n.inc.php:281
-#, fuzzy
-msgid "Show _MENU_ entries"
-msgstr "Afficher _MENU_ entrées"
-
-#: lib/i18n.inc.php:282
-#, fuzzy
-msgid "Loading..."
-msgstr "Chargement..."
-
-#: lib/i18n.inc.php:283
-#, fuzzy
-msgid "Processing..."
-msgstr "Traitement en cours..."
-
-#: lib/i18n.inc.php:284
-#, fuzzy
-msgid "Search:"
-msgstr "Rechercher :"
-
-#: lib/i18n.inc.php:285
-#, fuzzy
-msgid "No matching records found"
-msgstr "Aucun enregistrement correspondant trouvé"
-
-#: lib/i18n.inc.php:287
-#, fuzzy
-msgid "First"
-msgstr "Premier"
-
-#: lib/i18n.inc.php:288
-#, fuzzy
-msgid "Last"
-msgstr "Dernier"
-
-#: lib/i18n.inc.php:289
-#, fuzzy
-msgid "Next"
-msgstr "Suivant"
-
-#: lib/i18n.inc.php:290
-#, fuzzy
-msgid "Previous"
-msgstr "Précédent"
-
-#: lib/i18n.inc.php:293
-#, fuzzy
-msgid ": activate to sort column ascending"
-msgstr ": activer pour trier la colonne par ordre croissant"
-
-#: lib/i18n.inc.php:294
-#, fuzzy
-msgid ": activate to sort column descending"
-msgstr ": activer pour trier la colonne par ordre décroissant"
-
-#: listbackups.php:41 listbackups.php:60
-#, fuzzy
-msgid "You didn't select any backups."
-msgstr "Vous n'avez sélectionné aucun appareil."
-
-#: listbackups.php:51
-#, php-format
-msgid "%d locked backup was not deleted."
-msgid_plural "%d locked backups were not deleted."
-msgstr[0] ""
-msgstr[1] ""
-
-#: listbackups.php:64
-msgid "None of the selected backups could be found."
-msgstr ""
-
-#: listbackups.php:88
-#, php-format
-msgid "Restore sent to %s and applied"
-msgstr ""
-
-#: listbackups.php:92
-#, php-format
-msgid "Restore sent to %s, the device reboots to apply it"
-msgstr ""
-
-#: listbackups.php:97
-#, php-format
-msgid "Restore to %s failed, the device did not accept the upload"
-msgstr ""
-
-#: listbackups.php:104
-#, fuzzy
-msgid "List Backups"
-msgstr "Lister les sauvegardes"
-
-#: listbackups.php:128
-#, fuzzy
-msgid "Are you sure you want to delete all selected backups"
-msgstr "Voulez-vous vraiment supprimer %s"
-
-#: listbackups.php:147
-#, fuzzy, php-format
-msgid "Listing for %s"
-msgstr "Liste pour %s"
-
-#: listbackups.php:151
-#, fuzzy
-msgid "DATE"
-msgstr "DATE"
-
-#: listbackups.php:151
-#, fuzzy
-msgid "DELETE"
-msgstr "SUPPRIMER"
-
-#: listbackups.php:151
-#, fuzzy
-msgid "FILE"
-msgstr "FICHIER"
-
-#: listbackups.php:151
-msgid "LOCK"
-msgstr ""
-
-#: listbackups.php:151
-#, fuzzy
-msgid "RESTORE"
-msgstr "RESTAURER"
-
-#: listbackups.php:187
-#, fuzzy
-msgid "Download"
-msgstr "Télécharger"
-
-#: listbackups.php:192
-msgid "Locked backups cannot be deleted"
-msgstr ""
-
-#: listbackups.php:213
-msgid "Lock"
-msgstr ""
-
-#: listbackups.php:213
-msgid "Unlock"
-msgstr ""
-
-#: listbackups.php:228
-#, fuzzy, php-format
-msgid "Are you sure you want to restore %s to this device"
-msgstr "Voulez-vous vraiment restaurer %s sur cet appareil"
-
-#: listbackups.php:228
-#, fuzzy
-msgid "Restore"
-msgstr "Restaurer"
-
-#: listbackups.php:251
-#, fuzzy
-msgid "Lock Selected"
-msgstr "Télécharger"
-
-#: listbackups.php:252
-#, fuzzy
-msgid "Unlock Selected"
-msgstr "Télécharger"
-
-#: scan.php:26
-#, php-format
-msgid "Enter an address range like %s"
-msgstr ""
-
-#: scan.php:33
-#, php-format
-msgid "Could not connect to the MQTT broker %s"
-msgstr ""
-
-#: scan.php:37
-#, fuzzy
-msgid "Scan"
-msgstr "Analyse"
-
-#: scan.php:59
-#, fuzzy
-msgid "Scan Results"
-msgstr "Résultats de l'analyse"
-
-#: scan.php:70
-#, fuzzy
-msgid "ADD"
-msgstr "AJOUTER"
-
-#: scan.php:90 scan.php:101
-#, fuzzy
-msgid "Unknown"
-msgstr "Inconnu"
-
-#: scan.php:106
-#, fuzzy
-msgid "Select All"
-msgstr "Tout sélectionner"
-
-#: scan.php:107
-#, fuzzy
-msgid "Add Devices"
-msgstr "Ajouter les appareils"
-
-#: settings.php:111 settings.php:125
-#, fuzzy
+#: lib/ui.inc.php:73 settings.php:196 settings.php:203
 msgid "Settings"
 msgstr "Paramètres"
 
-#: settings.php:131
-#, fuzzy
-msgid "Setting"
-msgstr "Paramètre"
+#: lib/ui.inc.php:84
+#, php-format
+msgid "TasmoBackup %s by Dan Medhurst"
+msgstr "TasmoBackup %s par Dan Medhurst"
 
-#: settings.php:131
-#, fuzzy
-msgid "Value"
-msgstr "Valeur"
+#: lib/ui.inc.php:85
+msgid "Cancel"
+msgstr "Annuler"
 
-#: settings.php:134
-#, fuzzy
-msgid "Auth"
-msgstr "Auth"
+#: lib/ui.inc.php:149
+msgid "No matching records found"
+msgstr "Aucun résultat correspondant"
 
-#: settings.php:134
-#, fuzzy
-msgid "Sort Column"
-msgstr "Colonne de tri"
+#: lib/ui.inc.php:156
+msgid "Close"
+msgstr "Fermer"
 
-#: settings.php:135
-#, fuzzy
-msgid "Amount of Rows"
-msgstr "Nombre de lignes"
-
-#: settings.php:136
-#, fuzzy
-msgid "Theme (light or dark or auto)"
-msgstr "Thème (light ou dark ou auto)"
-
-#: settings.php:137
-#, fuzzy
-msgid "Tasmota Default Password for web login on devices"
-msgstr "Mot de passe Tasmota par défaut pour la connexion web aux appareils"
-
-#: settings.php:138
-#, fuzzy
-msgid "Update Device Name when doing Backups (Y or N)"
-msgstr "Mettre à jour le nom de l'appareil lors des sauvegardes (Y ou N)"
-
-#: settings.php:139
-#, fuzzy
-msgid "Automatically Add New Devices (Y or N)"
-msgstr "Ajouter automatiquement les nouveaux appareils (Y ou N)"
-
-#: settings.php:140
-#, fuzzy
-msgid "Use MQTT Topic as Device Name (Y or N or F (Full))"
-msgstr "Utiliser le sujet MQTT comme nom de l'appareil (Y ou N ou F (complet))"
-
-#: settings.php:141
-#, fuzzy
-msgid "Hide MAC Address column on index page (Y or N)"
-msgstr "Masquer la colonne Adresse MAC sur la page d'accueil (Y ou N)"
-
-#: settings.php:142
-#, fuzzy
-msgid "Language"
-msgstr "Langue"
-
-#: settings.php:146
-#, fuzzy
-msgid "Automatic (browser)"
-msgstr "Automatique (navigateur)"
-
-#: settings.php:154
-#, fuzzy
-msgid "Hide Hostname column on index page (Y or N)"
-msgstr "Masquer la colonne Nom d'hôte sur la page d'accueil (Y ou N)"
-
-#: settings.php:155
-msgid "Backup Tasmota32 Berry scripts (Y or N)"
+#: lib/ui.inc.php:181
+msgid ""
+"This backup is from before Tasmota 9.1. On 16.1 or newer its relays and "
+"buttons would be wrong. Restore it on Tasmota 9.1 to 16.0 and update after "
+"that."
 msgstr ""
+"Cette sauvegarde est antérieure à Tasmota 9.1. Avec la version 16.1 ou plus "
+"récente, les relais et les boutons seraient incorrects. Restaurez-la avec "
+"Tasmota 9.1 à 16.0, puis mettez à jour."
 
-#: settings.php:156
-msgid "Debug Logging to the container log (Y or N)"
+#: lib/ui.inc.php:210
+msgid "Open device page"
+msgstr "Ouvrir la page de l'appareil"
+
+#: lib/ui.inc.php:217
+msgid "Open console"
+msgstr "Ouvrir la console"
+
+#: lib/ui.inc.php:219
+msgid "Firmware upgrade"
+msgstr "Mise à jour du firmware"
+
+#: lib/ui.inc.php:229
+#, php-format
+msgid "Delete %s?"
+msgstr "Supprimer %s ?"
+
+#: lib/ui.inc.php:230
+msgid "This also deletes its backups."
+msgstr "Ses sauvegardes seront aussi supprimées."
+
+#: lib/ui.inc.php:239
+msgid "Never"
+msgstr "Jamais"
+
+#: lib/ui.inc.php:242
+msgid "Just now"
+msgstr "À l'instant"
+
+#: lib/ui.inc.php:244
+#, php-format
+msgid "%d minute ago"
+msgid_plural "%d minutes ago"
+msgstr[0] "Il y a %d minute"
+msgstr[1] "Il y a %d minutes"
+
+#: lib/ui.inc.php:247
+#, php-format
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] "Il y a %d heure"
+msgstr[1] "Il y a %d heures"
+
+#: lib/ui.inc.php:249
+#, php-format
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "Il y a %d jour"
+msgstr[1] "Il y a %d jours"
+
+#: lib/ui.inc.php:297 listbackups.php:205
+#, php-format
+msgid "%d backup"
+msgid_plural "%d backups"
+msgstr[0] "%d sauvegarde"
+msgstr[1] "%d sauvegardes"
+
+#: lib/ui.inc.php:321
+msgid "Already in the list"
+msgstr "Déjà dans la liste"
+
+#: lib/ui.inc.php:325
+#, php-format
+msgid "In the list as %1$s at %2$s"
+msgstr "Dans la liste sous le nom %1$s à l'adresse %2$s"
+
+#: lib/ui.inc.php:354
+msgid "Enter a broker first."
+msgstr "Saisissez d'abord un broker."
+
+#: lib/ui.inc.php:358
+#, php-format
+msgid "Cannot reach %1$s: %2$s"
+msgstr "Impossible de joindre %1$s : %2$s"
+
+#: lib/ui.inc.php:363
+msgid "The broker refused the username or password."
+msgstr "Le broker a refusé le nom d'utilisateur ou le mot de passe."
+
+#: lib/ui.inc.php:364 settings.php:253
+msgid "The broker did not answer."
+msgstr "Le broker n'a pas répondu."
+
+#: lib/ui.inc.php:366
+msgid "Connected."
+msgstr "Connecté."
+
+#: lib/ui.inc.php:398
+#, php-format
+msgid "%1$s: a device that is not in the list answers at %2$s."
+msgstr "%1$s : un appareil absent de la liste répond à l'adresse %2$s."
+
+#: lib/ui.inc.php:401
+#, php-format
+msgid "%s: backup failed"
+msgstr "%s : échec de la sauvegarde"
+
+#: lib/ui.inc.php:402
+#, php-format
+msgid "%s: backed up"
+msgstr "%s : sauvegarde effectuée"
+
+#: lib/ui.inc.php:405 lib/ui.inc.php:449 listbackups.php:102
+msgid "This device is not in the list."
+msgstr "Cet appareil n'est pas dans la liste."
+
+#: lib/ui.inc.php:410
+#, php-format
+msgid "%1$s now has the address %2$s, so nothing was done."
+msgstr "%1$s a maintenant l'adresse %2$s, rien n'a donc été fait."
+
+#: lib/ui.inc.php:417
+msgid "All devices are already being backed up."
+msgstr "La sauvegarde de tous les appareils est déjà en cours."
+
+#: lib/ui.inc.php:420
+msgid "All backups are up to date"
+msgstr "Toutes les sauvegardes sont à jour"
+
+#: lib/ui.inc.php:423
+#, php-format
+msgid "%d backup completed successfully!"
+msgid_plural "All %d backups completed successfully!"
+msgstr[0] "%d sauvegarde effectuée avec succès !"
+msgstr[1] "Les %d sauvegardes ont toutes été effectuées avec succès !"
+
+#: lib/ui.inc.php:426
+#, php-format
+msgid "%1$d of %2$d backups failed."
+msgstr "Sauvegardes échouées : %1$d sur %2$d."
+
+#: lib/ui.inc.php:443
+#, php-format
+msgid "%s deleted successfully from the database."
+msgstr "%s a été supprimé de la base de données."
+
+#: lib/ui.inc.php:445
+#, php-format
+msgid "%s has locked backups. Unlock them first."
+msgstr "%s a des sauvegardes verrouillées. Déverrouillez-les d'abord."
+
+#: lib/ui.inc.php:446
+#, php-format
+msgid "Error deleting %s"
+msgstr "Erreur lors de la suppression de %s"
+
+#: lib/ui.inc.php:461
+msgid "A device needs an address."
+msgstr "Un appareil doit avoir une adresse."
+
+#: lib/ui.inc.php:475
+#, php-format
+msgid "%s updated successfully"
+msgstr "%s a été mis à jour"
+
+#: lib/ui.inc.php:477
+#, php-format
+msgid "Error updating record for %1$s %2$s"
+msgstr "Erreur lors de la mise à jour de l'enregistrement de %1$s %2$s"
+
+#: listbackups.php:20
+msgid "You didn't select any backups."
+msgstr "Vous n'avez sélectionné aucune sauvegarde."
+
+#: listbackups.php:38 listbackups.php:186
+msgid "Locked backups cannot be deleted"
+msgstr "Les sauvegardes verrouillées ne peuvent pas être supprimées"
+
+#: listbackups.php:41
+msgid "Backup deleted"
+msgstr "Sauvegarde supprimée"
+
+#: listbackups.php:58
+#, php-format
+msgid "%d locked backup was not deleted."
+msgid_plural "%d locked backups were not deleted."
+msgstr[0] "%d sauvegarde verrouillée n'a pas été supprimée."
+msgstr[1] "%d sauvegardes verrouillées n'ont pas été supprimées."
+
+#: listbackups.php:83
+msgid "Nothing was restored yet, choose Restore again to do it anyway."
 msgstr ""
+"Rien n'a encore été restauré, choisissez à nouveau Restaurer pour le faire "
+"quand même."
 
-#: settings.php:157
-#, fuzzy
-msgid "MQTT Host"
-msgstr "Hôte MQTT"
+#: listbackups.php:90
+#, php-format
+msgid "Restore sent to %s, the device reboots to apply it"
+msgstr "Restauration envoyée à %s, l'appareil redémarre pour l'appliquer"
 
-#: settings.php:158
-#, fuzzy
-msgid "MQTT Port"
-msgstr "Port MQTT"
+#: listbackups.php:93
+#, php-format
+msgid "Restore to %s failed, the device did not accept the upload"
+msgstr "Échec de la restauration de %s, l'appareil n'a pas accepté l'envoi"
 
-#: settings.php:159
-#, fuzzy
-msgid "MQTT Username"
-msgstr "Nom d'utilisateur MQTT"
+#: listbackups.php:119 settings.php:250
+msgid "Password"
+msgstr "Mot de passe"
 
-#: settings.php:160
-#, fuzzy
-msgid "MQTT Password"
-msgstr "Mot de passe MQTT"
+#: listbackups.php:119
+msgid "Settings PIN"
+msgstr "PIN des paramètres"
 
-#: settings.php:161
-#, fuzzy
-msgid "MQTT Topic"
-msgstr "Sujet MQTT"
+#: listbackups.php:136
+msgid "Hostname"
+msgstr "Nom d'hôte"
 
-#: settings.php:162
-#, fuzzy
-msgid "MQTT Topic Format"
-msgstr "Format du sujet MQTT"
+#: listbackups.php:141
+msgid "None"
+msgstr "Aucun"
 
-#: settings.php:163
-msgid "Allow Public IP Addresses from MQTT Discovery (Y or N)"
+#: listbackups.php:141
+msgid "Saved"
+msgstr "Enregistré"
+
+#: listbackups.php:145
+msgid "Back up now to make the first one."
+msgstr "Sauvegardez maintenant pour créer la première."
+
+#: listbackups.php:145
+msgid "No backups yet"
+msgstr "Pas encore de sauvegardes"
+
+#: listbackups.php:156 listbackups.php:183
+msgid "Lock"
+msgstr "Verrouiller"
+
+#: listbackups.php:157 listbackups.php:182
+msgid "Unlock"
+msgstr "Déverrouiller"
+
+#: listbackups.php:158
+msgid "Delete the selected backups?"
+msgstr "Supprimer les sauvegardes sélectionnées ?"
+
+#: listbackups.php:158
+msgid "Locked backups are kept."
+msgstr "Les sauvegardes verrouillées sont conservées."
+
+#: listbackups.php:163
+msgid "Backup"
+msgstr "Sauvegarde"
+
+#: listbackups.php:163
+msgid "Version"
+msgstr "Version"
+
+#: listbackups.php:171
+#, php-format
+msgid "Restore this backup to %s?"
+msgstr "Restaurer cette sauvegarde sur %s ?"
+
+#: listbackups.php:172
+#, php-format
+msgid ""
+"The device gets the settings from the backup of %s. Its current settings are "
+"lost."
 msgstr ""
+"L'appareil recevra les paramètres du %s. Ses paramètres actuels seront "
+"perdus."
 
-#: settings.php:164
-#, fuzzy
-msgid "Backup-All Min Hours between backups"
-msgstr "Tout sauvegarder : heures minimum entre les sauvegardes"
+#: listbackups.php:175 listbackups.php:179 listbackups.php:201
+msgid "Restore"
+msgstr "Restaurer"
 
-#: settings.php:165
-#, fuzzy
-msgid "Backup Max Days Old to keep"
-msgstr "Âge maximum en jours des sauvegardes à conserver"
+#: listbackups.php:188
+msgid "Delete this backup?"
+msgstr "Supprimer cette sauvegarde ?"
 
-#: settings.php:166
-#, fuzzy
-msgid "Backup Max Count to keep"
-msgstr "Nombre maximum de sauvegardes à conserver"
+#: listbackups.php:199
+msgid "Locked"
+msgstr "Verrouillée"
 
-#: settings.php:167
-#, fuzzy
-msgid "Backup Data Directory"
-msgstr "Répertoire de données des sauvegardes"
+#: listbackups.php:201
+msgid "Restoring..."
+msgstr "Restauration..."
 
-#: settings.php:170
-#, fuzzy
+#: listbackups.php:207
+#, php-format
+msgid "Edit %s"
+msgstr "Modifier %s"
+
+#: listbackups.php:214 settings.php:203
 msgid "Save"
 msgstr "Enregistrer"
 
-#: settings.php:177
-#, fuzzy
-msgid "Export Devices"
-msgstr "Exporter les appareils"
+#: listbackups.php:214
+msgid "Saving..."
+msgstr "Enregistrement..."
+
+#: scan.php:31
+#, php-format
+msgid "Enter an address or a range like %s"
+msgstr "Saisissez une adresse ou une plage comme %s"
+
+#: scan.php:36
+#, php-format
+msgid "A scan takes at most %d addresses."
+msgstr "Un scan accepte au maximum %d adresses."
+
+#: scan.php:41
+#, php-format
+msgid "Could not connect to the MQTT broker %s"
+msgstr "Impossible de se connecter au broker MQTT %s"
+
+#: scan.php:55
+msgid "Scan results"
+msgstr "Résultats du scan"
+
+#: scan.php:109
+#, php-format
+msgid "%d device added"
+msgid_plural "%d devices added"
+msgstr[0] "%d appareil ajouté"
+msgstr[1] "%d appareils ajoutés"
+
+#: scan.php:112
+msgid "No new devices found"
+msgstr "Aucun nouvel appareil trouvé"
+
+#: scan.php:113
+#, php-format
+msgid "%d new device found"
+msgid_plural "%d new devices found"
+msgstr[0] "%d nouvel appareil trouvé"
+msgstr[1] "%d nouveaux appareils trouvés"
+
+#: scan.php:123
+#, php-format
+msgid "Add %d selected"
+msgstr "Ajouter la sélection (%d)"
+
+#: scan.php:123
+msgid "Adding..."
+msgstr "Ajout en cours..."
 
 #: settings.php:184
-#, fuzzy
+msgid "Automatic"
+msgstr "Automatique"
+
+#: settings.php:184
+msgid "Light"
+msgstr "Clair"
+
+#: settings.php:185
+msgid "Dark"
+msgstr "Sombre"
+
+#: settings.php:189
+msgid "Automatic (browser)"
+msgstr "Automatique (navigateur)"
+
+#: settings.php:198
+msgid "Settings saved"
+msgstr "Paramètres enregistrés"
+
+#: settings.php:204
+msgid "Appearance"
+msgstr "Apparence"
+
+#: settings.php:206
+msgid "Theme"
+msgstr "Thème"
+
+#: settings.php:207
+msgid "Automatic follows the Home Assistant theme"
+msgstr "Automatique suit le thème de Home Assistant"
+
+#: settings.php:208
+msgid "Automatic follows your system"
+msgstr "Automatique suit votre système"
+
+#: settings.php:209
+msgid "Language"
+msgstr "Langue"
+
+#: settings.php:210
+msgid "Sort devices by"
+msgstr "Trier les appareils par"
+
+#: settings.php:213
+msgid "Show hostname"
+msgstr "Afficher le nom d'hôte"
+
+#: settings.php:214
+msgid "Show MAC address"
+msgstr "Afficher l'adresse MAC"
+
+#: settings.php:219
+msgid "Back up every"
+msgstr "Sauvegarder toutes les"
+
+#: settings.php:219
+msgid "hours"
+msgstr "heures"
+
+#: settings.php:220
+msgid "0 turns scheduled backups off"
+msgstr "0 désactive les sauvegardes planifiées"
+
+#: settings.php:221
+msgid "Keep for"
+msgstr "Conserver pendant"
+
+#: settings.php:221
+msgid "days"
+msgstr "jours"
+
+#: settings.php:222
+msgid "Empty keeps them forever. Locked backups always stay."
+msgstr ""
+"Laissez vide pour les conserver indéfiniment. Les sauvegardes verrouillées "
+"sont toujours conservées."
+
+#: settings.php:223
+msgid "Keep at most"
+msgstr "Conserver au maximum"
+
+#: settings.php:224
+msgid "per device"
+msgstr "par appareil"
+
+#: settings.php:225
+msgid ""
+"With days set too, only backups older than that are deleted, and at least "
+"this many stay."
+msgstr ""
+"Si des jours sont aussi indiqués, seules les sauvegardes plus anciennes sont "
+"supprimées, et il en reste au moins autant."
+
+#: settings.php:231
+msgid "Default password"
+msgstr "Mot de passe par défaut"
+
+#: settings.php:232
+msgid "Name devices by"
+msgstr "Nommer les appareils d'après"
+
+#: settings.php:233
+msgid "Device name"
+msgstr "Nom de l'appareil"
+
+#: settings.php:233
+msgid "MQTT topic"
+msgstr "Topic MQTT"
+
+#: settings.php:234
+msgid "Full MQTT topic"
+msgstr "Topic MQTT complet"
+
+#: settings.php:235
+msgid "Update names on backup"
+msgstr "Mettre à jour les noms lors de la sauvegarde"
+
+#: settings.php:236
+msgid "Add new devices automatically"
+msgstr "Ajouter automatiquement les nouveaux appareils"
+
+#: settings.php:237
+msgid "Sends the default password to devices found over MQTT."
+msgstr "Envoie le mot de passe par défaut aux appareils trouvés via MQTT."
+
+#: settings.php:238
+msgid "Export devices"
+msgstr "Exporter les appareils"
+
+#: settings.php:239
 msgid "CSV"
 msgstr "CSV"
 
-#: upgrade.php:9
-#, fuzzy
+#: settings.php:240
+msgid "Includes the saved passwords."
+msgstr "Contient les mots de passe enregistrés."
+
+#: settings.php:245
+msgid "Use MQTT"
+msgstr "Utiliser MQTT"
+
+#: settings.php:246
+msgid "Finds Tasmota devices through your broker."
+msgstr "Trouve les appareils Tasmota via votre broker."
+
+#: settings.php:247
+msgid "Broker"
+msgstr "Broker"
+
+#: settings.php:248
+msgid "Port"
+msgstr "Port"
+
+#: settings.php:249
+msgid "Username"
+msgstr "Nom d'utilisateur"
+
+#: settings.php:254
+msgid "Test connection"
+msgstr "Tester la connexion"
+
+#: settings.php:254
+msgid "Testing..."
+msgstr "Test en cours..."
+
+#: settings.php:257
+msgid "Advanced"
+msgstr "Paramètres avancés"
+
+#: settings.php:259
+msgid "Include device files"
+msgstr "Inclure les fichiers de l'appareil"
+
+#: settings.php:260
+msgid ""
+"Scripts, apps and display settings of Tasmota32, LED maps and palettes of "
+"WLED, files of OpenBeken."
+msgstr ""
+"Scripts, applications et réglages d'écran de Tasmota32, cartes de LED et "
+"palettes de WLED, fichiers d'OpenBeken."
+
+#: settings.php:262
+msgid "Backup folder"
+msgstr "Dossier des sauvegardes"
+
+#: settings.php:263
+msgid "MQTT group topic"
+msgstr "Topic de groupe MQTT"
+
+#: settings.php:264
+msgid "MQTT topic format"
+msgstr "Format du topic MQTT"
+
+#: settings.php:266
+msgid "Allow public IP addresses"
+msgstr "Autoriser les adresses IP publiques"
+
+#: settings.php:267
+msgid "When off, MQTT only finds devices on private and link-local addresses."
+msgstr ""
+"Si cette option est désactivée, MQTT ne trouve que les appareils ayant une "
+"adresse privée ou de lien local."
+
+#: settings.php:269
+msgid "Debug log"
+msgstr "Journal de débogage"
+
+#: settings.php:270
+msgid "Written to the container log."
+msgstr "Écrit dans le journal du conteneur."
+
+#: upgrade.php:36
 msgid "Upgrade"
 msgstr "Mise à niveau"
 
-#: upgrade.php:14
-#, fuzzy
-msgid "Upgrade Complete"
+#: upgrade.php:37
+msgid "Upgrade complete"
 msgstr "Mise à niveau terminée"
-
-#, fuzzy
-#~ msgid "BACKUP"
-#~ msgstr "SAUVEGARDE"
-
-#, fuzzy
-#~ msgid "EDIT"
-#~ msgstr "MODIFIER"

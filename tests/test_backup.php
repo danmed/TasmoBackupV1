@@ -8,13 +8,6 @@ function tb_backup_dir()
     return TB_TMP.'/data/backups/';
 }
 
-function tb_files($dir)
-{
-    if (!is_dir($dir))
-        return array();
-    return array_values(array_diff(scandir($dir), array('.', '..')));
-}
-
 // backupSingle returns true on failure and false on success.
 
 // ---- the happy path ---------------------------------------------
@@ -22,8 +15,8 @@ function tb_files($dir)
 test('a working device produces a backup file and a row', function () {
     global $addr;
     tb_stub_set(array('status' => 200, 'dl' => 200));
-    dbDeviceAdd('Kitchen', $addr, '13.4.0', '', 'AA:BB:CC:DD:EE:01');
-    $id = dbDeviceFind(null, 'AA:BB:CC:DD:EE:01');
+    dbDeviceAdd('Kitchen', $addr, '13.4.0', '', '');
+    $id = dbDeviceFind($addr);
 
     assertFalse(backupSingle($id, 'Kitchen', $addr, 'admin', '', 0),
         'a good backup should report success');
@@ -37,8 +30,6 @@ test('a working device produces a backup file and a row', function () {
 
 test('the backup updates the device version and timestamp', function () {
     global $addr;
-    // The row now carries the mac the device reported, so look it up
-    // by ip rather than by the placeholder mac it was added with.
     $id = dbDeviceFind($addr, null);
     $d = dbDeviceId($id);
     assertSame('13.4.0(tasmota)', $d['version']);
@@ -49,7 +40,7 @@ test('the backup fills in the mac the device reported', function () {
     global $addr;
     $d = dbDeviceId(dbDeviceFind($addr, null));
     assertSame('AA:BB:CC:DD:EE:FF', $d['mac'],
-        'the placeholder mac should have been replaced');
+        'the row has no mac');
 });
 
 // ---- the download failing ---------------------------------------
@@ -59,7 +50,9 @@ test('a failed download is reported as a failure', function () {
     // The device answers status but refuses /dl. This used to return
     // success, so the ui said "Backup completed successfully!" while
     // nothing was saved.
-    tb_stub_set(array('status' => 200, 'dl' => 500));
+    // With the mac of another row the backup is refused before that.
+    tb_stub_set(array('status' => 200, 'dl' => 500,
+        'mac' => 'AA:BB:CC:DD:EE:09'));
     dbDeviceAdd('Broken', $addr, '13.4.0', '', 'AA:BB:CC:DD:EE:09');
     $id = dbDeviceFind(null, 'AA:BB:CC:DD:EE:09');
 
@@ -69,8 +62,8 @@ test('a failed download is reported as a failure', function () {
 });
 
 test('a failed download leaves no stub file behind', function () {
-    $dir = tb_backup_dir().'Broken';
-    assertCount(0, tb_files($dir),
+    // The folder has the name that the device gave, the file its mac.
+    assertCount(0, glob(tb_backup_dir().'*/AABBCCDDEE09-*'),
         'an empty partial backup was left on disk');
 });
 
@@ -114,7 +107,8 @@ test('a device rejecting the status request is a failure', function () {
 
 test('backupAll counts the failures it saw', function () {
     global $addr;
-    tb_stub_set(array('status' => 200, 'dl' => 500));
+    tb_stub_set(array('status' => 200, 'dl' => 500, 'nomac' => true,
+        'nohostname' => true));
     $r = backupAll(false);
     assertTrue(is_array($r), 'backupAll should return a pair');
     assertTrue($r[1] > 0, 'nothing was attempted');
@@ -141,7 +135,7 @@ test('a minimum of 0 still disables the schedule', function () {
         '0 hours should keep the schedule switched off');
 });
 
-test('a manual run ignores the minimum hours', function () {
+test('a manual run works with the schedule off', function () {
     global $settings;
     $settings['backup_minhours'] = 0;
     assertTrue(is_array(backupAll(false)),
@@ -179,10 +173,10 @@ test('a failed backup does not prune the older good ones', function () {
     assertSame('1', (string)dbBackupCount($id));
 
     // now the device breaks and a scheduled run comes around
-    tb_stub_set(array('status' => 200, 'dl' => 500));
-    assertTrue(backupSingle($id, 'Pruned', $addr, 'admin', '', 0));
-    if (!backupSingle($id, 'Pruned', $addr, 'admin', '', 0))
-        backupCleanup($id);
+    tb_stub_set(array('status' => 200, 'dl' => 500,
+        'mac' => 'AA:BB:CC:DD:EE:0D'));
+    $r = backupAll();
+    assertTrue(in_array('Pruned', $r[2]), 'it was not tried');
 
     assertSame('1', (string)dbBackupCount($id),
         'the last good backup was pruned after a failed run');
@@ -371,6 +365,68 @@ function () {
     $raw = tb_run_download_selected(array(999999),
         'downloadSelectedBackupVersions');
     assertSame('NO_EXIT_REACHED', trim($raw));
+});
+
+// ---- the surroundings --------------------------------------------
+
+test('a run over all devices leaves the database writable', function () {
+    // This device renames itself in the database before it hangs up.
+    $f = TB_TMP.'/writer';
+    file_put_contents($f.'.php', '<?php
+        $s = stream_socket_server("tcp://127.0.0.1:0");
+        file_put_contents($argv[1].".tmp", stream_socket_get_name($s, false));
+        rename($argv[1].".tmp", $argv[1].".at");
+        $c = stream_socket_accept($s, 20);
+        $db = new PDO("sqlite:".$argv[2]);
+        $db->setAttribute(PDO::ATTR_TIMEOUT, 1);
+        $db->exec("update devices set name = \'Renamed\'");');
+    $proc = proc_open('exec '.escapeshellarg(PHP_BINARY).' '.
+        escapeshellarg($f.'.php').' '.escapeshellarg($f).' '.
+        escapeshellarg(TB_TMP.'/data/testdb.sqlite3'),
+        array(1 => array('file', $f.'.out', 'w'),
+            2 => array('file', $f.'.out', 'a')), $pipes);
+    for ($i = 0; $i < 200 && !file_exists($f.'.at'); $i++)
+        usleep(50000);
+    tb_reset_devices();
+    dbDeviceAdd('Lamp', file_get_contents($f.'.at'), '1', '', '');
+    assertSame(array(1, 1, array('Lamp')), backupAll());
+    proc_close($proc);
+    assertSame('Renamed', dbDevices()[0]['name'],
+        (string)file_get_contents($f.'.out'));
+});
+
+test('a run asks for each device again when it gets to it', function () {
+    global $addr, $db_handle;
+    tb_stub_set(array('status' => 200, 'dl' => 200));
+    tb_reset_devices();
+    dbSettingsUpdate('autoupdate_name', 'N');
+    foreach (array('One', 'Two', 'Three') as $n => $name)
+        dbDeviceAdd($name, $addr, '1', '', '');
+    // The first backup renames the second device and deletes the third.
+    $db_handle->exec("create trigger meanwhile after insert on backups begin
+        update devices set name = 'Renamed' where name = 'Two';
+        delete from devices where name = 'Three'; end");
+    $result = backupAll();
+    $db_handle->exec('drop trigger meanwhile');
+    dbSettingsUpdate('autoupdate_name', 'Y');
+    assertSame(2, $result[1], 'the deleted one was tried');
+    $names = array_column(dbDevices(), 'name');
+    sort($names);
+    assertSame('One,Renamed', implode(',', $names));
+});
+
+test('a proxy in the environment is not for devices', function () {
+    global $addr;
+    tb_stub_set(array('status' => 200, 'dl' => 200));
+    tb_reset_devices();
+    dbDeviceAdd('Kitchen', $addr, '13.4.0', '', '');
+    $id = dbDevices()[0]['id'];
+    putenv('http_proxy=http://127.0.0.1:1');
+    try {
+        assertFalse(backupSingle($id, 'Kitchen', $addr, 'admin', '', 0));
+    } finally {
+        putenv('http_proxy');
+    }
 });
 
 tb_test_exit();

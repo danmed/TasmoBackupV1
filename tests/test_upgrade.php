@@ -18,7 +18,7 @@ function tb_old_app($create_sql, $seed)
     mkdir($dir.'/HA_addon', 0777, true);
     foreach (glob(TB_ROOT.'/lib/*.php') as $f)
         copy($f, $dir.'/lib/'.basename($f));
-    copy(TB_ROOT.'/HA_addon/config.json', $dir.'/HA_addon/config.json');
+    copy(TB_ROOT.'/HA_addon/config.yaml', $dir.'/HA_addon/config.yaml');
     file_put_contents($dir.'/data/config.inc.php',
         "<?php\n\$DBType='sqlite';\n\$DBServer='';\n\$DBUser='';\n".
         "\$DBPassword='';\n\$DBName='data/olddb';\n");
@@ -39,7 +39,8 @@ function tb_run_in($dir, $php)
         "require_once('".$dir."/lib/functions.inc.php');\n".$php);
     $out = array();
     $rc = 0;
-    exec(escapeshellarg(PHP_BINARY).' '.escapeshellarg($script).
+    exec(escapeshellarg(PHP_BINARY).' -d error_log='.
+        escapeshellarg($dir.'/php.log').' '.escapeshellarg($script).
         ' 2>&1', $out, $rc);
     return array($rc, implode("\n", $out));
 }
@@ -102,6 +103,28 @@ test('an upgraded row is matchable by mac right away', function () use (
         'a migrated row could not be matched by its mac');
 });
 
+test('#44 a database from before 1.04 gains the mac and the type', function () {
+    // Devices could not be added any more, the columns were missing.
+    $dir = tb_old_app("CREATE TABLE devices (
+            id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+            name varchar(128) NOT NULL,
+            ip varchar(64) NOT NULL,
+            version varchar(128) NOT NULL,
+            lastbackup datetime DEFAULT NULL,
+            noofbackups INTEGER DEFAULT NULL,
+            password varchar(128) DEFAULT NULL )", array(
+        "INSERT INTO devices (name,ip,version) VALUES
+            ('Kitchen','192.0.2.5','8.5.0')"));
+    list($rc, $out) = tb_run_in($dir,
+        'dbDeviceUpdate(dbDeviceFind("192.0.2.5", "02:00:00:00:00:01"),'.
+        ' "Hall", "192.0.2.6", "9.0.0", "", "02:00:00:00:00:01", 1);'.
+        'dbDeviceAdd("New", "192.0.2.7", "9.0.0", "", "02:00:00:00:00:02");'.
+        'foreach (dbDevices() as $d)'.
+        ' echo $d["name"], " ", $d["mac"], " ", $d["type"], "|";');
+    assertSame(0, $rc, 'the upgrade failed: '.$out);
+    assertSame('Hall 02:00:00:00:00:01 1|New 02:00:00:00:00:02 0|', $out);
+});
+
 test('running the upgrade twice is harmless', function () use (
     $OLD, $SEED) {
     $dir = tb_old_app($OLD, $SEED);
@@ -156,6 +179,120 @@ function () use ($OLD) {
         'var_export(dbDeviceFind("10.9.9.9","aa:bb:cc:dd:ee:02",null)'.
         ' !== false);');
     assertSame('true', $out, 'the migrated mac did not match: '.$out);
+});
+
+function tb_copies($dir)
+{
+    return glob($dir.'/data/olddb-schema*.sqlite3');
+}
+
+test('the old database is copied before it changes', function () use (
+    $OLD, $SEED) {
+    $dir = tb_old_app($OLD, $SEED);
+    // What a container that was killed in the middle of it leaves.
+    $part = $dir.'/data/olddb.sqlite3-copy';
+    file_put_contents($part, 'half a copy');
+    list($rc, $out) = tb_run_in($dir, 'echo $settings["schema_version"];');
+    assertSame(0, $rc, 'the upgrade failed: '.$out);
+    assertSame((string)TB_SCHEMA_VERSION, $out);
+    assertFileMissing($part);
+    $copies = tb_copies($dir);
+    assertCount(1, $copies);
+    $pdo = new PDO('sqlite:'.$copies[0]);
+    $row = $pdo->query('select * from devices')->fetch(PDO::FETCH_ASSOC);
+    assertSame('Kitchen', $row['name']);
+    assertFalse(array_key_exists('hostname', $row),
+        'the copy was made after the upgrade');
+
+    tb_run_in($dir, '');
+    assertCount(1, tb_copies($dir), 'a second start made another copy');
+});
+
+test('a new database leaves no copy behind', function () {
+    $dir = tb_old_app('select 1', array());
+    list($rc, $out) = tb_run_in($dir, 'echo count(dbDevices());');
+    assertSame('0', $out, 'rc '.$rc);
+    assertCount(0, tb_copies($dir));
+});
+
+test('a page upgrades the database without upgrade.php', function () use (
+    $OLD, $SEED) {
+    $dir = tb_old_app($OLD, $SEED);
+    file_put_contents($dir.'/page.php', "<?php\nrequire_once('".$dir.
+        "/lib/functions.inc.php');\necho dbDevices()[0]['hostname'],'|',".
+        "\$settings['schema_version'];\n");
+    $out = array();
+    exec(escapeshellarg(PHP_BINARY).' -d error_log='.
+        escapeshellarg($dir.'/php.log').' '.escapeshellarg($dir.'/page.php').
+        ' 2>&1', $out, $rc);
+    assertSame('|'.TB_SCHEMA_VERSION, implode("\n", $out));
+});
+
+test('#100 #101 #110 the first page makes the database', function () {
+    // It was only made by upgrade.php, and nothing worked where the start
+    // script could not run that. "no such table: settings", or no page.
+    $dir = tb_old_app('select 1', array());
+    unlink($dir.'/data/olddb.sqlite3');
+    file_put_contents($dir.'/page.php', "<?php\nrequire_once('".$dir.
+        "/lib/functions.inc.php');\ndbSettingsUpdate('mqtt_host', 'mq');\n".
+        "echo dbDeviceAdd('Lamp', '192.0.2.5', '1', '', '') ? 'added' : '';\n".
+        "echo count(dbDevices()), dbLoadSettings()['mqtt_host'];\n");
+    $out = array();
+    exec(escapeshellarg(PHP_BINARY).' -d error_log='.
+        escapeshellarg($dir.'/php.log').' '.escapeshellarg($dir.'/page.php').
+        ' 2>&1', $out, $rc);
+    assertSame('added1mq', implode("\n", $out));
+});
+
+test('a migration that fails changes nothing and says why', function () use (
+    $OLD, $SEED) {
+    // backups as a view: the first four migrations work, the last cannot.
+    $dir = tb_old_app($OLD, array_merge($SEED, array(
+        'CREATE VIEW backups AS SELECT id AS deviceid, name AS date FROM devices')));
+    list($rc, $out) = tb_run_in($dir, 'echo "went on";');
+    assertSame(1, $rc, 'it went on: '.$out);
+    $log = file_get_contents($dir.'/php.log');
+    assertTrue(strpos($log, 'the upgrade stopped at migration') !== false, $log);
+    $pdo = new PDO('sqlite:'.$dir.'/data/olddb.sqlite3');
+    $names = array();
+    foreach ($pdo->query('pragma table_info(devices)') as $r)
+        $names[] = $r['name'];
+    assertFalse(in_array('hostname', $names), 'half of the upgrade stayed');
+    assertSame('0', (string)$pdo->query("select count(*) from settings
+        where name = 'schema_version'")->fetchColumn());
+    assertCount(0, tb_copies($dir), 'every try would leave a copy');
+});
+
+test('no room for the copy means no upgrade', function () use ($OLD, $SEED) {
+    $dir = tb_old_app($OLD, $SEED);
+    // sqlite cannot write a file where a folder is, whoever runs the test
+    $php = file_get_contents($dir.'/lib/schema.inc.php');
+    file_put_contents($dir.'/lib/schema.inc.php', str_replace(
+        "'-copy';", "'/no/such/copy';", $php, $n));
+    assertSame(1, $n);
+    list($rc, $out) = tb_run_in($dir, 'echo "went on";');
+    assertSame(1, $rc, 'it went on: '.$out);
+    assertTrue(strpos(file_get_contents($dir.'/php.log'),
+        'the upgrade stopped at copying the database') !== false);
+});
+
+test('a database newer than the app is left alone', function () use (
+    $OLD, $SEED) {
+    $dir = tb_old_app($OLD, $SEED);
+    tb_run_in($dir, 'dbSettingsUpdate("schema_version", 99);');
+    list($rc, $out) = tb_run_in($dir, 'echo $settings["schema_version"];');
+    assertSame('99', $out);
+    assertCount(1, tb_copies($dir));
+});
+
+test('an unknown database type is named, not guessed', function () {
+    $dir = tb_old_app('select 1', array());
+    file_put_contents($dir.'/data/config.inc.php',
+        "<?php\n\$DBType='mariadb';\n\$DBName='x';\n");
+    list($rc, $out) = tb_run_in($dir, 'echo "went on";');
+    assertSame(1, $rc, 'it went on: '.$out);
+    assertTrue(strpos(file_get_contents($dir.'/php.log'),
+        'it has to be sqlite or mysql') !== false);
 });
 
 tb_test_exit();

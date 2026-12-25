@@ -6,10 +6,9 @@
  * Every endpoint and JSON shape here was read from the real firmware
  * source, not guessed, see the comments next to each stub handler in
  * stub_server.php and the corresponding code in
- * lib/functions.inc.php. Restore actually applies the gpio layout and
- * startup command via a real, symmetric GET/POST /api/pins, this is
- * not a best-effort text dump the way Tasmota's dl/u2 has no
- * equivalent here.
+ * lib/functions.inc.php. Restore actually applies the gpio layout via a
+ * real, symmetric GET/POST /api/pins, and the startup command via the
+ * page of the device for it.
  */
 
 require_once(__DIR__.'/bootstrap.php');
@@ -165,12 +164,12 @@ function () use ($addr) {
 
 // ---- restore -----------------------------------------------------------
 
-test('restore posts roles, channels and the startup command to api/pins',
+test('restore posts roles and channels to api/pins, and then the command',
 function () use ($addr) {
     tb_reset_devices();
     tb_stub_set(array('kind' => 'openbeken',
         'obk_roles' => array(0, 1), 'obk_channels' => array(0, 1),
-        'obk_startcmd' => 'AddChannel 1 0'));
+        'obk_mac' => 'AA:BB:CC:DD:EE:07', 'obk_startcmd' => 'AddChannel 1 0'));
     dbDeviceAdd('Stub', $addr, '', '', 'AA:BB:CC:DD:EE:07', 2, 'stub');
     $id = dbDeviceFind(null, 'AA:BB:CC:DD:EE:07', null);
     backupSingle($id, 'Stub', $addr, 'admin', '', 2);
@@ -179,11 +178,14 @@ function () use ($addr) {
     tb_stub_clear_post_bodies();
     assertTrue(restoreTasmotaBackup($addr, 'admin', '', $backupFile, 2));
 
-    $sent = json_decode(tb_stub_last_post_body(), true);
+    $sent = json_decode(tb_stub_post_bodies()[0], true);
     assertTrue(is_array($sent), 'the posted body was not valid json');
     assertSame(array(0, 1), $sent['roles']);
     assertSame(array(0, 1), $sent['channels']);
-    assertSame('AddChannel 1 0', $sent['deviceCommand']);
+    assertFalse(isset($sent['deviceCommand']),
+        'the device keeps the escapes of the json in it');
+    assertTrue(strpos(implode("\n", tb_stub_requests()), 'GET /startup_'.
+        'command?startup_cmd=1&data=AddChannel%201%200 ') !== false);
 });
 
 test('restore does not send /rs or a multipart upload, unlike Tasmota',

@@ -1,3 +1,73 @@
+##v2.00.00
+* New interface, simpler and made for phones too, with new light and dark colors
+* Follow the Home Assistant theme when running as its app, custom themes included
+* One page per device with its details, backups, edit and restore
+* Devices without a backup are marked red, with one or two yellow
+* Find late backups with the Overdue and Never backed up filters
+* Back up all names the devices that failed
+* Scan results mark the devices that are already in the list
+* Settings use switches and lists instead of typing Y or N, rarely used ones are under Advanced
+* Add a Use MQTT switch and a button that tests the broker login
+* Fix console and upgrade links of WLED and OpenBeken devices
+* Send a Content-Security-Policy, scripts only run from our own files
+* Saved passwords are no longer part of any page, only of the CSV export
+* Remove the Amount of Rows setting, the list shows every device
+* New small image on Alpine with PHP 8.5, 38 MB instead of 138
+* Works on networks with only IPv4, only IPv6, or both when one of them is broken
+* Wait for a database that starts later, and copy the sqlite file before an upgrade
+* Run as another user with PUID and PGID, read only, or as a normal user in Kubernetes
+* Fix PHP crashing on Kubernetes nodes with huge pages, reported by Errol Sancaktar in #90
+* Remove the images for 32-bit systems, armv7, armhf and i386 stay on 1.09
+* NGINX variables have no effect any more
+* Remove Bootstrap, jQuery and DataTables, the menus need a browser from 2024 or newer
+* Only ask GitHub for Tasmota releases when a device page is opened
+* Turn on all 28 languages, please report what reads wrong
+* Build, test and release with GitHub Actions, the Makefile is part of the repository now
+* Add one device by its address or name, IPv6 too
+* The upgrade link of a Tasmota opens its upgrade page, before it started the upgrade at once
+* Fix saving, adding and backups failing with database is locked while all devices are backed up
+* Fix an MQTT broker that stops answering blocking scans and scheduled backups
+* Fix a range scan ending early when many addresses fail at once
+* Fix MQTT discovery stopping at 87 devices, and finding none with brackets in the topic format
+* Fix a flood of MQTT messages ending the scheduled run, and lost connections leaving sessions on the broker
+* Fix a device that keeps on sending ending the scheduled run or filling the disk
+* Match devices by MAC, hostname and name in a backup too, two that swapped addresses keep their own backups and their new address is saved
+* Do not restore a config to another device that now has the address
+* Fix a second run over all devices starting while the first is still going
+* Opening backupall.php starts a run at most every ten minutes
+* Ask a device less often when it is found over MQTT or added from the scan results
+* A scan takes at most 4096 addresses
+* A device with locked backups cannot be deleted, before they stayed on the disk where no page showed them
+* Settings say what Keep for and Keep at most do together
+* New device folders get the rights of the backup folder, before everyone could write to them
+* Fix names given by hand changing on WLED and OpenBeken with name updates off
+* Fix old devices with a quote in their name counting as offline
+* Fix a backup with Berry scripts counting as stored when the disk is full
+* Fix a scripted edit without a password or a name clearing the saved one
+* Fix an empty Back up every turning the schedule off, and an empty folder making backups fail
+* Do not send device requests through a proxy from the environment
+* Fix a Tasmota 16.1 listed by its full DNS name counting as offline
+* Fix a WLED 16.1 listed by its full DNS name refusing a restore
+* Open console and Firmware upgrade are only in the menu when the Tasmota lets other pages link to them, before they opened an empty page
+* Fix an OpenBeken restore changing or dropping the startup command, the device reboots after a restore now
+* Fix restores to OpenBeken chips with 64 pins
+* Fix OpenBeken backups failing with a quote or a backslash in the startup command
+* Fix backups failing with a space in the name of a Berry script
+* Fix a script in a folder of a Tasmota32 replacing the one of the same name in the main folder, files in folders are left out now
+* Fix a config or a script that the Tasmota rejected counting as restored, in every language
+* Fix restored scripts landing in the folder somebody had opened on the device
+* Fix MQTT discovery skipping a Tasmota that has only a network cable
+* Back up the LED maps, palettes and remotes of a WLED
+* Back up the files, channel types, short name and flags of an OpenBeken
+* Back up apps, display settings, Matter and more files of a Tasmota32, Include Berry scripts is now Include device files
+* Save the settings PIN of a WLED on its page to restore while it is locked
+* A WLED without room for the restored config keeps its own
+* Show the version of an OpenBeken as 1.18.331(BK7231T) and not as its whole build text
+* Warn before a Tasmota backup from before 9.1 goes to 16.1 or newer, the pins would be wrong
+* The log of a scheduled run names the devices that failed
+* The log says what a backup had to leave out
+* Show a message when the database cannot be written
+
 ##v1.09.00
 * Security, device names, versions, hostnames and addresses are escaped on every page, a device could put a script into the interface, found and patched by Michael Geiger
 * Security, the version a device reports can no longer place a backup file outside the backup folder, found and patched by Michael Geiger

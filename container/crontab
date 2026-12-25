@@ -1,0 +1,3 @@
+# Devices are backed up when their last backup is older than Back up every in
+# the settings, so running this every hour does not mean a backup every hour.
+8 * * * * exec php /var/www/html/backupall.php --scheduled

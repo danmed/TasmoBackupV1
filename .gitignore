@@ -1,6 +1,6 @@
 data
 *~
-Makefile
+Makefile.local
 docker
 qemu*
 # compiled catalogues, built by make mo or during docker build

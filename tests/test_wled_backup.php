@@ -80,6 +80,13 @@ test('a wled device is never sent a tasmota request (14)', function () use (
         assertTrue(strpos($r, '/cm') === false, $r);
 });
 
+test('a wled that does not say its mac is backed up (4, 10)', function () use (
+    $addr) {
+    tb_wled_conf(array(), array('mac' => null));
+    assertSame(array('cfg.json', 'presets.json'),
+        array_keys((array)tb_wled_backup($addr)));
+});
+
 test('one device with nonsense in its status does not end the run',
 function () use ($addr) {
     foreach (array('ver', 'name', 'mac') as $key) {
@@ -102,7 +109,7 @@ test('a backup that throws is counted and the run goes on', function () use (
     $keep = $settings['backup_folder'];
     $settings['backup_folder'] = TB_TMP.'/stub.json/'; // mkdir raises
     try {
-        assertSame(array(2, 2), backupAll());
+        assertSame(array(2, 2, array('A', 'B')), backupAll());
     } finally {
         $settings['backup_folder'] = $keep;
     }

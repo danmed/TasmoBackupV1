@@ -30,23 +30,32 @@ function tb_stub_requests()
 function tb_stub_clear_requests()
 {
     @unlink(TB_TMP.'/stub.log');
+    @unlink(TB_TMP.'/stub.log.times');
+}
+
+/* When each request came in, as array(seconds, path). */
+function tb_stub_times()
+{
+    $out = array();
+    foreach (file(TB_TMP.'/stub.log.times', FILE_IGNORE_NEW_LINES) as $l) {
+        list($at, $path) = explode(' ', $l, 2);
+        $out[] = array((float)$at, $path);
+    }
+    return $out;
 }
 
 /*
- * The raw body of the most recent POST the stub received, decoded. For
- * checking exactly what a restore sent (roles/channels/deviceCommand
- * for OpenBeken), not just that a request happened.
+ * The raw bodies of the POSTs the stub received, without the empty ones.
+ * For checking exactly what a restore sent (roles/channels for OpenBeken),
+ * not just that a request happened.
  */
-function tb_stub_last_post_body()
+function tb_stub_post_bodies()
 {
     $log = TB_TMP.'/stub.postlog';
     if (!file_exists($log))
-        return null;
-    $lines = array_values(array_filter(
-        explode("\n", file_get_contents($log))));
-    if (!$lines)
-        return null;
-    return base64_decode(end($lines));
+        return array();
+    return array_map('base64_decode', array_values(array_filter(
+        explode("\n", file_get_contents($log)))));
 }
 
 function tb_stub_clear_post_bodies()
@@ -79,7 +88,11 @@ function tb_stub_clear_uploaded_files()
     @unlink(TB_TMP.'/stub.uploadlog');
 }
 
-function tb_stub_start($conf = array())
+/*
+ * $listen asks for a certain address and port. The scan page only talks to
+ * port 80, a test of it needs a device there.
+ */
+function tb_stub_start($conf = array(), $listen = null)
 {
     if ($GLOBALS['tb_stub'] !== null)
         return $GLOBALS['tb_stub']['addr'];
@@ -94,9 +107,12 @@ function tb_stub_start($conf = array())
         'PATH' => getenv('PATH'),
     );
 
-    for ($try = 0; $try < 20; $try++) {
-        $port = mt_rand(20000, 60000);
-        $cmd = escapeshellarg($php).' -S 127.0.0.1:'.$port.' '.
+    for ($try = 0; $try < ($listen === null ? 20 : 1); $try++) {
+        list($host, $port) = $listen === null
+            ? array('127.0.0.1', mt_rand(20000, 60000))
+            : array(substr($listen, 0, strrpos($listen, ':')),
+                substr(strrchr($listen, ':'), 1));
+        $cmd = 'exec '.escapeshellarg($php).' -S '.$host.':'.$port.' '.
             escapeshellarg(__DIR__.'/stub_server.php');
         $pipes = array();
         $proc = proc_open($cmd,
@@ -108,11 +124,12 @@ function tb_stub_start($conf = array())
 
         for ($i = 0; $i < 100; $i++) {
             usleep(50000);
-            $s = @fsockopen('127.0.0.1', $port, $e1, $e2, 0.2);
+            $s = @fsockopen($host, $port, $e1, $e2, 0.2);
             if ($s) {
                 fclose($s);
                 $GLOBALS['tb_stub'] = array(
-                    'proc' => $proc, 'addr' => '127.0.0.1:'.$port);
+                    'proc' => $proc, 'addr' => $host.
+                    ($listen === null ? ':'.$port : ''));
                 register_shutdown_function('tb_stub_stop');
                 return $GLOBALS['tb_stub']['addr'];
             }

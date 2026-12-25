@@ -1,10 +1,11 @@
 <?php
 require_once (__DIR__.'/db.inc.php');
 require_once (__DIR__.'/i18n.inc.php');
+require_once (__DIR__.'/ui.inc.php');
 
-$strJsonFileContents = file_get_contents(__DIR__.'/../HA_addon/config.json');
-$array = json_decode($strJsonFileContents, true);
-$GLOBALS['VERSION']=$array['version'];
+preg_match('/^version: *"?([^"\s]+)/m',
+    file_get_contents(__DIR__.'/../HA_addon/config.yaml'), $array);
+$GLOBALS['VERSION']=$array[1];
 
 // Needs the settings, which db.inc.php has just loaded.
 tbSetupLocale();
@@ -34,17 +35,6 @@ function tbHtml($value)
 }
 
 /*
- * A quoted javascript string for use inside an html attribute, for the
- * window.confirm() texts. Html escaping alone is not enough there, the
- * browser decodes the attribute before it runs it as javascript.
- */
-function tbJsString($value)
-{
-    return tbHtml(json_encode((string)$value, JSON_HEX_TAG|JSON_HEX_AMP|
-        JSON_HEX_APOS|JSON_HEX_QUOT|JSON_INVALID_UTF8_SUBSTITUTE));
-}
-
-/*
  * A device address as the host part of a url. An ipv6 address needs
  * brackets there, and its zone (fe80::1%eth0) a percent encoded %.
  */
@@ -54,6 +44,33 @@ function tbUrlHost($ip)
     if (filter_var($part[0], FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) === false)
         return $ip;
     return '['.$part[0].(isset($part[1]) ? '%25'.$part[1] : '').']';
+}
+
+/*
+ * The address in the Referer and the Origin of a request, for a host as
+ * tbUrlHost() returns it. Tasmota only takes its own IPv4 address or its
+ * hostname, in upper or lower case, since v16.1.0 with nothing but the
+ * slash after it.
+ *   src: HttpCheckPriviledgedAccess(), xdrv_01_9_webserver.ino @v16.1.0
+ */
+function tbOrigin($host)
+{
+    static $known = array();
+
+    if ($host !== '' && $host[0] === '[') {
+        $ip = str_replace('%25', '%', trim($host, '[]'));
+        // The device made this name up, and it goes into a header.
+        $names = preg_grep('/^[\w.-]+$/D',
+            array_column(dbDeviceIp($ip), 'hostname'));
+        return 'http://'.($names ? reset($names) : $host);
+    }
+    $name = preg_replace('/:\d+$/D', '', $host);
+    if (strpos($name, '.') === false && in_array(strtolower($name),
+            array_column(dbDeviceIp($host), 'hostname'), true))
+        return 'http://'.$name; // its own hostname needs no DNS
+    if (!isset($known[$name]))
+        $known[$name] = gethostbyname($name);
+    return 'http://'.$known[$name];
 }
 
 function tbCsrfToken()
@@ -135,6 +152,15 @@ function jsonTasmotaDecode($json)
         //remove everything befor ethe first {
         $string = strstr( $string, '{' );
         $data=json_decode($string,true);
+        if(json_last_error() !== JSON_ERROR_NONE) {
+            // Names went out as they were typed before v8.4.0. A quote
+            // that starts or ends nothing is part of one.
+            $string = preg_replace(array(
+                '/(?<!\\\\)((?:\\\\\\\\)*)\\\\(?!["\\\\\/bfnrtu])/',
+                '/(?<![{\[,:\\\\])(?<![{\[,:]\s)"(?!\s*[,:\]}])/'),
+                array('$1\\\\\\\\', '\\\\"'), $string);
+            $data=json_decode($string,true);
+        }
         if(json_last_error() !== JSON_ERROR_NONE) {
             $data=array();
         }
@@ -235,6 +261,37 @@ function looksLikeOpenBeken($ch, $data, $statusCode)
     return false;
 }
 
+/*
+ * What a device sends has an end. A page or a status is some kilobytes, a
+ * device that was taken over could fill the memory or the disk instead and
+ * end the run for all the others. Counts what is left after unpacking.
+ */
+define('TB_MAX_PAGE', 1 << 20);
+define('TB_MAX_FILE', 4 << 20);
+
+function tbCurlLimit($ch, &$data, $max, $fp=null)
+{
+    $data = '';
+    $size = 0;
+    curl_setopt($ch, CURLOPT_WRITEFUNCTION, function ($ch, $part) use (
+            &$data, &$size, $max, $fp) {
+        $size += strlen($part);
+        if ($size > $max)
+            return 0; // ends the transfer with an error
+        if ($fp !== null)
+            return (int)fwrite($fp, $part);
+        $data .= $part;
+        return strlen($part);
+    });
+}
+
+/* The answer, or false. With $fp it goes into that file. */
+function tbCurlExec($ch, $max=TB_MAX_PAGE, $fp=null)
+{
+    tbCurlLimit($ch, $data, $max, $fp);
+    return curl_exec($ch) === false ? false : $data;
+}
+
 function getTasmotaScan($ip, $user, $password)
 {
     $ip = tbUrlHost($ip);
@@ -242,15 +299,16 @@ function getTasmotaScan($ip, $user, $password)
     $ch = curl_init($url);
     curl_setopt_array($ch, array(
         CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROXY => '',
         CURLOPT_TIMEOUT => 30,
         CURLOPT_CONNECTTIMEOUT => 12,
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_USERAGENT => 'TasmoBackup '.$GLOBALS['VERSION'],
         CURLOPT_ENCODING => "",
-        CURLOPT_REFERER => 'http://'.$ip.'/',
-        CURLOPT_HTTPHEADER => array('Origin: http://'.$ip),
+        CURLOPT_REFERER => tbOrigin($ip).'/',
+        CURLOPT_HTTPHEADER => array('Origin: '.tbOrigin($ip)),
     ));
-    $data = curl_exec($ch);
+    $data = tbCurlExec($ch);
     $err = curl_errno($ch);
     $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     $isOpenBeken = looksLikeOpenBeken($ch, $data, $statusCode);
@@ -320,6 +378,7 @@ function getTasmotaScanRange($iprange, $user, $password)
     $result=array();
     $options = array(
         CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROXY => '',
         CURLOPT_TIMEOUT => 30,
         CURLOPT_CONNECTTIMEOUT => 12,
         CURLOPT_RETURNTRANSFER => true,
@@ -332,14 +391,18 @@ function getTasmotaScanRange($iprange, $user, $password)
         ' addresses, '.$range.' at a time');
     $unnamed = array();
     $master = curl_multi_init();
-    for($i=0;$i<$range;$i++) {
-        $url = 'http://'.rawurlencode($user).':'.rawurlencode($password).'@'. $iprange[$i] . '/';
-        $ch = curl_init($url);
-        $options[CURLOPT_REFERER]='http://'.$iprange[$i].'/';
-        $options[CURLOPT_HTTPHEADER]=array('Origin: http://'.$iprange[$i]);
+    $pages = array();
+    $ask = function ($host) use ($master, $options, $user, $password, &$pages) {
+        $ch = curl_init('http://'.rawurlencode($user).':'.
+            rawurlencode($password).'@'.$host.'/');
+        $options[CURLOPT_REFERER]=tbOrigin($host).'/';
+        $options[CURLOPT_HTTPHEADER]=array('Origin: '.tbOrigin($host));
         curl_setopt_array($ch, $options);
+        tbCurlLimit($ch, $pages[spl_object_id($ch)], TB_MAX_PAGE);
         curl_multi_add_handle($master, $ch);
-    }
+    };
+    for($i=0;$i<$range;$i++)
+        $ask($iprange[$i]);
     // No $i-- here. It used to re-queue the 15th address, so that one
     // host was probed twice and listed twice in the scan results.
 
@@ -351,7 +414,8 @@ function getTasmotaScanRange($iprange, $user, $password)
         while($done = curl_multi_info_read($master)) {
             $statusCode = curl_getinfo($done['handle'], CURLINFO_HTTP_CODE);
             $url = parse_url(curl_getinfo($done['handle'], CURLINFO_EFFECTIVE_URL));
-            $data = curl_multi_getcontent($done['handle']);
+            $data = $pages[spl_object_id($done['handle'])];
+            unset($pages[spl_object_id($done['handle'])]);
             // Checked ahead of the 200-only gate below: OpenBeken's
             // bare / redirects (302) instead of answering directly.
             if (looksLikeOpenBeken($done['handle'], $data, $statusCode)) {
@@ -368,7 +432,7 @@ function getTasmotaScanRange($iprange, $user, $password)
                     tbDebug('scan', $url['host'].
                         ': http 200, detected Tasmota (type 0)');
                     if (isset($settings['autoadd_scan']) && $settings['autoadd_scan']=='Y') {
-                        addTasmotaDevice($url['host'], $user, $password, true);
+                        addTasmotaDevice($url['host'], $user, $password, true, false, 0);
                     } else {
                         array_push($result,array($url['host'],0));
                     }
@@ -392,17 +456,16 @@ function getTasmotaScanRange($iprange, $user, $password)
             unset($url);
             unset($statusCode);
             if($i<count($iprange)) {
-                $url = 'http://'.rawurlencode($user).':'.rawurlencode($password).'@'. $iprange[$i] . '/';
-                $ch = curl_init($url);
-                $options[CURLOPT_REFERER]='http://'.$iprange[$i].'/';
-                $options[CURLOPT_HTTPHEADER]=array('Origin: http://'.$iprange[$i]);
-                curl_setopt_array($ch, $options);
-                $i++;
-                curl_multi_add_handle($master, $ch);
+                $ask($iprange[$i++]);
+                // All the others can have ended in this same turn.
+                $run = 1;
             }
             curl_multi_remove_handle($master, $done['handle']);
             unset($done);
         }
+        // Sleeps until one of them has something to say.
+        if ($run)
+            curl_multi_select($master, 1.0);
     } while($run);
     curl_multi_close($master);
     // Before v5.10.0 the page does not name the firmware, but it has
@@ -434,18 +497,19 @@ function getTasmotaStatus($ip, $user, $password, $type=0)
         $url = 'http://' .rawurlencode($user).':'.rawurlencode($password).'@'. $ip . '/api/info';
     $options = array(
         CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROXY => '',
         CURLOPT_TIMEOUT => 30,
         CURLOPT_CONNECTTIMEOUT => 12,
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_USERAGENT => 'TasmoBackup '.$GLOBALS['VERSION'],
         CURLOPT_ENCODING => "",
-        CURLOPT_REFERER => 'http://'.$ip.'/',
-        CURLOPT_HTTPHEADER => array('Origin: http://'.$ip),
+        CURLOPT_REFERER => tbOrigin($ip).'/',
+        CURLOPT_HTTPHEADER => array('Origin: '.tbOrigin($ip)),
     );
     for ($try = 0; $try < 2; $try++) {
         $ch = curl_init($url);
         curl_setopt_array($ch, $options);
-        $data = curl_exec($ch);
+        $data = tbCurlExec($ch);
         $err = curl_errno($ch);
         $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         unset($ch);
@@ -460,6 +524,12 @@ function getTasmotaStatus($ip, $user, $password, $type=0)
     if ($err || $statusCode != 200) {
         return false;
     }
+    // An OpenBeken escapes line breaks and quotes in its startup command
+    // and nothing else, up to 1.18.10 not even those.
+    //   src: poststr_escapedForJSON(), new_http.c:220 @1.18.331
+    if (intval($type)===2)
+        $data = strtr(preg_replace('/\\\\(?![nr"])/', '\\\\\\\\', trim($data)),
+            array("\n" => '\n', "\r" => '\r', "\t" => '\t'));
     $json=jsonTasmotaDecode($data);
     if(isset($json["Status"]))
         return $json;
@@ -467,8 +537,8 @@ function getTasmotaStatus($ip, $user, $password, $type=0)
         return $json;
     if(isset($json["mac"]))
         return $json;
-    if(intval($type)!==0) // the request below is Tasmota only
-        return $json;
+    if(intval($type)!==0) // not a WLED or an OpenBeken after all
+        return false;
     sleep(1);
     $data=getTasmotaOldStatus($ip, $user, $password);
     if(isset($data['Status'])) {
@@ -484,17 +554,18 @@ function getTasmotaOldStatus($ip, $user, $password)
     $url = 'http://' .rawurlencode($user).':'.rawurlencode($password).'@'. $ip . '/cm?cmnd=status&user='.rawurlencode($user).'&password=' . rawurlencode($password);
     $options = array(
         CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROXY => '',
         CURLOPT_TIMEOUT => 30,
         CURLOPT_CONNECTTIMEOUT => 12,
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_USERAGENT => 'TasmoBackup '.$GLOBALS['VERSION'],
         CURLOPT_ENCODING => "",
-        CURLOPT_REFERER => 'http://'.$ip.'/',
-        CURLOPT_HTTPHEADER => array('Origin: http://'.$ip),
+        CURLOPT_REFERER => tbOrigin($ip).'/',
+        CURLOPT_HTTPHEADER => array('Origin: '.tbOrigin($ip)),
     );
     $ch = curl_init($url);
     curl_setopt_array($ch, $options);
-    $data = curl_exec($ch);
+    $data = tbCurlExec($ch);
     $err = curl_errno($ch);
     $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     unset($ch);
@@ -512,17 +583,18 @@ function getTasmotaStatus2($ip, $user, $password)
     $url = 'http://' . rawurlencode($user).':'.rawurlencode($password).'@'. $ip . '/cm?cmnd=status%202&user='.rawurlencode($user).'&password=' . rawurlencode($password);
     $options = array(
         CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROXY => '',
         CURLOPT_TIMEOUT => 30,
         CURLOPT_CONNECTTIMEOUT => 12,
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_USERAGENT => 'TasmoBackup '.$GLOBALS['VERSION'],
         CURLOPT_ENCODING => "",
-        CURLOPT_REFERER => 'http://'.$ip.'/',
-        CURLOPT_HTTPHEADER => array('Origin: http://'.$ip),
+        CURLOPT_REFERER => tbOrigin($ip).'/',
+        CURLOPT_HTTPHEADER => array('Origin: '.tbOrigin($ip)),
     );
     $ch = curl_init($url);
     curl_setopt_array($ch, $options);
-    $data = curl_exec($ch);
+    $data = tbCurlExec($ch);
     $err = curl_errno($ch);
     $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     unset($ch);
@@ -540,17 +612,18 @@ function getTasmotaStatus5($ip, $user, $password)
     $url = 'http://' . rawurlencode($user).':'.rawurlencode($password).'@'. $ip . '/cm?cmnd=status%205&user='.rawurlencode($user).'&password=' . rawurlencode($password);
     $options = array(
         CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROXY => '',
         CURLOPT_TIMEOUT => 30,
         CURLOPT_CONNECTTIMEOUT => 12,
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_USERAGENT => 'TasmoBackup '.$GLOBALS['VERSION'],
         CURLOPT_ENCODING => "",
-        CURLOPT_REFERER => 'http://'.$ip.'/',
-        CURLOPT_HTTPHEADER => array('Origin: http://'.$ip),
+        CURLOPT_REFERER => tbOrigin($ip).'/',
+        CURLOPT_HTTPHEADER => array('Origin: '.tbOrigin($ip)),
     );
     $ch = curl_init($url);
     curl_setopt_array($ch, $options);
-    $data = curl_exec($ch);
+    $data = tbCurlExec($ch);
     $err = curl_errno($ch);
     $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     unset($ch);
@@ -571,29 +644,54 @@ function restoreTasmotaBackup($ip, $user, $password, $filename, $type=0)
         return false;
     }
     if (intval($type)===1) { // WLED
-        // The backup is the zip getTasmotaBackup built: cfg.json plus
-        // presets.json. Both go back via POST /upload.
+        // The backup is the zip getTasmotaBackup built: cfg.json,
+        // presets.json and the maps, palettes and remotes. All of them
+        // go back via POST /upload.
         $zip = new ZipArchive();
         if ($zip->open($filename) !== true) {
             tbDebug('restore', $ip.': wled backup zip could not be opened');
             return false;
         }
-        $cfg = $zip->getFromName('cfg.json');
-        $presets = $zip->getFromName('presets.json');
+        $files = array();
+        for ($i = 0; $i < $zip->numFiles; $i++)
+            $files[$zip->getNameIndex($i)] = (string)$zip->getFromIndex($i);
         $zip->close();
-        if ($cfg === false || strlen($cfg) < 1) {
+        if (empty($files['cfg.json'])) {
             tbDebug('restore', $ip.': wled backup has no cfg.json');
             return false;
         }
+        $cfg = $files['cfg.json'];
+        unset($files['cfg.json']);
 
-        // Presets first. Uploading cfg.json reboots the device from
+        // The others first. Uploading cfg.json reboots the device from
         // 0.14.0 on, so it has to be the last thing sent.
-        if ($presets !== false && strlen($presets) > 0) {
-            if (!putWledFile($ip, $user, $password, '/presets.json',
-                    $presets)) {
-                tbDebug('restore', $ip.': presets upload failed, not '.
+        $files = array_filter($files, 'strlen');
+        foreach ($files as $name => $content) {
+            if (!putWledFile($ip, $user, $password, '/'.$name, $content)) {
+                tbDebug('restore', $ip.': upload of '.$name.' failed, not '.
                     'sending the config');
                 return false;
+            }
+        }
+        // It says 200 to a file that did not fit. With half a cfg.json it
+        // starts like a new device, without its Wi-Fi.
+        //   src: handleUpload(), wled_server.cpp:207 @v16.0.1
+        if (array_diff_key($files, array('presets.json' => true))) {
+            $status = getTasmotaStatus($ip, $user, $password, 1);
+            $info = isset($status['info']) ? $status['info'] : null;
+            if (isset($info['fs']['t'], $info['fs']['u'])) {
+                $free = 1000 * (intval($info['fs']['t']) -
+                    intval($info['fs']['u']));
+                // Before 16 no upload changes these numbers.
+                if (version_compare(tbStatusValue($info, array('ver')), '16',
+                        '<'))
+                    $free -= array_sum(array_map('strlen', $files));
+                if ($free < strlen($cfg) + 8000) {
+                    tbLog('restore', $ip.': no room for cfg.json after the '.
+                        'other files, about '.max(0, $free).' bytes are '.
+                        'free. Its config was not changed');
+                    return false;
+                }
             }
         }
         if (!putWledFile($ip, $user, $password, '/cfg.json', $cfg))
@@ -608,11 +706,12 @@ function restoreTasmotaBackup($ip, $user, $password, $filename, $type=0)
                 rawurlencode($password)."@".$ip.'/reset';
             $rs = curl_init($rurl);
             curl_setopt_array($rs, array(
+                CURLOPT_PROXY => '',
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_TIMEOUT => 10,
-                CURLOPT_REFERER => 'http://'.$ip.'/',
+                CURLOPT_REFERER => tbOrigin($ip).'/',
             ));
-            curl_exec($rs);
+            tbCurlExec($rs);
             $rerr = curl_errno($rs);
             $rcode = curl_getinfo($rs, CURLINFO_HTTP_CODE);
             unset($rs);
@@ -624,45 +723,92 @@ function restoreTasmotaBackup($ip, $user, $password, $filename, $type=0)
     }
 
     if (intval($type)===2) { // OpenBeken
-        // One POST to /api/pins with the gpio roles/channels and the
-        // startup command, which OpenBeken executes immediately. No
-        // priming request, no reboot, unlike the Tasmota flow below.
-        $backup = json_decode(file_get_contents($filename), true);
+        // With files it is a zip that has the json next to them.
+        $zip = null;
+        $json = '';
+        if (strtolower(substr($filename,-4))==='.zip') {
+            $zip = new ZipArchive();
+            if ($zip->open($filename) === true)
+                $json = (string)$zip->getFromName('backup.json');
+        } else
+            $json = file_get_contents($filename);
+        $backup = json_decode($json, true);
         if (!is_array($backup) || !isset($backup['pins']))
             return false;
 
         $body = array();
-        if (isset($backup['pins']['roles']))
-            $body['roles'] = $backup['pins']['roles'];
-        if (isset($backup['pins']['channels']))
-            $body['channels'] = $backup['pins']['channels'];
-        if (isset($backup['info']['startcmd']) &&
-                strlen($backup['info']['startcmd']) > 0)
-            $body['deviceCommand'] = $backup['info']['startcmd'];
-        if (count($body) < 1)
+        foreach (array('roles', 'channels') as $list) {
+            if (isset($backup['pins'][$list]) &&
+                    is_array($backup['pins'][$list]))
+                $body[$list] = $backup['pins'][$list];
+        }
+        $command = isset($backup['info']['startcmd'])
+            ? $backup['info']['startcmd'] : null;
+        if (count($body) < 1 && $command === null)
             return false;
 
-        $url = 'http://'.rawurlencode($user).':'.rawurlencode($password)."@".$ip.'/api/pins';
-        $ch = curl_init($url);
-        curl_setopt_array($ch, array(
-            CURLOPT_FOLLOWLOCATION => false,
-            CURLOPT_TIMEOUT => 30,
-            CURLOPT_CONNECTTIMEOUT => 12,
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_USERAGENT => 'TasmoBackup '.$GLOBALS['VERSION'],
-            CURLOPT_POST => true,
-            CURLOPT_POSTFIELDS => json_encode($body),
-            CURLOPT_HTTPHEADER => array('Content-Type: application/json'),
-            CURLOPT_ENCODING => "",
-            CURLOPT_REFERER => 'http://'.$ip.'/',
-        ));
-        curl_exec($ch);
-        $err = curl_errno($ch);
-        $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        unset($ch);
-        tbDebugHttp('restore', $url, $statusCode, $err,
-            'openbeken pins+startcmd');
-        return (!$err && $statusCode == 200);
+        // Each upload is answered with the size it has on the device now.
+        // That is too small when the flash is full, and the status is 200.
+        $made = array();
+        for ($i = 0; $zip !== null && $i < $zip->numFiles; $i++) {
+            $entry = $zip->getNameIndex($i);
+            if (strpos($entry, 'files/') !== 0)
+                continue;
+            $content = (string)$zip->getFromIndex($i);
+            // It makes the first folder of a path and no other. lfs_mkdir
+            // needs a file system, on a new board there is none yet.
+            //   src: http_rest_post_lfs_file(), rest_interface.c:774,
+            //        CMD_LFS_Mount(), our_lfs.c:250 @1.18.331
+            $folder = dirname(substr($entry, 6));
+            $make = '';
+            // These would end the command, or be replaced in it.
+            if (strpos($folder, '/') && strpbrk($folder, '";$ ') === false) {
+                $path = '';
+                foreach (explode('/', $folder) as $part) {
+                    $path .= ($path === '' ? '' : '/').$part;
+                    if (!isset($made[$path]))
+                        $make .= ';lfs_mkdir '.$path;
+                    $made[$path] = true;
+                }
+            }
+            if ($make !== '')
+                sendDeviceCommand($ip, $user, $password,
+                    'backlog lfs_mount'.$make, 2);
+            $reply = jsonTasmotaDecode((string)askDevice($ip, $user,
+                $password, '/api/lfs/'.substr($entry, 6), $content));
+            if (!isset($reply['size']) || $reply['size'] !== strlen($content)) {
+                tbDebug('restore', $ip.': '.$entry.' did not arrive as a '.
+                    'whole, not sending the rest');
+                return false;
+            }
+        }
+
+        // Before the pins, it is the one that can fail for its size. An
+        // empty one clears what the device has.
+        if ($command !== null && !putStartupCommand($ip, $user, $password,
+                $command))
+            return false;
+        // It parses 128 json tokens at most, and every number is one.
+        //   src: http_rest_post_pins(), rest_interface.c:1155 @1.18.331
+        $long = array_filter($body, function ($list) {
+            return count($list) > 60;
+        });
+        foreach (array_chunk($body, $long ? 1 : 2, true) as $post) {
+            if (askDevice($ip, $user, $password, '/api/pins',
+                    json_encode($post)) === false)
+                return false;
+        }
+        // Firmware too old for this one answers it with a page and a 200.
+        if (isset($backup['channelTypes']) && askDevice($ip, $user, $password,
+                '/api/channelTypes', json_encode(array(
+                'types' => $backup['channelTypes']))) === false)
+            return false;
+        $set = openBekenSettings(isset($backup['info']) ? $backup['info']
+            : null);
+        if ($set !== '' && !sendDeviceCommand($ip, $user, $password, $set, 2))
+            return false;
+        // The command only runs at the start.
+        return askDevice($ip, $user, $password, '/api/reboot', '') !== false;
     }
 
     // A Tasmota backup taken from a device with berry scripts is a zip
@@ -688,6 +834,7 @@ function restoreTasmotaBackup($ip, $user, $password, $filename, $type=0)
         // in place when it comes back up and runs autoexec.be.
         $scripts = 0;
         $failed = 0;
+        $skipped = 0;
         for ($i = 0; $i < $zip->numFiles; $i++) {
             $entry = $zip->getNameIndex($i);
             if (strpos($entry, 'files/') !== 0)
@@ -695,13 +842,34 @@ function restoreTasmotaBackup($ip, $user, $password, $filename, $type=0)
             $content = $zip->getFromIndex($i);
             if ($content === false)
                 continue;
-            if (putTasmotaFile($ip, $user, $password, basename($entry),
-                    $content))
+            $name = substr($entry, 6);
+            if (substr($entry, -1) === '/')
+                continue; // a folder, when somebody packed the zip again
+            if (strpos($name, '/') !== false) {
+                $skipped++; // it would replace one in /
+                continue;
+            }
+            // An upload goes to the folder that somebody opened last on
+            // the file page of the device. This page goes back to /.
+            if ($scripts + $failed === 0)
+                getTasmotaBerryFiles($ip, $user, $password);
+            $ok = putTasmotaFile($ip, $user, $password, $name, $content);
+            // The restart saves the values in memory to this file, so they
+            // have to be the new ones by then.
+            //   src: event(), tasmota_class.be:816, Persist.load(),
+            //        persist.be, CmndBrRun(), xdrv_52_9_berry.ino @v16.1.0
+            if ($ok && $name === '_persist.json')
+                $ok = sendDeviceCommand($ip, $user, $password,
+                    'Br import persist persist.load()');
+            if ($ok)
                 $scripts++;
             else
                 $failed++;
         }
         $zip->close();
+        if ($skipped > 0)
+            tbLog('restore', $ip.': '.$skipped.' file(s) in folders are not '.
+                'restored, a restore only writes to the main folder');
         tbDebug('restore', $ip.': restored '.$scripts.' berry script(s)'.
             ($failed?', '.$failed.' failed':''));
 
@@ -723,12 +891,13 @@ function restoreTasmotaBackup($ip, $user, $password, $filename, $type=0)
     // returns 200 while writing nothing.
     $rs = curl_init('http://'.rawurlencode($user).':'.rawurlencode($password)."@".$ip.'/rs');
     curl_setopt_array($rs, array(
+        CURLOPT_PROXY => '',
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_TIMEOUT => 10,
-        CURLOPT_REFERER => 'http://'.$ip.'/',
-        CURLOPT_HTTPHEADER => array('Origin: http://'.$ip),
+        CURLOPT_REFERER => tbOrigin($ip).'/',
+        CURLOPT_HTTPHEADER => array('Origin: '.tbOrigin($ip)),
     ));
-    $rsData = curl_exec($rs);
+    $rsData = tbCurlExec($rs);
     $rsErr = curl_errno($rs);
     $rsCode = curl_getinfo($rs, CURLINFO_HTTP_CODE);
     unset($rs);
@@ -750,6 +919,7 @@ function restoreTasmotaBackup($ip, $user, $password, $filename, $type=0)
 
     $options = array(
         CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROXY => '',
         CURLOPT_TIMEOUT => 60,
         CURLOPT_CONNECTTIMEOUT => 12,
         CURLOPT_RETURNTRANSFER => true,
@@ -758,13 +928,13 @@ function restoreTasmotaBackup($ip, $user, $password, $filename, $type=0)
         CURLOPT_POSTFIELDS => $fields,
         CURLOPT_HTTPHEADER => array('Content-Type: multipart/form-data'),
         CURLOPT_ENCODING => "",
-        CURLOPT_REFERER => 'http://'.$ip.'/',
-        CURLOPT_HTTPHEADER => array('Origin: http://'.$ip, 'Expect:'),
+        CURLOPT_REFERER => tbOrigin($ip).'/',
+        CURLOPT_HTTPHEADER => array('Origin: '.tbOrigin($ip), 'Expect:'),
     );
     $ch = curl_init($url);
     curl_setopt_array($ch, $options);
 
-    $result=curl_exec($ch);
+    $result=tbCurlExec($ch);
     $err = curl_errno($ch);
     $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     unset($ch);
@@ -773,22 +943,28 @@ function restoreTasmotaBackup($ip, $user, $password, $filename, $type=0)
     if ($err || $statusCode != 200)
         return false;
 
-    // HandleUploadDone renders its result page at HTTP 200 whether or
-    // not upload_error is set, so the status code says nothing about
-    // whether the settings were accepted. The rejections that matter
-    // all take that path: CRC validation (v6.1.0), the crc32 branch
-    // (v6.7.1) and the config_version chip-family check (v8.3.0) each
-    // set upload_error and leave Settings untouched.
-    //   src: sonoff/webserver.ino:1162-1192 @v5.10.0,
-    //        tasmota/xdrv_01_webserver.ino:2675-2695 @v9.1.0,
-    //        tasmota_xdrv_driver/xdrv_01_9_webserver.ino:3472 @v15.5.0
-    if (preg_match('/upload\s*failed|file\s*invalid|not\s*compatible|'.
-            'magic\s*byte|wrong\s*version/i', (string)$result)) {
+    if (tbUploadRejected($result)) {
         tbDebug('restore', $ip.': the device answered 200 but its page '.
             'reports the upload was rejected, config not changed');
         return false;
     }
     return true;
+}
+
+/*
+ * Tasmota answers an upload with 200 whether it took it or not, and says
+ * which in the language of the build. Only the markup is the same in all of
+ * them: the reason is text, and after a success comes a <div> or nothing.
+ * v6.5.0 and older have a color name for a failure.
+ *   src: HandleUploadDone(), sonoff/webserver.ino:1120 @v5.0.0 and :1177
+ *        @v5.10.0, xdrv_01_webserver.ino:1898 @v6.6.0,
+ *        xdrv_01_9_webserver.ino:3581 @v16.1.0, HandleUploadUFSDone(),
+ *        xdrv_50_filesystem.ino:1548 @v16.1.0
+ */
+function tbUploadRejected($page)
+{
+    return preg_match('@<font color=\'(red\'|#[^<]*</font></b><br><br>(?!<div))@i',
+        (string)$page) === 1;
 }
 
 /*
@@ -847,7 +1023,7 @@ function downloadZipOf($entries, $zipnameprefix, $description)
 
     $tmpfile = tempnam(sys_get_temp_dir(), 'tbzip');
     $zip = new ZipArchive();
-    if ($zip->open($tmpfile, ZipArchive::OVERWRITE) === false) {
+    if ($zip->open($tmpfile, ZipArchive::OVERWRITE) !== true) {
         @unlink($tmpfile);
         return false;
     }
@@ -868,9 +1044,8 @@ function downloadZipOf($entries, $zipnameprefix, $description)
         $zip->addFile($entry['path'], $entryname);
         $added++;
     }
-    $zip->close();
 
-    if ($added < 1) {
+    if (!$zip->close() || $added < 1) {
         @unlink($tmpfile);
         return false;
     }
@@ -955,15 +1130,16 @@ function sendDeviceCommand($ip, $user, $password, $command, $type=0)
     $ch = curl_init($url);
     curl_setopt_array($ch, array(
         CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROXY => '',
         CURLOPT_TIMEOUT => 15,
         CURLOPT_CONNECTTIMEOUT => 12,
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_USERAGENT => 'TasmoBackup '.$GLOBALS['VERSION'],
         CURLOPT_ENCODING => "",
-        CURLOPT_REFERER => 'http://'.$ip.'/',
-        CURLOPT_HTTPHEADER => array('Origin: http://'.$ip),
+        CURLOPT_REFERER => tbOrigin($ip).'/',
+        CURLOPT_HTTPHEADER => array('Origin: '.tbOrigin($ip)),
     ));
-    curl_exec($ch);
+    tbCurlExec($ch);
     $err = curl_errno($ch);
     $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     // Only the command name, its argument can be a password.
@@ -973,7 +1149,9 @@ function sendDeviceCommand($ip, $user, $password, $command, $type=0)
 }
 
 /*
- * Tasmota filesystem (UFS) access, used for berry scripts (issue #85).
+ * Tasmota filesystem (UFS) access, used for berry scripts (issue #85) and
+ * the other files that belong to the setup of a device. Not for logs, the
+ * private key in tlskey, or what the extension manager installs again.
  *
  * Verified against the firmware source, xdrv_50_filesystem.ino:
  *   GET  /ufsd                 directory listing, html, each entry is
@@ -982,56 +1160,73 @@ function sendDeviceCommand($ip, $user, $password, $command, $type=0)
  *   POST /ufsu?fsz=<bytes>     multipart upload, form field "ufsu",
  *                              the part filename is the target name
  *
- * Unlike a settings restore there is no priming step: the POST handler
- * sets UPL_UFSFILE itself every time. fsz is optional but worth
- * sending, the firmware uses it for a free space check before it
- * starts writing (webserver HandleUploadLoop, UPL_UFSFILE branch).
+ * Before the first upload GET /ufsd is needed: up to v15.4 only that page
+ * tells the device that the next upload is a file (UfsDirectory(), since
+ * v15.5.0 HandleUploadUFSLoop() does it), and it goes back to /. fsz is
+ * optional but worth sending, the firmware uses it for a free space check
+ * before it starts writing (webserver HandleUploadLoop, UPL_UFSFILE branch).
+ *
+ * An upload cannot say which folder it is for, so only what is in / is
+ * listed here. $left is the number of files that are in folders.
  *
  * Builds without USE_UFILESYS have no /ufsd at all and answer 404,
  * which is the normal case for esp8266. Callers treat that as "this
  * device has no scripts", not as an error.
  */
-function getTasmotaBerryFiles($ip, $user, $password)
+function getTasmotaBerryFiles($ip, $user, $password, &$left=0)
 {
+    $left = 0;
     $ip = tbUrlHost($ip);
     $url = 'http://'.rawurlencode($user).':'.rawurlencode($password)."@".$ip.'/ufsd';
     $ch = curl_init($url);
     curl_setopt_array($ch, array(
         CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROXY => '',
         CURLOPT_TIMEOUT => 30,
         CURLOPT_CONNECTTIMEOUT => 12,
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_USERAGENT => 'TasmoBackup '.$GLOBALS['VERSION'],
         CURLOPT_ENCODING => "",
-        CURLOPT_REFERER => 'http://'.$ip.'/',
-        CURLOPT_HTTPHEADER => array('Origin: http://'.$ip),
+        CURLOPT_REFERER => tbOrigin($ip).'/',
+        CURLOPT_HTTPHEADER => array('Origin: '.tbOrigin($ip)),
     ));
-    $data = curl_exec($ch);
+    $data = tbCurlExec($ch);
     $err = curl_errno($ch);
     $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     unset($ch);
     if ($err || $statusCode != 200) {
         tbDebugHttp('berry', $url, $statusCode, $err,
             'no filesystem on this device');
+        if ($err)
+            tbLog('berry', $ip.': its list of files did not arrive, going '.
+                'on without them');
         return array();
     }
 
     $files = array();
     if (preg_match_all("/ufsd\?download=([^'\"&>]+)/i", $data, $m)) {
         foreach ($m[1] as $path) {
-            $path = html_entity_decode($path, ENT_QUOTES, 'UTF-8');
-            if (strtolower(substr($path, -3)) !== '.be')
+            $path = rawurldecode(html_entity_decode($path, ENT_QUOTES,
+                'UTF-8'));
+            if (strpos($path, '/.extensions/') === 0 || !preg_match(
+                    '/\.(be|bec|tapp)$|^(autoexec\.bat|config\.sys|'.
+                    'display\.(ini|bat)|sml_meter\.def|modbus\.json|'.
+                    'pages\.jsonl|_persist\.json|'.
+                    '_matter_(device|fabrics)\.json)$/i', basename($path)))
                 continue;
-            if (!in_array($path, $files))
+            // Windows takes a backslash for a folder when it unpacks a zip.
+            if (strpbrk(ltrim($path, '/'), '/\\'))
+                $left++;
+            else if (!in_array($path, $files))
                 $files[] = $path;
         }
     }
     tbDebugHttp('berry', $url, $statusCode, $err,
-        count($files).' berry script(s) found');
+        count($files).' file(s) to back up');
     return $files;
 }
 
-function getTasmotaFile($ip, $user, $password, $path)
+function getTasmotaFile($ip, $user, $password, $path, $max=TB_MAX_FILE)
 {
     $ip = tbUrlHost($ip);
     $url = 'http://'.rawurlencode($user).':'.rawurlencode($password)."@".$ip.
@@ -1039,15 +1234,16 @@ function getTasmotaFile($ip, $user, $password, $path)
     $ch = curl_init($url);
     curl_setopt_array($ch, array(
         CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROXY => '',
         CURLOPT_TIMEOUT => 60,
         CURLOPT_CONNECTTIMEOUT => 12,
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_USERAGENT => 'TasmoBackup '.$GLOBALS['VERSION'],
         CURLOPT_ENCODING => "",
-        CURLOPT_REFERER => 'http://'.$ip.'/',
-        CURLOPT_HTTPHEADER => array('Origin: http://'.$ip),
+        CURLOPT_REFERER => tbOrigin($ip).'/',
+        CURLOPT_HTTPHEADER => array('Origin: '.tbOrigin($ip)),
     ));
-    $data = curl_exec($ch);
+    $data = tbCurlExec($ch, $max);
     $err = curl_errno($ch);
     $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     unset($ch);
@@ -1074,6 +1270,7 @@ function putTasmotaFile($ip, $user, $password, $name, $content)
     $ch = curl_init($url);
     curl_setopt_array($ch, array(
         CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROXY => '',
         CURLOPT_TIMEOUT => 60,
         CURLOPT_CONNECTTIMEOUT => 12,
         CURLOPT_RETURNTRANSFER => true,
@@ -1081,18 +1278,22 @@ function putTasmotaFile($ip, $user, $password, $name, $content)
         CURLOPT_POST => true,
         CURLOPT_POSTFIELDS => array('ufsu' => $cfile),
         CURLOPT_ENCODING => "",
-        CURLOPT_REFERER => 'http://'.$ip.'/',
-        CURLOPT_HTTPHEADER => array('Origin: http://'.$ip, 'Expect:'),
+        CURLOPT_REFERER => tbOrigin($ip).'/',
+        CURLOPT_HTTPHEADER => array('Origin: '.tbOrigin($ip), 'Expect:'),
     ));
-    curl_exec($ch);
+    $result = tbCurlExec($ch);
     $err = curl_errno($ch);
     $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     unset($ch);
     @unlink($tmp);
     tbDebugHttp('berry', $url, $statusCode, $err,
         'uploaded '.basename($name).' ('.strlen($content).' bytes)');
-    // Up to v13.3.0 the device answers a good upload with 303.
-    return (!$err && in_array($statusCode, array(200, 303)));
+    // v9.3.0 to v13.3.0 send the browser on to the file page. When they did
+    // not take the file, they do not take the config either and say why.
+    //   src: Xdrv50(), xdrv_50_filesystem.ino:1162 @v12.5.0,
+    //        HandleUploadLoop(), xdrv_01_9_webserver.ino:2704 @v12.5.0
+    return !$err && in_array($statusCode, array(200, 303)) &&
+        !tbUploadRejected($result);
 }
 
 /*
@@ -1108,10 +1309,11 @@ function putTasmotaFile($ip, $user, $password, $name, $content)
  *        wled00/data/settings_sec.htm uploadFile()
  *
  * Uploading cfg.json reboots the device by itself from 0.14.0 onward.
- * A PIN-locked device answers 401, which is reported as failure, this
- * app has nowhere to store a WLED settings PIN.
+ * A PIN-locked device answers 401, and 500 in v0.14.0. It is asked again
+ * after unlockWled(), and not opened before that: a password that is not its
+ * PIN would lock a device that somebody has opened.
  */
-function putWledFile($ip, $user, $password, $name, $content)
+function putWledFile($ip, $user, $password, $name, $content, $unlock=true)
 {
     $ip = tbUrlHost($ip);
     $tmp = tempnam(sys_get_temp_dir(), 'tbwled');
@@ -1126,6 +1328,7 @@ function putWledFile($ip, $user, $password, $name, $content)
     $ch = curl_init($url);
     curl_setopt_array($ch, array(
         CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROXY => '',
         CURLOPT_TIMEOUT => 60,
         CURLOPT_CONNECTTIMEOUT => 12,
         CURLOPT_RETURNTRANSFER => true,
@@ -1133,23 +1336,292 @@ function putWledFile($ip, $user, $password, $name, $content)
         CURLOPT_POST => true,
         CURLOPT_POSTFIELDS => array('data' => $cfile),
         CURLOPT_ENCODING => "",
-        CURLOPT_REFERER => 'http://'.$ip.'/',
-        CURLOPT_HTTPHEADER => array('Origin: http://'.$ip, 'Expect:'),
+        // No Origin and no Referer. WLED 16.1.0 refuses both unless the
+        // name in them is a local one.
+        //   src: isTrustedSource(), wled_server.cpp:162 @v16.1.0-rc1
+        CURLOPT_HTTPHEADER => array('Expect:'),
     ));
-    curl_exec($ch);
+    tbCurlExec($ch);
     $err = curl_errno($ch);
     $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     unset($ch);
     @unlink($tmp);
     tbDebugHttp('restore', $url, $statusCode, $err,
         'wled uploaded '.$name.' ('.strlen($content).' bytes)');
-    if ($statusCode == 401 || $statusCode == 500)
-        tbDebug('restore', $ip.': upload refused, a WLED settings PIN '.
-            'or OTA lock is set and this app cannot unlock it');
+    if (in_array($statusCode, array(401, 500)) && $unlock &&
+            unlockWled($ip, $user, $password))
+        return putWledFile($ip, $user, $password, $name, $content, false);
+    if (in_array($statusCode, array(401, 403, 500)))
+        tbDebug('restore', $ip.': upload refused. When a settings PIN is '.
+            'set on the WLED, save it as the PIN of the device here');
     return (!$err && $statusCode == 200);
 }
 
-function getTasmotaBackup($ip, $user, $password, $filename, $type=0, $berryFiles=array())
+/*
+ * One request to a WLED or an OpenBeken, a POST when there is something to
+ * send. The answer, or false, and in $got what curl knows about it, with its
+ * error number as errno, a transfer can break off after a 200. It has no
+ * Referer, neither of them needs one. Curl must not unpack anything: an
+ * OpenBeken marks its .gz files as compressed, and they are backed up as
+ * they are.
+ */
+function askDevice($ip, $user, $password, $path, $post=null, &$got=null, $max=TB_MAX_PAGE)
+{
+    $url = 'http://'.rawurlencode($user).':'.rawurlencode($password)."@".
+        tbUrlHost($ip).$path;
+    $ch = curl_init($url);
+    curl_setopt_array($ch, array(
+        CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROXY => '',
+        CURLOPT_TIMEOUT => 60,
+        CURLOPT_CONNECTTIMEOUT => 12,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_USERAGENT => 'TasmoBackup '.$GLOBALS['VERSION'],
+    ));
+    if ($post !== null)
+        curl_setopt_array($ch, array(
+            CURLOPT_POSTFIELDS => $post,
+            CURLOPT_HTTPHEADER => array('Content-Type: application/json',
+                'Expect:'),
+        ));
+    $data = tbCurlExec($ch, $max);
+    $err = curl_errno($ch);
+    $got = curl_getinfo($ch) + array('errno' => $err);
+    unset($ch);
+    // Without what comes after the path, a command can have a password.
+    tbDebugHttp('device', strtok($url, '?'), $got['http_code'], $err,
+        'sent='.$got['request_size'].' bytes='.strlen($data));
+    return $err || $got['http_code'] != 200 ? false : $data;
+}
+
+/*
+ * Sends the saved password to a WLED as its settings PIN, which opens it
+ * for 15 minutes. Only when it can be one, the default password of the
+ * settings is saved with a WLED too. The answer does not tell whether it was
+ * right.
+ *   src: checkSettingsPIN(), util.cpp:560 @main
+ */
+function unlockWled($ip, $user, $password)
+{
+    return tbIsPin($password) &&
+        askDevice($ip, $user, $password, '/json', json_encode(array(
+        'pin' => (string)$password))) !== false;
+}
+
+function tbIsPin($password)
+{
+    return preg_match('/^\d{4}$/D', (string)$password) === 1;
+}
+
+/*
+ * Closes it again. This page is as old as the PIN.
+ *   src: SUBPAGE_LOCK in serveSettings(), wled_server.cpp:630 @v0.14.0 and
+ *        :849 @v16.0.1
+ */
+function lockWled($ip, $user, $password)
+{
+    askDevice($ip, $user, $password, '/settings/lock');
+}
+
+/*
+ * The maps, palettes and remotes of a WLED, as name => whether it was in the
+ * list of files, or false when it does not answer. A WLED that keeps its list
+ * to itself names maps and palettes in its info, but also map 0 when it has
+ * no file, and a palette for every gap between two. $opened tells that it was
+ * locked and is open now.
+ *   src: createEditHandler(), wled_server.cpp:356, enumerateLedmaps(),
+ *        util.cpp:675, loadCustomPalettes(), colors.cpp:264 @v16.0.1
+ */
+function getWledFiles($ip, $user, $password, $info, &$opened=false)
+{
+    $opened = false;
+    $list = askDevice($ip, $user, $password, '/edit?list=/', null, $got);
+    if (in_array($got['http_code'], array(401, 500)) &&
+            unlockWled($ip, $user, $password)) {
+        $list = askDevice($ip, $user, $password, '/edit?list=/', null, $got);
+        $opened = !in_array($got['http_code'], array(401, 500));
+    }
+    if ($got['errno'])
+        return false;
+    $list = json_decode((string)$list, true);
+    $files = array();
+    if (is_array($list)) {
+        foreach (preg_grep('#^/?(ledmap\d{0,2}|2d-gaps|palette\d{1,3}|ir|'.
+                'remote|remote433)\.json$#D', array_filter(
+                array_column($list, 'name'), 'is_string')) as $name)
+            $files[ltrim($name, '/')] = true;
+        return $files;
+    }
+    // The info has them since 0.14.0.
+    tbLog('backup', $ip.': it keeps its list of files to itself, '.
+        (isset($info['maps']) || isset($info['cpalcount']) ? '' :
+        'LED maps, ').'2D gaps and remotes are not in the backup');
+    if (isset($info['maps']) && is_array($info['maps'])) {
+        foreach (array_column($info['maps'], 'id') as $id)
+            $files['ledmap'.(intval($id) ?: '').'.json'] = false;
+    }
+    $palettes = min(129, intval(tbStatusValue($info, array('cpalcount'))));
+    for ($i = 0; $i < $palettes; $i++)
+        $files['palette'.$i.'.json'] = false;
+    return $files;
+}
+
+/*
+ * The files on the LittleFS of an OpenBeken as path => size, or false when
+ * that cannot be told. Without a file system it answers 404, and with a page
+ * when it was built without the code for one.
+ *   src: http_rest_get_lfs_file(), rest_interface.c:480 @1.18.331
+ */
+function getOpenBekenFiles($ip, $user, $password)
+{
+    $files = $odd = $cut = array();
+    $folders = array('');
+    $seen = 0;
+    $end = time() + 600;
+    while (count($folders) > 0) {
+        $folder = array_shift($folders);
+        if (time() > $end)
+            return false;
+        $data = (string)askDevice($ip, $user, $password,
+            '/api/lfs/'.$folder, null, $got);
+        if ($got['errno'])
+            return false;
+        if ($folder === '' && ($got['http_code'] === 404 ||
+                preg_match('/^\s*</', $data)))
+            return $files;
+        $list = jsonTasmotaDecode($data);
+        foreach (isset($list['content']) && is_array($list['content'])
+                ? $list['content'] : array(null) as $e) {
+            // An error comes at the end of the list. The rest of the backup
+            // does not need them.
+            if (!isset($e['name'], $e['type'], $e['size']) ||
+                    !is_string($e['name'])) {
+                $cut[] = '/'.$folder;
+                break;
+            }
+            if ($e['name'] === '.' || $e['name'] === '..')
+                continue;
+            if (++$seen > 1000) {
+                tbLog('backup', $ip.': it has more than 1000 files and '.
+                    'folders, backing it up without them');
+                return array();
+            }
+            $path = ($folder === '' ? '' : $folder.'/').$e['name'];
+            // It takes the path as it is in the request, so there is no
+            // way to ask for a name with one of the others in it. Windows
+            // takes a backslash for a folder when it unpacks a zip.
+            if (!preg_match('/^[!"$-.0->@-[\]-~]+$/D', $e['name']))
+                $odd[] = $path;
+            else if (intval($e['type']) === 2)
+                $folders[] = $path;
+            else
+                $files[$path] = intval($e['size']);
+        }
+    }
+    if ($odd)
+        tbLog('backup', $ip.': '.count($odd).' file(s) with a name that '.
+            'cannot be asked for are not in the backup, the first is '.
+            $odd[0]);
+    if ($cut)
+        tbLog('backup', $ip.': the list of files in '.count($cut).
+            ' folder(s) cannot be read to its end, what is missing there is '.
+            'not in the backup, the first is '.$cut[0]);
+    return $files;
+}
+
+/*
+ * "1.18.331(BK7231T)" like a Tasmota has it, out of "Built on Dec 24 2026
+ * 09:45:39 version 1.18.331". The whole text when it is not like that.
+ */
+function openBekenVersion($status)
+{
+    $build = trim(tbStatusValue($status, array('build')));
+    if (!preg_match('/ version (\S+)$/D', $build, $m))
+        return $build;
+    $chip = tbStatusValue($status, array('chipset'));
+    return $m[1].($chip === '' ? '' : '('.$chip.')');
+}
+
+/*
+ * The short name and the flags of an OpenBeken as one command, '' when the
+ * backup has neither. One SetFlag for each, "flags" sets 64 and /api/info
+ * has the first 32. They fit one packet together. An older firmware leaves
+ * out what it does not know.
+ *   src: CFG_SetFlag(), new_cfg.c:560, cmnd_backlog(), cmd_tasmota.c:174
+ *        @1.18.331
+ */
+function openBekenSettings($info)
+{
+    $set = array();
+    $name = tbStatusValue($info, array('shortName'));
+    // These would end the command, or be replaced in it.
+    if ($name !== '' && strpbrk($name, "\";\\$\r\n") === false)
+        $set[] = 'ShortName "'.$name.'"';
+    $flags = tbStatusValue($info, array('flags'));
+    for ($i = 0; $flags !== '' && $i < 32; $i++)
+        $set[] = 'SetFlag '.$i.' '.(intval($flags) >> $i & 1);
+    return $set ? 'backlog '.implode(';', $set) : '';
+}
+
+/*
+ * Sets what an OpenBeken runs when it starts. Its web page takes every
+ * character, deviceCommand of /api/pins drops a command over 128 of them
+ * and keeps the escapes of the json.
+ *   src: http_fn_startup_command(), http_fns.c:2077, and
+ *        tryGetTokenString(), rest_interface.c:89 @1.18.331
+ */
+function putStartupCommand($ip, $user, $password, $command)
+{
+    $ok = askDevice($ip, $user, $password,
+        '/startup_command?startup_cmd=1&data='.rawurlencode($command),
+        null, $got) !== false;
+    // It cuts a longer command to 511 characters and says that it changed,
+    // up to 1.18.10, and on W600 and W800 in newer versions too. And it stops
+    // reading at the end of the first short packet, a request over 1400 bytes
+    // needs two.
+    //   src: http_fn_startup_command(), http_fns.c:1585 @1.17.655,
+    //        initCommandLine, new_pins.h:1375 @1.18.50,
+    //        tcp_client_thread(), new_tcp_server.c:78 @1.18.331
+    if (strlen($command) <= 511 && $got['request_size'] <= 1400)
+        return $ok;
+    $info = getTasmotaStatus($ip, $user, $password, 2);
+    if (isset($info['startcmd']) && $info['startcmd'] === $command)
+        return true;
+    tbDebug('restore', $ip.': the startup command of '.strlen($command).
+        ' bytes did not arrive');
+    return false;
+}
+
+/*
+ * Reads the files of a device into the zip, false when one is missing. They
+ * wait in memory until the zip is closed. Together they fit the flash of a
+ * device, and one device must not hold the run.
+ */
+function tbZipFiles($zip, $ip, $paths, $get)
+{
+    $left = 4 * TB_MAX_FILE;
+    $end = time() + 600;
+    foreach ($paths as $path) {
+        $content = time() > $end ? false : $get($path, $left);
+        if ($content === false) {
+            // A file we listed but could not read means an incomplete
+            // backup, better to fail than to store a bundle that
+            // silently lost it.
+            tbLog('backup', $ip.': could not read '.$path.
+                ', abandoning this backup');
+            return false;
+        }
+        $left -= strlen($content);
+        $zip->addFromString('files/'.ltrim($path, '/'), $content);
+    }
+    return true;
+}
+
+/*
+ * $files is what getTasmotaBerryFiles(), getWledFiles() or
+ * getOpenBekenFiles() found, $status the answer that said who this is.
+ */
+function getTasmotaBackup($ip, $user, $password, $filename, $type=0, $files=array(), $status=null)
 {
     $ip = tbUrlHost($ip);
     //Get Backup
@@ -1159,7 +1631,7 @@ function getTasmotaBackup($ip, $user, $password, $filename, $type=0, $berryFiles
         // config.dmp plus files/<script>.be. Without them it stays a
         // bare config.dmp exactly as before, so nothing changes for a
         // device with no filesystem and old backups still restore.
-        $bundling = (is_array($berryFiles) && count($berryFiles) > 0);
+        $bundling = (is_array($files) && count($files) > 0);
         $dmpfile = $bundling
             ? tempnam(sys_get_temp_dir(), 'tbdmp') : $filename;
 
@@ -1170,18 +1642,18 @@ function getTasmotaBackup($ip, $user, $password, $filename, $type=0, $berryFiles
         $url = 'http://'.rawurlencode($user).':'.rawurlencode($password)."@".$ip.'/dl';
         $options = array(
             CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_PROXY => '',
             CURLOPT_TIMEOUT => 60,
             CURLOPT_CONNECTTIMEOUT => 12,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_USERAGENT => 'TasmoBackup '.$GLOBALS['VERSION'],
             CURLOPT_ENCODING => "",
-            CURLOPT_REFERER => 'http://'.$ip.'/',
-            CURLOPT_HTTPHEADER => array('Origin: http://'.$ip),
+            CURLOPT_REFERER => tbOrigin($ip).'/',
+            CURLOPT_HTTPHEADER => array('Origin: '.tbOrigin($ip)),
         );
         $ch = curl_init($url);
         curl_setopt_array($ch, $options);
-        curl_setopt($ch,CURLOPT_FILE,$fp);
-        curl_exec($ch);
+        tbCurlExec($ch, TB_MAX_FILE, $fp);
         $err = curl_errno($ch);
         $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         fclose($fp);
@@ -1223,124 +1695,77 @@ function getTasmotaBackup($ip, $user, $password, $filename, $type=0, $berryFiles
 
         // Config is in hand, now collect the scripts alongside it.
         $zip = new ZipArchive();
-        if ($zip->open($filename, ZipArchive::CREATE|ZipArchive::OVERWRITE) === false) {
+        if ($zip->open($filename, ZipArchive::CREATE|ZipArchive::OVERWRITE) !== true) {
             @unlink($dmpfile);
             return false;
         }
         $zip->addFile($dmpfile, 'config.dmp');
-        $saved = 0;
-        foreach ($berryFiles as $path) {
-            $content = getTasmotaFile($ip, $user, $password, $path);
-            if ($content === false) {
-                // A script we listed but could not read means an
-                // incomplete backup, better to fail than to store a
-                // bundle that silently lost a file.
-                tbDebug('berry', $ip.': could not read '.$path.
-                    ', abandoning this backup');
-                $zip->close();
-                @unlink($dmpfile);
-                @unlink($filename);
-                return false;
-            }
-            $zip->addFromString('files/'.basename($path), $content);
-            $saved++;
+        if (!tbZipFiles($zip, $ip, $files, function ($path, $max) use ($ip,
+                $user, $password) {
+            return getTasmotaFile($ip, $user, $password, $path, $max);
+        })) {
+            $zip->close();
+            @unlink($dmpfile);
+            @unlink($filename);
+            return false;
         }
-        $zip->close();
+        // Nothing is written before this, a full disk shows up here.
+        $stored = $zip->close();
         @unlink($dmpfile);
-        tbDebug('berry', $ip.': bundled config.dmp plus '.$saved.
-            ' berry script(s) into '.basename($filename));
+        if (!$stored) {
+            @unlink($filename);
+            return false;
+        }
+        tbDebug('berry', $ip.': bundled config.dmp plus '.count($files).
+            ' file(s) into '.basename($filename));
         return true;
     } else if(intval($type)===1) { // WLED
-        $options = array(
-            CURLOPT_FOLLOWLOCATION => false,
-            CURLOPT_TIMEOUT => 60,
-            CURLOPT_CONNECTTIMEOUT => 12,
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_USERAGENT => 'TasmoBackup '.$GLOBALS['VERSION'],
-            CURLOPT_ENCODING => "",
-            CURLOPT_REFERER => 'http://'.$ip.'/',
-            CURLOPT_HTTPHEADER => array('Origin: http://'.$ip),
-        );
-        // WLED serves both files straight off its filesystem in every
+        // WLED serves its files straight off its filesystem in every
         // version that has them, 0.11 and up.
         //   src: wled00/wled_server.cpp:217 @v0.11.0, :274 @v0.13.0
-        $files = array();
-        foreach (array('cfg.json', 'presets.json') as $file) {
-            $url = 'http://'.rawurlencode($user).':'.rawurlencode($password)."@".$ip.'/'.$file.'?download';
-            $ch = curl_init($url);
-            curl_setopt_array($ch, $options);
-            $body = curl_exec($ch);
-            $err = curl_errno($ch);
-            $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-            unset($ch);
-            tbDebugHttp('backup', $url, $statusCode, $err,
-                'wled '.$file.' bytes='.strlen($body));
-            // Before 0.14.0 there is no presets.json until the first
-            // preset is saved.
-            if (!$err && $statusCode === 404 && $file === 'presets.json')
+        // Before 0.14.0 there is no presets.json until the first preset
+        // is saved.
+        $got = array();
+        $left = 4 * TB_MAX_FILE;
+        $end = time() + 600;
+        foreach (array('cfg.json' => true, 'presets.json' => false) +
+                $files as $file => $listed) {
+            $body = askDevice($ip, $user, $password, '/'.$file.'?download',
+                null, $answer, min($left, TB_MAX_FILE));
+            if ($body === false && $answer['http_code'] === 404 && !$listed)
                 continue;
-            if ($err || $statusCode !== 200)
+            if ($body === false || time() > $end)
                 return false;
-            // A 200 can still be empty or an html page.
-            if (!is_array(json_decode($body, true, 512,
+            $left -= strlen($body);
+            // A 200 can still be empty or an html page. What people wrote
+            // themselves need not be json as strict as this.
+            if (isset($files[$file]) ? preg_match('/^\s*</', $body)
+                    : !is_array(json_decode($body, true, 512,
                     JSON_INVALID_UTF8_IGNORE))) {
                 tbDebug('backup', $ip.': '.$file.' is not json, not '.
                     'storing it as a backup');
                 return false;
             }
-            $files[$file] = $body;
+            $got[$file] = $body;
         }
 
         $zip = new ZipArchive;
         if($zip->open($filename, ZipArchive::CREATE|ZipArchive::OVERWRITE) !== true)
             return false;
-        foreach ($files as $file => $body) {
+        foreach ($got as $file => $body) {
             if($zip->addFromString($file, $body) === FALSE)
                 return false;
         }
         return $zip->close();
     } else if(intval($type)===2) { // OpenBeken
         // No Tasmota-dl/WLED-cfg.json equivalent exists: no single
-        // portable settings blob. api/info carries identity plus the
-        // startup command string, api/pins carries the gpio role and
-        // channel assignment a restore actually needs to make the
-        // device work again. Saved together as one json file.
-        $options = array(
-            CURLOPT_FOLLOWLOCATION => false,
-            CURLOPT_TIMEOUT => 30,
-            CURLOPT_CONNECTTIMEOUT => 12,
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_USERAGENT => 'TasmoBackup '.$GLOBALS['VERSION'],
-            CURLOPT_ENCODING => "",
-            CURLOPT_REFERER => 'http://'.$ip.'/',
-            CURLOPT_HTTPHEADER => array('Origin: http://'.$ip),
-        );
-
-        $url = 'http://'.rawurlencode($user).':'.rawurlencode($password)."@".$ip.'/api/info';
-        $ch = curl_init($url);
-        curl_setopt_array($ch, $options);
-        $infoData = curl_exec($ch);
-        $err = curl_errno($ch);
-        $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        unset($ch);
-        tbDebugHttp('backup', $url, $statusCode, $err,
-            'openbeken api/info bytes='.strlen($infoData));
-        if ($err || $statusCode != 200)
-            return false;
-        $info = json_decode($infoData, true);
-        if (!is_array($info))
-            return false;
-
-        $url = 'http://'.rawurlencode($user).':'.rawurlencode($password)."@".$ip.'/api/pins';
-        $ch = curl_init($url);
-        curl_setopt_array($ch, $options);
-        $pinsData = curl_exec($ch);
-        $err = curl_errno($ch);
-        $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        unset($ch);
-        tbDebugHttp('backup', $url, $statusCode, $err,
-            'openbeken api/pins bytes='.strlen($pinsData));
-        if ($err || $statusCode != 200)
+        // portable settings blob. The status is api/info, it carries
+        // identity plus the startup command string, api/pins carries the
+        // gpio role and channel assignment a restore actually needs to
+        // make the device work again. Saved together as one json file, in
+        // a zip when there are files.
+        $pinsData = askDevice($ip, $user, $password, '/api/pins');
+        if ($pinsData === false)
             return false;
         $pins = json_decode($pinsData, true);
         if (!is_array($pins))
@@ -1351,9 +1776,35 @@ function getTasmotaBackup($ip, $user, $password, $filename, $type=0, $berryFiles
         // outputs to whatever they happened to be during the backup.
         unset($pins['states']);
 
-        $backup = array('info' => $info, 'pins' => $pins);
-        return (file_put_contents($filename,
-            json_encode($backup, JSON_UNESCAPED_SLASHES)) !== false);
+        $backup = array('info' => $status, 'pins' => $pins);
+        // Before 1.15.475 it answers this with a page.
+        $data = (string)askDevice($ip, $user, $password,
+            '/api/channelTypes', null, $got);
+        if ($got['errno'])
+            return false;
+        $types = json_decode($data, true);
+        if (isset($types['types']) && is_array($types['types']))
+            $backup['channelTypes'] = $types['types'];
+        else if (!preg_match('/^\s*</', $data))
+            tbLog('backup', $ip.': its channel types cannot be read and are '.
+                'not in the backup');
+        $json = json_encode($backup, JSON_UNESCAPED_SLASHES);
+        if (count($files) < 1)
+            return (file_put_contents($filename, $json) !== false);
+
+        $zip = new ZipArchive();
+        if ($zip->open($filename, ZipArchive::CREATE|ZipArchive::OVERWRITE) !== true)
+            return false;
+        $zip->addFromString('backup.json', $json);
+        $whole = tbZipFiles($zip, $ip, array_keys($files), function ($path,
+                $max) use ($ip, $user, $password, $files) {
+            $content = askDevice($ip, $user, $password, '/api/lfs/'.$path,
+                null, $got, $max);
+            // The answer has no length, so a cut one looks complete.
+            return $content === false || strlen($content) < $files[$path]
+                ? false : $content;
+        });
+        return $zip->close() && $whole;
     }
 
     return false;
@@ -1376,8 +1827,81 @@ function backupCleanup($id)
     return true;
 }
 
-function backupSingle($id, $name, $ip, $user, $password, $type=0)
+/*
+ * A folder with the owner and the rights of the one it is in, for a web
+ * server and a cron job that run as different users.
+ */
+function tbMakeFolder($dir)
 {
+    if (is_dir($dir))
+        return;
+    $in = dirname($dir);
+    if ($in !== $dir)
+        tbMakeFolder($in);
+    mkdir($dir, 0755);
+    @chown($dir, fileowner($in));
+    @chgrp($dir, filegroup($in));
+    @chmod($dir, fileperms($in) & 07777 | 0700); // chown clears some bits
+}
+
+/*
+ * Who answers at the address of a device: its mac, hostname and version, and
+ * in 'other' its row when that is another one of the list. False when nobody
+ * answers.
+ */
+function tbWhoAnswers($device)
+{
+    $name = $version = $mac = $hostname = '';
+    $status = getTasmotaStatus($device['ip'], 'admin', $device['password'],
+        $device['type']);
+    if (!is_array($status))
+        return false;
+    if (intval($device['type']) === 0 && !isset($status['StatusNET'])) {
+        // Old firmware can cut the long answer.
+        sleep(1);
+        $status5 = getTasmotaStatus5($device['ip'], 'admin',
+            $device['password']);
+        if (isset($status5['StatusNET']))
+            $status['StatusNET'] = $status5['StatusNET'];
+    }
+    statusIdentity($status, $device['type'], $name, $version, $mac, $hostname);
+    $id = tbOwner($device, $mac, $hostname);
+    return array('mac' => $mac, 'hostname' => $hostname,
+        'version' => $version, 'other' => $id === false ||
+        $id === intval($device['id']) ? false : dbDeviceId($id));
+}
+
+/* The id of the row a device belongs to. Old lists can have it twice. */
+function tbOwner($row, $mac, $hostname)
+{
+    if (dbNormalizeMac($mac) !== '' &&
+            dbNormalizeMac($mac) === dbNormalizeMac($row['mac']))
+        return intval($row['id']);
+    $id = dbDeviceFind(NULL, $mac, $hostname);
+    return $id === false ? false : intval($id);
+}
+
+/*
+ * Whether the device and the row have the same name, and one that says
+ * something. Not the name every device starts with, or one used twice.
+ */
+function tbSameName($said, $row)
+{
+    $same = function ($name) use ($said) {
+        return strcasecmp(trim((string)$name), trim($said)) === 0;
+    };
+    return trim($said) !== '' && $same($row['name']) &&
+        !preg_match('/^(tasmota|sonoff|wled)\d?$/i', trim($said)) &&
+        count(array_filter(array_column(dbDevices(), 'name'), $same)) === 1;
+}
+
+/*
+ * True when it failed. $other is then the id of the device that answered,
+ * when it is another one from the list, and 0 when it is in no list.
+ */
+function backupSingle($id, $name, $ip, $user, $password, $type=0, &$other=null)
+{
+    $other = null;
     global $settings;
 
     $backupfolder = $settings['backup_folder'];
@@ -1434,6 +1958,9 @@ function backupSingle($id, $name, $ip, $user, $password, $type=0)
     $version = '';
     $mac = '';
     $hostname = '';
+    $said = ''; // the name the device has for itself
+    $rename = !isset($settings['autoupdate_name']) ||
+        $settings['autoupdate_name']=='Y';
     if(intval($type)===0) { // Tasmota
         // Read through tbStatusValue, same as statusIdentity, so the
         // pre-v5.7.0 "Program" key and the localized "Versie"/"MAC"
@@ -1445,7 +1972,8 @@ function backupSingle($id, $name, $ip, $user, $password, $type=0)
         $hostname = tbStatusValue($status['StatusNET'],
             array('Hostname','Host'));
 
-        if (!isset($settings['autoupdate_name']) || (isset($settings['autoupdate_name']) && $settings['autoupdate_name']=='Y')) {
+        $said = tasmotaName($status, '');
+        if ($rename) {
             if(isset($settings['use_topic_as_name']) && $settings['use_topic_as_name']=='F') {
             // Empty
             } else {
@@ -1454,68 +1982,93 @@ function backupSingle($id, $name, $ip, $user, $password, $type=0)
         }
     } else if (intval($type)===1) { // WLED
         $info=isset($status['info'])?$status['info']:null;
-        if(($v=trim(tbStatusValue($info,array('name')))) !== '')
-            $name=$v;
+        $said = trim(tbStatusValue($info,array('name')));
+        if($rename && $said !== '')
+            $name=$said;
         if(($v=trim(tbStatusValue($info,array('ver')))) !== '')
             $version=$v;
         if(($v=trim(tbStatusValue($info,array('mac')))) !== '')
             $mac=implode(':',str_split(str_replace(array('.',':'),array('',''),$v),2));
     } else if (intval($type)===2) { // OpenBeken
-        if(($v=trim(tbStatusValue($status,array('shortName')))) !== '') {
-            $name=$v;
-            $hostname=$v;
+        $said = trim(tbStatusValue($status,array('shortName')));
+        if($said !== '') {
+            if ($rename)
+                $name=$said;
+            $hostname=$said;
         }
-        if(($v=trim(tbStatusValue($status,array('build')))) !== '')
+        if(($v=openBekenVersion($status)) !== '')
             $version=$v;
         if(($v=tbStatusValue($status,array('mac'))) !== '')
             $mac=$v;
     }
 
-    // The caller picked this row by address. If the device answering
-    // that address is a different device that has a row of its own, do
-    // not file its backup here and do not stamp its mac and hostname
-    // over this row.
-    if ($mac !== '' || $hostname !== '') {
-        $owner = dbDeviceFind(NULL, $mac, $hostname);
-        if ($owner !== false && intval($owner) !== intval($id)) {
-            tbDebug('backup', $ip.': answered by device id '.$owner.
-                ' but this row is id '.$id.', refusing to file the '.
-                'backup here');
-            return true; // a different device holds this address now
-        }
+    // The caller picked this row by address, and devices move. What the
+    // device says about itself decides whose backup this is.
+    $row = dbDeviceId($id);
+    $owner = $row === false ? false : tbOwner($row, $mac, $hostname);
+    if ($owner !== false && $owner !== intval($id)) {
+        tbLog('backup', $ip.': '.dbDeviceId($owner)['name'].
+            ' answers here and not '.$row['name']);
+        $other = $owner;
+        return true;
     }
+    // A new board in an old device has another mac. The hostname or the
+    // name is still the one of this row then.
+    if ($owner === false && $row !== false &&
+            (string)$row['mac'].$row['hostname'] !== '' &&
+            (dbNormalizeHostname($hostname) === '' ||
+             dbNormalizeHostname($hostname) !==
+             dbNormalizeHostname($row['hostname'])) &&
+            !tbSameName($said, $row)) {
+        tbLog('backup', $ip.': a device that is not in the list answers '.
+            'here, '.($mac !== '' ? $mac : 'without a mac').', and not '.
+            $row['name']);
+        $other = 0;
+        return true;
+    }
+    $name = dbFit($name);
+    $version = dbFit($version);
 
     $savename = preg_replace('/\s+/', '_', $name);
     $savename = preg_replace('/[^A-Za-z0-9_\-]/', '', $savename);
     $savemac = preg_replace('/[^A-Za-z0-9_\-]/','', $mac);
 
-    if (!file_exists($backupfolder . $savename)) {
-        $oldmask = umask(0);
-        mkdir($backupfolder . $savename, 0777, true);
-        umask($oldmask);
-    }
+    tbMakeFolder($backupfolder . $savename);
     $date = date('Y-m-d H:i:s');
     $savedate = preg_replace('/(\s+|:)/', '_', $date);
     $savedate = preg_replace('/[^A-Za-z0-9_\-]/', '', $savedate);
 
-    // Berry scripts (issue #85). Only Tasmota has a filesystem to ask
-    // about, and only when the setting is on. A device with no
-    // filesystem answers 404 and gets an empty list, which keeps the
-    // backup a plain .dmp exactly as before.
-    $berryFiles = array();
-    if (intval($type)===0 &&
-            (!isset($settings['backup_berry']) ||
-             $settings['backup_berry']=='Y') &&
-            // no /ufsd before v9.3.0
-            !(intval($version) > 0 && version_compare(
-                preg_replace('/[^0-9.].*$/', '', $version), '9.3.0', '<'))) {
-        $berryFiles = getTasmotaBerryFiles($ip, $user, $password);
+    // Berry scripts (issue #85) and other files, only when the setting is
+    // on. A device with no filesystem gets an empty list, which keeps the
+    // backup a plain .dmp or .json exactly as before.
+    $files = array();
+    $opened = false;
+    $left = 0;
+    if (!isset($settings['backup_berry']) || $settings['backup_berry']=='Y') {
+        if(intval($type)===1)
+            $files = getWledFiles($ip, $user, $password, $status['info'],
+                $opened);
+        else if(intval($type)===2)
+            $files = getOpenBekenFiles($ip, $user, $password);
+        else if(intval($type)===0 &&
+                // no /ufsd before v9.3.0
+                !(intval($version) > 0 && version_compare(
+                    preg_replace('/[^0-9.].*$/', '', $version), '9.3.0', '<')))
+            $files = getTasmotaBerryFiles($ip, $user, $password, $left);
+    }
+    if ($left > 0)
+        tbLog('backup', $ip.': '.$left.' file(s) in folders are not in the '.
+            'backup, a restore only writes to the main folder');
+    if ($files === false) {
+        if ($opened)
+            lockWled($ip, $user, $password);
+        tbDebug('backup', $ip.': it does not say which files it has');
+        return true;
     }
 
     $ext='.dmp';
-    if(intval($type)===0 && count($berryFiles)>0) $ext='.zip';
-    if(intval($type)===1) $ext='.zip';
     if(intval($type)===2) $ext='.json';
+    if(intval($type)===1 || count($files)>0) $ext='.zip';
 
 
     // The version comes from the device like the name and the mac do. A
@@ -1525,7 +2078,11 @@ function backupSingle($id, $name, $ip, $user, $password, $type=0)
     $saveto = $backupfolder . $savename . "/" . $savemac . "-" . $savedate . '-v' . $saveversion . $ext;
 
     sleep(1);
-    if (getTasmotaBackup($ip, $user, $password, $saveto, $type, $berryFiles)) {
+    $stored = getTasmotaBackup($ip, $user, $password, $saveto, $type, $files,
+        $status);
+    if ($opened) // by itself it stays open for 15 minutes
+        lockWled($ip, $user, $password);
+    if ($stored) {
         $directory = $backupfolder . $savename . "/";
 /*
         // Initialize filecount variavle
@@ -1539,10 +2096,14 @@ function backupSingle($id, $name, $ip, $user, $password, $type=0)
         }
 */
         if (!dbNewBackup($id, $name, $version, $date, 1, $saveto, $mac, $type, $hostname)) {
-            tbDebug('backup', $ip.': downloaded but the database insert '.
-                'failed');
+            tbLog('backup', $ip.': downloaded but not stored, the database '.
+                'refused it');
+            unlink($saveto); // no page would ever show it
             return true;
         }
+        if (intval($type)===0)
+            dbDeviceHttpApi($id, tbStatusValue($status['StatusNET'],
+                array('HTTP_API')));
         tbDebug('backup', $ip.': saved '.$saveto);
         return false;
     }
@@ -1555,7 +2116,56 @@ function backupSingle($id, $name, $ip, $user, $password, $type=0)
     return true;
 }
 
+/*
+ * MQTT is on when there is a broker, unless it was switched off. The
+ * switch came later than the broker settings, so not set means on.
+ */
+function tbUseMqtt()
+{
+    global $settings;
+
+    return isset($settings['mqtt_host']) && isset($settings['mqtt_port']) &&
+        strlen($settings['mqtt_host']) > 1 &&
+        (!isset($settings['mqtt_enabled']) || $settings['mqtt_enabled']=='Y');
+}
+
+/*
+ * One run over all devices at a time, however it was started and in however
+ * many containers. The lock ends with the process at the latest.
+ */
+function tbRunLock($on)
+{
+    static $file = null;
+
+    if ($GLOBALS['DBType'] === 'mysql') {
+        if ($on)
+            return dbLock('schedule', 0);
+        dbUnlock('schedule');
+        return true;
+    }
+    $file = null; // this closes it
+    if (!$on)
+        return true;
+    // A file of its own, closing the database file would end the locks that
+    // sqlite has on it. A share without locks must not stop the backups.
+    $name = dirname($GLOBALS['db_file']).'/backupall.lock';
+    $file = @fopen($name, 'c') ?: @fopen($name, 'r');
+    return !$file || flock($file, LOCK_EX | LOCK_NB, $busy) || !$busy;
+}
+
+/* What failed, or false when the schedule is off, or 'busy'. */
 function backupAll($docker=false, $minage=0)
+{
+    if (!tbRunLock(true))
+        return 'busy';
+    try {
+        return backupAllDevices($docker, $minage);
+    } finally {
+        tbRunLock(false);
+    }
+}
+
+function backupAllDevices($docker, $minage)
 {
     global $db_handle;
     global $settings;
@@ -1569,41 +2179,69 @@ function backupAll($docker=false, $minage=0)
     if($docker && $hours==0) // 0 disables scheduled backups
         return false;
     if ($docker && isset($settings['autoadd_scan']) && $settings['autoadd_scan']=='Y') { // auto scan on schedule
-        if(isset($settings['mqtt_host']) && isset($settings['mqtt_port']) && strlen($settings['mqtt_host'])>1) {
+        if(tbUseMqtt()) {
             require_once(__DIR__.'/mqtt.inc.php');
-            $mqtt=setupMQTT($settings['mqtt_host'], $settings['mqtt_port'], $settings['mqtt_user'], $settings['mqtt_password']);
+            $mqtt=mqttFromSettings();
             $username='admin';
             if(isset($settings['tasmota_username'])) $username=$settings['tasmota_username'];
             $password='';
             if(isset($settings['tasmota_password'])) $password=$settings['tasmota_password'];
-            if($mqtt) getTasmotaMQTTScan($mqtt,$settings['mqtt_topic'],$username,$password,true);
+            if($mqtt) getTasmotaMQTTScan($mqtt,mqttGroupTopic(),$username,$password,true);
         }
     }
     tbDebug('backupall', ($docker?'scheduled':'manual').
         ' run starting, minimum '.$hours.'h between backups');
     $stm = $db_handle->prepare("select * from devices where lastbackup < :date or lastbackup is NULL ");
-    $stm->execute(array(":date" => date('Y-m-d H:i:s',time()-max(3600*$hours,$minage))));
-    $errorcount = 0;
+    $due = date('Y-m-d H:i:s',time()-max(3600*$hours,$minage));
+    $stm->execute(array(":date" => $due));
     $totalcount = 0;
-    while ($db_field = $stm->fetch(PDO::FETCH_ASSOC)) {
-        $totalcount++;
+    $failednames = array(); // id => name
+    $seen = array(); // id => the row it answered for
+    $backup = function ($row, $ip) use (&$seen) {
         try {
-            $failed = backupSingle($db_field['id'], $db_field['name'], $db_field['ip'], 'admin', $db_field['password'], $db_field['type']);
+            $failed = backupSingle($row['id'], $row['name'], $ip, 'admin',
+                $row['password'], $row['type'], $other);
         } catch (Throwable $e) {
             // One device must not end the run for all the others.
-            error_log('TasmoBackup [backup] '.$db_field['ip'].': '.
-                $e->getMessage());
+            tbLog('backup', $ip.': '.$e->getMessage());
             $failed = true;
         }
-        if ($failed) {
-            $errorcount++;
-        } else {
-            backupCleanup($db_field['id']);
-        }
+        if (isset($other))
+            $seen[$other] = $row;
+        if (!$failed)
+            backupCleanup($row['id']);
+        return !$failed;
+    };
+    // All at once, an open select keeps every writer out of a sqlite
+    // database until the last device has answered.
+    foreach ($stm->fetchAll(PDO::FETCH_ASSOC) as $db_field) {
+        // It may have been edited, deleted or backed up by hand since the
+        // run began.
+        if (($db_field = dbDeviceId($db_field['id'])) === false ||
+                (string)$db_field['lastbackup'] >= $due)
+            continue;
+        $totalcount++;
+        if (!$backup($db_field, $db_field['ip']))
+            $failednames[$db_field['id']] = $db_field['name'];
     }
+    // Not where they were, but at the address of another device.
+    foreach (array_intersect_key($seen, $failednames) as $id => $at) {
+        // Only what it says makes it this device. It gets no password that
+        // it did not take already.
+        if (($row = dbDeviceId($id)) === false || $row['ip'] === $at['ip'] ||
+                ((string)$row['password'] !== '' &&
+                (string)$row['password'] !== (string)$at['password']) ||
+                !$backup($row, $at['ip']))
+            continue;
+        dbDeviceUpdate($id, NULL, $at['ip']);
+        tbLog('backup', $row['name'].' has moved from '.$row['ip'].' to '.
+            $at['ip']);
+        unset($failednames[$id]);
+    }
+    $errorcount = count($failednames);
     tbDebug('backupall', 'finished, '.$errorcount.' failed of '.
         $totalcount.' attempted');
-    return array($errorcount,$totalcount);
+    return array($errorcount,$totalcount,array_values($failednames));
 }
 
 /*
@@ -1647,17 +2285,34 @@ function statusIdentity($status, $type, &$name, &$version, &$mac, &$hostname)
             $name=$v;
             $hostname=$v;
         }
-        if(($v=trim(tbStatusValue($status,array('build')))) !== '')
+        if(($v=openBekenVersion($status)) !== '')
             $version=$v;
         if(($v=tbStatusValue($status,array('mac'))) !== '')
             $mac=$v;
     }
 }
 
-function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false, $type=null)
+/* $ok tells whether the device is in the list now, the text is for people. */
+function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false, $type=null, &$ok=null)
 {
     global $settings;
 
+    $ok = false;
+
+    if ($status !== false) {
+        // A message about a device that is in the list just like this has
+        // nothing new, so the device is not asked.
+        $name=$version=$mac=$hostname='';
+        statusIdentity($status,0,$name,$version,$mac,$hostname);
+        $id=dbDeviceFind(NULL,$mac,$hostname);
+        $row=($id===false)?false:dbDeviceId($id);
+        if ($row!==false && $row['ip']===$ip && intval($row['type'])===0 &&
+                (string)$row['password']===(string)$password) {
+            $ok = true;
+            return sprintf(t('%1$s: %2$s already exists in the database!'),
+                $ip, $row['name']);
+        }
+    }
     if(!$verified || !isset($type)) {
         if (($type=getTasmotaScan($ip, $user, $password))===false) {
             return sprintf(t('%s: Device not found.'), $ip);
@@ -1667,10 +2322,6 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
         // From an mqtt message, which can be old or forged. It may
         // confirm a row that already has this address and no more. Who
         // else is here, and under what name, the device has to say.
-        $name=$version=$mac=$hostname='';
-        statusIdentity($status,0,$name,$version,$mac,$hostname);
-        $id=dbDeviceFind(NULL,$mac,$hostname);
-        $row=($id===false)?false:dbDeviceId($id);
         if ($row!==false && $row['ip']===$ip) {
             $status=array('StatusNET'=>$status['StatusNET']);
         } else {
@@ -1727,7 +2378,7 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
                     $id.', updating it');
                 if (!isset($settings['autoupdate_name']) || (isset($settings['autoupdate_name']) && $settings['autoupdate_name']=='Y'))
                     $newname=$name;
-                if(dbDeviceUpdate($id,$newname,$ip,$version,$password,$mac,$type,$hostname))
+                if(($ok=dbDeviceUpdate($id,$newname,$ip,$version,$password,$mac,$type,$hostname)))
                     return sprintf(t('%1$s: %2$s information has been '.
                         'updated!'), $ip, $name);
                 else
@@ -1736,14 +2387,14 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
             } else {
                 tbDebug('discover', $ip.': no existing device matched, '.
                     'adding a new one');
-                if (dbDeviceAdd(isset($name)?$name:$ip, $ip,
+                if (($ok=dbDeviceAdd(isset($name)?$name:$ip, $ip,
                         isset($version)?$version:'', $password, $mac,
-                        $type, $hostname)) {
+                        $type, $hostname))) {
                     return sprintf(t('%1$s: %2$s Added Successfully!'),
                         $ip, $name);
                 }
             }
-            return sprintf(t('%1$s: %2$s Error adding device to '.
+            return sprintf(t('%1$s: Error adding %2$s to the '.
                 'database.'), $ip, $name);
         }
         return sprintf(t('%s: Device not responding to status request.'),
@@ -1769,7 +2420,7 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
             if ($id>0) {
                 if (!isset($settings['autoupdate_name']) || (isset($settings['autoupdate_name']) && $settings['autoupdate_name']=='Y') && isset($name))
                     $newname=$name;
-                if(dbDeviceUpdate($id,isset($newname)?$newname:NULL,$ip,isset($version)?$version:NULL,$password,isset($mac)?$mac:NULL,$type,$hostname))
+                if(($ok=dbDeviceUpdate($id,isset($newname)?$newname:NULL,$ip,isset($version)?$version:NULL,$password,isset($mac)?$mac:NULL,$type,$hostname)))
                     return sprintf(t('%1$s: %2$s information has been '.
                         'updated!'), $ip, isset($name)?$name:'');
                 else
@@ -1780,9 +2431,9 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
             // that inherited the address, so it gets its own row.
             tbDebug('discover', $ip.': a different device now holds this '.
                 'address, adding it as a new device');
-            if (dbDeviceAdd(isset($name)?$name:$ip, $ip,
+            if (($ok=dbDeviceAdd(isset($name)?$name:$ip, $ip,
                     isset($version)?$version:'', $password, $mac,
-                    $type, $hostname)) {
+                    $type, $hostname))) {
                 return sprintf(t('%1$s: %2$s Added Successfully!'),
                     $ip, isset($name)?$name:'');
             }
@@ -1815,12 +2466,18 @@ function tbParseRange($text)
     return $range;
 }
 
-function tbScanRow($ip, $name)
+/* One device, by name or by an IPv6 address. False when it is neither. */
+function tbParseHost($text)
 {
-    $host = tbHtml(tbUrlHost($ip));
-    echo "<tr valign='middle'><td><center><input type='checkbox' name='ip[]' value='" . tbHtml($ip) . "'></center></td>".
-         "<td>" . tbHtml($name) . "</td>".
-         "<td><center><a href='http://" . $host . "'>" . tbHtml($ip) . "</a></center></td></tr>";
+    $host = trim($text, " \t\r\n[]");
+    if (filter_var(explode('%', $host)[0], FILTER_VALIDATE_IP,
+            FILTER_FLAG_IPV6) !== false)
+        return $host;
+    // 192.0.2.x and 192.0.2.1.1 are typing errors, not names. The column
+    // in the database takes 64 characters.
+    return strlen($host) <= 64 && preg_match('/[a-z]/i', $host) &&
+        preg_match('/^(?!\d+\.\d+\.\d+\.)\w([\w.-]*\w)?\.?$/D', $host)
+        ? $host : false;
 }
 
 /*
@@ -1838,134 +2495,56 @@ function tbCsvRow($row)
     return $row;
 }
 
-function TBHeader($name=false,$favicon=true,$init=false,$redirect=false)
-{
-    global $settings;
-
-    $colormode = 'auto';
-    if(isset($settings['theme']) && $settings['theme']=='light') { // Enforce Light mode
-        $colormode = 'light';
-    }
-    if(isset($settings['theme']) && $settings['theme']=='dark') { // Enforce Dark mode
-        $colormode = 'dark';
-    }
-
-    echo '<!DOCTYPE html><html lang="'.tbHtml(tbLang()).'"><head>';
-if($redirect!==false && $redirect>0) {
-    echo '<meta http-equiv="refresh" content="'.$redirect.';url=index.php" />';
-}
-if($favicon) {
-?>
-<link rel="shortcut icon" href="favicon.ico">
-<link rel="icon" sizes="16x16 32x32 64x64" href="favicon.ico">
-<link rel="icon" type="image/png" sizes="196x196" href="favicon/192.png">
-<link rel="icon" type="image/png" sizes="160x160" href="favicon/160.png">
-<link rel="icon" type="image/png" sizes="96x96" href="favicon/96.png">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon/64.png">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon/32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon/16.png">
-<link rel="apple-touch-icon" href="favicon/57.png">
-<link rel="apple-touch-icon" sizes="114x114" href="favicon/114.png">
-<link rel="apple-touch-icon" sizes="72x72" href="favicon/72.png">
-<link rel="apple-touch-icon" sizes="144x144" href="favicon/144.png">
-<link rel="apple-touch-icon" sizes="60x60" href="favicon/60.png">
-<link rel="apple-touch-icon" sizes="120x120" href="favicon/120.png">
-<link rel="apple-touch-icon" sizes="76x76" href="favicon/76.png">
-<link rel="apple-touch-icon" sizes="152x152" href="favicon/152.png">
-<link rel="apple-touch-icon" sizes="180x180" href="favicon/180.png">
-<?php } ?>
-<title><?php echo ($name!==false) ?
-    sprintf(t('TasmoBackup: %s'), $name) : 'TasmoBackup'; ?></title>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="resources/bootstrap.min.css">
-  <script src="resources/jquery.min.js"></script>
-  <script src="resources/bootstrap.min.js"></script>
-<?php if($init !== false) { ?>
-  <script src="resources/datatables.min.js"></script>
-  <script src="resources/sorting.min.js"></script>
-  <link rel="stylesheet" type="text/css" href="resources/datatables.min.css"/>
-    <script class="init">
-    // Table chrome comes from the same catalogue as everything else,
-    // set as a default so no page has to pass it.
-    $.extend(true, $.fn.dataTable.defaults, {
-        "language": <?php echo tbDataTablesLanguage(); ?>
-    });
-    <?php echo $init; ?>
-    </script>
-<?php } ?>
-  <script>
-    function updateColorScheme(mode) {
-      if(mode === 'light') {
-          document.documentElement.setAttribute('data-bs-theme', 'light');
-      } else if(mode === 'dark') {
-          document.documentElement.setAttribute('data-bs-theme', 'dark');
-      } else {
-          document.documentElement.setAttribute('data-bs-theme', window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      }
-    }
-    updateColorScheme('<?php echo $colormode; ?>');
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateColorScheme);
-  </script>
-</head>
-<?php
-}
-
-function TBFooter()
-{
-    global $VERSION;
-?>
-<br><br>
-<div style='text-align:right;font-size:11px;'><hr/><a href='https://github.com/danmed/TasmoBackupV1' target='_blank' style='color:#aaa;'><?php echo sprintf(
-    t('TasmoBackup %s by Dan Medhurst'),
-    $GLOBALS['VERSION']); ?></a></div>
-<?php
-}
-
+/*
+ * The Tasmota releases as tag_name and html_url. Asked for once a day.
+ * The answer from github is 10 MB, only these two are kept.
+ */
 function getGithubTasmotaReleaseData()
 {
     global $settings;
 
-    // put the releases json in the backup_folder
-    $backupfolder = $settings['backup_folder'];
-    $get_new_version = false;
+    $folder = $settings['backup_folder'];
+    $file = $folder.'github-tasmota-release-data.json';
+    if (!is_dir($folder))
+        return array();
+    $list = file_exists($file)
+        ? json_decode((string)file_get_contents($file), true) : null;
+    $slim = is_array($list) && (!$list || (is_array(reset($list)) &&
+        count(reset($list)) === 2));
 
-    $github_tasmota_release_data_file = $backupfolder . "/github-tasmota-release-data.json";
-    // check if file exists
-    if ( file_exists($github_tasmota_release_data_file) === true ) {
-        $_mtime = filemtime($github_tasmota_release_data_file);
-        $yesterday = strtotime("-1 days");
-        if ( $_mtime <= $yesterday ) {
-            $get_new_version = true;
-        }
-    } else {
-        $get_new_version = true;
-    }
-
-    if ( $get_new_version ) {
-        // get Tasmota release data from github - but only if it is the next calendar day
-        $opts = [
-            'http' => [
-                'method' => 'GET',
-                'timeout' => 10,
-                'header' => [
-                    'User-Agent: PHP'
-                ]
-            ]
-        ];
-        $context = stream_context_create($opts);
-        $github_tasmota_version_release_details = file_get_contents("https://api.github.com/repos/arendst/Tasmota/releases", false, $context);
-        if ( is_array(json_decode((string)$github_tasmota_version_release_details, true)) ) {
-            file_put_contents($github_tasmota_release_data_file, $github_tasmota_version_release_details);
+    if (!file_exists($file) || filemtime($file) <= time() - 86400) {
+        $ch = curl_init('https://api.github.com/repos/arendst/Tasmota/releases');
+        curl_setopt_array($ch, array(
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_FAILONERROR => true,
+            CURLOPT_CONNECTTIMEOUT => 5,
+            CURLOPT_TIMEOUT => 10,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_USERAGENT => 'TasmoBackup',
+        ));
+        $new = json_decode((string)curl_exec($ch), true);
+        unset($ch);
+        if (is_array($new)) {
+            $list = $new;
+            $slim = false;
         } else {
-            // keep the last good list and try again tomorrow
-            touch($github_tasmota_release_data_file);
-            $github_tasmota_version_release_details = file_get_contents($github_tasmota_release_data_file);
+            touch($file); // keep the last good list and try tomorrow
         }
-    } else {
-        $github_tasmota_version_release_details = file_get_contents($github_tasmota_release_data_file);
     }
-    $github_tasmota_release_data = json_decode($github_tasmota_version_release_details, true);
-
-    return is_array($github_tasmota_release_data) ? $github_tasmota_release_data : array();
+    if (!is_array($list))
+        return array();
+    if (!$slim) {
+        $out = array();
+        foreach ($list as $r) {
+            if (isset($r['tag_name'], $r['html_url']))
+                $out[] = array('tag_name' => $r['tag_name'],
+                    'html_url' => $r['html_url']);
+        }
+        $list = $out;
+        $seen = file_exists($file) ? filemtime($file) : time();
+        file_put_contents($file, json_encode($list));
+        if (!isset($new) || !is_array($new))
+            touch($file, $seen);
+    }
+    return $list;
 }

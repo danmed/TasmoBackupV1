@@ -13,68 +13,65 @@ if (isset($_POST['user'])) {
 if (isset($_POST['password'])) {
     $password=$_POST['password'];
 }
+$usedefault = ($password === '' && isset($_POST['usedefault']) &&
+    isset($settings['tasmota_password']));
+if ($usedefault)
+    $password=$settings['tasmota_password'];
 if (isset($_POST['mqtt_topic'])) {
     $mqtt_topic=$_POST['mqtt_topic'];
 }
 
 $task = isset($_POST['task']) ? $_POST['task'] : '';
 $error = '';
-$iprange = array();
 if ($task === 'scan') {
     $range = tbParseRange(isset($_POST['range']) ? $_POST['range'] : '');
-    if ($range === false)
-        $error = sprintf(t('Enter an address range like %s'),
+    $host = $range === false && isset($_POST['range'])
+        ? tbParseHost($_POST['range']) : false;
+    if ($range === false && $host === false)
+        $error = sprintf(t('Enter an address or a range like %s'),
             '192.168.1.1-255');
+    else if ($range !== false && array_product(array_map(function ($o) {
+            return $o[1] - $o[0] + 1; }, $range)) > 4096)
+        // Takes an hour when nobody answers.
+        $error = sprintf(t('A scan takes at most %d addresses.'), 4096);
 }
-if ($task === 'mqtt' && isset($settings['mqtt_host']) &&
-        isset($settings['mqtt_port']) && strlen($settings['mqtt_host'])>1) {
-    $mqtt=setupMQTT($settings['mqtt_host'], $settings['mqtt_port'], $settings['mqtt_user'], $settings['mqtt_password']);
+if ($task === 'mqtt' && tbUseMqtt()) {
+    $mqtt=mqttFromSettings();
     if ($mqtt === false)
         $error = sprintf(t('Could not connect to the MQTT broker %s'),
             $settings['mqtt_host'].':'.$settings['mqtt_port']);
 }
 
-TBHeader(t('Scan'),true,'
-$(document).ready(function() {
-        $(\'#status\').DataTable({
-        "order": [[1, "asc" ]],
-        "pageLength": '. (isset($settings['amount'])?$settings['amount']:100) .',
-        "stateSave": true,
-        "autoWidth": false
-} );
-} );
-',(($error === '' && isset($settings['autoadd_scan']) && $settings['autoadd_scan']=='Y')?1:false));
 
-?>
-  <body>
-<script language="Javascript">
-function toggle(source) {
-  checkboxes = document.getElementsByName('ip[]');
-  for(var i=0, n=checkboxes.length;i<n;i++) {
-    checkboxes[i].checked = source.checked;
-  }
-}
-</script>
-    <div class="container-fluid">
-    <center><h4><a href="index.php">TasmoBackup</a> - <?php echo t('Scan Results'); ?></h4></center>
-<?php if($error !== '') echo '<div class="alert alert-danger">'.tbHtml($error).'</div>'; ?>
+$auto = isset($settings['autoadd_scan']) && $settings['autoadd_scan']=='Y';
+$before = count(dbDevices());
+$rows = '';
+$new = 0;
+$types = array(); // address => what the scan saw there
 
-	    <form action="index.php" method="POST">
-                <?php echo tbCsrfField(); ?>
-
-                <input type="hidden" name="task" value="discoverall">
-                <?php if(isset($_POST['user'])) { echo '<input type="hidden" name="user" value="'.tbHtml($_POST['user']).'">'; } ?>
-                <?php if(isset($_POST['password'])) { echo '<input type="hidden" name="password" value="'.tbHtml($_POST['password']).'">'; } ?>
-    <table class="table table-striped table-bordered" id="status">
-    <thead>
-    <tr><th><b><?php echo t('ADD'); ?></b></th><th><b><?php echo t('NAME'); ?></b></th><th><b><?php echo t('IP'); ?></b></th></tr>
-    </thead>
-    <tbody>
-<?php
-
-if ($task === 'scan' && $error === '') {
+// Show the page before the search, which can take minutes.
+if (!headers_sent())
+    header('X-Accel-Buffering: no');
+TBHeader(t('Scan results'), 'devices');
+echo '<a class="back" href="index.php">'.tbIcon('chevron-left').
+    t('Devices').'</a>';
+if ($error !== '') {
+    echo tbNote($error, false);
+} else if ($task !== '') {
+    echo '<div class="wait head"><h1>'.t('Searching...').'</h1></div>';
+    if (ob_get_level() > 0)
+        ob_flush();
+    flush();
     set_time_limit(0);
-    print(str_repeat(" ", 300) . "\n");
+}
+
+if ($task === 'scan' && $error === '' && $host !== false) {
+    $type = getTasmotaScan($host, $user, $password);
+    if ($type !== false && $auto)
+        addTasmotaDevice($host, $user, $password, true, false, $type);
+    $devices = $type === false || $auto ? array() : array(array($host, $type));
+} else if ($task === 'scan' && $error === '') {
+    $iprange = array();
     for ($octet1=$range[0][0]; $octet1<=$range[0][1]; $octet1++) {
         for ($octet2=$range[1][0]; $octet2<=$range[1][1]; $octet2++) {
             for ($octet3=$range[2][0]; $octet3<=$range[2][1]; $octet3++) {
@@ -84,32 +81,54 @@ if ($task === 'scan' && $error === '') {
             }
         }
     }
-    foreach (getTasmotaScanRange($iprange, $user, $password) as $found) {
+    $devices = getTasmotaScanRange($iprange, $user, $password);
+}
+if ($task === 'scan' && $error === '') {
+    foreach ($devices as $found) {
         list($ip, $type) = $found;
         if ($status=getTasmotaStatus($ip, $user, $password, $type)) {
-            $name=t('Unknown');
-            $version=$mac=$hostname='';
+            $types[$ip] = $type;
+            $name=$version=$mac=$hostname='';
             statusIdentity($status, $type, $name, $version, $mac, $hostname);
-            tbScanRow($ip, $name);
+            tbFound($ip, $name, $type, $version, $mac, $hostname);
         }
     }
 }
 
 if ($task === 'mqtt' && $error === '' && isset($mqtt)) {
-    if(!isset($mqtt_topic)) $mqtt_topic=$settings['mqtt_topic'];
-    foreach (getTasmotaMQTTScan($mqtt,$mqtt_topic,$user,$password,false) as $found)
-        tbScanRow($found['ip'], isset($found['name']) ? $found['name'] : t('Unknown'));
+    if(!isset($mqtt_topic)) $mqtt_topic=mqttGroupTopic();
+    foreach (getTasmotaMQTTScan($mqtt,$mqtt_topic,$user,$password,false) as $d)
+        tbFound($d['ip'], isset($d['name']) ? $d['name'] : '', 0,
+            isset($d['version']) ? $d['version'] : '',
+            isset($d['mac']) ? $d['mac'] : '', '');
 }
+
+if ($error === '' && $task !== '') {
+    $added = count(dbDevices()) - $before;
+    if ($auto)
+        $title = sprintf(tn('%d device added', '%d devices added', $added),
+            $added);
+    else
+        $title = $new === 0 ? t('No new devices found')
+            : sprintf(tn('%d new device found', '%d new devices found',
+                $new), $new);
 ?>
-</tbody>
-    <tr><td colspan="3">&nbsp;</td></tr>
-    <tr><td><center><input type='checkbox' name="select-all" id="select-all" onClick="toggle(this)"></center></td><td><?php echo t('Select All'); ?></td><td>&nbsp;</td></tr>
-    <tr><td colspan="3"><center><button type=submit class='btn btn-sm btn-success'><?php echo t('Add Devices'); ?></button></center></td></tr>
-    </table>
-    </form>
-    </div>
-<?php
+<div class="head done"><h1><?php echo tbHtml($title); ?></h1><span class="sp"></span>
+<?php if ($rows !== '') { ?>
+<form method="POST" action="index.php" id="tb_found"><?php echo tbCsrfField(); ?><input type="hidden" name="task" value="discoverall"><input type="hidden" name="types" value="<?php echo tbHtml(json_encode($types)); ?>"><input type="hidden" name="user" value="<?php echo tbHtml($user); ?>"><?php
+    if ($usedefault)
+        echo '<input type="hidden" name="usedefault" value="1">';
+    else
+        echo '<input type="hidden" name="password" value="'.tbHtml($password).'">';
+?><button class="b main" data-needs-pick data-busy><?php echo tbIcon('plus-lg'); ?><span class="swap"><span data-count="<?php echo tbHtml(t('Add %d selected')); ?>"><?php echo t('Add devices'); ?></span><span><?php echo t('Adding...'); ?></span></span></button></form>
+<?php } ?>
+</div>
+<?php if ($rows !== '') { ?>
+<div class="box"><table class="t" data-list>
+<thead><tr><th class="c"><input type="checkbox" aria-label="<?php echo tbHtml(t('Select all')); ?>"></th><?php echo tbSortable(t('Name'), 'ascending').tbSortable(t('IP address')).tbSortable(t('Firmware')); ?></tr></thead>
+<tbody>
+<?php echo $rows; ?>
+</tbody></table></div>
+<?php }
+}
 TBFooter();
-?>
-</body>
-</html>

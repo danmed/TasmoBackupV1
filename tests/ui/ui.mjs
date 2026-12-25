@@ -1,0 +1,389 @@
+// The interface in a real browser, started by tests/ui/run.sh. Talks to
+// Chrome over its debugging port, nothing to install besides node.
+import { spawn } from 'node:child_process';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const [BASE, DEVICES, BROKER, LANGUAGES, PICTURES] = process.argv.slice(2);
+const SECOND = DEVICES.replace(/-.*/, '').replace(/\d+$/, n => +n + 1);
+
+// ---- the browser ----
+
+const chrome = spawn(process.env.CHROME || 'google-chrome', [
+  '--headless=new', '--no-first-run', '--hide-scrollbars',
+  '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'tbui-')),
+  '--remote-debugging-port=0', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+const url = await new Promise(resolve => {
+  let text = '';
+  chrome.stderr.on('data', d => {
+    text += d;
+    const m = text.match(/ws:\/\/\S+/);
+    if (m) resolve(m[0]);
+  });
+});
+const ws = new WebSocket(url);
+await new Promise(resolve => ws.onopen = resolve);
+
+let id = 0, loaded = () => {}, session;
+const waiting = new Map(), complaints = new Set();
+
+function send(method, params = {}) {
+  return new Promise(resolve => {
+    waiting.set(++id, resolve);
+    ws.send(JSON.stringify({ id, method, params, sessionId: session }));
+  });
+}
+ws.onmessage = e => {
+  const m = JSON.parse(e.data);
+  if (m.id) return waiting.get(m.id)(m.result ?? m.error);
+  if (m.method === 'Page.loadEventFired') loaded();
+  if (m.method === 'Runtime.exceptionThrown')
+    complaints.add(m.params.exceptionDetails.exception?.description?.slice(0, 300));
+  if (m.method === 'Log.entryAdded' && ['error', 'warning'].includes(m.params.entry.level))
+    complaints.add(m.params.entry.text.slice(0, 300));
+};
+const tab = await send('Target.createTarget', { url: 'about:blank' });
+session = (await send('Target.attachToTarget', { targetId: tab.targetId, flatten: true })).sessionId;
+for (const d of ['Page', 'Runtime', 'Log']) await send(d + '.enable');
+await send('Emulation.setEmulatedMedia',
+  { features: [{ name: 'prefers-color-scheme', value: 'light' }] });
+
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+const size = (width, height, scale = 1, mobile = false) => send(
+  'Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: scale, mobile });
+await size(1920, 1080);
+
+// Runs in the page, with $ and $$ to find elements, row(text) for a table
+// row and button(text) for something visible to click.
+async function page(code) {
+  const r = await send('Runtime.evaluate', {
+    awaitPromise: true, returnByValue: true, expression: `(() => {
+      const $ = (q, e = document) => e.querySelector(q);
+      const $$ = (q, e = document) => [...e.querySelectorAll(q)];
+      const row = text => $$('tbody tr').find(r => r.textContent.includes(text));
+      const button = (text, e = document) => $$('button, a', e)
+        .find(b => b.offsetParent !== null && b.innerText.trim() === text);
+      const visible = q => $(q)?.checkVisibility() === true;
+      return (${code});
+    })()` });
+  if (r.exceptionDetails)
+    throw new Error(code.slice(0, 120) + ' -> ' + r.exceptionDetails.exception?.description?.split('\n')[0]);
+  return r.result.value;
+}
+async function next(action) {
+  const done = new Promise(resolve => loaded = resolve);
+  await action();
+  await Promise.race([done, sleep(30000).then(() => { throw new Error('the page did not load'); })]);
+  await sleep(120);
+}
+const open = path => next(() => send('Page.navigate', { url: BASE + path }));
+const click = text => page(`button(${JSON.stringify(text)}).click()`);
+const type = (q, text) => page(`(() => { const i = $(${JSON.stringify(q)}); i.value = ${JSON.stringify(text)};
+  i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+async function key(name, code) {
+  for (const kind of ['keyDown', 'keyUp'])
+    await send('Input.dispatchKeyEvent', { type: kind, key: name, code: name, windowsVirtualKeyCode: code,
+      ...(name === 'Enter' && kind === 'keyDown' ? { text: '\r' } : {}) });
+  await sleep(60);
+}
+async function picture(name) {
+  if (PICTURES)
+    writeFileSync(join(PICTURES, name + '.png'),
+      Buffer.from((await send('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
+}
+
+let failed = 0;
+function check(what, got, want = true) {
+  const ok = JSON.stringify(got) === JSON.stringify(want);
+  if (!ok) failed++;
+  console.log((ok ? 'ok   ' : 'FAIL ') + what +
+    (ok ? '' : ': ' + JSON.stringify(got) + (want === true ? '' : ' instead of ' + JSON.stringify(want))));
+}
+const rows = () => page(`$$('tbody tr').filter(r => !r.hidden).length`);
+const column = n => page(`$$('tbody tr').filter(r => !r.hidden).map(r => r.cells[${n}].innerText.split('\\n')[0].trim())`);
+const note = () => page(`$('.note')?.innerText ?? ''`);
+const sortBy = name => page(`$$('.sort').find(b => b.textContent === ${JSON.stringify(name)}).click()`);
+const answer = yes => page(`$('#tb_confirm [value=${yes ? 'yes' : 'no'}]').click()`);
+
+// ---- the tests ----
+
+async function list() {
+  await open('index.php');
+  check('the list shows every device', await rows(), 11);
+  check('a hostile name is text', await page(`typeof window.pwned === 'undefined' && !!row('<img src=x onerror')`));
+  check('the filters count', await page(`$$('.pick button').map(b => b.textContent)`),
+    ['All 11', 'Overdue 2', 'Never backed up 1']);
+  check('no backups is red', await page(`$('.low .st.bad', row('Porch')).innerText`), '0');
+  await picture('list');
+
+  await sortBy('Firmware'); // issue 67
+  const versions = (await column(3)).filter(v => v.startsWith('Tasmota') && !v.includes('<'));
+  check('versions sort by number', [...new Set(versions)], ['Tasmota 6.7.1 sonoff', 'Tasmota 13.4.0',
+    'Tasmota 14.4.1', 'Tasmota 15.1.0', 'Tasmota 15.1.0 tasmota32']);
+  await sortBy('IP address'); // issues 50 and 91
+  const last = async () => (await column(2)).filter(a => a.startsWith('192')).map(a => +a.split('.')[3]);
+  const byNumber = [17, 18, 21, 29, 33, 41, 51, 62, 64, 70];
+  check('addresses sort by number', await last(), byNumber);
+  await sortBy('IP address');
+  check('a second click turns it around', await last(), byNumber.toReversed());
+  await open('index.php');
+  check('the sorting is remembered', await page(`$('th[aria-sort=descending]').textContent`), 'IP address');
+  await sortBy('Last backup');
+  check('the last backup sorts by time', (await column(4)).slice(0, 2), ['Never', '23 days ago']);
+  await sortBy('Name');
+  check('names sort', (await column(1)).slice(1, 4), ['Attic fan', 'Back door light', 'Bookshelf strip']);
+
+  await click('Overdue 2');
+  check('the overdue filter', await rows(), 2);
+  await click('All 11');
+  await type('#tb_find', 'wled');
+  check('the search finds a firmware', await rows(), 2);
+  await type('#tb_find', 'zzz');
+  check('it says when nothing matches', await page(`visible('[data-nomatch]')`));
+  await type('#tb_find', '');
+}
+
+async function picking() {
+  await page(`row('Attic fan').querySelector('input').click()`);
+  await page(`row('Freezer').querySelector('input').click()`);
+  check('picking swaps the toolbar', await page(`['#tb_bulk', '#tb_tools']
+    .map(q => $(q).checkVisibility({ visibilityProperty: true }))`), [true, false]);
+  await page(`$('[data-open=tb_command]').click()`);
+  await page(`$('#tb_command [name=command]').value = 'Restart 1'`);
+  await key('Escape', 27);
+  check('a cancelled command is forgotten', await page(`[$('#tb_command').open, $('#tb_command [name=command]').value]`),
+    [false, '']);
+  await type('#tb_find', 'attic');
+  check('a pick survives a search', [await page(`$('#tb_bulk b').textContent`), await rows()], ['2 selected', 1]);
+  await page(`$('#tb_bulk [value=deleteselected]').click()`);
+  check('delete names what goes', await page(`$('#tb_confirm p').textContent.startsWith('Attic fan, Freezer.')`));
+  await answer(false);
+  await sleep(80);
+  check('cancel deletes nothing and keeps the focus', [await rows(), await page(`document.activeElement.value`)],
+    [1, 'deleteselected']);
+  await page(`$('#tb_bulk [value=deleteselected]').click()`);
+  await next(() => answer(true));
+  check('the search is remembered', await page(`$('#tb_find').value`), 'attic');
+  await type('#tb_find', '');
+  check('both are deleted, also the one out of sight', await rows(), 9);
+}
+
+async function menus() {
+  await page(`row('Garage').querySelector('[popovertarget]').click()`);
+  const off = await page(`(() => {
+    const m = $('.menu:popover-open').getBoundingClientRect();
+    const b = $('[popovertarget]', row('Garage')).getBoundingClientRect();
+    return [Math.round(m.right - b.right), Math.round(Math.min(Math.abs(m.top - b.bottom), Math.abs(b.top - m.bottom)))];
+  })()`);
+  check('a menu opens at its button', off, [0, 4]);
+  check('with these entries', await page(`$('.menu:popover-open').innerText.split('\\n').filter(Boolean)`),
+    ['Back up now', 'Edit', 'Open device page', 'Open console', 'Firmware upgrade', 'Delete']);
+  await key('ArrowDown', 40);
+  await key('ArrowDown', 40);
+  check('the arrow keys walk it', await page(`document.activeElement.textContent`), 'Edit');
+  await picture('menu');
+  check('wled has no console', await page(`!$('.menu', row('Porch')).textContent.includes('console') &&
+    !!$('a[href$="/update"]', row('Porch'))`));
+}
+
+async function adding() {
+  await click('Add devices');
+  check('without a broker there is no choice', await page(`$('#tb_add').open && !$('#tb_add .seg')`));
+  await picture('add');
+  await type('#tb_add [name=range]', DEVICES);
+  await next(() => page(`$('#tb_add .main').click()`));
+  check('a scan finds old and new firmware', await page(`[$('.done h1').textContent,
+    ...$$('tbody tr').map(r => r.cells[3].textContent).sort()]`),
+    ['3 new devices found', 'Tasmota 15.5.0', 'Tasmota 5.0.0', 'Tasmota 6.3.0']);
+  check('the waiting text is gone', await page(`visible('.wait')`), false);
+  await page(`$('tbody input').click()`);
+  check('the button counts', await page(`!!button('Add 2 selected')`));
+  await page(`$('tbody input').click()`);
+  await next(() => click('Add 3 selected'));
+  check('they are added', await rows(), 12);
+  await click('Add devices');
+  await type('#tb_add [name=range]', DEVICES);
+  await next(() => page(`$('#tb_add .main').click()`));
+  check('a second scan knows them', await page(`[$('.done h1').textContent,
+    $$('tbody tr').filter(r => r.innerText.includes('Already in the list') && !$('input', r).checked).length]`),
+    ['No new devices found', 3]);
+}
+
+async function device() {
+  await open('index.php');
+  await next(() => page(`row('${SECOND}').querySelector('a.dev').click()`));
+  check('a new device has no backups', await page(`$('main').innerText.includes('No backups yet')`));
+  await next(() => click('Back up now'));
+  check('back up', [await note(), await rows()], ['Kitchen Light: backed up', 1]);
+  await click('Edit');
+  await type('#tb_edit [name=name]', 'Hall <b>lamp</b>');
+  await next(() => page(`$('#tb_edit .main').click()`));
+  check('rename', await page(`$('h1').textContent`), 'Hall <b>lamp</b>');
+  await picture('device');
+  await next(() => page(`$('tbody [data-task=lockbackup]').click()`));
+  check('a locked backup cannot be deleted', await page(`$('tbody').innerText.includes('Locked') && $('tbody .bad').disabled`));
+  await click('Restore'); // issue 107
+  check('restore asks first', await page(`$('#tb_confirm p').textContent.includes('current settings are lost')`));
+  await next(() => answer(true));
+  check('restore', (await note()).includes('the device reboots to apply it'));
+  check('download', await page(`(async () => {
+    const f = new FormData($('#tb_act'));
+    f.set('task', 'download');
+    f.set('backupid', $('tbody input').value);
+    const r = await fetch('index.php', { method: 'POST', body: f });
+    return [r.headers.get('content-disposition').includes('.dmp'), (await r.arrayBuffer()).byteLength];
+  })()`), [true, 4096]);
+
+  await open('index.php');
+  await page(`row('Hall <b>').querySelector('input').click()`);
+  await click('Command');
+  await type('#tb_command input', 'Power1 ON');
+  check('the command box has the focus', await page(`document.activeElement.name`), 'command');
+  await next(() => key('Enter', 13));
+  check('enter sends the command', await note(), 'Hall <b>lamp</b>: command sent');
+}
+
+async function settings() {
+  await open('settings.php');
+  check('mqtt waits for its switch', await page(`visible('[name=mqtt_host]')`), false);
+  check('rare settings are folded away', await page(`visible('[name=backup_folder]')`), false);
+  await page(`$('.sw[name=mqtt_enabled]').click()`);
+  check('the switch shows them', await page(`visible('[name=mqtt_host]')`));
+  const broker = async (host, user, password) => {
+    await type('[name=mqtt_host]', host);
+    await type('[name=mqtt_user]', user);
+    await type('[name=mqtt_password]', password);
+    await page(`$('[data-mqtt-test]').click()`);
+    for (let i = 0; i < 100 && await page(`$('[data-mqtt-test]').disabled`); i++)
+      await sleep(100);
+    return page(`$('#tb_mqtt_said').textContent`);
+  };
+  check('a wrong login', await broker(BROKER, 'tb', 'wrong'), 'The broker refused the username or password.');
+  check('a wrong address', (await broker('no-such-host', '', '')).startsWith('Cannot reach no-such-host:1883'));
+  check('the right login', await broker(BROKER, 'tb', 'right'), 'Connected.');
+  await page(`$('.adv summary').click()`);
+  check('advanced opens', await page(`visible('[name=backup_folder]')`));
+  await picture('settings');
+  await page(`$('[name=theme][value=dark]').click()`);
+  await page(`$('.sw[name=hide_mac_column]').click()`);
+  await next(() => click('Save'));
+  check('saved, and dark at once', [await note(), await page(`document.documentElement.dataset.mode`)], ['Settings saved', 'dark']);
+  const saved = `$('[name=mqtt_password]')`;
+  check('the password stays out of the page', await page(`${saved}.value`), 'tb:saved');
+  await page(`$('[data-mqtt-test]').click()`);
+  for (let i = 0; i < 100 && await page(`$('[data-mqtt-test]').disabled`); i++)
+    await sleep(100);
+  check('the test uses the saved one', await page(`$('#tb_mqtt_said').textContent`), 'Connected.');
+  await page(`${saved}.focus()`);
+  await key('Backspace', 8);
+  check('one Backspace removes it', await page(`${saved}.value`), '');
+  await page(`${saved}.value = ${saved}.defaultValue`);
+  await send('Input.insertText', { text: 'n' });
+  await send('Input.insertText', { text: 'ew' });
+  check('typing starts a new one', await page(`${saved}.value`), 'new');
+  await open('index.php');
+  check('the mac column is on', await page(`$$('th').some(h => h.textContent === 'MAC address')`));
+  await click('Add devices');
+  await page(`$('#tb_add [value=mqtt]').click()`);
+  check('mqtt is offered now', await page(`[visible('#tb_add [name=mqtt_topic]'), $('#tb_add [name=range]').disabled]`), [true, true]);
+  await open('index.php');
+  await next(() => click('Back up all'));
+  check('back up all names the failures', (await note()).includes('Porch lights'));
+  await picture('dark');
+}
+
+// Nothing may jump because of a click, a word typed or a mark shown.
+async function still() {
+  const remember = () => page(`(() => {
+    window.boxes = new Map($$('.bar a, .bar b, .tools > *, thead th, tbody tr, tbody td, .foot, h1, h2, .row1, .head > *')
+      .filter(e => e.checkVisibility({ visibilityProperty: true })).map(e => [e, e.getBoundingClientRect()]));
+    return window.boxes.size > 0;
+  })()`);
+  const moved = () => page(`[...window.boxes].filter(([e, was]) => {
+      const is = e.getBoundingClientRect();
+      return e.checkVisibility({ visibilityProperty: true }) &&
+        [is.left - was.left, is.top - was.top, is.width - was.width].some(d => Math.abs(d) > 0.6);
+    }).map(([e]) => e.tagName + ' ' + e.textContent.trim().slice(0, 20)).slice(0, 5)`);
+  for (const [name, ...s] of [['desktop', 1280, 800], ['phone', 360, 780, 2, true]]) {
+    await size(...s);
+    await open('index.php');
+    await page(`(sessionStorage.clear(), 1)`);
+    await open('index.php');
+    check(name + ': numbers line up with and without a dot', await page(`new Set($$('tbody td:nth-last-child(2) .st')
+      .filter(e => e.checkVisibility()).map(e => {
+        const r = document.createRange();
+        r.selectNodeContents([...e.querySelectorAll('span'), e].find(x => x.checkVisibility()));
+        return Math.round(r.getBoundingClientRect().left);
+      })).size <= 1`));
+    await remember();
+    await page(`$('tbody input').click()`);
+    check(name + ': picking a device moves nothing', await moved(), []);
+    await page(`$('tbody input').click()`);
+    check(name + ': nor does letting go', await moved(), []);
+    await page(`$$('.pick button')[1].click()`);
+    await page(`$$('.pick button')[0].click()`);
+    check(name + ': nor does a filter', await moved(), []);
+    await page(`$('[data-task=backupall]').classList.add('busy')`);
+    check(name + ': nor does a button at work', await moved(), []);
+    await page(`$('.busy').classList.remove('busy')`);
+    if (name === 'desktop') {
+      const head = () => page(`$$('thead th').map(t => Math.round(t.getBoundingClientRect().left))`);
+      const before = await head();
+      await sortBy('Firmware');
+      await sortBy('Name');
+      await type('#tb_find', 'hall');
+      check('columns stay put while sorting and searching', await head(), before);
+      await type('#tb_find', '');
+      const tabs = () => page(`$$('.bar a').map(a => Math.round(a.getBoundingClientRect().left))`);
+      const here = await tabs();
+      await open('settings.php');
+      check('the tabs are in the same place on every page', await tabs(), here);
+    }
+  }
+  await size(1920, 1080);
+}
+
+// Longer words must not push a page wider than the screen.
+async function languages() {
+  const device = await page(`$('a.dev').getAttribute('href')`);
+  const wide = [], english = {};
+  for (const lang of ['en', ...LANGUAGES.split(' ')]) {
+    await page(`(async () => {
+      const f = new FormData($('#tb_act'));
+      f.set('language', '${lang.toLowerCase()}');
+      f.set('theme', 'auto');
+      await fetch('settings.php', { method: 'POST', body: f });
+    })()`);
+    for (const path of ['index.php', device, 'settings.php'])
+      for (const [name, ...s] of [['desktop', 1280, 800], ['tablet', 768, 1024], ['small window', 880, 700], ['phone', 360, 780, 2, true]]) {
+        await size(...s);
+        await open(path);
+        // The toolbar for a selection is there all the time, only not visible.
+        const cut = await page(`$$('button.b').filter(b => b.scrollWidth > b.clientWidth + 1).map(b => b.innerText.trim())`);
+        if (cut.length) wide.push(`${lang} ${path} ${name} button ${cut}`);
+        // innerWidth grows with the page on a phone
+        const over = await page(`document.documentElement.scrollWidth - ${s[0]}`);
+        if (over > 0) wide.push(`${lang} ${path} ${name} by ${over}`);
+        if (name === 'phone') await picture(`${lang}-${path.replace(/\W.*/, '')}`);
+      }
+    const said = await page(`[document.documentElement.lang, document.dir, $('.head h1').textContent]`);
+    if (lang === 'en') english.title = said[2];
+    else if (said[0].toLowerCase() !== lang.toLowerCase() || (said[1] === 'rtl') !== (lang === 'he') || said[2] === english.title)
+      wide.push(`${lang} is not on: ${said}`);
+  }
+  await size(1920, 1080);
+  check('every language is on and fits', wide, []);
+}
+
+try {
+  for (const part of [list, picking, menus, adding, device, settings, still, languages])
+    await part();
+} catch (e) {
+  check('the test ran to its end: ' + e.message, false);
+}
+check('no script error and nothing against the content policy', [...complaints], []);
+console.log(failed ? failed + ' failed' : 'all good');
+ws.close();
+chrome.kill();
+process.exit(failed ? 1 : 0);

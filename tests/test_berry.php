@@ -209,7 +209,7 @@ test('a script upload that is answered with 303 went well', function () use (
     $addr) {
     // Tasmota v9.3.0 to v13.3.0. The config was never sent to those.
     tb_stub_set(array('status' => 200, 'u2' => 200, 'ufs' => true,
-        'ufsu_status' => 303));
+        'ufsu_303' => true));
     $bundle = TB_TMP.'/data/backups/old-bundle.zip';
     $zip = new ZipArchive();
     $zip->open($bundle, ZipArchive::CREATE|ZipArchive::OVERWRITE);

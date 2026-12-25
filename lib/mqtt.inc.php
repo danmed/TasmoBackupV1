@@ -6,18 +6,40 @@ require_once(__DIR__.'/phpMQTT2.php');
 GLOBAL $mqtt_found;
 $mqtt_found=[];
 
-function setupMQTT($server, $port, $user, $password)
+function setupMQTT($server, $port, $user, $password, &$answered=false)
 {
-    $mqtt = new phpMQTT($server, $port, 'TasmoBackup');
-    //$mqtt = new Bluerhinos\phpMQTT($server, $port, 'TasmoBackup');
+    // A broker drops the older of two clients with the same name, a scan
+    // by hand would end the scheduled one.
+    $mqtt = new phpMQTT($server, $port, 'TasmoBackup-'.
+        bin2hex(random_bytes(4)));
 
-    if(!$mqtt->connect(true, NULL, $user, $password)) {
+    $connected = $mqtt->connect(true, NULL, $user, $password);
+    $answered = $mqtt->answered;
+    if(!$connected) {
         tbDebug('mqtt', 'connect to '.$server.':'.$port.' FAILED'.
             ($user?' as user '.$user:' with no credentials'));
         return false;
     }
     tbDebug('mqtt', 'connected to '.$server.':'.$port);
     return $mqtt;
+}
+
+function mqttFromSettings()
+{
+    global $settings;
+
+    return setupMQTT($settings['mqtt_host'], $settings['mqtt_port'],
+        isset($settings['mqtt_user']) ? $settings['mqtt_user'] : '',
+        isset($settings['mqtt_password']) ? $settings['mqtt_password'] : '');
+}
+
+/* The topic every device listens to. */
+function mqttGroupTopic()
+{
+    global $settings;
+
+    return isset($settings['mqtt_topic']) && $settings['mqtt_topic'] !== ''
+        ? $settings['mqtt_topic'] : 'tasmotas';
 }
 
 /*
@@ -73,10 +95,13 @@ function mqttDeviceIdentity($found, $topic, &$status)
     $status = $status + jsonTasmotaDecode($found['status5']);
     $net = isset($status['StatusNET']) ? $status['StatusNET'] : null;
     // An ipv6 only esp32 reports IPAddress 0.0.0.0 and has its address
-    // in IP6Global.
+    // in IP6Global. One with only a cable has it in the Ethernet block.
     //   src: tasmota_support/support_command.ino:1053-1064 @v15.1.0
-    foreach (array(array('IPAddress','IP'), array('IP6Global')) as $keys) {
-        $v=tbStatusValue($net, $keys);
+    //        and :1111 @v16.1.0
+    $eth = isset($net['Ethernet']) ? $net['Ethernet'] : null;
+    foreach (array(tbStatusValue($net, array('IPAddress','IP')),
+            tbStatusValue($net, array('IP6Global')),
+            tbStatusValue($eth, array('IPAddress'))) as $v) {
         if (mqttAddressAllowed($v)) {
             $tmp['ip']=inet_ntop(inet_pton($v));
             break;
@@ -93,6 +118,9 @@ function mqttDeviceIdentity($found, $topic, &$status)
     }
     if(isset($found['status2'])) {
         $status = $status + jsonTasmotaDecode($found['status2']);
+        if (($v=tbStatusValue(isset($status['StatusFWR'])?$status['StatusFWR']:null,
+                array('Version','Program','Versie','Wersja'))) !== '')
+            $tmp['version']=$v;
     }
     return $tmp;
 }
@@ -101,6 +129,9 @@ function getTasmotaMQTTScan($mqtt,$topic,$user=false,$password=false,$slim=false
 {
     GLOBAL $mqtt_found,$settings;
 
+    $format = isset($settings['mqtt_topic_format'])
+        ? $settings['mqtt_topic_format'] : '';
+
     $topics['+/stat/STATUS'] = array('qos' => 0, 'function' => 'collectMQTTStatus');
     $topics['+/stat/STATUS2'] = array('qos' => 0, 'function' => 'collectMQTTStatus2');
     $topics['+/stat/STATUS5'] = array('qos' => 0, 'function' => 'collectMQTTStatus5');
@@ -108,8 +139,8 @@ function getTasmotaMQTTScan($mqtt,$topic,$user=false,$password=false,$slim=false
     $topics['stat/+/STATUS2'] = array('qos' => 0, 'function' => 'collectMQTTStatus2');
     $topics['stat/+/STATUS5'] = array('qos' => 0, 'function' => 'collectMQTTStatus5');
 
-    if(isset($settings['mqtt_topic_format'])) {
-        $custom_topic=str_replace(array('%prefix%','%topic%'),array('stat','+'),$settings['mqtt_topic_format']);
+    if($format !== '') {
+        $custom_topic=str_replace(array('%prefix%','%topic%'),array('stat','+'),$format);
         $topics[$custom_topic.'/STATUS'] = array('qos' => 0, 'function' => 'collectMQTTStatus');
         $topics[$custom_topic.'/STATUS2'] = array('qos' => 0, 'function' => 'collectMQTTStatus2');
         $topics[$custom_topic.'/STATUS5'] = array('qos' => 0, 'function' => 'collectMQTTStatus5');
@@ -118,9 +149,8 @@ function getTasmotaMQTTScan($mqtt,$topic,$user=false,$password=false,$slim=false
     $mqtt->subscribe($topics);
 
     // The two usual formats are asked below anyway.
-    $custom = isset($settings['mqtt_topic_format']) &&
-        !in_array($settings['mqtt_topic_format'],
-            array('%prefix%/%topic%', '%topic%/%prefix%'));
+    $custom = !in_array($format,
+        array('', '%prefix%/%topic%', '%topic%/%prefix%'));
 
     $step1=$step2=$step3=$step4=$step5=$step6=true;
     $ts=time();
@@ -135,9 +165,9 @@ function getTasmotaMQTTScan($mqtt,$topic,$user=false,$password=false,$slim=false
         if($step2 && $i>0.60 && !$slim) {
             $step2=false;
             if($custom) {
-                $mqtt->publish(str_replace(array('%prefix%','%topic%'),array('cmnd',$topic),$settings['mqtt_topic_format']).'/STATUS','0');
+                $mqtt->publish(str_replace(array('%prefix%','%topic%'),array('cmnd',$topic),$format).'/STATUS','0');
                 if($topic=='tasmotas')
-                    $mqtt->publish(str_replace(array('%prefix%','%topic%'),array('cmnd','sonoffs'),$settings['mqtt_topic_format']).'/STATUS','0'); 
+                    $mqtt->publish(str_replace(array('%prefix%','%topic%'),array('cmnd','sonoffs'),$format).'/STATUS','0'); 
             }
         }
         if($step3 && $i>1.10 && !$slim) {
@@ -157,9 +187,9 @@ function getTasmotaMQTTScan($mqtt,$topic,$user=false,$password=false,$slim=false
         if($step5 && $i>2.60) {
             $step5=false;
             if($custom) {
-                $mqtt->publish(str_replace(array('%prefix%','%topic%'),array('cmnd',$topic),$settings['mqtt_topic_format']).'/STATUS','5');
+                $mqtt->publish(str_replace(array('%prefix%','%topic%'),array('cmnd',$topic),$format).'/STATUS','5');
                 if($topic=='tasmotas')
-                    $mqtt->publish(str_replace(array('%prefix%','%topic%'),array('cmnd','sonoffs'),$settings['mqtt_topic_format']).'/STATUS','5');
+                    $mqtt->publish(str_replace(array('%prefix%','%topic%'),array('cmnd','sonoffs'),$format).'/STATUS','5');
             }
         }
         if($step6 && $i>3.20) {
@@ -168,13 +198,21 @@ function getTasmotaMQTTScan($mqtt,$topic,$user=false,$password=false,$slim=false
             if($topic=='tasmotas')
                 $mqtt->publish('cmnd/sonoffs/STATUS','5');
         }
-        $mqtt->proc(false);
-        usleep(30000);
+        if ($mqtt->proc(false) === false) {
+            tbDebug('mqtt', 'the broker is gone, ending the scan early');
+            break;
+        }
+        // Not between two messages, a hundred devices send hundreds.
+        if ($mqtt->idle)
+            usleep(30000);
     }
+    $mqtt->close();
     tbDebug('mqtt', 'listen window closed, '.count($mqtt_found).
         ' topic(s) replied: '.
         (count($mqtt_found)?implode(', ', array_keys($mqtt_found)):'none'));
     $results=[];
+    $seen=array();
+    $end=time()+600;
     foreach($mqtt_found as $topic => $found) {
         // Reset per device. Without this one device's ip and mac leak
         // onto the next entry that does not report its own.
@@ -187,16 +225,25 @@ function getTasmotaMQTTScan($mqtt,$topic,$user=false,$password=false,$slim=false
                     'no ip address that may be contacted, skipping');
                 continue;
             }
+            // Old topics can still name a device, it is asked once.
+            if (isset($seen[$tmp['ip']]))
+                continue;
+            $seen[$tmp['ip']]=true;
             tbDebug('mqtt', $topic.': usable, ip='.$tmp['ip'].' mac='.
                 (isset($tmp['mac'])?$tmp['mac']:'(none)').' name='.
                 (isset($tmp['name'])?$tmp['name']:'(none)'));
             if (isset($settings['autoadd_scan']) && $settings['autoadd_scan']=='Y') {
+                // Addresses nobody answers at must not hold up the backups.
+                if (time() > $end) {
+                    tbLog('mqtt', 'stopped after 10 minutes, '.
+                        count($seen).' of '.count($mqtt_found).' done');
+                    break;
+                }
                 try {
                     addTasmotaDevice($tmp['ip'], $user, $password,false,$status);
                 } catch (Throwable $e) {
                     // One message must not end the scheduled run.
-                    error_log('TasmoBackup [mqtt] '.$tmp['ip'].': '.
-                        $e->getMessage());
+                    tbLog('mqtt', $tmp['ip'].': '.$e->getMessage());
                 }
             } else {
                 $results[]=$tmp;
@@ -215,45 +262,30 @@ function getTasmotaMQTTScan($mqtt,$topic,$user=false,$password=false,$slim=false
 }
 
 
-function collectMQTTStatus($topic, $msg)
+/*
+ * One reply of a device, by its topic without the last part. A thousand
+ * devices is more than anybody has, and a flood must not fill the memory.
+ */
+function mqttCollect($topic, $msg, $part)
 {
     GLOBAL $mqtt_found;
 
-    //Get Name
-    $name=false;
-    if(isset($topic))
-        $name=substr($topic,0,strrpos($topic,'/'));
-    if($name) {
-        $mqtt_found[$name]['status']=$msg;
-    }
-    return;
+    $name=substr($topic,0,(int)strrpos($topic,'/'));
+    if($name!=='' && (isset($mqtt_found[$name]) || count($mqtt_found)<1000))
+        $mqtt_found[$name][$part]=$msg;
+}
+
+function collectMQTTStatus($topic, $msg)
+{
+    mqttCollect($topic, $msg, 'status');
 }
 
 function collectMQTTStatus2($topic, $msg)
 {
-    GLOBAL $mqtt_found;
-
-    //Get Version
-    $name=false;
-    if(isset($topic))
-        $name=substr($topic,0,strrpos($topic,'/'));
-    if($name) {
-        $mqtt_found[$name]['status2']=$msg;
-    }
-    return;
+    mqttCollect($topic, $msg, 'status2');
 }
 
 function collectMQTTStatus5($topic, $msg)
 {
-    GLOBAL $mqtt_found;
-
-    //Get IP
-    $name=false;
-    if(isset($topic))
-        $name=substr($topic,0,strrpos($topic,'/'));
-    if($name) {
-        $mqtt_found[$name]['status5']=$msg;
-    }
-    return;
+    mqttCollect($topic, $msg, 'status5');
 }
-

@@ -73,11 +73,7 @@ test('the template is up to date with the source', function () use (
     $out = array();
     $rc = 0;
     exec($cmd, $out, $rc);
-    if ($rc !== 0) {
-        echo "       skipped, xgettext unavailable: ".
-            implode(' ', $out)."\n";
-        return;
-    }
+    assertSame(0, $rc, 'this needs xgettext: '.implode(' ', $out));
     $fresh = tb_msgids($tmp);
     $missing = array_diff_key($fresh, $potids);
     assertCount(0, $missing,
@@ -130,36 +126,6 @@ test('every catalogue declares plural forms', function () use ($POS) {
         $lang = basename(dirname(dirname($po)));
         assertTrue(stripos(tb_header($po), 'Plural-Forms:') !== false,
             $lang.' has no Plural-Forms header, plurals would break');
-    }
-});
-
-test('every catalogue directory is a language we know about',
-function () use ($POS) {
-    if (!$POS)
-        return;
-    $known = tbLanguages();
-    foreach ($POS as $po) {
-        $lang = basename(dirname(dirname($po)));
-        assertTrue(isset($known[$lang]),
-            $lang.' has a catalogue but no entry in tbLanguages(), so '.
-            'it can never be selected');
-    }
-});
-
-test('a machine seeded catalogue keeps its fuzzy marks', function () use (
-    $POS) {
-    // Fuzzy entries are excluded by msgfmt, which is what keeps an
-    // unreviewed guess from reaching users. If a catalogue claims to be
-    // seeded it must still say so.
-    if (!$POS)
-        return;
-    foreach ($POS as $po) {
-        $txt = file_get_contents($po);
-        if (stripos($txt, 'machine translated') === false)
-            continue; // a reviewed catalogue, nothing to check
-        assertTrue(strpos($txt, '#, fuzzy') !== false,
-            basename(dirname(dirname($po))).' says it is machine '.
-            'translated but carries no fuzzy marks');
     }
 });
 

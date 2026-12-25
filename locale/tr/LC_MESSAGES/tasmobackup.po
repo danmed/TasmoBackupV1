@@ -1,756 +1,894 @@
 # Turkish translation for TasmoBackup.
-# Machine translated starting point, every entry is marked fuzzy and
-# is NOT used until a native speaker reviews it.
+# Corrections are welcome, see the bug address below.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-24 01:27+0000\n"
+"POT-Creation-Date: 2026-12-24 16:21+0000\n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: backupall.php:14 index.php:103
-#, fuzzy
-msgid "All backups are up to date"
-msgstr "Tüm yedekler güncel"
+#: backupall.php:35
+msgid "Scheduled backups are turned off."
+msgstr "Zamanlanmış yedeklemeler kapalı."
 
-#: backupall.php:18 index.php:106
-#, fuzzy, php-format
-msgid "All %d backup completed successfully!"
-msgid_plural "All %d backups completed successfully!"
-msgstr[0] "%d yedeğin tümü başarıyla tamamlandı!"
-msgstr[1] "%d yedeğin tümü başarıyla tamamlandı!"
-
-#: backupall.php:25 index.php:111
-#, fuzzy, php-format
-msgid "%1$d backups failed out of %2$d backups attempted."
-msgstr "Denenen %2$d yedeklemeden %1$d tanesi başarısız oldu."
-
-#: backupall.php:30 index.php:116
-#, fuzzy
-msgid "All backups completed successfully!"
-msgstr "Tüm yedeklemeler başarıyla tamamlandı!"
-
-#: backupall.php:33 index.php:119
-#, fuzzy
-msgid "Not all backups completed successfully!"
-msgstr "Yedeklemelerin tümü başarıyla tamamlanmadı!"
-
-#: edit.php:10
-#, fuzzy
-msgid "Edit Device"
-msgstr "Cihazı Düzenle"
-
-#: edit.php:23 index.php:440
-#, fuzzy
-msgid "Edit"
-msgstr "Düzenle"
-
-#: edit.php:26 index.php:319
-#, fuzzy
-msgid "AUTH"
-msgstr "KİMLİK DOĞRULAMA"
-
-#: edit.php:26 index.php:319 index.php:447 scan.php:70 settings.php:134
-#, fuzzy
-msgid "IP"
-msgstr "IP"
-
-#: edit.php:26 index.php:319 listbackups.php:151 scan.php:70
-#, fuzzy
-msgid "NAME"
-msgstr "AD"
-
-#: edit.php:26
-#, fuzzy
-msgid "SUBMIT"
-msgstr "GÖNDER"
-
-#: edit.php:48 settings.php:186
-#, fuzzy
-msgid "Submit"
-msgstr "Gönder"
-
-#: index.php:38 index.php:143 index.php:170 index.php:191 index.php:206
-#, fuzzy
+#: index.php:22
 msgid "You didn't select any devices."
 msgstr "Hiçbir cihaz seçmediniz."
 
-#: index.php:62
-#, fuzzy, php-format
-msgid "%s updated successfully"
-msgstr "%s başarıyla güncellendi"
+#: index.php:58 listbackups.php:16
+msgid "None of the selected backups could be found."
+msgstr "Seçilen yedeklerin hiçbiri bulunamadı."
 
-#: index.php:67
-#, fuzzy, php-format
-msgid "Error updating record for %1$s %2$s"
-msgstr "%1$s %2$s kaydı güncellenirken hata oluştu"
-
-#: index.php:80
-#, fuzzy, php-format
-msgid "Device not found: %s"
-msgstr "Cihaz bulunamadı: %s"
-
-#: index.php:88
-#, fuzzy
-msgid "Backup failed"
-msgstr "Yedekleme başarısız oldu"
-
-#: index.php:92
-#, fuzzy
-msgid "Backup completed successfully!"
-msgstr "Yedekleme başarıyla tamamlandı!"
-
-#: index.php:129 index.php:151
-#, fuzzy, php-format
-msgid "%s deleted successfully from the database."
-msgstr "%s veritabanından başarıyla silindi."
-
-#: index.php:131 index.php:154
-#, fuzzy, php-format
-msgid "Error deleting %s"
-msgstr "%s silinirken hata oluştu"
-
-#: index.php:134 index.php:158
-#, fuzzy, php-format
-msgid "Error deleting %1$s : %2$s"
-msgstr "%1$s silinirken hata oluştu : %2$s"
-
-#: index.php:177
+#: index.php:85
 #, php-format
 msgid "%s: latest backup locked"
-msgstr ""
+msgstr "%s: son yedek kilitlendi"
 
-#: index.php:180
+#: index.php:86
 #, php-format
 msgid "%s: no backup to lock yet"
-msgstr ""
+msgstr "%s: henüz kilitlenecek yedek yok"
 
-#: index.php:196
+#: index.php:95
 msgid "No backups were available for the selected devices."
-msgstr ""
+msgstr "Seçilen cihazlar için yedek yok."
 
-#: index.php:208 index.php:289
+#: index.php:103
 msgid "Enter a command to send."
-msgstr ""
+msgstr "Göndermek için bir komut girin."
 
-#: index.php:215
+#: index.php:109
 #, php-format
 msgid "%s: WLED devices do not support console commands."
-msgstr ""
+msgstr "%s: WLED cihazları konsol komutlarını desteklemez."
 
-#: index.php:221
+#: index.php:116
 #, php-format
 msgid "%s: command sent"
-msgstr ""
+msgstr "%s: komut gönderildi"
 
-#: index.php:224
+#: index.php:117
 #, php-format
 msgid "%s: command failed"
+msgstr "%s: komut başarısız oldu"
+
+#: index.php:153 index.php:170 index.php:221 scan.php:123
+msgid "Add devices"
+msgstr "Cihaz ekle"
+
+#: index.php:153
+msgid ""
+"Find the Tasmota, WLED and OpenBeken devices on your network to start "
+"backing them up."
 msgstr ""
+"Yedeklemeye başlamak için ağınızdaki Tasmota, WLED ve OpenBeken cihazlarını "
+"bulun."
 
-#: index.php:283
-#, fuzzy
-msgid "Are you sure you want to delete all selected devices"
-msgstr "%s öğesini silmek istediğinizden emin misiniz"
+#: index.php:153
+msgid "No devices yet"
+msgstr "Henüz cihaz yok"
 
-#: index.php:319
-msgid "ACTIONS"
-msgstr ""
+#: index.php:159
+msgid "Search"
+msgstr "Ara"
 
-#: index.php:319
-#, fuzzy
-msgid "FILES"
-msgstr "DOSYALAR"
+#: index.php:161
+#, php-format
+msgid "All %d"
+msgstr "Tümü %d"
 
-#: index.php:319
-#, fuzzy
-msgid "HOSTNAME"
-msgstr "ANA MAKİNE ADI"
+#: index.php:163
+#, php-format
+msgid "Overdue %d"
+msgstr "Gecikmiş %d"
 
-#: index.php:319
-#, fuzzy
-msgid "LAST BACKUP"
-msgstr "SON YEDEK"
+#: index.php:165
+#, php-format
+msgid "Never backed up %d"
+msgstr "Yedeksiz %d"
 
-#: index.php:319 index.php:447
-#, fuzzy
-msgid "MAC"
-msgstr "MAC"
+#: index.php:169
+msgid "Back up all"
+msgstr "Tümünü yedekle"
 
-#: index.php:319 listbackups.php:151
-#, fuzzy
+#: index.php:169 listbackups.php:128
+msgid "Backing up..."
+msgstr "Yedekleniyor..."
+
+#: index.php:172
+msgid "Send a command"
+msgstr "Komut gönder"
+
+#: index.php:173
+msgid "Console command"
+msgstr "Konsol komutu"
+
+#: index.php:173
+msgid "Runs on every selected Tasmota and OpenBeken device."
+msgstr "Seçilen her Tasmota ve OpenBeken cihazında çalıştırılır."
+
+#: index.php:174
+msgid "Send"
+msgstr "Gönder"
+
+#: index.php:174
+msgid "Sending..."
+msgstr "Gönderiliyor..."
+
+#: index.php:178 listbackups.php:153
+#, php-format
+msgid "%d selected"
+msgstr "%d seçildi"
+
+#: index.php:179 index.php:188 listbackups.php:154 listbackups.php:163
+#: scan.php:128
 msgid "Select all"
-msgstr "Tümünü Seç"
+msgstr "Tümünü seç"
 
-#: index.php:319 listbackups.php:151
-#, fuzzy
-msgid "VERSION"
-msgstr "SÜRÜM"
+#: index.php:180 listbackups.php:155 listbackups.php:180 listbackups.php:201
+msgid "Download"
+msgstr "İndir"
 
-#: index.php:355 index.php:391
-#, fuzzy
-msgid "Open console in new tab"
-msgstr "Konsolu yeni sekmede aç"
+#: index.php:181
+msgid "Lock latest"
+msgstr "Sonuncuyu kilitle"
 
-#: index.php:433
-#, fuzzy
-msgid "Open upgrade in new tab"
-msgstr "Yükseltmeyi yeni sekmede aç"
+#: index.php:182
+msgid "Command"
+msgstr "Komut"
 
-#: index.php:435
-#, fuzzy
-msgid "List backups to download or restore"
-msgstr "İndirmek veya geri yüklemek için yedekleri listele"
-
-#: index.php:437
-msgid "Actions"
-msgstr ""
-
-#: index.php:439
-#, fuzzy
-msgid "Backup"
-msgstr "Yedekle"
-
-#: index.php:442 listbackups.php:201
-#, fuzzy, php-format
-msgid "Are you sure you want to delete %s"
-msgstr "%s öğesini silmek istediğinizden emin misiniz"
-
-#: index.php:442 listbackups.php:192 listbackups.php:201
-#, fuzzy
+#: index.php:183 lib/ui.inc.php:226 lib/ui.inc.php:231 listbackups.php:158
+#: listbackups.php:184 listbackups.php:189
 msgid "Delete"
 msgstr "Sil"
 
-#: index.php:447 settings.php:134
-#, fuzzy
+#: index.php:183
+msgid "Delete the selected devices?"
+msgstr "Seçilen cihazlar silinsin mi?"
+
+#: index.php:183
+msgid "This also deletes their backups."
+msgstr "Yedekleri de silinir."
+
+#: index.php:184 listbackups.php:159
+msgid "Clear selection"
+msgstr "Seçimi temizle"
+
+#: index.php:188 listbackups.php:211 scan.php:128 settings.php:211
 msgid "Name"
 msgstr "Ad"
 
-#: index.php:447
-#, fuzzy
-msgid "Type"
-msgstr "Tür"
+#: index.php:189 listbackups.php:134 listbackups.php:212 scan.php:128
+#: settings.php:211
+msgid "IP address"
+msgstr "IP adresi"
 
-#: index.php:447 settings.php:134
-#, fuzzy
-msgid "Version"
-msgstr "Sürüm"
+#: index.php:190 listbackups.php:138
+msgid "MAC address"
+msgstr "MAC adresi"
 
-#: index.php:449
-#, fuzzy
-msgid "BuildTag"
-msgstr "Derleme Etiketi"
+#: index.php:191 listbackups.php:140 scan.php:128 settings.php:211
+msgid "Firmware"
+msgstr "Donanım yazılımı"
 
-#: index.php:450 settings.php:134
-#, fuzzy
-msgid "Last Backup"
-msgstr "Son Yedek"
+#: index.php:192 listbackups.php:101 listbackups.php:148 settings.php:217
+msgid "Backups"
+msgstr "Yedekler"
 
-#: index.php:451 index.php:537
-#, fuzzy
-msgid "Close"
-msgstr "Kapat"
+#: index.php:192 listbackups.php:142 settings.php:212
+msgid "Last backup"
+msgstr "Son yedek"
 
-#: index.php:465 listbackups.php:248
-msgid "selected"
-msgstr ""
+#: index.php:199 listbackups.php:128
+msgid "Back up now"
+msgstr "Şimdi yedekle"
 
-#: index.php:466 listbackups.php:249
-msgid "Delete Selected"
-msgstr ""
+#: index.php:202 listbackups.php:127 listbackups.php:130
+msgid "Edit"
+msgstr "Düzenle"
 
-#: index.php:467 listbackups.php:250
-#, fuzzy
-msgid "Download Selected"
-msgstr "İndir"
+#: index.php:205 lib/ui.inc.php:334 listbackups.php:198
+#, php-format
+msgid "Select %s"
+msgstr "Seç: %s"
 
-#: index.php:468
-#, fuzzy
-msgid "Lock Latest Backup"
-msgstr "Son Yedek"
+#: index.php:213 listbackups.php:129 listbackups.php:201
+#, php-format
+msgid "Actions for %s"
+msgstr "%s için işlemler"
 
-#: index.php:469
-msgid "Command (Tasmota/OpenBeken only)"
-msgstr ""
+#: index.php:217
+#, php-format
+msgid "%d device"
+msgid_plural "%d devices"
+msgstr[0] "%d cihaz"
+msgstr[1] "%d cihaz"
 
-#: index.php:470
-msgid "Send Command"
-msgstr ""
+#: index.php:226
+msgid "Ask over MQTT"
+msgstr "MQTT ile sor"
 
-#: index.php:474
-#, fuzzy
-msgid "Backup All"
-msgstr "Tümünü Yedekle"
+#: index.php:226
+msgid "Scan the network"
+msgstr "Ağı tara"
 
-#: index.php:475
-#, fuzzy
-msgid "Discover"
-msgstr "Keşfet"
+#: index.php:230
+msgid "Address or range"
+msgstr "Adres veya aralık"
 
-#: index.php:475 index.php:478
-#, fuzzy
-msgid "password"
-msgstr "parola"
+#: index.php:230
+#, php-format
+msgid "For example %1$s or %2$s"
+msgstr "Örneğin %1$s veya %2$s"
 
-#: index.php:478
-#, fuzzy
-msgid "MQTT Discover"
-msgstr "MQTT ile Keşfet"
+#: index.php:232
+msgid "Group topic"
+msgstr "Grup konusu"
 
-#: lib/functions.inc.php:91
+#: index.php:234
+msgid "Device password"
+msgstr "Cihaz şifresi"
+
+#: index.php:234
+msgid "Leave empty to use the default password from the settings."
+msgstr "Ayarlardaki varsayılan şifreyi kullanmak için boş bırakın."
+
+#: index.php:235
+msgid "Find devices"
+msgstr "Cihazları bul"
+
+#: index.php:235 scan.php:61
+msgid "Searching..."
+msgstr "Aranıyor..."
+
+#: lib/functions.inc.php:108
 msgid ""
 "This request did not come from a TasmoBackup page. Reload the page and try "
 "again."
 msgstr ""
+"Bu istek bir TasmoBackup sayfasından gelmedi. Sayfayı yeniden yükleyip "
+"tekrar deneyin."
 
-#: lib/functions.inc.php:1651
-#, fuzzy, php-format
+#: lib/functions.inc.php:2312 lib/functions.inc.php:2385
+#: lib/functions.inc.php:2427
+#, php-format
+msgid "%1$s: %2$s already exists in the database!"
+msgstr "%1$s: %2$s veritabanında zaten var!"
+
+#: lib/functions.inc.php:2318
+#, php-format
 msgid "%s: Device not found."
 msgstr "%s: Cihaz bulunamadı."
 
-#: lib/functions.inc.php:1676
-#, fuzzy, php-format
-msgid "%s: Device not responding to status5 request."
-msgstr "%s: Cihaz status5 isteğine yanıt vermiyor."
-
-#: lib/functions.inc.php:1685
-#, fuzzy, php-format
-msgid "%s: Device not responding to status2 request."
-msgstr "%s: Cihaz status2 isteğine yanıt vermiyor."
-
-#: lib/functions.inc.php:1699 lib/functions.inc.php:1741
-#, fuzzy, php-format
-msgid "%1$s: %2$s information has been updated!"
-msgstr "%1$s: %2$s bilgileri güncellendi!"
-
-#: lib/functions.inc.php:1702 lib/functions.inc.php:1744
-#, fuzzy, php-format
-msgid "%1$s: %2$s already exists in the database!"
-msgstr "%1$s: %2$s veritabanında zaten mevcut!"
-
-#: lib/functions.inc.php:1710 lib/functions.inc.php:1754
-#, fuzzy, php-format
-msgid "%1$s: %2$s Added Successfully!"
-msgstr "%1$s: %2$s Başarıyla Eklendi!"
-
-#: lib/functions.inc.php:1714
-#, fuzzy, php-format
-msgid "%1$s: %2$s Error adding device to database."
-msgstr "%1$s: %2$s Cihaz veritabanına eklenirken hata oluştu."
-
-#: lib/functions.inc.php:1717
-#, fuzzy, php-format
+#: lib/functions.inc.php:2331 lib/functions.inc.php:2400
+#, php-format
 msgid "%s: Device not responding to status request."
 msgstr "%s: Cihaz durum isteğine yanıt vermiyor."
 
-#: lib/functions.inc.php:1759
-#, fuzzy, php-format
-msgid "%s: This device already exists in the database!"
-msgstr "%s: Bu cihaz veritabanında zaten mevcut!"
+#: lib/functions.inc.php:2359
+#, php-format
+msgid "%s: Device not responding to status5 request."
+msgstr "%s: Cihaz status5 isteğine yanıt vermiyor."
 
-#: lib/functions.inc.php:1844
-#, fuzzy, php-format
+#: lib/functions.inc.php:2368
+#, php-format
+msgid "%s: Device not responding to status2 request."
+msgstr "%s: Cihaz status2 isteğine yanıt vermiyor."
+
+#: lib/functions.inc.php:2382 lib/functions.inc.php:2424
+#, php-format
+msgid "%1$s: %2$s information has been updated!"
+msgstr "%1$s: %2$s bilgileri güncellendi!"
+
+#: lib/functions.inc.php:2393 lib/functions.inc.php:2437
+#, php-format
+msgid "%1$s: %2$s Added Successfully!"
+msgstr "%1$s: %2$s başarıyla eklendi!"
+
+#: lib/functions.inc.php:2397
+#, php-format
+msgid "%1$s: Error adding %2$s to the database."
+msgstr "%1$s: %2$s veritabanına eklenirken hata oluştu."
+
+#: lib/functions.inc.php:2442
+#, php-format
+msgid "%s: This device already exists in the database!"
+msgstr "%s: Bu cihaz veritabanında zaten var!"
+
+#: lib/ui.inc.php:65
+#, php-format
 msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
-#: lib/functions.inc.php:1886
-#, fuzzy, php-format
-msgid "TasmoBackup %s by Dan Medhurst"
-msgstr "TasmoBackup %s, Dan Medhurst tarafından geliştirildi"
+#: lib/ui.inc.php:73 listbackups.php:104 listbackups.php:125 scan.php:57
+#: settings.php:229
+msgid "Devices"
+msgstr "Cihazlar"
 
-#: lib/i18n.inc.php:277
-#, fuzzy
-msgid "No data available in table"
-msgstr "Tabloda görüntülenecek veri yok"
-
-#: lib/i18n.inc.php:278
-#, fuzzy
-msgid "Showing _START_ to _END_ of _TOTAL_ entries"
-msgstr "_TOTAL_ kaydın _START_ ile _END_ arası gösteriliyor"
-
-#: lib/i18n.inc.php:279
-#, fuzzy
-msgid "Showing 0 to 0 of 0 entries"
-msgstr "0 kaydın 0 ile 0 arası gösteriliyor"
-
-#: lib/i18n.inc.php:280
-#, fuzzy
-msgid "(filtered from _MAX_ total entries)"
-msgstr "(toplam _MAX_ kayıt arasından filtrelendi)"
-
-#: lib/i18n.inc.php:281
-#, fuzzy
-msgid "Show _MENU_ entries"
-msgstr "_MENU_ kayıt göster"
-
-#: lib/i18n.inc.php:282
-#, fuzzy
-msgid "Loading..."
-msgstr "Yükleniyor..."
-
-#: lib/i18n.inc.php:283
-#, fuzzy
-msgid "Processing..."
-msgstr "İşleniyor..."
-
-#: lib/i18n.inc.php:284
-#, fuzzy
-msgid "Search:"
-msgstr "Ara:"
-
-#: lib/i18n.inc.php:285
-#, fuzzy
-msgid "No matching records found"
-msgstr "Eşleşen kayıt bulunamadı"
-
-#: lib/i18n.inc.php:287
-#, fuzzy
-msgid "First"
-msgstr "İlk"
-
-#: lib/i18n.inc.php:288
-#, fuzzy
-msgid "Last"
-msgstr "Son"
-
-#: lib/i18n.inc.php:289
-#, fuzzy
-msgid "Next"
-msgstr "Sonraki"
-
-#: lib/i18n.inc.php:290
-#, fuzzy
-msgid "Previous"
-msgstr "Önceki"
-
-#: lib/i18n.inc.php:293
-#, fuzzy
-msgid ": activate to sort column ascending"
-msgstr ": sütunu artan sırada sıralamak için etkinleştirin"
-
-#: lib/i18n.inc.php:294
-#, fuzzy
-msgid ": activate to sort column descending"
-msgstr ": sütunu azalan sırada sıralamak için etkinleştirin"
-
-#: listbackups.php:41 listbackups.php:60
-#, fuzzy
-msgid "You didn't select any backups."
-msgstr "Hiçbir cihaz seçmediniz."
-
-#: listbackups.php:51
-#, php-format
-msgid "%d locked backup was not deleted."
-msgid_plural "%d locked backups were not deleted."
-msgstr[0] ""
-msgstr[1] ""
-
-#: listbackups.php:64
-msgid "None of the selected backups could be found."
-msgstr ""
-
-#: listbackups.php:88
-#, php-format
-msgid "Restore sent to %s and applied"
-msgstr ""
-
-#: listbackups.php:92
-#, php-format
-msgid "Restore sent to %s, the device reboots to apply it"
-msgstr ""
-
-#: listbackups.php:97
-#, php-format
-msgid "Restore to %s failed, the device did not accept the upload"
-msgstr ""
-
-#: listbackups.php:104
-#, fuzzy
-msgid "List Backups"
-msgstr "Yedekleri Listele"
-
-#: listbackups.php:128
-#, fuzzy
-msgid "Are you sure you want to delete all selected backups"
-msgstr "%s öğesini silmek istediğinizden emin misiniz"
-
-#: listbackups.php:147
-#, fuzzy, php-format
-msgid "Listing for %s"
-msgstr "%s için liste"
-
-#: listbackups.php:151
-#, fuzzy
-msgid "DATE"
-msgstr "TARİH"
-
-#: listbackups.php:151
-#, fuzzy
-msgid "DELETE"
-msgstr "SİL"
-
-#: listbackups.php:151
-#, fuzzy
-msgid "FILE"
-msgstr "DOSYA"
-
-#: listbackups.php:151
-msgid "LOCK"
-msgstr ""
-
-#: listbackups.php:151
-#, fuzzy
-msgid "RESTORE"
-msgstr "GERİ YÜKLE"
-
-#: listbackups.php:187
-#, fuzzy
-msgid "Download"
-msgstr "İndir"
-
-#: listbackups.php:192
-msgid "Locked backups cannot be deleted"
-msgstr ""
-
-#: listbackups.php:213
-msgid "Lock"
-msgstr ""
-
-#: listbackups.php:213
-msgid "Unlock"
-msgstr ""
-
-#: listbackups.php:228
-#, fuzzy, php-format
-msgid "Are you sure you want to restore %s to this device"
-msgstr "%s dosyasını bu cihaza geri yüklemek istediğinizden emin misiniz"
-
-#: listbackups.php:228
-#, fuzzy
-msgid "Restore"
-msgstr "Geri Yükle"
-
-#: listbackups.php:251
-#, fuzzy
-msgid "Lock Selected"
-msgstr "İndir"
-
-#: listbackups.php:252
-#, fuzzy
-msgid "Unlock Selected"
-msgstr "İndir"
-
-#: scan.php:26
-#, php-format
-msgid "Enter an address range like %s"
-msgstr ""
-
-#: scan.php:33
-#, php-format
-msgid "Could not connect to the MQTT broker %s"
-msgstr ""
-
-#: scan.php:37
-#, fuzzy
-msgid "Scan"
-msgstr "Tara"
-
-#: scan.php:59
-#, fuzzy
-msgid "Scan Results"
-msgstr "Tarama Sonuçları"
-
-#: scan.php:70
-#, fuzzy
-msgid "ADD"
-msgstr "EKLE"
-
-#: scan.php:90 scan.php:101
-#, fuzzy
-msgid "Unknown"
-msgstr "Bilinmiyor"
-
-#: scan.php:106
-#, fuzzy
-msgid "Select All"
-msgstr "Tümünü Seç"
-
-#: scan.php:107
-#, fuzzy
-msgid "Add Devices"
-msgstr "Cihazları Ekle"
-
-#: settings.php:111 settings.php:125
-#, fuzzy
+#: lib/ui.inc.php:73 settings.php:196 settings.php:203
 msgid "Settings"
 msgstr "Ayarlar"
 
-#: settings.php:131
-#, fuzzy
-msgid "Setting"
-msgstr "Ayar"
+#: lib/ui.inc.php:84
+#, php-format
+msgid "TasmoBackup %s by Dan Medhurst"
+msgstr "TasmoBackup %s, geliştiren: Dan Medhurst"
 
-#: settings.php:131
-#, fuzzy
-msgid "Value"
-msgstr "Değer"
+#: lib/ui.inc.php:85
+msgid "Cancel"
+msgstr "İptal"
 
-#: settings.php:134
-#, fuzzy
-msgid "Auth"
-msgstr "Kimlik Doğrulama"
+#: lib/ui.inc.php:149
+msgid "No matching records found"
+msgstr "Eşleşen kayıt bulunamadı"
 
-#: settings.php:134
-#, fuzzy
-msgid "Sort Column"
-msgstr "Sıralama Sütunu"
+#: lib/ui.inc.php:156
+msgid "Close"
+msgstr "Kapat"
 
-#: settings.php:135
-#, fuzzy
-msgid "Amount of Rows"
-msgstr "Satır Sayısı"
-
-#: settings.php:136
-#, fuzzy
-msgid "Theme (light or dark or auto)"
-msgstr "Tema (light veya dark veya auto)"
-
-#: settings.php:137
-#, fuzzy
-msgid "Tasmota Default Password for web login on devices"
-msgstr "Cihazlarda web girişi için Tasmota varsayılan parolası"
-
-#: settings.php:138
-#, fuzzy
-msgid "Update Device Name when doing Backups (Y or N)"
-msgstr "Yedekleme yapılırken Cihaz Adını güncelle (Y veya N)"
-
-#: settings.php:139
-#, fuzzy
-msgid "Automatically Add New Devices (Y or N)"
-msgstr "Yeni Cihazları Otomatik Olarak Ekle (Y veya N)"
-
-#: settings.php:140
-#, fuzzy
-msgid "Use MQTT Topic as Device Name (Y or N or F (Full))"
-msgstr "MQTT Konusunu Cihaz Adı olarak kullan (Y veya N veya F (Tam))"
-
-#: settings.php:141
-#, fuzzy
-msgid "Hide MAC Address column on index page (Y or N)"
-msgstr "Ana sayfada MAC Adresi sütununu gizle (Y veya N)"
-
-#: settings.php:142
-#, fuzzy
-msgid "Language"
-msgstr "Dil"
-
-#: settings.php:146
-#, fuzzy
-msgid "Automatic (browser)"
-msgstr "Otomatik (tarayıcı)"
-
-#: settings.php:154
-#, fuzzy
-msgid "Hide Hostname column on index page (Y or N)"
-msgstr "Ana sayfada Ana Makine Adı sütununu gizle (Y veya N)"
-
-#: settings.php:155
-msgid "Backup Tasmota32 Berry scripts (Y or N)"
+#: lib/ui.inc.php:181
+msgid ""
+"This backup is from before Tasmota 9.1. On 16.1 or newer its relays and "
+"buttons would be wrong. Restore it on Tasmota 9.1 to 16.0 and update after "
+"that."
 msgstr ""
+"Bu yedek Tasmota 9.1 öncesinden. 16.1 veya daha yeni sürümde röleler ve "
+"düğmeler yanlış olur. Yedeği Tasmota 9.1 ile 16.0 arasındaki bir sürümde "
+"geri yükleyin ve sonra güncelleyin."
 
-#: settings.php:156
-msgid "Debug Logging to the container log (Y or N)"
+#: lib/ui.inc.php:210
+msgid "Open device page"
+msgstr "Cihaz sayfasını aç"
+
+#: lib/ui.inc.php:217
+msgid "Open console"
+msgstr "Konsolu aç"
+
+#: lib/ui.inc.php:219
+msgid "Firmware upgrade"
+msgstr "Donanım yazılımını güncelle"
+
+#: lib/ui.inc.php:229
+#, php-format
+msgid "Delete %s?"
+msgstr "%s silinsin mi?"
+
+#: lib/ui.inc.php:230
+msgid "This also deletes its backups."
+msgstr "Cihazın yedekleri de silinir."
+
+#: lib/ui.inc.php:239
+msgid "Never"
+msgstr "Hiç"
+
+#: lib/ui.inc.php:242
+msgid "Just now"
+msgstr "Az önce"
+
+#: lib/ui.inc.php:244
+#, php-format
+msgid "%d minute ago"
+msgid_plural "%d minutes ago"
+msgstr[0] "%d dakika önce"
+msgstr[1] "%d dakika önce"
+
+#: lib/ui.inc.php:247
+#, php-format
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] "%d saat önce"
+msgstr[1] "%d saat önce"
+
+#: lib/ui.inc.php:249
+#, php-format
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "%d gün önce"
+msgstr[1] "%d gün önce"
+
+#: lib/ui.inc.php:297 listbackups.php:205
+#, php-format
+msgid "%d backup"
+msgid_plural "%d backups"
+msgstr[0] "%d yedek"
+msgstr[1] "%d yedek"
+
+#: lib/ui.inc.php:321
+msgid "Already in the list"
+msgstr "Zaten listede"
+
+#: lib/ui.inc.php:325
+#, php-format
+msgid "In the list as %1$s at %2$s"
+msgstr "Listede %1$s adıyla, %2$s adresinde"
+
+#: lib/ui.inc.php:354
+msgid "Enter a broker first."
+msgstr "Önce bir broker girin."
+
+#: lib/ui.inc.php:358
+#, php-format
+msgid "Cannot reach %1$s: %2$s"
+msgstr "%1$s adresine ulaşılamıyor: %2$s"
+
+#: lib/ui.inc.php:363
+msgid "The broker refused the username or password."
+msgstr "Broker kullanıcı adını veya şifreyi reddetti."
+
+#: lib/ui.inc.php:364 settings.php:253
+msgid "The broker did not answer."
+msgstr "Broker yanıt vermedi."
+
+#: lib/ui.inc.php:366
+msgid "Connected."
+msgstr "Bağlandı."
+
+#: lib/ui.inc.php:398
+#, php-format
+msgid "%1$s: a device that is not in the list answers at %2$s."
+msgstr "%1$s: %2$s adresinde listede olmayan bir cihaz yanıt veriyor."
+
+#: lib/ui.inc.php:401
+#, php-format
+msgid "%s: backup failed"
+msgstr "%s: yedekleme başarısız oldu"
+
+#: lib/ui.inc.php:402
+#, php-format
+msgid "%s: backed up"
+msgstr "%s: yedeklendi"
+
+#: lib/ui.inc.php:405 lib/ui.inc.php:449 listbackups.php:102
+msgid "This device is not in the list."
+msgstr "Bu cihaz listede yok."
+
+#: lib/ui.inc.php:410
+#, php-format
+msgid "%1$s now has the address %2$s, so nothing was done."
+msgstr "%2$s adresi artık %1$s cihazında, bu yüzden hiçbir şey yapılmadı."
+
+#: lib/ui.inc.php:417
+msgid "All devices are already being backed up."
+msgstr "Tüm cihazlar zaten yedekleniyor."
+
+#: lib/ui.inc.php:420
+msgid "All backups are up to date"
+msgstr "Tüm yedekler güncel"
+
+#: lib/ui.inc.php:423
+#, php-format
+msgid "%d backup completed successfully!"
+msgid_plural "All %d backups completed successfully!"
+msgstr[0] "%d yedekleme başarıyla tamamlandı!"
+msgstr[1] "%d yedeklemenin tümü başarıyla tamamlandı!"
+
+#: lib/ui.inc.php:426
+#, php-format
+msgid "%1$d of %2$d backups failed."
+msgstr "%2$d yedeklemeden %1$d tanesi başarısız oldu."
+
+#: lib/ui.inc.php:443
+#, php-format
+msgid "%s deleted successfully from the database."
+msgstr "%s veritabanından silindi."
+
+#: lib/ui.inc.php:445
+#, php-format
+msgid "%s has locked backups. Unlock them first."
+msgstr "%s için kilitli yedekler var. Önce kilitlerini açın."
+
+#: lib/ui.inc.php:446
+#, php-format
+msgid "Error deleting %s"
+msgstr "%s silinirken hata oluştu"
+
+#: lib/ui.inc.php:461
+msgid "A device needs an address."
+msgstr "Cihazın bir adresi olmalıdır."
+
+#: lib/ui.inc.php:475
+#, php-format
+msgid "%s updated successfully"
+msgstr "%s güncellendi"
+
+#: lib/ui.inc.php:477
+#, php-format
+msgid "Error updating record for %1$s %2$s"
+msgstr "%1$s %2$s kaydı güncellenirken hata oluştu"
+
+#: listbackups.php:20
+msgid "You didn't select any backups."
+msgstr "Hiçbir yedek seçmediniz."
+
+#: listbackups.php:38 listbackups.php:186
+msgid "Locked backups cannot be deleted"
+msgstr "Kilitli yedekler silinemez"
+
+#: listbackups.php:41
+msgid "Backup deleted"
+msgstr "Yedek silindi"
+
+#: listbackups.php:58
+#, php-format
+msgid "%d locked backup was not deleted."
+msgid_plural "%d locked backups were not deleted."
+msgstr[0] "%d kilitli yedek silinmedi."
+msgstr[1] "%d kilitli yedek silinmedi."
+
+#: listbackups.php:83
+msgid "Nothing was restored yet, choose Restore again to do it anyway."
 msgstr ""
+"Henüz hiçbir şey geri yüklenmedi, yine de yapmak için yeniden Geri yükle "
+"seçin."
 
-#: settings.php:157
-#, fuzzy
-msgid "MQTT Host"
-msgstr "MQTT Sunucusu"
-
-#: settings.php:158
-#, fuzzy
-msgid "MQTT Port"
-msgstr "MQTT Bağlantı Noktası"
-
-#: settings.php:159
-#, fuzzy
-msgid "MQTT Username"
-msgstr "MQTT Kullanıcı Adı"
-
-#: settings.php:160
-#, fuzzy
-msgid "MQTT Password"
-msgstr "MQTT Parolası"
-
-#: settings.php:161
-#, fuzzy
-msgid "MQTT Topic"
-msgstr "MQTT Konusu"
-
-#: settings.php:162
-#, fuzzy
-msgid "MQTT Topic Format"
-msgstr "MQTT Konu Biçimi"
-
-#: settings.php:163
-msgid "Allow Public IP Addresses from MQTT Discovery (Y or N)"
+#: listbackups.php:90
+#, php-format
+msgid "Restore sent to %s, the device reboots to apply it"
 msgstr ""
+"Yedek %s adresine gönderildi, cihaz uygulamak için yeniden başlatılıyor"
 
-#: settings.php:164
-#, fuzzy
-msgid "Backup-All Min Hours between backups"
-msgstr "Tümünü Yedekle: yedeklemeler arasındaki en az saat sayısı"
+#: listbackups.php:93
+#, php-format
+msgid "Restore to %s failed, the device did not accept the upload"
+msgstr "%s geri yüklenemedi, cihaz yüklemeyi kabul etmedi"
 
-#: settings.php:165
-#, fuzzy
-msgid "Backup Max Days Old to keep"
-msgstr "Yedeklerin saklanacağı en fazla gün sayısı"
+#: listbackups.php:119 settings.php:250
+msgid "Password"
+msgstr "Şifre"
 
-#: settings.php:166
-#, fuzzy
-msgid "Backup Max Count to keep"
-msgstr "Saklanacak en fazla yedek sayısı"
+#: listbackups.php:119
+msgid "Settings PIN"
+msgstr "Ayarlar PIN'i"
 
-#: settings.php:167
-#, fuzzy
-msgid "Backup Data Directory"
-msgstr "Yedek Veri Dizini"
+#: listbackups.php:136
+msgid "Hostname"
+msgstr "Ana bilgisayar adı"
 
-#: settings.php:170
-#, fuzzy
+#: listbackups.php:141
+msgid "None"
+msgstr "Yok"
+
+#: listbackups.php:141
+msgid "Saved"
+msgstr "Kayıtlı"
+
+#: listbackups.php:145
+msgid "Back up now to make the first one."
+msgstr "İlkini oluşturmak için şimdi yedekleyin."
+
+#: listbackups.php:145
+msgid "No backups yet"
+msgstr "Henüz yedek yok"
+
+#: listbackups.php:156 listbackups.php:183
+msgid "Lock"
+msgstr "Kilitle"
+
+#: listbackups.php:157 listbackups.php:182
+msgid "Unlock"
+msgstr "Kilidi aç"
+
+#: listbackups.php:158
+msgid "Delete the selected backups?"
+msgstr "Seçilen yedekler silinsin mi?"
+
+#: listbackups.php:158
+msgid "Locked backups are kept."
+msgstr "Kilitli yedekler korunur."
+
+#: listbackups.php:163
+msgid "Backup"
+msgstr "Yedek"
+
+#: listbackups.php:163
+msgid "Version"
+msgstr "Sürüm"
+
+#: listbackups.php:171
+#, php-format
+msgid "Restore this backup to %s?"
+msgstr "Bu yedek %s cihazına geri yüklensin mi?"
+
+#: listbackups.php:172
+#, php-format
+msgid ""
+"The device gets the settings from the backup of %s. Its current settings are "
+"lost."
+msgstr "Cihaz, %s tarihli yedeğin ayarlarını alır. Mevcut ayarları kaybolur."
+
+#: listbackups.php:175 listbackups.php:179 listbackups.php:201
+msgid "Restore"
+msgstr "Geri yükle"
+
+#: listbackups.php:188
+msgid "Delete this backup?"
+msgstr "Bu yedek silinsin mi?"
+
+#: listbackups.php:199
+msgid "Locked"
+msgstr "Kilitli"
+
+#: listbackups.php:201
+msgid "Restoring..."
+msgstr "Geri yükleniyor..."
+
+#: listbackups.php:207
+#, php-format
+msgid "Edit %s"
+msgstr "Düzenle: %s"
+
+#: listbackups.php:214 settings.php:203
 msgid "Save"
 msgstr "Kaydet"
 
-#: settings.php:177
-#, fuzzy
-msgid "Export Devices"
-msgstr "Cihazları Dışa Aktar"
+#: listbackups.php:214
+msgid "Saving..."
+msgstr "Kaydediliyor..."
+
+#: scan.php:31
+#, php-format
+msgid "Enter an address or a range like %s"
+msgstr "Bir adres veya %s gibi bir aralık girin"
+
+#: scan.php:36
+#, php-format
+msgid "A scan takes at most %d addresses."
+msgstr "Bir tarama en fazla %d adres alır."
+
+#: scan.php:41
+#, php-format
+msgid "Could not connect to the MQTT broker %s"
+msgstr "%s MQTT broker'ına bağlanılamadı"
+
+#: scan.php:55
+msgid "Scan results"
+msgstr "Tarama sonuçları"
+
+#: scan.php:109
+#, php-format
+msgid "%d device added"
+msgid_plural "%d devices added"
+msgstr[0] "%d cihaz eklendi"
+msgstr[1] "%d cihaz eklendi"
+
+#: scan.php:112
+msgid "No new devices found"
+msgstr "Yeni cihaz bulunamadı"
+
+#: scan.php:113
+#, php-format
+msgid "%d new device found"
+msgid_plural "%d new devices found"
+msgstr[0] "%d yeni cihaz bulundu"
+msgstr[1] "%d yeni cihaz bulundu"
+
+#: scan.php:123
+#, php-format
+msgid "Add %d selected"
+msgstr "Seçilenleri ekle (%d)"
+
+#: scan.php:123
+msgid "Adding..."
+msgstr "Ekleniyor..."
 
 #: settings.php:184
-#, fuzzy
+msgid "Automatic"
+msgstr "Otomatik"
+
+#: settings.php:184
+msgid "Light"
+msgstr "Açık"
+
+#: settings.php:185
+msgid "Dark"
+msgstr "Koyu"
+
+#: settings.php:189
+msgid "Automatic (browser)"
+msgstr "Otomatik (tarayıcı)"
+
+#: settings.php:198
+msgid "Settings saved"
+msgstr "Ayarlar kaydedildi"
+
+#: settings.php:204
+msgid "Appearance"
+msgstr "Görünüm"
+
+#: settings.php:206
+msgid "Theme"
+msgstr "Tema"
+
+#: settings.php:207
+msgid "Automatic follows the Home Assistant theme"
+msgstr "Otomatik, Home Assistant temasını izler"
+
+#: settings.php:208
+msgid "Automatic follows your system"
+msgstr "Otomatik, sisteminizi izler"
+
+#: settings.php:209
+msgid "Language"
+msgstr "Dil"
+
+#: settings.php:210
+msgid "Sort devices by"
+msgstr "Cihaz sıralaması"
+
+#: settings.php:213
+msgid "Show hostname"
+msgstr "Ana bilgisayar adını göster"
+
+#: settings.php:214
+msgid "Show MAC address"
+msgstr "MAC adresini göster"
+
+#: settings.php:219
+msgid "Back up every"
+msgstr "Yedekleme aralığı"
+
+#: settings.php:219
+msgid "hours"
+msgstr "saat"
+
+#: settings.php:220
+msgid "0 turns scheduled backups off"
+msgstr "0, zamanlanmış yedeklemeleri kapatır"
+
+#: settings.php:221
+msgid "Keep for"
+msgstr "Saklama süresi"
+
+#: settings.php:221
+msgid "days"
+msgstr "gün"
+
+#: settings.php:222
+msgid "Empty keeps them forever. Locked backups always stay."
+msgstr "Boş bırakılırsa süresiz saklanır. Kilitli yedekler her zaman kalır."
+
+#: settings.php:223
+msgid "Keep at most"
+msgstr "En çok saklanacak"
+
+#: settings.php:224
+msgid "per device"
+msgstr "cihaz başına"
+
+#: settings.php:225
+msgid ""
+"With days set too, only backups older than that are deleted, and at least "
+"this many stay."
+msgstr ""
+"Gün de ayarlıysa yalnızca daha eski yedekler silinir ve en az bu kadarı "
+"kalır."
+
+#: settings.php:231
+msgid "Default password"
+msgstr "Varsayılan şifre"
+
+#: settings.php:232
+msgid "Name devices by"
+msgstr "Cihaz adlarının kaynağı"
+
+#: settings.php:233
+msgid "Device name"
+msgstr "Cihaz adı"
+
+#: settings.php:233
+msgid "MQTT topic"
+msgstr "MQTT konusu"
+
+#: settings.php:234
+msgid "Full MQTT topic"
+msgstr "Tam MQTT konusu"
+
+#: settings.php:235
+msgid "Update names on backup"
+msgstr "Yedeklerken adları güncelle"
+
+#: settings.php:236
+msgid "Add new devices automatically"
+msgstr "Yeni cihazları otomatik ekle"
+
+#: settings.php:237
+msgid "Sends the default password to devices found over MQTT."
+msgstr "Varsayılan şifreyi MQTT ile bulunan cihazlara gönderir."
+
+#: settings.php:238
+msgid "Export devices"
+msgstr "Cihazları dışa aktar"
+
+#: settings.php:239
 msgid "CSV"
 msgstr "CSV"
 
-#: upgrade.php:9
-#, fuzzy
+#: settings.php:240
+msgid "Includes the saved passwords."
+msgstr "Kayıtlı şifreleri içerir."
+
+#: settings.php:245
+msgid "Use MQTT"
+msgstr "MQTT kullan"
+
+#: settings.php:246
+msgid "Finds Tasmota devices through your broker."
+msgstr "Tasmota cihazlarını broker'ınız üzerinden bulur."
+
+#: settings.php:247
+msgid "Broker"
+msgstr "Broker"
+
+#: settings.php:248
+msgid "Port"
+msgstr "Port"
+
+#: settings.php:249
+msgid "Username"
+msgstr "Kullanıcı adı"
+
+#: settings.php:254
+msgid "Test connection"
+msgstr "Bağlantıyı test et"
+
+#: settings.php:254
+msgid "Testing..."
+msgstr "Test ediliyor..."
+
+#: settings.php:257
+msgid "Advanced"
+msgstr "Gelişmiş"
+
+#: settings.php:259
+msgid "Include device files"
+msgstr "Cihaz dosyalarını dahil et"
+
+#: settings.php:260
+msgid ""
+"Scripts, apps and display settings of Tasmota32, LED maps and palettes of "
+"WLED, files of OpenBeken."
+msgstr ""
+"Tasmota32 betikleri, uygulamaları ve ekran ayarları, WLED LED haritaları ve "
+"paletleri, OpenBeken dosyaları."
+
+#: settings.php:262
+msgid "Backup folder"
+msgstr "Yedek klasörü"
+
+#: settings.php:263
+msgid "MQTT group topic"
+msgstr "MQTT grup konusu"
+
+#: settings.php:264
+msgid "MQTT topic format"
+msgstr "MQTT konu biçimi"
+
+#: settings.php:266
+msgid "Allow public IP addresses"
+msgstr "Genel IP adreslerine izin ver"
+
+#: settings.php:267
+msgid "When off, MQTT only finds devices on private and link-local addresses."
+msgstr ""
+"Kapalıyken MQTT yalnızca özel ve link-local adreslerdeki cihazları bulur."
+
+#: settings.php:269
+msgid "Debug log"
+msgstr "Hata ayıklama günlüğü"
+
+#: settings.php:270
+msgid "Written to the container log."
+msgstr "Konteyner günlüğüne yazılır."
+
+#: upgrade.php:36
 msgid "Upgrade"
-msgstr "Yükselt"
+msgstr "Yükseltme"
 
-#: upgrade.php:14
-#, fuzzy
-msgid "Upgrade Complete"
-msgstr "Yükseltme Tamamlandı"
-
-#, fuzzy
-#~ msgid "BACKUP"
-#~ msgstr "YEDEKLE"
-
-#, fuzzy
-#~ msgid "EDIT"
-#~ msgstr "DÜZENLE"
+#: upgrade.php:37
+msgid "Upgrade complete"
+msgstr "Yükseltme tamamlandı"

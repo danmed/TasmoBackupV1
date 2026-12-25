@@ -1,0 +1,188 @@
+name: Build
+
+# Every push builds and tests. A release starts with make release, which pushes a
+# version tag to the fork of a maintainer. There the tested images go to the
+# Docker Hub and ghcr.io of the fork, and after an approval to
+# danmed/tasmobackupv1 on Docker Hub. Then make release opens the pull request.
+# Home Assistant offers the version that it finds on the master branch of
+# danmed/TasmoBackupV1, so the image has to be there before the merge. The merge
+# builds and tests again and publishes to ghcr.io.
+on:
+  push:
+    branches: ['**', '!release-*']
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # A newer push stops the run of an older one, but never a release.
+  group: ${{ github.workflow }}-${{ (github.ref_type == 'tag' || github.ref == 'refs/heads/master') && github.run_id || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    # A tag in danmed/TasmoBackupV1 is one that has been released.
+    if: github.repository != 'danmed/TasmoBackupV1' || github.ref_type != 'tag'
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    outputs:
+      merged: ${{ steps.merged.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: make help
+      - name: What a release needs
+        if: github.ref_type == 'tag'
+        run: make check-release check-master
+      - name: Did a new version get merged
+        id: merged
+        if: github.repository == 'danmed/TasmoBackupV1' && github.event_name == 'push' && github.ref == 'refs/heads/master'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: git diff --quiet -G'^version:' "$BEFORE" HEAD -- HA_addon/config.yaml || echo version=new >> "$GITHUB_OUTPUT"
+
+  php:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v7
+      - run: make test PHP=${{ matrix.php }}
+
+  # The same system here and in the release. An older docker saves the layers
+  # without compression, and a newer one publishes them like that.
+  build:
+    needs: check
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {arch: amd64, runner: ubuntu-26.04}
+          - {arch: arm64, runner: ubuntu-26.04-arm}
+    steps:
+      - uses: actions/checkout@v7
+      - run: make build IMAGE=tasmobackup:${{ matrix.arch }}
+      - run: docker save tasmobackup:${{ matrix.arch }} | gzip > image-${{ matrix.arch }}.tar.gz
+      - uses: actions/upload-artifact@v7
+        with:
+          name: image-${{ matrix.arch }}
+          path: image-${{ matrix.arch }}.tar.gz
+          compression-level: 0
+          retention-days: 30
+
+  image:
+    needs: build
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {arch: amd64, runner: ubuntu-26.04}
+          - {arch: arm64, runner: ubuntu-26.04-arm}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: image-${{ matrix.arch }}
+      - run: docker load -i image-${{ matrix.arch }}.tar.gz
+      - run: make test-image IMAGE=tasmobackup:${{ matrix.arch }}
+        env:
+          JOBS: 6
+
+  browser:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: image-amd64
+      - run: docker load -i image-amd64.tar.gz
+      - run: make test-ui IMAGE=tasmobackup:amd64 PICTURES="$RUNNER_TEMP/pictures"
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: pictures
+          path: ${{ runner.temp }}/pictures
+          if-no-files-found: ignore
+          retention-days: 7
+
+  kubernetes:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [ipv4, ipv6, dual]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: image-amd64
+      - run: docker load -i image-amd64.tar.gz
+      - run: make test-kubernetes IMAGE=tasmobackup:amd64 FAMILY=${{ matrix.family }}
+
+  release:
+    needs: [check, php, image, browser, kubernetes]
+    if: needs.check.outputs.merged || (github.ref_type == 'tag' && vars.DOCKERHUB_USERNAME != '')
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    concurrency: release
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: image-*
+          merge-multiple: true
+      - name: Publish the tested images
+        env:
+          DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          docker load -i image-amd64.tar.gz
+          docker load -i image-arm64.tar.gz
+          repos="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/tasmobackupv1"
+          echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          if [ "$GITHUB_REPOSITORY" != danmed/TasmoBackupV1 ]; then
+              echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+              repos="$repos $DOCKERHUB_USERNAME/tasmobackupv1"
+          fi
+          make push-images REPOS="$repos"
+
+  # Waits for the approval that the environment asks for.
+  production:
+    needs: release
+    if: github.repository != 'danmed/TasmoBackupV1'
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    environment: production
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # Once more, another release can have come first.
+      - run: make check-master
+      - name: Publish the same images
+        env:
+          DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+          make copy FROM="$DOCKERHUB_USERNAME/tasmobackupv1" TO=danmed/tasmobackupv1

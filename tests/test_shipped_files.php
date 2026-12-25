@@ -104,14 +104,10 @@ use ($app) {
     assertSame($said, $made, 'the workflow builds something else');
 });
 
-test('the tests run on every php that the readme names', function () {
-    preg_match('/php: \[(.*)\]/', tb_file('.github/workflows/build.yml'), $m);
-    $all = explode(', ', str_replace("'", '', $m[1]));
-    assertTrue(count($all) > 1);
-    assertTrue(strpos(tb_file('README.md'), 'PHP '.$all[0].' or newer')
-        !== false);
+test('the tests run on the php that is in the image', function () {
+    preg_match('/^PHP \?= (\S+)$/m', tb_file('Makefile'), $made);
     preg_match('/^ARG PHP=(\d)(\d)$/m', tb_file('Dockerfile'), $m);
-    assertSame($m[1].'.'.$m[2], end($all), 'the one in the image');
+    assertSame($m[1].'.'.$m[2], $made[1]);
 });
 
 test('the app has what the supervisor asks for', function () use ($app) {

@@ -309,9 +309,8 @@ git and curl on Linux.
     make test-live        read only checks against real devices on your network,
                           nothing is written or restored, see tests/test_live.php
 
-GitHub runs all but the last one for every push. It uses every PHP from 8.0 to
-8.5, and the image tests run on amd64 and arm64. In a fork, turn the workflows on
-in its Actions tab first.
+GitHub runs all but the last one for every push, the image tests on amd64 and
+arm64. In a fork, turn the workflows on in its Actions tab first.
 
 ## Releases
 1. Raise the version in `HA_addon/config.yaml`, write what is new into

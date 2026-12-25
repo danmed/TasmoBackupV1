@@ -301,7 +301,7 @@ git and curl on Linux.
     make test-image       in docker networks of its own, about 80 seconds:
                           IPv4 and IPv6 setups, upgrades from old releases,
                           start modes, what the web server hands out
-    make test-ui          the interface in Chrome, every language on four widths,
+    make test-ui          the interface in Chrome, every language on five widths,
                           needs Chrome and node 22 or newer
     make test-kubernetes  examples/kubernetes.yaml on local clusters, needs kind
                           and kubectl

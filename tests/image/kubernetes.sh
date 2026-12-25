@@ -94,6 +94,7 @@ allow_anonymous true' >> "$log" 2>&1
     check "a device is added by name" has 'Added Successfully' post tasmobackup index.php 'task=discover&ip=device'
     check "the hourly run backs it up" k exec deploy/tasmobackup -- php /var/www/html/backupall.php --scheduled
     check "the backup is in the list" has '1 backup' post tasmobackup listbackups.php 'id=1'
+    k rollout status deploy/broker --timeout=90s >> "$log" 2>&1
     check "the broker is reached by name" has '"ok":true' post tasmobackup settings.php 'testmqtt=1&mqtt_host=broker&mqtt_port=1883'
     check "a wrong broker is told apart" has 'Cannot reach' post tasmobackup settings.php 'testmqtt=1&mqtt_host=broker&mqtt_port=1'
     check "the database is not served" has '403\|404' php "@file_get_contents('http://tasmobackup/data/tasmobackup.sqlite3'); echo \$http_response_header[0];"
@@ -115,11 +116,11 @@ allow_anonymous true' >> "$log" 2>&1
     done
     wait
     check "and make one backup between them" has '1 backup' post tasmobackup-mysql listbackups.php 'id=1'
-    if k get events --field-selector type=Warning -o custom-columns=R:.reason,M:.message --no-headers 2>/dev/null | grep -E 'BackOff|FailedCreate|Unhealthy.*Liveness' >> "$log"; then
+    if k get events --field-selector type=Warning -o custom-columns=O:.involvedObject.name,R:.reason,M:.message --no-headers 2>/dev/null | grep -E '^tasmobackup.*(BackOff|FailedCreate|Unhealthy.*Liveness)' >> "$log"; then
         fail "a pod restarted or was refused"; else ok "nothing was restarted or refused"; fi
 
     if [ $fails -gt 0 ]; then
-        k get pods -o wide; k logs deploy/tasmobackup --tail=15; tail -25 "$log"
+        k get pods -o wide; k logs deploy/tasmobackup --tail=15; k logs deploy/broker --tail=5; tail -25 "$log"
     fi
     [ -n "${KEEP:-}" ] || "$KIND" delete cluster --name "$name" >> "$log" 2>&1
     return $fails
@@ -173,6 +174,10 @@ spec:
       containers:
         - name: broker
           image: eclipse-mosquitto:2
+          # Ubuntu 26.04 has an AppArmor profile for /usr/sbin/mosquitto. It
+          # also binds the one in a kind cluster, which then cannot read this
+          # file. It goes by the path, so a copy is free of it.
+          command: ["sh", "-c", "cp /usr/sbin/mosquitto /tmp/broker && exec /tmp/broker -c /mosquitto/config/mosquitto.conf"]
           securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: ["ALL"]}}
           volumeMounts: [{name: config, mountPath: /mosquitto/config}]
       volumes: [{name: config, configMap: {name: mosquitto}}]

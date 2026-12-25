@@ -347,8 +347,8 @@
     });
 
     // Keep the columns where they are, whatever the search leaves.
-    var whole = el.offsetWidth;
-    var widths = heads.map(function (th) { return th.offsetWidth; });
+    var whole = el.getBoundingClientRect().width;
+    var widths = heads.map(function (th) { return th.getBoundingClientRect().width; });
     if (heads[0].offsetParent !== null) {
       heads.forEach(function (th, i) { th.style.width = widths[i] / whole * 100 + '%'; });
       el.classList.add('set-widths');

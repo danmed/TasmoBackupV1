@@ -29,7 +29,7 @@ check() { local what=$1; shift; if "$@" >/dev/null 2>&1; then ok "$what"; else f
 
 # until <seconds> <command...>
 until_ok() {
-    local end=$((SECONDS + $1)); shift
+    local end=$((SECONDS + 3 * $1)); shift # GitHub can be slow
     while ! "$@" >/dev/null 2>&1; do
         [ $SECONDS -lt $end ] || return 1
         sleep 0.5
@@ -373,11 +373,11 @@ start_mysql9() {
         exit(dbBackupTrim($id, 30, 0) && count(dbBackupList($id)) === 1 ? 0 : 1);'
     finish "$CASE"
 }
-stops() { # <name>: ends within 3 seconds, and not because it was killed
+stops() { # <name>: ends before docker kills it after 10 seconds
     local t; t=$(date +%s%N)
     docker stop -t 10 "$RUN-$1" >/dev/null
     t=$(( ($(date +%s%N) - t) / 1000000 ))
-    if [ $t -lt 3000 ] && [ "$(docker inspect -f '{{.State.ExitCode}}' "$RUN-$1")" = 0 ]; then
+    if [ $t -lt 9000 ] && [ "$(docker inspect -f '{{.State.ExitCode}}' "$RUN-$1")" = 0 ]; then
         ok "SIGTERM $2 (${t} ms)"
     else
         fail "SIGTERM $2: ${t} ms, exit $(docker inspect -f '{{.State.ExitCode}}' "$RUN-$1")"

@@ -206,7 +206,7 @@ if (count($devices) === 0) {
 <td class="n" data-order="<?php echo tbHtml($d['name']); ?>"><a class="dev" href="<?php echo tbHtml($page); ?>"><span><b><?php echo tbHtml($d['name']); ?></b><?php if ($show_hostname && (string)$d['hostname'] !== '') echo '<small>'.tbHtml($d['hostname']).'</small>'; ?></span></a></td>
 <td class="x num"><?php echo tbHtml($d['ip']); ?></td><?php if ($show_mac) echo '<td class="x num">'.tbHtml($d['mac']).'</td>'; ?>
 
-<td class="x num" data-order="<?php echo tbHtml($d['version']); ?>"><?php echo tbKind($d['type']).' '.tbHtml($version); if ($tag !== '' && $tag !== 'tasmota') echo ' <span class="sub inline">'.tbHtml($tag).'</span>'; ?></td>
+<td class="x num fw" data-order="<?php echo tbHtml($d['version']); ?>"><?php echo tbKind($d['type']).' '.tbHtml($version); if ($tag !== '' && $tag !== 'tasmota') echo ' <span class="sub inline">'.tbHtml($tag).'</span>'; ?></td>
 <td class="last" data-order="<?php echo tbHtml($d['lastbackup']); ?>"><?php echo tbLastBackup($d['lastbackup']); ?></td>
 <?php echo tbCountCell($d['noofbackups']); ?>
 

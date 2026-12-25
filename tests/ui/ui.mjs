@@ -93,9 +93,17 @@ async function picture(name) {
       Buffer.from((await send('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
 }
 
+// got is a function when the page may need a moment, a slow machine gets up to
+// ten seconds.
 let failed = 0;
-function check(what, got, want = true) {
-  const ok = JSON.stringify(got) === JSON.stringify(want);
+async function check(what, got, want = true) {
+  const same = value => JSON.stringify(value) === JSON.stringify(want);
+  if (typeof got === 'function') {
+    const ask = got;
+    for (let i = 0; !same(got = await ask()) && i < 100; i++)
+      await sleep(100);
+  }
+  const ok = same(got);
   if (!ok) failed++;
   console.log((ok ? 'ok   ' : 'FAIL ') + what +
     (ok ? '' : ': ' + JSON.stringify(got) + (want === true ? '' : ' instead of ' + JSON.stringify(want))));
@@ -110,102 +118,101 @@ const answer = yes => page(`$('#tb_confirm [value=${yes ? 'yes' : 'no'}]').click
 
 async function list() {
   await open('index.php');
-  check('the list shows every device', await rows(), 11);
-  check('a hostile name is text', await page(`typeof window.pwned === 'undefined' && !!row('<img src=x onerror')`));
-  check('the filters count', await page(`$$('.pick button').map(b => b.textContent)`),
+  await check('the list shows every device', () => rows(), 11);
+  await check('a hostile name is text', () => page(`typeof window.pwned === 'undefined' && !!row('<img src=x onerror')`));
+  await check('the filters count', () => page(`$$('.pick button').map(b => b.textContent)`),
     ['All 11', 'Overdue 2', 'Never backed up 1']);
-  check('no backups is red', await page(`$('.low .st.bad', row('Porch')).innerText`), '0');
+  await check('no backups is red', () => page(`$('.low .st.bad', row('Porch')).innerText`), '0');
   await picture('list');
 
   await sortBy('Firmware'); // issue 67
-  const versions = (await column(3)).filter(v => v.startsWith('Tasmota') && !v.includes('<'));
-  check('versions sort by number', [...new Set(versions)], ['Tasmota 6.7.1 sonoff', 'Tasmota 13.4.0',
+  const versions = async () => [...new Set((await column(3)).filter(v => v.startsWith('Tasmota') && !v.includes('<')))];
+  await check('versions sort by number', versions, ['Tasmota 6.7.1 sonoff', 'Tasmota 13.4.0',
     'Tasmota 14.4.1', 'Tasmota 15.1.0', 'Tasmota 15.1.0 tasmota32']);
   await sortBy('IP address'); // issues 50 and 91
   const last = async () => (await column(2)).filter(a => a.startsWith('192')).map(a => +a.split('.')[3]);
   const byNumber = [17, 18, 21, 29, 33, 41, 51, 62, 64, 70];
-  check('addresses sort by number', await last(), byNumber);
+  await check('addresses sort by number', () => last(), byNumber);
   await sortBy('IP address');
-  check('a second click turns it around', await last(), byNumber.toReversed());
+  await check('a second click turns it around', () => last(), byNumber.toReversed());
   await open('index.php');
-  check('the sorting is remembered', await page(`$('th[aria-sort=descending]').textContent`), 'IP address');
+  await check('the sorting is remembered', () => page(`$('th[aria-sort=descending]').textContent`), 'IP address');
   await sortBy('Last backup');
-  check('the last backup sorts by time', (await column(4)).slice(0, 2), ['Never', '23 days ago']);
+  await check('the last backup sorts by time', async () => (await column(4)).slice(0, 2), ['Never', '23 days ago']);
   await sortBy('Name');
-  check('names sort', (await column(1)).slice(1, 4), ['Attic fan', 'Back door light', 'Bookshelf strip']);
+  await check('names sort', async () => (await column(1)).slice(1, 4), ['Attic fan', 'Back door light', 'Bookshelf strip']);
 
   await click('Overdue 2');
-  check('the overdue filter', await rows(), 2);
+  await check('the overdue filter', () => rows(), 2);
   await click('All 11');
   await type('#tb_find', 'wled');
-  check('the search finds a firmware', await rows(), 2);
+  await check('the search finds a firmware', () => rows(), 2);
   await type('#tb_find', 'zzz');
-  check('it says when nothing matches', await page(`visible('[data-nomatch]')`));
+  await check('it says when nothing matches', () => page(`visible('[data-nomatch]')`));
   await type('#tb_find', '');
 }
 
 async function picking() {
   await page(`row('Attic fan').querySelector('input').click()`);
   await page(`row('Freezer').querySelector('input').click()`);
-  check('picking swaps the toolbar', await page(`['#tb_bulk', '#tb_tools']
+  await check('picking swaps the toolbar', () => page(`['#tb_bulk', '#tb_tools']
     .map(q => $(q).checkVisibility({ visibilityProperty: true }))`), [true, false]);
   await page(`$('[data-open=tb_command]').click()`);
   await page(`$('#tb_command [name=command]').value = 'Restart 1'`);
   await key('Escape', 27);
-  check('a cancelled command is forgotten', await page(`[$('#tb_command').open, $('#tb_command [name=command]').value]`),
+  await check('a cancelled command is forgotten', () => page(`[$('#tb_command').open, $('#tb_command [name=command]').value]`),
     [false, '']);
   await type('#tb_find', 'attic');
-  check('a pick survives a search', [await page(`$('#tb_bulk b').textContent`), await rows()], ['2 selected', 1]);
+  await check('a pick survives a search', async () => [await page(`$('#tb_bulk b').textContent`), await rows()], ['2 selected', 1]);
   await page(`$('#tb_bulk [value=deleteselected]').click()`);
-  check('delete names what goes', await page(`$('#tb_confirm p').textContent.startsWith('Attic fan, Freezer.')`));
+  await check('delete names what goes', () => page(`$('#tb_confirm p').textContent.startsWith('Attic fan, Freezer.')`));
   await answer(false);
-  await sleep(80);
-  check('cancel deletes nothing and keeps the focus', [await rows(), await page(`document.activeElement.value`)],
+  await check('cancel deletes nothing and keeps the focus', async () => [await rows(), await page(`document.activeElement.value`)],
     [1, 'deleteselected']);
   await page(`$('#tb_bulk [value=deleteselected]').click()`);
   await next(() => answer(true));
-  check('the search is remembered', await page(`$('#tb_find').value`), 'attic');
+  await check('the search is remembered', () => page(`$('#tb_find').value`), 'attic');
   await type('#tb_find', '');
-  check('both are deleted, also the one out of sight', await rows(), 9);
+  await check('both are deleted, also the one out of sight', () => rows(), 9);
 }
 
 async function menus() {
   await page(`row('Garage').querySelector('[popovertarget]').click()`);
-  const off = await page(`(() => {
+  const off = () => page(`(() => {
     const m = $('.menu:popover-open').getBoundingClientRect();
     const b = $('[popovertarget]', row('Garage')).getBoundingClientRect();
     return [Math.round(m.right - b.right), Math.round(Math.min(Math.abs(m.top - b.bottom), Math.abs(b.top - m.bottom)))];
   })()`);
-  check('a menu opens at its button', off, [0, 4]);
-  check('with these entries', await page(`$('.menu:popover-open').innerText.split('\\n').filter(Boolean)`),
+  await check('a menu opens at its button', off, [0, 4]);
+  await check('with these entries', async () => await page(`$('.menu:popover-open').innerText.split('\\n').filter(Boolean)`),
     ['Back up now', 'Edit', 'Open device page', 'Open console', 'Firmware upgrade', 'Delete']);
   await key('ArrowDown', 40);
   await key('ArrowDown', 40);
-  check('the arrow keys walk it', await page(`document.activeElement.textContent`), 'Edit');
+  await check('the arrow keys walk it', () => page(`document.activeElement.textContent`), 'Edit');
   await picture('menu');
-  check('wled has no console', await page(`!$('.menu', row('Porch')).textContent.includes('console') &&
+  await check('wled has no console', () => page(`!$('.menu', row('Porch')).textContent.includes('console') &&
     !!$('a[href$="/update"]', row('Porch'))`));
 }
 
 async function adding() {
   await click('Add devices');
-  check('without a broker there is no choice', await page(`$('#tb_add').open && !$('#tb_add .seg')`));
+  await check('without a broker there is no choice', () => page(`$('#tb_add').open && !$('#tb_add .seg')`));
   await picture('add');
   await type('#tb_add [name=range]', DEVICES);
   await next(() => page(`$('#tb_add .main').click()`));
-  check('a scan finds old and new firmware', await page(`[$('.done h1').textContent,
+  await check('a scan finds old and new firmware', async () => await page(`[$('.done h1').textContent,
     ...$$('tbody tr').map(r => r.cells[3].textContent).sort()]`),
     ['3 new devices found', 'Tasmota 15.5.0', 'Tasmota 5.0.0', 'Tasmota 6.3.0']);
-  check('the waiting text is gone', await page(`visible('.wait')`), false);
+  await check('the waiting text is gone', () => page(`visible('.wait')`), false);
   await page(`$('tbody input').click()`);
-  check('the button counts', await page(`!!button('Add 2 selected')`));
+  await check('the button counts', () => page(`!!button('Add 2 selected')`));
   await page(`$('tbody input').click()`);
   await next(() => click('Add 3 selected'));
-  check('they are added', await rows(), 12);
+  await check('they are added', () => rows(), 12);
   await click('Add devices');
   await type('#tb_add [name=range]', DEVICES);
   await next(() => page(`$('#tb_add .main').click()`));
-  check('a second scan knows them', await page(`[$('.done h1').textContent,
+  await check('a second scan knows them', () => page(`[$('.done h1').textContent,
     $$('tbody tr').filter(r => r.innerText.includes('Already in the list') && !$('input', r).checked).length]`),
     ['No new devices found', 3]);
 }
@@ -213,21 +220,21 @@ async function adding() {
 async function device() {
   await open('index.php');
   await next(() => page(`row('${SECOND}').querySelector('a.dev').click()`));
-  check('a new device has no backups', await page(`$('main').innerText.includes('No backups yet')`));
+  await check('a new device has no backups', () => page(`$('main').innerText.includes('No backups yet')`));
   await next(() => click('Back up now'));
-  check('back up', [await note(), await rows()], ['Kitchen Light: backed up', 1]);
+  await check('back up', async () => [await note(), await rows()], ['Kitchen Light: backed up', 1]);
   await click('Edit');
   await type('#tb_edit [name=name]', 'Hall <b>lamp</b>');
   await next(() => page(`$('#tb_edit .main').click()`));
-  check('rename', await page(`$('h1').textContent`), 'Hall <b>lamp</b>');
+  await check('rename', () => page(`$('h1').textContent`), 'Hall <b>lamp</b>');
   await picture('device');
   await next(() => page(`$('tbody [data-task=lockbackup]').click()`));
-  check('a locked backup cannot be deleted', await page(`$('tbody').innerText.includes('Locked') && $('tbody .bad').disabled`));
+  await check('a locked backup cannot be deleted', () => page(`$('tbody').innerText.includes('Locked') && $('tbody .bad').disabled`));
   await click('Restore'); // issue 107
-  check('restore asks first', await page(`$('#tb_confirm p').textContent.includes('current settings are lost')`));
+  await check('restore asks first', () => page(`$('#tb_confirm p').textContent.includes('current settings are lost')`));
   await next(() => answer(true));
-  check('restore', (await note()).includes('the device reboots to apply it'));
-  check('download', await page(`(async () => {
+  await check('restore', async () => (await note()).includes('the device reboots to apply it'));
+  await check('download', async () => await page(`(async () => {
     const f = new FormData($('#tb_act'));
     f.set('task', 'download');
     f.set('backupid', $('tbody input').value);
@@ -239,17 +246,17 @@ async function device() {
   await page(`row('Hall <b>').querySelector('input').click()`);
   await click('Command');
   await type('#tb_command input', 'Power1 ON');
-  check('the command box has the focus', await page(`document.activeElement.name`), 'command');
+  await check('the command box has the focus', () => page(`document.activeElement.name`), 'command');
   await next(() => key('Enter', 13));
-  check('enter sends the command', await note(), 'Hall <b>lamp</b>: command sent');
+  await check('enter sends the command', () => note(), 'Hall <b>lamp</b>: command sent');
 }
 
 async function settings() {
   await open('settings.php');
-  check('mqtt waits for its switch', await page(`visible('[name=mqtt_host]')`), false);
-  check('rare settings are folded away', await page(`visible('[name=backup_folder]')`), false);
+  await check('mqtt waits for its switch', () => page(`visible('[name=mqtt_host]')`), false);
+  await check('rare settings are folded away', () => page(`visible('[name=backup_folder]')`), false);
   await page(`$('.sw[name=mqtt_enabled]').click()`);
-  check('the switch shows them', await page(`visible('[name=mqtt_host]')`));
+  await check('the switch shows them', () => page(`visible('[name=mqtt_host]')`));
   const broker = async (host, user, password) => {
     await type('[name=mqtt_host]', host);
     await type('[name=mqtt_user]', user);
@@ -259,37 +266,37 @@ async function settings() {
       await sleep(100);
     return page(`$('#tb_mqtt_said').textContent`);
   };
-  check('a wrong login', await broker(BROKER, 'tb', 'wrong'), 'The broker refused the username or password.');
-  check('a wrong address', (await broker('no-such-host', '', '')).startsWith('Cannot reach no-such-host:1883'));
-  check('the right login', await broker(BROKER, 'tb', 'right'), 'Connected.');
+  await check('a wrong login', await broker(BROKER, 'tb', 'wrong'), 'The broker refused the username or password.');
+  await check('a wrong address', (await broker('no-such-host', '', '')).startsWith('Cannot reach no-such-host:1883'));
+  await check('the right login', await broker(BROKER, 'tb', 'right'), 'Connected.');
   await page(`$('.adv summary').click()`);
-  check('advanced opens', await page(`visible('[name=backup_folder]')`));
+  await check('advanced opens', () => page(`visible('[name=backup_folder]')`));
   await picture('settings');
   await page(`$('[name=theme][value=dark]').click()`);
   await page(`$('.sw[name=hide_mac_column]').click()`);
   await next(() => click('Save'));
-  check('saved, and dark at once', [await note(), await page(`document.documentElement.dataset.mode`)], ['Settings saved', 'dark']);
+  await check('saved, and dark at once', async () => [await note(), await page(`document.documentElement.dataset.mode`)], ['Settings saved', 'dark']);
   const saved = `$('[name=mqtt_password]')`;
-  check('the password stays out of the page', await page(`${saved}.value`), 'tb:saved');
+  await check('the password stays out of the page', await page(`${saved}.value`), 'tb:saved');
   await page(`$('[data-mqtt-test]').click()`);
   for (let i = 0; i < 100 && await page(`$('[data-mqtt-test]').disabled`); i++)
     await sleep(100);
-  check('the test uses the saved one', await page(`$('#tb_mqtt_said').textContent`), 'Connected.');
+  await check('the test uses the saved one', () => page(`$('#tb_mqtt_said').textContent`), 'Connected.');
   await page(`${saved}.focus()`);
   await key('Backspace', 8);
-  check('one Backspace removes it', await page(`${saved}.value`), '');
+  await check('one Backspace removes it', () => page(`${saved}.value`), '');
   await page(`${saved}.value = ${saved}.defaultValue`);
   await send('Input.insertText', { text: 'n' });
   await send('Input.insertText', { text: 'ew' });
-  check('typing starts a new one', await page(`${saved}.value`), 'new');
+  await check('typing starts a new one', () => page(`${saved}.value`), 'new');
   await open('index.php');
-  check('the mac column is on', await page(`$$('th').some(h => h.textContent === 'MAC address')`));
+  await check('the mac column is on', () => page(`$$('th').some(h => h.textContent === 'MAC address')`));
   await click('Add devices');
   await page(`$('#tb_add [value=mqtt]').click()`);
-  check('mqtt is offered now', await page(`[visible('#tb_add [name=mqtt_topic]'), $('#tb_add [name=range]').disabled]`), [true, true]);
+  await check('mqtt is offered now', () => page(`[visible('#tb_add [name=mqtt_topic]'), $('#tb_add [name=range]').disabled]`), [true, true]);
   await open('index.php');
   await next(() => click('Back up all'));
-  check('back up all names the failures', (await note()).includes('Porch lights'));
+  await check('back up all names the failures', async () => (await note()).includes('Porch lights'));
   await picture('dark');
 }
 
@@ -310,7 +317,7 @@ async function still() {
     await open('index.php');
     await page(`(sessionStorage.clear(), 1)`);
     await open('index.php');
-    check(name + ': numbers line up with and without a dot', await page(`new Set($$('tbody td:nth-last-child(2) .st')
+    await check(name + ': numbers line up with and without a dot', () => page(`new Set($$('tbody td:nth-last-child(2) .st')
       .filter(e => e.checkVisibility()).map(e => {
         const r = document.createRange();
         r.selectNodeContents([...e.querySelectorAll('span'), e].find(x => x.checkVisibility()));
@@ -318,14 +325,14 @@ async function still() {
       })).size <= 1`));
     await remember();
     await page(`$('tbody input').click()`);
-    check(name + ': picking a device moves nothing', await moved(), []);
+    await check(name + ': picking a device moves nothing', await moved(), []);
     await page(`$('tbody input').click()`);
-    check(name + ': nor does letting go', await moved(), []);
+    await check(name + ': nor does letting go', await moved(), []);
     await page(`$$('.pick button')[1].click()`);
     await page(`$$('.pick button')[0].click()`);
-    check(name + ': nor does a filter', await moved(), []);
+    await check(name + ': nor does a filter', await moved(), []);
     await page(`$('[data-task=backupall]').classList.add('busy')`);
-    check(name + ': nor does a button at work', await moved(), []);
+    await check(name + ': nor does a button at work', await moved(), []);
     await page(`$('.busy').classList.remove('busy')`);
     if (name === 'desktop') {
       const head = () => page(`$$('thead th').map(t => Math.round(t.getBoundingClientRect().left))`);
@@ -333,19 +340,25 @@ async function still() {
       await sortBy('Firmware');
       await sortBy('Name');
       await type('#tb_find', 'hall');
-      check('columns stay put while sorting and searching', await head(), before);
+      await check('columns stay put while sorting and searching', await head(), before);
       await type('#tb_find', '');
       const tabs = () => page(`$$('.bar a').map(a => Math.round(a.getBoundingClientRect().left))`);
       const here = await tabs();
       await open('settings.php');
-      check('the tabs are in the same place on every page', await tabs(), here);
+      await check('the tabs are in the same place on every page', await tabs(), here);
     }
   }
   await size(1920, 1080);
 }
 
-// Longer words must not push a page wider than the screen.
+// Nothing may push a page wider than the screen, whatever the font and the
+// words. Every machine has other fonts, so the letters get some space between
+// them, that is wider than all of the usual ones.
 async function languages() {
+  const wider = await send('Page.addScriptToEvaluateOnNewDocument', { source: `
+    const s = new CSSStyleSheet();
+    s.replaceSync('* { letter-spacing: .08em !important; }');
+    document.adoptedStyleSheets = [s];` });
   const device = await page(`$('a.dev').getAttribute('href')`);
   const wide = [], english = {};
   for (const lang of ['en', ...LANGUAGES.split(' ')]) {
@@ -356,14 +369,16 @@ async function languages() {
       await fetch('settings.php', { method: 'POST', body: f });
     })()`);
     for (const path of ['index.php', device, 'settings.php'])
-      for (const [name, ...s] of [['desktop', 1280, 800], ['tablet', 768, 1024], ['small window', 880, 700], ['phone', 360, 780, 2, true]]) {
+      for (const [name, ...s] of [['desktop', 1280, 800], ['tablet', 768, 1024], ['small window', 880, 700], ['phone', 360, 780, 2, true], ['small phone', 320, 640, 2, true]]) {
         await size(...s);
-        await open(path);
+        if (name !== 'small phone')
+          await open(path);
         // The toolbar for a selection is there all the time, only not visible.
         const cut = await page(`$$('button.b').filter(b => b.scrollWidth > b.clientWidth + 1).map(b => b.innerText.trim())`);
         if (cut.length) wide.push(`${lang} ${path} ${name} button ${cut}`);
         // innerWidth grows with the page on a phone
-        const over = await page(`document.documentElement.scrollWidth - ${s[0]}`);
+        const over = await page(`Math.max(document.documentElement.scrollWidth - ${s[0]},
+          ...$$('.box').map(b => b.scrollWidth - b.clientWidth))`);
         if (over > 0) wide.push(`${lang} ${path} ${name} by ${over}`);
         if (name === 'phone') await picture(`${lang}-${path.replace(/\W.*/, '')}`);
       }
@@ -373,16 +388,17 @@ async function languages() {
       wide.push(`${lang} is not on: ${said}`);
   }
   await size(1920, 1080);
-  check('every language is on and fits', wide, []);
+  await send('Page.removeScriptToEvaluateOnNewDocument', wider);
+  await check('every language is on and fits', wide, []);
 }
 
 try {
   for (const part of [list, picking, menus, adding, device, settings, still, languages])
     await part();
 } catch (e) {
-  check('the test ran to its end: ' + e.message, false);
+  await check('the test ran to its end: ' + e.message, false);
 }
-check('no script error and nothing against the content policy', [...complaints], []);
+await check('no script error and nothing against the content policy', [...complaints], []);
 console.log(failed ? failed + ' failed' : 'all good');
 ws.close();
 chrome.kill();

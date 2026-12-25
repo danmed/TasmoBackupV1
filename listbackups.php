@@ -197,7 +197,7 @@ if ($result !== null)
 ?>
 <tr><td class="c"><input type="checkbox" name="backupids[]" value="<?php echo intval($b['id']); ?>" form="tb_bulk" aria-label="<?php echo tbHtml(sprintf(t('Select %s'), $when)); ?>"></td>
 <td class="n num" data-order="<?php echo tbHtml($b['date']); ?>"><b class="one"><?php echo tbHtml($when); ?></b><?php if ($locked) echo '<span class="sub lock">'.tbIcon('lock-fill').t('Locked').'</span>'; if ($b['name'] !== $device['name']) echo '<small class="sub">'.tbHtml($b['name']).'</small>'; ?></td>
-<td class="last num" data-order="<?php echo tbHtml($b['version']); ?>"><span class="sub inline same"><?php echo tbHtml(trim($version.' '.($tag === 'tasmota' ? '' : $tag))); ?></span></td>
+<td class="last num fw" data-order="<?php echo tbHtml($b['version']); ?>"><span class="sub inline same"><?php echo tbHtml(trim($version.' '.($tag === 'tasmota' ? '' : $tag))); ?></span></td>
 <td class="r go"><button type="button" class="b sm hide-s"<?php echo $attr($restore); ?>><?php echo tbIcon('arrow-counterclockwise').tbSwap(t('Restore'), t('Restoring...')); ?></button> <button type="button" class="b sm hide-s"<?php echo $attr($download); ?>><?php echo tbIcon('download').t('Download'); ?></button><?php echo tbMenu(sprintf(t('Actions for %s'), $when), $menu); ?></td></tr>
 <?php
     }

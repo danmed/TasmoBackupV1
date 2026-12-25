@@ -1016,6 +1016,24 @@ test('the page of a WLED asks for its settings PIN', function () {
     }
 });
 
+test('a scan keeps the saved PIN of a WLED', function () {
+    global $addr;
+    // Its page opens without the PIN, whatever password was sent.
+    foreach (array('default', '', '9999') as $password) {
+        foreach (array($addr, '127.0.0.1:1') as $ip) { // and at a new address
+            $id = tb_wled(array('wled_pin' => '1234'), array(), '1234');
+            dbDeviceUpdate($id, null, $ip, null, null, '02:00:00:00:00:05');
+            addTasmotaDevice($addr, 'admin', $password, true, false, 1);
+            assertSame('1234', dbDeviceId($id)['password']);
+            assertSame($addr, dbDeviceId($id)['ip']);
+        }
+    }
+    // One without a PIN takes the new one.
+    $id = tb_wled(array(), array(), 'default');
+    addTasmotaDevice($addr, 'admin', '9999', true, false, 1);
+    assertSame('9999', dbDeviceId($id)['password']);
+});
+
 test('only four digits count as the saved PIN of a WLED', function () {
     foreach (array(array(1, 'default', false), array(1, '1234', true),
             array(0, 'default', true)) as list($type, $password, $saved)) {

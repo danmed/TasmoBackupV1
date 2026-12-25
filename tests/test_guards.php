@@ -343,6 +343,33 @@ test('nothing is restored to another device at the address', function () {
     assertSame('02:00:00:00:00:09', dbDeviceId($id)['mac']);
 });
 
+test('a scan sends the password only to a device that asks for it',
+function () {
+    global $addr;
+    $got = TB_TMP.'/stub.log.login';
+    $scan = function ($conf) use ($addr, $got) {
+        $found = array();
+        foreach (array('one', 'range') as $how) {
+            tb_stub_set($conf);
+            @unlink($got);
+            $r = $how === 'one' ? getTasmotaScan($addr, 'admin', 'secret')
+                : getTasmotaScanRange(array($addr), 'admin', 'secret');
+            $found[] = array($how === 'one' ? $r !== false : count($r) === 1,
+                is_file($got));
+        }
+        assertSame($found[0], $found[1], 'one address and a range differ');
+        return $found[0];
+    };
+    // A web server of something else, with and without a login.
+    assertSame(array(false, false), $scan(array('bomb' => '/')));
+    assertSame(array(false, false), $scan(array('password' => 'x',
+        'realm' => 'My NAS')));
+    // A Tasmota without a password, with this one, and with another one.
+    assertSame(array(true, false), $scan(array()));
+    assertSame(array(true, true), $scan(array('password' => 'secret')));
+    assertSame(array(false, true), $scan(array('password' => 'other')));
+});
+
 test('the name every device starts with says nothing', function () {
     $row = array('name' => 'Tasmota');
     tb_reset_devices();

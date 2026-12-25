@@ -109,6 +109,10 @@ if ($log) {
         FILE_APPEND);
 }
 
+// Who got a password, for the scan that must not send it to everybody.
+if ($log && !empty($_SERVER['PHP_AUTH_PW']))
+    file_put_contents($log.'.login', $path."\n", FILE_APPEND);
+
 // Raw request bodies, one base64 line per POST, so a test can check
 // exactly what a restore sent without worrying about embedded
 // newlines. tb_stub_post_bodies() in stub_device.php reads this.
@@ -173,8 +177,11 @@ if (isset($conf['names']) && in_array($path, array('/cm', '/dl', '/rs', '/u2',
 if (isset($conf['password']) &&
         (!isset($_SERVER['PHP_AUTH_USER'], $_SERVER['PHP_AUTH_PW']) ||
         $_SERVER['PHP_AUTH_USER'] !== 'admin' ||
-        $_SERVER['PHP_AUTH_PW'] !== $conf['password']))
+        $_SERVER['PHP_AUTH_PW'] !== $conf['password'])) {
+    header('WWW-Authenticate: Basic realm="'.(isset($conf['realm'])
+        ? $conf['realm'] : 'Login Required').'"');
     return tb_stub_fail(401);
+}
 
 /*
  * Status 0 shaped the way each firmware major actually emits it. The

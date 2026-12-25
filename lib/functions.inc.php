@@ -292,11 +292,18 @@ function tbCurlExec($ch, $max=TB_MAX_PAGE, $fp=null)
     return curl_exec($ch) === false ? false : $data;
 }
 
-function getTasmotaScan($ip, $user, $password)
+/*
+ * Asks an address for its start page. $login is empty the first time, so that
+ * nothing else in the range gets the password. $asks tells that the answer is
+ * the login of a Tasmota or an OpenBeken, which may have it then.
+ *   src: requestAuthentication(), ESP8266WebServer-impl.h and WebServer.cpp
+ *        of the Arduino cores, http_basic_auth.c @1.18.331
+ */
+function tbScanHandle($host, $user, $login, &$asks)
 {
-    $ip = tbUrlHost($ip);
-    $url = 'http://'.rawurlencode($user).':'.rawurlencode($password).'@'. $ip . '/';
-    $ch = curl_init($url);
+    $asks = false;
+    $ch = curl_init('http://'.($login === '' ? '' : rawurlencode($user).':'.
+        rawurlencode($login).'@').$host.'/');
     curl_setopt_array($ch, array(
         CURLOPT_FOLLOWLOCATION => false,
         CURLOPT_PROXY => '',
@@ -305,12 +312,33 @@ function getTasmotaScan($ip, $user, $password)
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_USERAGENT => 'TasmoBackup '.$GLOBALS['VERSION'],
         CURLOPT_ENCODING => "",
-        CURLOPT_REFERER => tbOrigin($ip).'/',
-        CURLOPT_HTTPHEADER => array('Origin: '.tbOrigin($ip)),
+        CURLOPT_REFERER => tbOrigin($host).'/',
+        CURLOPT_HTTPHEADER => array('Origin: '.tbOrigin($host)),
+        CURLOPT_HEADERFUNCTION => function ($ch, $line) use (&$asks) {
+            if (preg_match('/^WWW-Authenticate:.*realm="(Login Required|'.
+                    'OpenBeken HTTP Server)"/i', $line))
+                $asks = true;
+            return strlen($line);
+        },
     ));
-    $data = tbCurlExec($ch);
-    $err = curl_errno($ch);
-    $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    return $ch;
+}
+
+function getTasmotaScan($ip, $user, $password)
+{
+    $ip = tbUrlHost($ip);
+    $login = '';
+    while (true) {
+        $ch = tbScanHandle($ip, $user, $login, $asks);
+        $data = tbCurlExec($ch);
+        $err = curl_errno($ch);
+        $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        if ($statusCode != 401 || !$asks || $login === (string)$password)
+            break;
+        $login = (string)$password;
+        sleep(1);
+    }
+    $url = 'http://'.$ip.'/';
     $isOpenBeken = looksLikeOpenBeken($ch, $data, $statusCode);
     unset($ch);
     tbDebugHttp('scan', $url, $statusCode, $err,
@@ -340,7 +368,8 @@ function getTasmotaScan($ip, $user, $password)
     // through here with $verified false. Ask the device directly.
     //   src: sonoff/webserver.ino:279-281 + sonoff.h:23 @v5.10.0;
     //        HTTP_END has no program name at v5.0.0 through v5.9.1
-    if (looksLikeOldTasmota($ip, $user, $password)) {
+    // It has the password by now if it wanted one.
+    if (looksLikeOldTasmota($ip, $user, $login)) {
         tbDebug('scan', $ip.': no page marker, but it answers Status 0 '.
             'like a pre-5.10.0 Tasmota (type 0)');
         return 0;
@@ -376,15 +405,6 @@ function getTasmotaScanRange($iprange, $user, $password)
     global $settings;
 
     $result=array();
-    $options = array(
-        CURLOPT_FOLLOWLOCATION => false,
-        CURLOPT_PROXY => '',
-        CURLOPT_TIMEOUT => 30,
-        CURLOPT_CONNECTTIMEOUT => 12,
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_USERAGENT => 'TasmoBackup '.$GLOBALS['VERSION'],
-        CURLOPT_ENCODING => "",
-    );
     $range=15;
     if($range > count($iprange)) $range=count($iprange);
     tbDebug('scan', 'range scan starting over '.count($iprange).
@@ -392,13 +412,15 @@ function getTasmotaScanRange($iprange, $user, $password)
     $unnamed = array();
     $master = curl_multi_init();
     $pages = array();
-    $ask = function ($host) use ($master, $options, $user, $password, &$pages) {
-        $ch = curl_init('http://'.rawurlencode($user).':'.
-            rawurlencode($password).'@'.$host.'/');
-        $options[CURLOPT_REFERER]=tbOrigin($host).'/';
-        $options[CURLOPT_HTTPHEADER]=array('Origin: '.tbOrigin($host));
-        curl_setopt_array($ch, $options);
-        tbCurlLimit($ch, $pages[spl_object_id($ch)], TB_MAX_PAGE);
+    $asks = array();
+    $sent = array(); // the address and the password it was asked with
+    $ask = function ($host, $login='') use ($master, $user, &$pages, &$asks,
+            &$sent) {
+        $ch = tbScanHandle($host, $user, $login, $is);
+        $id = spl_object_id($ch);
+        $asks[$id] = &$is;
+        $sent[$id] = array($host, $login);
+        tbCurlLimit($ch, $pages[$id], TB_MAX_PAGE);
         curl_multi_add_handle($master, $ch);
     };
     for($i=0;$i<$range;$i++)
@@ -414,8 +436,12 @@ function getTasmotaScanRange($iprange, $user, $password)
         while($done = curl_multi_info_read($master)) {
             $statusCode = curl_getinfo($done['handle'], CURLINFO_HTTP_CODE);
             $url = parse_url(curl_getinfo($done['handle'], CURLINFO_EFFECTIVE_URL));
-            $data = $pages[spl_object_id($done['handle'])];
-            unset($pages[spl_object_id($done['handle'])]);
+            $id = spl_object_id($done['handle']);
+            $data = $pages[$id];
+            list($host, $login) = $sent[$id];
+            $again = $statusCode == 401 && $asks[$id] &&
+                $login !== (string)$password;
+            unset($pages[$id], $asks[$id], $sent[$id]);
             // Checked ahead of the 200-only gate below: OpenBeken's
             // bare / redirects (302) instead of answering directly.
             if (looksLikeOpenBeken($done['handle'], $data, $statusCode)) {
@@ -449,13 +475,15 @@ function getTasmotaScanRange($iprange, $user, $password)
                 if (strpos($data, 'Tasmota') === false &&
                         strpos($data, 'WLED') === false &&
                         preg_match("#action='/?cn'#", $data))
-                    $unnamed[] = $url['host'].
-                        (isset($url['port']) ? ':'.$url['port'] : '');
+                    $unnamed[] = array($host, $login);
             }
             unset($data);
             unset($url);
             unset($statusCode);
-            if($i<count($iprange)) {
+            if ($again) {
+                $ask($host, (string)$password);
+                $run = 1;
+            } else if($i<count($iprange)) {
                 $ask($iprange[$i++]);
                 // All the others can have ended in this same turn.
                 $run = 1;
@@ -472,8 +500,8 @@ function getTasmotaScanRange($iprange, $user, $password)
     // had the Configuration button since 3.9. Only such a page is asked
     // for its status, that request has the password in the url.
     //   src: HTTP_BTN_MENU1, sonoff/webserver.ino @v3.9.20 to @v5.9.1
-    foreach ($unnamed as $host) {
-        if (!looksLikeOldTasmota($host, $user, $password))
+    foreach ($unnamed as list($host, $login)) {
+        if (!looksLikeOldTasmota($host, $user, $login))
             continue;
         tbDebug('scan', $host.': pre-5.10.0 Tasmota (type 0)');
         if (isset($settings['autoadd_scan']) && $settings['autoadd_scan']=='Y') {

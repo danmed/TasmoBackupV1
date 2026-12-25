@@ -172,7 +172,7 @@ if ($result !== null)
             'data-text' => sprintf(t('The device gets the settings from '.
                 'the backup of %s. Its current settings are lost.'), $when).
                 (tbWrongPins($b, $device) ? ' '.tbWrongPinsText() : ''),
-            'data-yes' => t('Restore'), 'data-busy' => true);
+            'data-yes' => t('Restore'), 'data-busy' => t('Restoring...'));
         $download = $by + array('data-task' => 'download',
             'data-action' => 'index.php');
         $menu = array(

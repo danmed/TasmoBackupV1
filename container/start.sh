@@ -56,11 +56,13 @@ if ! ( : > /tmp/.tasmobackup ) 2>/dev/null; then
     exit 1
 fi
 
-# Through another name, a full disk must not leave an empty config behind.
+# Through another name, a full disk must not leave an empty config behind. Every
+# start has its own, two containers can share a new folder.
 [ -s "$data/config.inc.php" ] || {
-    cp /etc/tasmobackup/config.inc.php "$data/config.new.php" &&
-        mv "$data/config.new.php" "$data/config.inc.php"
-} || exit 1
+    new=$(mktemp -u "$data/config.XXXXXX") &&
+        cp /etc/tasmobackup/config.inc.php "$new" &&
+        mv "$new" "$data/config.inc.php"
+} || { rm -f "$new"; exit 1; }
 
 case "${HTTP_PORT:=80}" in *[!0-9]*)
     # kubernetes sets HTTP_PORT=tcp://... for a service called "http"

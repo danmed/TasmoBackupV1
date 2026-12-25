@@ -241,7 +241,9 @@ for po in locale/*/LC_MESSAGES/*.po; do msgfmt -o "${po%.po}.mo" "$po"; done
 ```
 
 The last line makes the languages, run it again after an update. msgfmt is in
-the gettext package. Without it every page is in English.
+the gettext package. Without it every page is in English. Debian 13 and other
+systems with glibc 2.39 or newer also need one installed locale besides C, such
+as en_US.UTF-8.
 
 Edit data/config.inc.php if you wish to change to using mysql database
 instead of sqlite.

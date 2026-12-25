@@ -449,6 +449,16 @@ function tbRunDelete($devices)
     return array($ok, $lines ? $lines : t('This device is not in the list.'));
 }
 
+/* An address or a name, with or without a port. */
+function tbIsAddress($ip)
+{
+    if (!is_string($ip) || strlen($ip) > 64)
+        return false;
+    $host = preg_replace('/^([^:]+|\[.*\]):\d+$/D', '$1', $ip);
+    return filter_var($host, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) !== false ||
+        tbParseHost($host) !== false;
+}
+
 /*
  * By id when there is one, two rows can share an address. A name or a
  * password of NULL keeps the stored one.
@@ -457,7 +467,7 @@ function tbRunEdit($id, $old_ip, $name, $ip, $password)
 {
     if ($password === TB_SAVED)
         $password = NULL;
-    if ($ip === '')
+    if (!tbIsAddress($ip))
         return array(false, t('A device needs an address.'));
     if ($id > 0) {
         $row = dbDeviceId($id);

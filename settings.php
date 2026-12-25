@@ -29,7 +29,7 @@ if (isset($_POST['mqtt_host'])) {
     dbSettingsUpdate('mqtt_host',trim($_POST['mqtt_host']));
 }
 if (isset($_POST['mqtt_port'])) {
-    dbSettingsUpdate('mqtt_port',intval($_POST['mqtt_port']));
+    dbSettingsUpdate('mqtt_port',intval($_POST['mqtt_port']) ?: 1883);
 }
 if (isset($_POST['mqtt_user'])) {
     dbSettingsUpdate('mqtt_user',$_POST['mqtt_user']);

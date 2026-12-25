@@ -224,7 +224,13 @@ function tbSetupLocale($lang = NULL)
         // actually steer the catalogue lookup here, not setlocale.
         putenv('LANGUAGE='.$lang);
         putenv('LC_ALL='.$lang);
-        setlocale(LC_ALL, $lang.'.UTF-8', $lang, 'C.UTF-8', 'C');
+        // The C library of Debian does not translate while the locale is C or
+        // C.UTF-8, since glibc 2.39. Any other one that is installed will
+        // do, LANGUAGE says which catalogue it is.
+        $part = explode('-', $lang);
+        setlocale(LC_ALL, $lang.'.UTF-8', $lang, $part[0].'_'.
+            strtoupper(end($part)).'.UTF-8', 'en_US.UTF-8', 'en_GB.UTF-8',
+            'de_DE.UTF-8', 'C.UTF-8', 'C');
         bindtextdomain(TB_TEXTDOMAIN, tbLocaleDir());
         if (function_exists('bind_textdomain_codeset'))
             bind_textdomain_codeset(TB_TEXTDOMAIN, 'UTF-8');

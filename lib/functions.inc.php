@@ -2292,6 +2292,25 @@ function statusIdentity($status, $type, &$name, &$version, &$mac, &$hostname)
     }
 }
 
+/*
+ * True when a device of the list still answers at its old address. Whoever
+ * says to be it at another one is not, or there are two with one mac.
+ */
+function tbStillThere($id, $ip)
+{
+    $row = dbDeviceId($id);
+    if ($row === false || $row['ip'] === $ip ||
+            dbNormalizeMac($row['mac']) === '')
+        return false;
+    $who = tbWhoAnswers($row);
+    if ($who === false ||
+            dbNormalizeMac($who['mac']) !== dbNormalizeMac($row['mac']))
+        return false;
+    tbLog('discover', $ip.': says to be '.$row['name'].', which still '.
+        'answers at '.$row['ip']);
+    return true;
+}
+
 /* $ok tells whether the device is in the list now, the text is for people. */
 function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false, $type=null, &$ok=null)
 {
@@ -2374,6 +2393,9 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
                 ($mac!==''?$mac:'(none)').' hostname='.
                 ($hostname!==''?$hostname:'(none)').' type='.$type);
             if (($id=dbDeviceFind($ip,$mac,$hostname))>0) {
+                if (tbStillThere($id, $ip))
+                    return sprintf(t('%1$s: %2$s already exists in the '.
+                        'database!'), $ip, dbDeviceId($id)['name']);
                 tbDebug('discover', $ip.': matched existing device id '.
                     $id.', updating it');
                 if (!isset($settings['autoupdate_name']) || (isset($settings['autoupdate_name']) && $settings['autoupdate_name']=='Y'))
@@ -2418,6 +2440,9 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
                 ($hostname!==''?$hostname:'(none)'));
             $id=dbDeviceFind($ip,$mac,$hostname);
             if ($id>0) {
+                if (tbStillThere($id, $ip))
+                    return sprintf(t('%1$s: %2$s already exists in the '.
+                        'database!'), $ip, dbDeviceId($id)['name']);
                 if (!isset($settings['autoupdate_name']) || (isset($settings['autoupdate_name']) && $settings['autoupdate_name']=='Y') && isset($name))
                     $newname=$name;
                 if(($ok=dbDeviceUpdate($id,isset($newname)?$newname:NULL,$ip,isset($version)?$version:NULL,$password,isset($mac)?$mac:NULL,$type,$hostname)))

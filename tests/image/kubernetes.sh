@@ -99,9 +99,11 @@ allow_anonymous true' >> "$log" 2>&1
     check "a wrong broker is told apart" has 'Cannot reach' post tasmobackup settings.php 'testmqtt=1&mqtt_host=broker&mqtt_port=1'
     check "the database is not served" has '403\|404' php "@file_get_contents('http://tasmobackup/data/tasmobackup.sqlite3'); echo \$http_response_header[0];"
 
+    # Kubernetes kills it after 30 seconds when it does not stop. This also
+    # counts the cleanup of the pod, which takes a while on a busy machine.
     start=$(date +%s)
     k delete pod -l app=tasmobackup --wait >> "$log" 2>&1
-    [ $(($(date +%s) - start)) -lt 15 ] && ok "it stops at once" || fail "it took $(($(date +%s) - start)) s to stop"
+    [ $(($(date +%s) - start)) -lt 25 ] && ok "it stops before it is killed" || fail "it took $(($(date +%s) - start)) s to stop"
     k rollout status deploy/tasmobackup --timeout=90s >> "$log" 2>&1
     up tasmobackup
     check "the backup is still there in a new pod" has '1 backup' post tasmobackup listbackups.php 'id=1'

@@ -8,12 +8,6 @@
  * data- attributes.
  */
 
-/* Home Assistant's proxy sets this header, nothing else does. */
-function tbInHomeAssistant()
-{
-    return isset($_SERVER['HTTP_X_INGRESS_PATH']);
-}
-
 /*
  * Stands for a saved password in a form, so the page itself has none. It
  * looks like the dots it always was, and coming back it changes nothing.
@@ -55,7 +49,7 @@ function TBHeader($title='', $active='', $redirect=false)
     $v = '?v='.rawurlencode($GLOBALS['VERSION']);
 ?>
 <!DOCTYPE html>
-<html lang="<?php echo tbHtml(tbLang()); ?>"<?php if (tbLang() === 'he') echo ' dir="rtl"'; ?> data-theme="<?php echo $theme; ?>"<?php if (tbInHomeAssistant()) echo ' data-ha'; ?>>
+<html lang="<?php echo tbHtml(tbLang()); ?>"<?php if (tbLang() === 'he') echo ' dir="rtl"'; ?> data-theme="<?php echo $theme; ?>">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

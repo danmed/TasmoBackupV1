@@ -8,6 +8,7 @@ Michael Geiger found most of these and sent the fixes. Thank you.
 
 ## Changes
 
+- The theme keeps working in Home Assistant 2027.12, which no longer sends the header it used
 - A restore to a device that is not in the list asks first. Choose Restore again to do it anyway
 - A device that still answers at its old address stays there when another one says to be it
 - A device that is listed by its name keeps it when a scan finds its address

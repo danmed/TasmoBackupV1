@@ -449,12 +449,6 @@ function () {
         'a script that sent an empty password got the saved one');
 });
 
-test('home assistant mode follows its proxy header', function () {
-    assertTrue(strpos(tb_web('index.php'), ' data-ha>') === false);
-    assertTrue(strpos(tb_web('index.php', null,
-        array('X-Ingress-Path: /api/hassio_ingress/x')), ' data-ha>') !== false);
-});
-
 test('mqtt can be switched off without losing the broker', function () {
     $offered = function () {
         return strpos(tb_web('index.php'), 'value="mqtt"') !== false;

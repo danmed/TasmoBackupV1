@@ -307,6 +307,29 @@ async function settings() {
   await picture('dark');
 }
 
+// A page of the same server around ours that has the colors of Home Assistant.
+// Nothing else tells us that we are in there.
+async function homeAssistant() {
+  const inside = color => page(`(async () => {
+    document.documentElement.style.setProperty('--primary-background-color', '${color}');
+    const f = document.createElement('iframe');
+    f.src = 'settings.php';
+    document.body.replaceChildren(f);
+    await new Promise(r => f.onload = r);
+    const r = f.contentDocument.documentElement;
+    return [r.className, getComputedStyle(r).getPropertyValue('--tb-bg').trim(), r.dataset.mode];
+  })()`);
+  await page(`(async () => {
+    const f = new FormData($('#tb_act'));
+    f.set('theme', 'auto');
+    await fetch('settings.php', { method: 'POST', body: f });
+  })()`);
+  await open('health.php');
+  await check('home assistant around it is followed', () => inside('#102030'), ['in-ha', '#102030', 'dark']);
+  await check('any other page is not', async () => (await inside(''))[0], '');
+  await open('index.php');
+}
+
 // Nothing may jump because of a click, a word typed or a mark shown.
 async function still() {
   const remember = () => page(`(() => {
@@ -402,7 +425,7 @@ async function languages() {
 }
 
 try {
-  for (const part of [list, picking, menus, adding, device, settings, still, languages])
+  for (const part of [list, picking, menus, adding, device, settings, homeAssistant, still, languages])
     await part();
 } catch (e) {
   await check('the test ran to its end: ' + e.message, false);

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-24 16:21+0000\n"
+"POT-Creation-Date: 2026-12-27 06:21+0000\n"
 "Language: lt\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -21,48 +21,48 @@ msgstr "Suplanuotas atsarginių kopijų kūrimas išjungtas."
 msgid "You didn't select any devices."
 msgstr "Nepasirinkote nė vieno įrenginio."
 
-#: index.php:58 listbackups.php:16
+#: index.php:60 listbackups.php:16
 msgid "None of the selected backups could be found."
 msgstr "Nerasta nė vienos iš pasirinktų atsarginių kopijų."
 
-#: index.php:85
+#: index.php:87
 #, php-format
 msgid "%s: latest backup locked"
 msgstr "%s: paskutinė atsarginė kopija užrakinta"
 
-#: index.php:86
+#: index.php:88
 #, php-format
 msgid "%s: no backup to lock yet"
 msgstr "%s: dar nėra atsarginės kopijos, kurią būtų galima užrakinti"
 
-#: index.php:95
+#: index.php:97
 msgid "No backups were available for the selected devices."
 msgstr "Pasirinkti įrenginiai neturi atsarginių kopijų."
 
-#: index.php:103
+#: index.php:105
 msgid "Enter a command to send."
 msgstr "Įveskite komandą, kurią norite siųsti."
 
-#: index.php:109
+#: index.php:111
 #, php-format
 msgid "%s: WLED devices do not support console commands."
 msgstr "%s: WLED įrenginiai nepalaiko konsolės komandų."
 
-#: index.php:116
+#: index.php:118
 #, php-format
 msgid "%s: command sent"
 msgstr "%s: komanda išsiųsta"
 
-#: index.php:117
+#: index.php:119
 #, php-format
 msgid "%s: command failed"
 msgstr "%s: komandos įvykdyti nepavyko"
 
-#: index.php:153 index.php:170 index.php:221 scan.php:123
+#: index.php:155 index.php:172 index.php:223 scan.php:126
 msgid "Add devices"
 msgstr "Pridėti įrenginių"
 
-#: index.php:153
+#: index.php:155
 msgid ""
 "Find the Tasmota, WLED and OpenBeken devices on your network to start "
 "backing them up."
@@ -70,140 +70,140 @@ msgstr ""
 "Raskite savo tinkle Tasmota, WLED ir OpenBeken įrenginius ir pradėkite kurti "
 "jų atsargines kopijas."
 
-#: index.php:153
+#: index.php:155
 msgid "No devices yet"
 msgstr "Įrenginių dar nėra"
 
-#: index.php:159
+#: index.php:161
 msgid "Search"
 msgstr "Ieškoti"
 
-#: index.php:161
+#: index.php:163
 #, php-format
 msgid "All %d"
 msgstr "Visi %d"
 
-#: index.php:163
+#: index.php:165
 #, php-format
 msgid "Overdue %d"
 msgstr "Vėluoja %d"
 
-#: index.php:165
+#: index.php:167
 #, php-format
 msgid "Never backed up %d"
 msgstr "Be kopijos %d"
 
-#: index.php:169
+#: index.php:171
 msgid "Back up all"
 msgstr "Kurti visų kopijas"
 
-#: index.php:169 listbackups.php:128
+#: index.php:171 index.php:203 listbackups.php:140
 msgid "Backing up..."
 msgstr "Kuriama kopija..."
 
-#: index.php:172
+#: index.php:174
 msgid "Send a command"
 msgstr "Siųsti komandą"
 
-#: index.php:173
+#: index.php:175
 msgid "Console command"
 msgstr "Konsolės komanda"
 
-#: index.php:173
+#: index.php:175
 msgid "Runs on every selected Tasmota and OpenBeken device."
 msgstr "Vykdoma kiekviename pasirinktame Tasmota ir OpenBeken įrenginyje."
 
-#: index.php:174
+#: index.php:176
 msgid "Send"
 msgstr "Siųsti"
 
-#: index.php:174
+#: index.php:176
 msgid "Sending..."
 msgstr "Siunčiama..."
 
-#: index.php:178 listbackups.php:153
+#: index.php:180 listbackups.php:165
 #, php-format
 msgid "%d selected"
 msgstr "Pasirinkta: %d"
 
-#: index.php:179 index.php:188 listbackups.php:154 listbackups.php:163
-#: scan.php:128
+#: index.php:181 index.php:190 listbackups.php:166 listbackups.php:175
+#: scan.php:131
 msgid "Select all"
 msgstr "Pasirinkti viską"
 
-#: index.php:180 listbackups.php:155 listbackups.php:180 listbackups.php:201
+#: index.php:182 listbackups.php:167 listbackups.php:192 listbackups.php:213
 msgid "Download"
 msgstr "Atsisiųsti"
 
-#: index.php:181
+#: index.php:183
 msgid "Lock latest"
 msgstr "Užrakinti paskutinę"
 
-#: index.php:182
+#: index.php:184
 msgid "Command"
 msgstr "Komanda"
 
-#: index.php:183 lib/ui.inc.php:226 lib/ui.inc.php:231 listbackups.php:158
-#: listbackups.php:184 listbackups.php:189
+#: index.php:185 lib/ui.inc.php:220 lib/ui.inc.php:225 listbackups.php:170
+#: listbackups.php:196 listbackups.php:201
 msgid "Delete"
 msgstr "Ištrinti"
 
-#: index.php:183
+#: index.php:185
 msgid "Delete the selected devices?"
 msgstr "Ištrinti pasirinktus įrenginius?"
 
-#: index.php:183
+#: index.php:185
 msgid "This also deletes their backups."
 msgstr "Bus ištrintos ir jų atsarginės kopijos."
 
-#: index.php:184 listbackups.php:159
+#: index.php:186 listbackups.php:171
 msgid "Clear selection"
 msgstr "Išvalyti pasirinkimą"
 
-#: index.php:188 listbackups.php:211 scan.php:128 settings.php:211
+#: index.php:190 listbackups.php:223 scan.php:131 settings.php:210
 msgid "Name"
 msgstr "Pavadinimas"
 
-#: index.php:189 listbackups.php:134 listbackups.php:212 scan.php:128
-#: settings.php:211
+#: index.php:191 listbackups.php:146 listbackups.php:224 scan.php:131
+#: settings.php:210
 msgid "IP address"
 msgstr "IP adresas"
 
-#: index.php:190 listbackups.php:138
+#: index.php:192 listbackups.php:87 listbackups.php:150
 msgid "MAC address"
 msgstr "MAC adresas"
 
-#: index.php:191 listbackups.php:140 scan.php:128 settings.php:211
+#: index.php:193 listbackups.php:152 scan.php:131 settings.php:210
 msgid "Firmware"
 msgstr "Programinė įranga"
 
-#: index.php:192 listbackups.php:101 listbackups.php:148 settings.php:217
+#: index.php:194 listbackups.php:113 listbackups.php:160 settings.php:216
 msgid "Backups"
 msgstr "Atsarginės kopijos"
 
-#: index.php:192 listbackups.php:142 settings.php:212
+#: index.php:194 listbackups.php:154 settings.php:211
 msgid "Last backup"
 msgstr "Paskutinė kopija"
 
-#: index.php:199 listbackups.php:128
+#: index.php:201 listbackups.php:140
 msgid "Back up now"
 msgstr "Kurti kopiją"
 
-#: index.php:202 listbackups.php:127 listbackups.php:130
+#: index.php:204 listbackups.php:139 listbackups.php:142
 msgid "Edit"
 msgstr "Redaguoti"
 
-#: index.php:205 lib/ui.inc.php:334 listbackups.php:198
+#: index.php:207 lib/ui.inc.php:328 listbackups.php:210
 #, php-format
 msgid "Select %s"
 msgstr "Pasirinkti %s"
 
-#: index.php:213 listbackups.php:129 listbackups.php:201
+#: index.php:215 listbackups.php:141 listbackups.php:213
 #, php-format
 msgid "Actions for %s"
 msgstr "%s veiksmai"
 
-#: index.php:217
+#: index.php:219
 #, php-format
 msgid "%d device"
 msgid_plural "%d devices"
@@ -211,41 +211,41 @@ msgstr[0] "%d įrenginys"
 msgstr[1] "%d įrenginiai"
 msgstr[2] "%d įrenginių"
 
-#: index.php:226
+#: index.php:228
 msgid "Ask over MQTT"
 msgstr "Klausti per MQTT"
 
-#: index.php:226
+#: index.php:228
 msgid "Scan the network"
 msgstr "Skenuoti tinklą"
 
-#: index.php:230
+#: index.php:232
 msgid "Address or range"
 msgstr "Adresas arba intervalas"
 
-#: index.php:230
+#: index.php:232
 #, php-format
 msgid "For example %1$s or %2$s"
 msgstr "Pavyzdžiui, %1$s arba %2$s"
 
-#: index.php:232
+#: index.php:234
 msgid "Group topic"
 msgstr "MQTT grupės tema"
 
-#: index.php:234
+#: index.php:236
 msgid "Device password"
 msgstr "Įrenginio slaptažodis"
 
-#: index.php:234
+#: index.php:236
 msgid "Leave empty to use the default password from the settings."
 msgstr ""
 "Palikite tuščią, jei norite naudoti numatytąjį slaptažodį iš nustatymų."
 
-#: index.php:235
+#: index.php:237
 msgid "Find devices"
 msgstr "Ieškoti įrenginių"
 
-#: index.php:235 scan.php:61
+#: index.php:237 scan.php:62
 msgid "Searching..."
 msgstr "Ieškoma..."
 
@@ -257,84 +257,85 @@ msgstr ""
 "Ši užklausa atėjo ne iš TasmoBackup puslapio. Įkelkite puslapį iš naujo ir "
 "bandykite dar kartą."
 
-#: lib/functions.inc.php:2312 lib/functions.inc.php:2385
-#: lib/functions.inc.php:2427
+#: lib/functions.inc.php:2418 lib/functions.inc.php:2487
+#: lib/functions.inc.php:2497 lib/functions.inc.php:2534
+#: lib/functions.inc.php:2542
 #, php-format
 msgid "%1$s: %2$s already exists in the database!"
 msgstr "%1$s: %2$s jau yra duomenų bazėje!"
 
-#: lib/functions.inc.php:2318
+#: lib/functions.inc.php:2425
 #, php-format
 msgid "%s: Device not found."
 msgstr "%s: Įrenginys nerastas."
 
-#: lib/functions.inc.php:2331 lib/functions.inc.php:2400
+#: lib/functions.inc.php:2440 lib/functions.inc.php:2512 listbackups.php:83
 #, php-format
 msgid "%s: Device not responding to status request."
 msgstr "%s: Įrenginys neatsako į būsenos užklausą."
 
-#: lib/functions.inc.php:2359
+#: lib/functions.inc.php:2468
 #, php-format
 msgid "%s: Device not responding to status5 request."
 msgstr "%s: Įrenginys neatsako į status5 užklausą."
 
-#: lib/functions.inc.php:2368
+#: lib/functions.inc.php:2477
 #, php-format
 msgid "%s: Device not responding to status2 request."
 msgstr "%s: Įrenginys neatsako į status2 užklausą."
 
-#: lib/functions.inc.php:2382 lib/functions.inc.php:2424
+#: lib/functions.inc.php:2494 lib/functions.inc.php:2539
 #, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s: %2$s informacija atnaujinta!"
 
-#: lib/functions.inc.php:2393 lib/functions.inc.php:2437
+#: lib/functions.inc.php:2505 lib/functions.inc.php:2552
 #, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s: %2$s sėkmingai pridėtas!"
 
-#: lib/functions.inc.php:2397
+#: lib/functions.inc.php:2509
 #, php-format
 msgid "%1$s: Error adding %2$s to the database."
 msgstr "%1$s: Klaida pridedant %2$s į duomenų bazę."
 
-#: lib/functions.inc.php:2442
+#: lib/functions.inc.php:2557
 #, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s: Šis įrenginys jau yra duomenų bazėje!"
 
-#: lib/ui.inc.php:65
+#: lib/ui.inc.php:59
 #, php-format
 msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
-#: lib/ui.inc.php:73 listbackups.php:104 listbackups.php:125 scan.php:57
-#: settings.php:229
+#: lib/ui.inc.php:67 listbackups.php:116 listbackups.php:137 scan.php:58
+#: settings.php:228
 msgid "Devices"
 msgstr "Įrenginiai"
 
-#: lib/ui.inc.php:73 settings.php:196 settings.php:203
+#: lib/ui.inc.php:67 settings.php:196 settings.php:203
 msgid "Settings"
 msgstr "Nustatymai"
 
-#: lib/ui.inc.php:84
+#: lib/ui.inc.php:78
 #, php-format
 msgid "TasmoBackup %s by Dan Medhurst"
 msgstr "TasmoBackup %s, autorius Dan Medhurst"
 
-#: lib/ui.inc.php:85
+#: lib/ui.inc.php:79
 msgid "Cancel"
 msgstr "Atšaukti"
 
-#: lib/ui.inc.php:149
+#: lib/ui.inc.php:143
 msgid "No matching records found"
 msgstr "Atitikmenų nerasta"
 
-#: lib/ui.inc.php:156
+#: lib/ui.inc.php:150
 msgid "Close"
 msgstr "Uždaryti"
 
-#: lib/ui.inc.php:181
+#: lib/ui.inc.php:175
 msgid ""
 "This backup is from before Tasmota 9.1. On 16.1 or newer its relays and "
 "buttons would be wrong. Restore it on Tasmota 9.1 to 16.0 and update after "
@@ -344,36 +345,36 @@ msgstr ""
 "versijoje relės ir mygtukai būtų neteisingi. Atkurkite ją su Tasmota nuo 9.1 "
 "iki 16.0 ir tik tada atnaujinkite."
 
-#: lib/ui.inc.php:210
+#: lib/ui.inc.php:204
 msgid "Open device page"
 msgstr "Atidaryti įrenginio puslapį"
 
-#: lib/ui.inc.php:217
+#: lib/ui.inc.php:211
 msgid "Open console"
 msgstr "Atidaryti konsolę"
 
-#: lib/ui.inc.php:219
+#: lib/ui.inc.php:213
 msgid "Firmware upgrade"
 msgstr "Programinės įrangos atnaujinimas"
 
-#: lib/ui.inc.php:229
+#: lib/ui.inc.php:223
 #, php-format
 msgid "Delete %s?"
 msgstr "Ištrinti įrenginį %s?"
 
-#: lib/ui.inc.php:230
+#: lib/ui.inc.php:224
 msgid "This also deletes its backups."
 msgstr "Bus ištrintos ir įrenginio atsarginės kopijos."
 
-#: lib/ui.inc.php:239
+#: lib/ui.inc.php:233
 msgid "Never"
 msgstr "Niekada"
 
-#: lib/ui.inc.php:242
+#: lib/ui.inc.php:236
 msgid "Just now"
 msgstr "Ką tik"
 
-#: lib/ui.inc.php:244
+#: lib/ui.inc.php:238
 #, php-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
@@ -381,7 +382,7 @@ msgstr[0] "Prieš %d minutę"
 msgstr[1] "Prieš %d minutes"
 msgstr[2] "Prieš %d minučių"
 
-#: lib/ui.inc.php:247
+#: lib/ui.inc.php:241
 #, php-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
@@ -389,7 +390,7 @@ msgstr[0] "Prieš %d valandą"
 msgstr[1] "Prieš %d valandas"
 msgstr[2] "Prieš %d valandų"
 
-#: lib/ui.inc.php:249
+#: lib/ui.inc.php:243
 #, php-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
@@ -397,7 +398,7 @@ msgstr[0] "Prieš %d dieną"
 msgstr[1] "Prieš %d dienas"
 msgstr[2] "Prieš %d dienų"
 
-#: lib/ui.inc.php:297 listbackups.php:205
+#: lib/ui.inc.php:291 listbackups.php:217
 #, php-format
 msgid "%d backup"
 msgid_plural "%d backups"
@@ -405,69 +406,69 @@ msgstr[0] "%d kopija"
 msgstr[1] "%d kopijos"
 msgstr[2] "%d kopijų"
 
-#: lib/ui.inc.php:321
+#: lib/ui.inc.php:315
 msgid "Already in the list"
 msgstr "Jau yra sąraše"
 
-#: lib/ui.inc.php:325
+#: lib/ui.inc.php:319
 #, php-format
 msgid "In the list as %1$s at %2$s"
 msgstr "Sąraše kaip %1$s, adresas %2$s"
 
-#: lib/ui.inc.php:354
+#: lib/ui.inc.php:348
 msgid "Enter a broker first."
 msgstr "Pirmiausia įveskite brokerį."
 
-#: lib/ui.inc.php:358
+#: lib/ui.inc.php:352
 #, php-format
 msgid "Cannot reach %1$s: %2$s"
 msgstr "Nepavyksta pasiekti %1$s: %2$s"
 
-#: lib/ui.inc.php:363
+#: lib/ui.inc.php:357
 msgid "The broker refused the username or password."
 msgstr "Brokeris atmetė naudotojo vardą arba slaptažodį."
 
-#: lib/ui.inc.php:364 settings.php:253
+#: lib/ui.inc.php:358 settings.php:252
 msgid "The broker did not answer."
 msgstr "Brokeris neatsakė."
 
-#: lib/ui.inc.php:366
+#: lib/ui.inc.php:360
 msgid "Connected."
 msgstr "Prisijungta."
 
-#: lib/ui.inc.php:398
+#: lib/ui.inc.php:392 listbackups.php:85
 #, php-format
 msgid "%1$s: a device that is not in the list answers at %2$s."
 msgstr "%1$s: adresu %2$s atsako įrenginys, kurio nėra sąraše."
 
-#: lib/ui.inc.php:401
+#: lib/ui.inc.php:395
 #, php-format
 msgid "%s: backup failed"
 msgstr "%s: nepavyko sukurti atsarginės kopijos"
 
-#: lib/ui.inc.php:402
+#: lib/ui.inc.php:396
 #, php-format
 msgid "%s: backed up"
 msgstr "%s: atsarginė kopija sukurta"
 
-#: lib/ui.inc.php:405 lib/ui.inc.php:449 listbackups.php:102
+#: lib/ui.inc.php:399 lib/ui.inc.php:461 listbackups.php:114
 msgid "This device is not in the list."
 msgstr "Šio įrenginio sąraše nėra."
 
-#: lib/ui.inc.php:410
+#: lib/ui.inc.php:422
 #, php-format
 msgid "%1$s now has the address %2$s, so nothing was done."
 msgstr "Adresą %2$s dabar turi %1$s, todėl nieko nebuvo padaryta."
 
-#: lib/ui.inc.php:417
+#: lib/ui.inc.php:429
 msgid "All devices are already being backed up."
 msgstr "Visų įrenginių atsarginės kopijos jau kuriamos."
 
-#: lib/ui.inc.php:420
+#: lib/ui.inc.php:432
 msgid "All backups are up to date"
 msgstr "Visos atsarginės kopijos yra naujausios"
 
-#: lib/ui.inc.php:423
+#: lib/ui.inc.php:435
 #, php-format
 msgid "%d backup completed successfully!"
 msgid_plural "All %d backups completed successfully!"
@@ -475,36 +476,36 @@ msgstr[0] "Sėkmingai sukurta %d atsarginė kopija!"
 msgstr[1] "Sėkmingai sukurtos visos %d atsarginės kopijos!"
 msgstr[2] "Sėkmingai sukurtos visos %d atsarginių kopijų!"
 
-#: lib/ui.inc.php:426
+#: lib/ui.inc.php:438
 #, php-format
 msgid "%1$d of %2$d backups failed."
 msgstr "Nepavykusios atsarginės kopijos: %1$d iš %2$d."
 
-#: lib/ui.inc.php:443
+#: lib/ui.inc.php:455
 #, php-format
 msgid "%s deleted successfully from the database."
 msgstr "%s ištrintas iš duomenų bazės."
 
-#: lib/ui.inc.php:445
+#: lib/ui.inc.php:457
 #, php-format
 msgid "%s has locked backups. Unlock them first."
 msgstr "%s turi užrakintų atsarginių kopijų. Pirmiausia jas atrakinkite."
 
-#: lib/ui.inc.php:446
+#: lib/ui.inc.php:458
 #, php-format
 msgid "Error deleting %s"
 msgstr "Klaida trinant %s"
 
-#: lib/ui.inc.php:461
+#: lib/ui.inc.php:492
 msgid "A device needs an address."
 msgstr "Įrenginiui reikia adreso."
 
-#: lib/ui.inc.php:475
+#: lib/ui.inc.php:505
 #, php-format
 msgid "%s updated successfully"
 msgstr "%s sėkmingai atnaujintas"
 
-#: lib/ui.inc.php:477
+#: lib/ui.inc.php:507
 #, php-format
 msgid "Error updating record for %1$s %2$s"
 msgstr "Klaida atnaujinant įrašą %1$s %2$s"
@@ -513,7 +514,7 @@ msgstr "Klaida atnaujinant įrašą %1$s %2$s"
 msgid "You didn't select any backups."
 msgstr "Nepasirinkote nė vienos atsarginės kopijos."
 
-#: listbackups.php:38 listbackups.php:186
+#: listbackups.php:38 listbackups.php:198
 msgid "Locked backups cannot be deleted"
 msgstr "Užrakintų atsarginių kopijų ištrinti negalima"
 
@@ -529,82 +530,82 @@ msgstr[0] "%d užrakinta atsarginė kopija neištrinta."
 msgstr[1] "%d užrakintos atsarginės kopijos neištrintos."
 msgstr[2] "%d užrakintų atsarginių kopijų neištrinta."
 
-#: listbackups.php:83
+#: listbackups.php:88 listbackups.php:95
 msgid "Nothing was restored yet, choose Restore again to do it anyway."
 msgstr ""
 "Dar niekas neatkurta, jei vis tiek norite tai padaryti, dar kartą "
 "pasirinkite Atkurti."
 
-#: listbackups.php:90
+#: listbackups.php:102
 #, php-format
 msgid "Restore sent to %s, the device reboots to apply it"
 msgstr ""
 "Atsarginė kopija išsiųsta į %s, įrenginys paleidžiamas iš naujo, kad ją "
 "pritaikytų"
 
-#: listbackups.php:93
+#: listbackups.php:105
 #, php-format
 msgid "Restore to %s failed, the device did not accept the upload"
 msgstr "Nepavyko atkurti %s, įrenginys nepriėmė įkeliamo failo"
 
-#: listbackups.php:119 settings.php:250
+#: listbackups.php:131 settings.php:249
 msgid "Password"
 msgstr "Slaptažodis"
 
-#: listbackups.php:119
+#: listbackups.php:131
 msgid "Settings PIN"
 msgstr "Nustatymų PIN"
 
-#: listbackups.php:136
+#: listbackups.php:148
 msgid "Hostname"
 msgstr "Mazgo vardas"
 
-#: listbackups.php:141
+#: listbackups.php:153
 msgid "None"
 msgstr "Nėra"
 
-#: listbackups.php:141
+#: listbackups.php:153
 msgid "Saved"
 msgstr "Išsaugotas"
 
-#: listbackups.php:145
+#: listbackups.php:157
 msgid "Back up now to make the first one."
 msgstr "Sukurkite pirmąją kopiją dabar."
 
-#: listbackups.php:145
+#: listbackups.php:157
 msgid "No backups yet"
 msgstr "Atsarginių kopijų dar nėra"
 
-#: listbackups.php:156 listbackups.php:183
+#: listbackups.php:168 listbackups.php:195
 msgid "Lock"
 msgstr "Užrakinti"
 
-#: listbackups.php:157 listbackups.php:182
+#: listbackups.php:169 listbackups.php:194
 msgid "Unlock"
 msgstr "Atrakinti"
 
-#: listbackups.php:158
+#: listbackups.php:170
 msgid "Delete the selected backups?"
 msgstr "Ištrinti pasirinktas atsargines kopijas?"
 
-#: listbackups.php:158
+#: listbackups.php:170
 msgid "Locked backups are kept."
 msgstr "Užrakintos atsarginės kopijos paliekamos."
 
-#: listbackups.php:163
+#: listbackups.php:175
 msgid "Backup"
 msgstr "Atsarginė kopija"
 
-#: listbackups.php:163
+#: listbackups.php:175
 msgid "Version"
 msgstr "Versija"
 
-#: listbackups.php:171
+#: listbackups.php:183
 #, php-format
 msgid "Restore this backup to %s?"
 msgstr "Atkurti šią atsarginę kopiją įrenginyje %s?"
 
-#: listbackups.php:172
+#: listbackups.php:184
 #, php-format
 msgid ""
 "The device gets the settings from the backup of %s. Its current settings are "
@@ -613,32 +614,32 @@ msgstr ""
 "Įrenginys gaus nustatymus iš kopijos %s. Dabartiniai jo nustatymai bus "
 "prarasti."
 
-#: listbackups.php:175 listbackups.php:179 listbackups.php:201
+#: listbackups.php:187 listbackups.php:191 listbackups.php:213
 msgid "Restore"
 msgstr "Atkurti"
 
-#: listbackups.php:188
-msgid "Delete this backup?"
-msgstr "Ištrinti šią atsarginę kopiją?"
-
-#: listbackups.php:199
-msgid "Locked"
-msgstr "Užrakinta"
-
-#: listbackups.php:201
+#: listbackups.php:187 listbackups.php:213
 msgid "Restoring..."
 msgstr "Atkuriama..."
 
-#: listbackups.php:207
+#: listbackups.php:200
+msgid "Delete this backup?"
+msgstr "Ištrinti šią atsarginę kopiją?"
+
+#: listbackups.php:211
+msgid "Locked"
+msgstr "Užrakinta"
+
+#: listbackups.php:219
 #, php-format
 msgid "Edit %s"
 msgstr "Redaguoti %s"
 
-#: listbackups.php:214 settings.php:203
+#: listbackups.php:226 settings.php:203
 msgid "Save"
 msgstr "Išsaugoti"
 
-#: listbackups.php:214
+#: listbackups.php:226
 msgid "Saving..."
 msgstr "Įrašoma..."
 
@@ -657,11 +658,11 @@ msgstr "Vienu kartu galima skenuoti daugiausia %d adresų."
 msgid "Could not connect to the MQTT broker %s"
 msgstr "Nepavyko prisijungti prie MQTT brokerio %s"
 
-#: scan.php:55
+#: scan.php:56
 msgid "Scan results"
 msgstr "Skenavimo rezultatai"
 
-#: scan.php:109
+#: scan.php:112
 #, php-format
 msgid "%d device added"
 msgid_plural "%d devices added"
@@ -669,11 +670,11 @@ msgstr[0] "Pridėtas %d įrenginys"
 msgstr[1] "Pridėti %d įrenginiai"
 msgstr[2] "Pridėta %d įrenginių"
 
-#: scan.php:112
+#: scan.php:115
 msgid "No new devices found"
 msgstr "Naujų įrenginių nerasta"
 
-#: scan.php:113
+#: scan.php:116
 #, php-format
 msgid "%d new device found"
 msgid_plural "%d new devices found"
@@ -681,12 +682,12 @@ msgstr[0] "Rastas %d naujas įrenginys"
 msgstr[1] "Rasti %d nauji įrenginiai"
 msgstr[2] "Rasta %d naujų įrenginių"
 
-#: scan.php:123
+#: scan.php:126
 #, php-format
 msgid "Add %d selected"
 msgstr "Pridėti pasirinktus (%d)"
 
-#: scan.php:123
+#: scan.php:126
 msgid "Adding..."
 msgstr "Pridedama..."
 
@@ -719,150 +720,147 @@ msgid "Theme"
 msgstr "Tema"
 
 #: settings.php:207
-msgid "Automatic follows the Home Assistant theme"
-msgstr "Automatinė: pagal Home Assistant temą"
+msgid "Automatic follows your system, and in Home Assistant its theme."
+msgstr ""
+"Automatinė: pagal jūsų sistemą, o Home Assistant aplinkoje pagal jos temą."
 
 #: settings.php:208
-msgid "Automatic follows your system"
-msgstr "Automatinė: pagal jūsų sistemą"
-
-#: settings.php:209
 msgid "Language"
 msgstr "Kalba"
 
-#: settings.php:210
+#: settings.php:209
 msgid "Sort devices by"
 msgstr "Įrenginių rikiavimas"
 
-#: settings.php:213
+#: settings.php:212
 msgid "Show hostname"
 msgstr "Rodyti mazgo vardą"
 
-#: settings.php:214
+#: settings.php:213
 msgid "Show MAC address"
 msgstr "Rodyti MAC adresą"
 
-#: settings.php:219
+#: settings.php:218
 msgid "Back up every"
 msgstr "Kurti kopiją kas"
 
-#: settings.php:219
+#: settings.php:218
 msgid "hours"
 msgstr "valandas"
 
-#: settings.php:220
+#: settings.php:219
 msgid "0 turns scheduled backups off"
 msgstr "0 išjungia suplanuotą kopijų kūrimą"
 
-#: settings.php:221
+#: settings.php:220
 msgid "Keep for"
 msgstr "Laikyti"
 
-#: settings.php:221
+#: settings.php:220
 msgid "days"
 msgstr "dienų"
 
-#: settings.php:222
+#: settings.php:221
 msgid "Empty keeps them forever. Locked backups always stay."
 msgstr ""
 "Tuščias laukas reiškia neribotai. Užrakintos atsarginės kopijos lieka visada."
 
-#: settings.php:223
+#: settings.php:222
 msgid "Keep at most"
 msgstr "Laikyti ne daugiau kaip"
 
-#: settings.php:224
+#: settings.php:223
 msgid "per device"
 msgstr "vienam įrenginiui"
 
-#: settings.php:225
+#: settings.php:224
 msgid ""
 "With days set too, only backups older than that are deleted, and at least "
 "this many stay."
 msgstr ""
 "Jei nurodytos ir dienos, trinamos tik senesnės kopijos, o bent tiek jų lieka."
 
-#: settings.php:231
+#: settings.php:230
 msgid "Default password"
 msgstr "Numatytasis slaptažodis"
 
-#: settings.php:232
+#: settings.php:231
 msgid "Name devices by"
 msgstr "Įrenginių pavadinimų šaltinis"
 
-#: settings.php:233
+#: settings.php:232
 msgid "Device name"
 msgstr "Įrenginio pavadinimas"
 
-#: settings.php:233
+#: settings.php:232
 msgid "MQTT topic"
 msgstr "MQTT tema"
 
-#: settings.php:234
+#: settings.php:233
 msgid "Full MQTT topic"
 msgstr "Visa MQTT tema"
 
-#: settings.php:235
+#: settings.php:234
 msgid "Update names on backup"
 msgstr "Atnaujinti pavadinimus kuriant kopiją"
 
-#: settings.php:236
+#: settings.php:235
 msgid "Add new devices automatically"
 msgstr "Automatiškai pridėti naujus įrenginius"
 
-#: settings.php:237
+#: settings.php:236
 msgid "Sends the default password to devices found over MQTT."
 msgstr "Siunčia numatytąjį slaptažodį per MQTT rastiems įrenginiams."
 
-#: settings.php:238
+#: settings.php:237
 msgid "Export devices"
 msgstr "Eksportuoti įrenginius"
 
-#: settings.php:239
+#: settings.php:238
 msgid "CSV"
 msgstr "CSV"
 
-#: settings.php:240
+#: settings.php:239
 msgid "Includes the saved passwords."
 msgstr "Įtraukiami ir išsaugoti slaptažodžiai."
 
-#: settings.php:245
+#: settings.php:244
 msgid "Use MQTT"
 msgstr "Naudoti MQTT"
 
-#: settings.php:246
+#: settings.php:245
 msgid "Finds Tasmota devices through your broker."
 msgstr "Randa Tasmota įrenginius per jūsų brokerį."
 
-#: settings.php:247
+#: settings.php:246
 msgid "Broker"
 msgstr "Brokeris"
 
-#: settings.php:248
+#: settings.php:247
 msgid "Port"
 msgstr "Prievadas"
 
-#: settings.php:249
+#: settings.php:248
 msgid "Username"
 msgstr "Naudotojo vardas"
 
-#: settings.php:254
+#: settings.php:253
 msgid "Test connection"
 msgstr "Tikrinti ryšį"
 
-#: settings.php:254
+#: settings.php:253
 msgid "Testing..."
 msgstr "Tikrinama..."
 
-#: settings.php:257
+#: settings.php:256
 msgid "Advanced"
 msgstr "Išplėstiniai nustatymai"
 
-#: settings.php:259
+#: settings.php:258
 msgid "Include device files"
 msgstr "Įtraukti įrenginio failus"
 
-#: settings.php:260
+#: settings.php:259
 msgid ""
 "Scripts, apps and display settings of Tasmota32, LED maps and palettes of "
 "WLED, files of OpenBeken."
@@ -870,32 +868,32 @@ msgstr ""
 "Tasmota32 scenarijai, programėlės ir ekrano nustatymai, WLED LED žemėlapiai "
 "ir paletės, OpenBeken failai."
 
-#: settings.php:262
+#: settings.php:261
 msgid "Backup folder"
 msgstr "Atsarginių kopijų aplankas"
 
-#: settings.php:263
+#: settings.php:262
 msgid "MQTT group topic"
 msgstr "MQTT grupės tema"
 
-#: settings.php:264
+#: settings.php:263
 msgid "MQTT topic format"
 msgstr "MQTT temos formatas"
 
-#: settings.php:266
+#: settings.php:265
 msgid "Allow public IP addresses"
 msgstr "Leisti viešuosius IP adresus"
 
-#: settings.php:267
+#: settings.php:266
 msgid "When off, MQTT only finds devices on private and link-local addresses."
 msgstr ""
 "Kai išjungta, MQTT randa tik įrenginius su privačiais ir link-local adresais."
 
-#: settings.php:269
+#: settings.php:268
 msgid "Debug log"
 msgstr "Derinimo žurnalas"
 
-#: settings.php:270
+#: settings.php:269
 msgid "Written to the container log."
 msgstr "Rašomas į konteinerio žurnalą."
 

@@ -203,9 +203,8 @@ if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'POST')
 <div class="head stick"><h1><?php echo t('Settings'); ?></h1><span class="sp"></span><button class="b main"><?php echo tbIcon('check-lg').t('Save'); ?></button></div>
 <h2 class="first"><?php echo t('Appearance'); ?></h2><div class="box">
 <?php
-echo tbRow(t('Theme'), $seg, tbInHomeAssistant()
-        ? t('Automatic follows the Home Assistant theme')
-        : t('Automatic follows your system'));
+echo tbRow(t('Theme'), $seg,
+    t('Automatic follows your system, and in Home Assistant its theme.'));
 echo tbRow(t('Language'), tbChoice('language', $languages, $language));
 echo tbRow(t('Sort devices by'), tbChoice('sortoption', array(
     0 => t('Name'), 1 => t('IP address'), 3 => t('Firmware'),

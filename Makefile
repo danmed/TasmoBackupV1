@@ -166,7 +166,7 @@ test-kubernetes:
 
 pot: php-image
 	$(RUN_LANG) sh -c 'xgettext --from-code=UTF-8 --language=PHP \
-	    --keyword=t --keyword=tn:1,2 --package-name=TasmoBackup \
+	    --keyword --keyword=t --keyword=tn:1,2 --package-name=TasmoBackup \
 	    --package-version=$(VERSION) \
 	    --msgid-bugs-address=https://github.com/danmed/TasmoBackupV1/issues \
 	    --add-comments=TRANSLATORS --sort-by-file \

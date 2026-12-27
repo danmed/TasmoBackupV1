@@ -1,5 +1,6 @@
 /* Light, dark or automatic. Inside Home Assistant "auto" means its
-   theme, custom ones included. Runs in <head>, before the first paint. */
+   theme, custom ones included. Runs in <head>, before the first paint.
+   The page around this one tells whether that is Home Assistant. */
 (function () {
   var root = document.documentElement;
   var want = root.dataset.theme || 'auto';
@@ -19,7 +20,7 @@
   };
 
   function homeAssistant() {
-    if (!root.hasAttribute('data-ha') || window.parent === window)
+    if (window.parent === window)
       return null;
     try {
       var el = window.parent.document.documentElement;
@@ -48,8 +49,10 @@
     return light(css.getPropertyValue(map['--tb-text']).trim()) === true;
   }
 
+  var around = homeAssistant();
+
   function apply() {
-    var ha = want === 'auto' ? homeAssistant() : null;
+    var ha = want === 'auto' ? around : null;
     var dark = want === 'dark' || (want === 'auto' && system.matches);
     var css = ha && getComputedStyle(ha);
     Object.keys(map).forEach(function (own) {
@@ -62,7 +65,7 @@
     return ha;
   }
 
-  root.classList.toggle('in-ha', root.hasAttribute('data-ha'));
+  root.classList.toggle('in-ha', around !== null);
   var ha = apply();
   system.addEventListener('change', apply);
   if (ha) new MutationObserver(apply).observe(ha,

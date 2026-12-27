@@ -542,4 +542,26 @@ test('backupall prints what it did', function () {
         'All backups are up to date') !== false);
 });
 
+test('only an address is saved as one, and no port is the usual one',
+function () {
+    foreach (array('192.0.2.5', '192.0.2.5:8080', 'lamp', 'lamp.lan:81',
+            'fe80::1%eth0', '2001:db8::5', '[2001:db8::5]:80') as $good)
+        assertTrue(tbIsAddress($good), $good);
+    foreach (array('', 'http://192.0.2.5/', '192.0.2', '192.0.2.300', 'a/b',
+            'a b', str_repeat('a', 65)) as $bad)
+        assertFalse(tbIsAddress($bad), $bad);
+    tb_reset_devices();
+    dbDeviceAdd('Lamp', '127.0.0.1:1', '1', '', '');
+    $id = dbDevices()[0]['id'];
+    assertTrue(strpos(tb_web('listbackups.php', array('id' => $id,
+        'task' => 'edit', 'name' => 'New', 'ip' => 'http://192.0.2.5/')),
+        'A device needs an address.') !== false);
+    assertSame('Lamp 127.0.0.1:1', dbDevices()[0]['name'].' '.
+        dbDevices()[0]['ip']);
+    foreach (array('' => '1883', '1884' => '1884') as $typed => $port) {
+        tb_web('settings.php', array('mqtt_port' => $typed));
+        assertSame($port, (string)dbLoadSettings()['mqtt_port']);
+    }
+});
+
 tb_test_exit();

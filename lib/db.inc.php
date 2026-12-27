@@ -14,6 +14,8 @@ define('TB_SCHEMA_VERSION', 6);
 
 $DBType = empty($DBType) ? 'sqlite' : strtolower($DBType);
 $GLOBALS['DBType'] = $DBType;
+// The way back in for who is locked out, see access.inc.php.
+$GLOBALS['AccessOff'] = !empty($AccessOff);
 
 /*
  * The mysql connection. $server goes into the dsn as it is, so

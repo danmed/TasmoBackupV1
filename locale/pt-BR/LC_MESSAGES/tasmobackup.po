@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-27 06:21+0000\n"
+"POT-Creation-Date: 2026-12-27 06:04+0000\n"
 "Language: pt-BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -159,12 +159,12 @@ msgstr "Os backups deles também serão excluídos."
 msgid "Clear selection"
 msgstr "Limpar seleção"
 
-#: index.php:190 listbackups.php:223 scan.php:131 settings.php:210
+#: index.php:190 listbackups.php:223 scan.php:131 settings.php:216
 msgid "Name"
 msgstr "Nome"
 
 #: index.php:191 listbackups.php:146 listbackups.php:224 scan.php:131
-#: settings.php:210
+#: settings.php:216 settings.php:297
 msgid "IP address"
 msgstr "Endereço IP"
 
@@ -172,15 +172,15 @@ msgstr "Endereço IP"
 msgid "MAC address"
 msgstr "Endereço MAC"
 
-#: index.php:193 listbackups.php:152 scan.php:131 settings.php:210
+#: index.php:193 listbackups.php:152 scan.php:131 settings.php:216
 msgid "Firmware"
 msgstr "Firmware"
 
-#: index.php:194 listbackups.php:113 listbackups.php:160 settings.php:216
+#: index.php:194 listbackups.php:113 listbackups.php:160 settings.php:222
 msgid "Backups"
 msgstr "Backups"
 
-#: index.php:194 listbackups.php:154 settings.php:211
+#: index.php:194 listbackups.php:154 settings.php:217
 msgid "Last backup"
 msgstr "Último backup"
 
@@ -246,7 +246,22 @@ msgstr "Procurar dispositivos"
 msgid "Searching..."
 msgstr "Procurando..."
 
-#: lib/functions.inc.php:108
+#: lib/access.inc.php:122
+msgid "The access rules of TasmoBackup refuse this request."
+msgstr "As regras de acesso do TasmoBackup recusam esta solicitação."
+
+#: lib/access.inc.php:212
+msgid "Fill in IP addresses or networks, such as 192.0.2.0/24."
+msgstr "Informe endereços IP ou redes, como 192.0.2.0/24."
+
+#: lib/access.inc.php:214
+msgid ""
+"The access rules were not saved, they would have locked you out right away."
+msgstr ""
+"As regras de acesso não foram salvas, elas teriam bloqueado o seu acesso na "
+"hora."
+
+#: lib/functions.inc.php:110
 msgid ""
 "This request did not come from a TasmoBackup page. Reload the page and try "
 "again."
@@ -254,49 +269,49 @@ msgstr ""
 "Esta solicitação não veio de uma página do TasmoBackup. Recarregue a página "
 "e tente novamente."
 
-#: lib/functions.inc.php:2418 lib/functions.inc.php:2487
-#: lib/functions.inc.php:2497 lib/functions.inc.php:2534
-#: lib/functions.inc.php:2542
+#: lib/functions.inc.php:2420 lib/functions.inc.php:2489
+#: lib/functions.inc.php:2499 lib/functions.inc.php:2536
+#: lib/functions.inc.php:2544
 #, php-format
 msgid "%1$s: %2$s already exists in the database!"
 msgstr "%1$s: %2$s já existe no banco de dados!"
 
-#: lib/functions.inc.php:2425
+#: lib/functions.inc.php:2427
 #, php-format
 msgid "%s: Device not found."
 msgstr "%s: Dispositivo não encontrado."
 
-#: lib/functions.inc.php:2440 lib/functions.inc.php:2512 listbackups.php:83
+#: lib/functions.inc.php:2442 lib/functions.inc.php:2514 listbackups.php:83
 #, php-format
 msgid "%s: Device not responding to status request."
 msgstr "%s: O dispositivo não responde à solicitação de status."
 
-#: lib/functions.inc.php:2468
+#: lib/functions.inc.php:2470
 #, php-format
 msgid "%s: Device not responding to status5 request."
 msgstr "%s: O dispositivo não responde à solicitação status5."
 
-#: lib/functions.inc.php:2477
+#: lib/functions.inc.php:2479
 #, php-format
 msgid "%s: Device not responding to status2 request."
 msgstr "%s: O dispositivo não responde à solicitação status2."
 
-#: lib/functions.inc.php:2494 lib/functions.inc.php:2539
+#: lib/functions.inc.php:2496 lib/functions.inc.php:2541
 #, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s: as informações de %2$s foram atualizadas!"
 
-#: lib/functions.inc.php:2505 lib/functions.inc.php:2552
+#: lib/functions.inc.php:2507 lib/functions.inc.php:2554
 #, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s: %2$s foi adicionado com sucesso!"
 
-#: lib/functions.inc.php:2509
+#: lib/functions.inc.php:2511
 #, php-format
 msgid "%1$s: Error adding %2$s to the database."
 msgstr "%1$s: Erro ao adicionar %2$s ao banco de dados."
 
-#: lib/functions.inc.php:2557
+#: lib/functions.inc.php:2559
 #, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s: Este dispositivo já existe no banco de dados!"
@@ -307,11 +322,11 @@ msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
 #: lib/ui.inc.php:67 listbackups.php:116 listbackups.php:137 scan.php:58
-#: settings.php:228
+#: settings.php:234
 msgid "Devices"
 msgstr "Dispositivos"
 
-#: lib/ui.inc.php:67 settings.php:196 settings.php:203
+#: lib/ui.inc.php:67 settings.php:198 settings.php:209
 msgid "Settings"
 msgstr "Configurações"
 
@@ -421,7 +436,7 @@ msgstr "Não foi possível acessar %1$s: %2$s"
 msgid "The broker refused the username or password."
 msgstr "O broker recusou o nome de usuário ou a senha."
 
-#: lib/ui.inc.php:358 settings.php:252
+#: lib/ui.inc.php:358 settings.php:258
 msgid "The broker did not answer."
 msgstr "O broker não respondeu."
 
@@ -538,7 +553,7 @@ msgstr ""
 msgid "Restore to %s failed, the device did not accept the upload"
 msgstr "A restauração de %s falhou, o dispositivo não aceitou o envio"
 
-#: listbackups.php:131 settings.php:249
+#: listbackups.php:131 settings.php:255
 msgid "Password"
 msgstr "Senha"
 
@@ -625,7 +640,7 @@ msgstr "Bloqueado"
 msgid "Edit %s"
 msgstr "Editar %s"
 
-#: listbackups.php:226 settings.php:203
+#: listbackups.php:226 settings.php:209
 msgid "Save"
 msgstr "Salvar"
 
@@ -679,89 +694,93 @@ msgstr "Adicionar selecionados (%d)"
 msgid "Adding..."
 msgstr "Adicionando..."
 
-#: settings.php:184
+#: settings.php:186
 msgid "Automatic"
 msgstr "Automático"
 
-#: settings.php:184
+#: settings.php:186
 msgid "Light"
 msgstr "Claro"
 
-#: settings.php:185
+#: settings.php:187
 msgid "Dark"
 msgstr "Escuro"
 
-#: settings.php:189
+#: settings.php:191
 msgid "Automatic (browser)"
 msgstr "Automático (navegador)"
 
-#: settings.php:198
+#: settings.php:200
 msgid "Settings saved"
 msgstr "Configurações salvas"
 
-#: settings.php:204
+#: settings.php:203
+msgid "The access rules do nothing now, the configuration switches them off."
+msgstr "As regras de acesso não têm efeito agora, a configuração as desativa."
+
+#: settings.php:210
 msgid "Appearance"
 msgstr "Aparência"
 
-#: settings.php:206
+#: settings.php:212
 msgid "Theme"
 msgstr "Tema"
 
-#: settings.php:207
+#: settings.php:213
 msgid "Automatic follows your system, and in Home Assistant its theme."
 msgstr "Automático segue o seu sistema e, no Home Assistant, o tema dele."
 
-#: settings.php:208
+#: settings.php:214
 msgid "Language"
 msgstr "Idioma"
 
-#: settings.php:209
+#: settings.php:215
 msgid "Sort devices by"
 msgstr "Ordenar dispositivos por"
 
-#: settings.php:212
+#: settings.php:218
 msgid "Show hostname"
 msgstr "Mostrar nome do host"
 
-#: settings.php:213
+#: settings.php:219
 msgid "Show MAC address"
 msgstr "Mostrar endereço MAC"
 
-#: settings.php:218
+#: settings.php:224
 msgid "Back up every"
 msgstr "Fazer backup a cada"
 
-#: settings.php:218
+#: settings.php:224
 msgid "hours"
 msgstr "horas"
 
-#: settings.php:219
+#: settings.php:225
 msgid "0 turns scheduled backups off"
 msgstr "0 desativa os backups programados"
 
-#: settings.php:220
+#: settings.php:226
 msgid "Keep for"
 msgstr "Manter por"
 
-#: settings.php:220
+#: settings.php:226
 msgid "days"
 msgstr "dias"
 
-#: settings.php:221
+#: settings.php:227
 msgid "Empty keeps them forever. Locked backups always stay."
 msgstr ""
 "Deixe em branco para mantê-los para sempre. Backups bloqueados sempre são "
 "mantidos."
 
-#: settings.php:222
+#: settings.php:228
 msgid "Keep at most"
 msgstr "Manter no máximo"
 
-#: settings.php:223
+#: settings.php:229
 msgid "per device"
 msgstr "por dispositivo"
 
-#: settings.php:224
+#: settings.php:230
 msgid ""
 "With days set too, only backups older than that are deleted, and at least "
 "this many stay."
@@ -769,87 +788,87 @@ msgstr ""
 "Se os dias também estiverem definidos, só os backups mais antigos são "
 "excluídos, e pelo menos esta quantidade é mantida."
 
-#: settings.php:230
+#: settings.php:236
 msgid "Default password"
 msgstr "Senha padrão"
 
-#: settings.php:231
+#: settings.php:237
 msgid "Name devices by"
 msgstr "Nomear dispositivos por"
 
-#: settings.php:232
+#: settings.php:238
 msgid "Device name"
 msgstr "Nome do dispositivo"
 
-#: settings.php:232
+#: settings.php:238
 msgid "MQTT topic"
 msgstr "Tópico MQTT"
 
-#: settings.php:233
+#: settings.php:239
 msgid "Full MQTT topic"
 msgstr "Tópico MQTT completo"
 
-#: settings.php:234
+#: settings.php:240
 msgid "Update names on backup"
 msgstr "Atualizar nomes ao fazer backup"
 
-#: settings.php:235
+#: settings.php:241
 msgid "Add new devices automatically"
 msgstr "Adicionar novos dispositivos automaticamente"
 
-#: settings.php:236
+#: settings.php:242
 msgid "Sends the default password to devices found over MQTT."
 msgstr "Envia a senha padrão aos dispositivos encontrados via MQTT."
 
-#: settings.php:237
+#: settings.php:243
 msgid "Export devices"
 msgstr "Exportar dispositivos"
 
-#: settings.php:238
+#: settings.php:244
 msgid "CSV"
 msgstr "CSV"
 
-#: settings.php:239
+#: settings.php:245
 msgid "Includes the saved passwords."
 msgstr "Inclui as senhas salvas."
 
-#: settings.php:244
+#: settings.php:250
 msgid "Use MQTT"
 msgstr "Usar MQTT"
 
-#: settings.php:245
+#: settings.php:251
 msgid "Finds Tasmota devices through your broker."
 msgstr "Encontra dispositivos Tasmota pelo seu broker."
 
-#: settings.php:246
+#: settings.php:252
 msgid "Broker"
 msgstr "Broker"
 
-#: settings.php:247
+#: settings.php:253
 msgid "Port"
 msgstr "Porta"
 
-#: settings.php:248
+#: settings.php:254
 msgid "Username"
 msgstr "Nome de usuário"
 
-#: settings.php:253
+#: settings.php:259
 msgid "Test connection"
 msgstr "Testar conexão"
 
-#: settings.php:253
+#: settings.php:259
 msgid "Testing..."
 msgstr "Testando..."
 
-#: settings.php:256
+#: settings.php:262
 msgid "Advanced"
 msgstr "Avançado"
 
-#: settings.php:258
+#: settings.php:264
 msgid "Include device files"
 msgstr "Incluir os arquivos do dispositivo"
 
-#: settings.php:259
+#: settings.php:265
 msgid ""
 "Scripts, apps and display settings of Tasmota32, LED maps and palettes of "
 "WLED, files of OpenBeken."
@@ -857,40 +876,126 @@ msgstr ""
 "Scripts, aplicativos e configurações de tela do Tasmota32, mapas de LED e "
 "paletas do WLED, arquivos do OpenBeken."
 
-#: settings.php:261
+#: settings.php:267
 msgid "Backup folder"
 msgstr "Pasta de backups"
 
-#: settings.php:262
+#: settings.php:268
 msgid "MQTT group topic"
 msgstr "Tópico de grupo MQTT"
 
-#: settings.php:263
+#: settings.php:269
 msgid "MQTT topic format"
 msgstr "Formato do tópico MQTT"
 
-#: settings.php:265
+#: settings.php:271
 msgid "Allow public IP addresses"
 msgstr "Permitir endereços IP públicos"
 
-#: settings.php:266
+#: settings.php:272
 msgid "When off, MQTT only finds devices on private and link-local addresses."
 msgstr ""
 "Quando desativado, o MQTT só encontra dispositivos com endereços privados ou "
 "link-local."
 
-#: settings.php:268
+#: settings.php:274
 msgid "Debug log"
 msgstr "Log de depuração"
 
-#: settings.php:269
+#: settings.php:275
 msgid "Written to the container log."
 msgstr "Gravado no log do contêiner."
 
-#: upgrade.php:36
+#: settings.php:278
+msgid "Access"
+msgstr "Acesso"
+
+#: settings.php:288
+msgid "Home Assistant, any version"
+msgstr "Home Assistant, qualquer versão"
+
+#: settings.php:294
+msgid "Only allow these addresses"
+msgstr "Permitir apenas estes endereços"
+
+#: settings.php:295
+msgid ""
+"Of your proxy, or a network such as 192.0.2.0/24. Everybody else is refused."
+msgstr ""
+"O do seu proxy ou uma rede como 192.0.2.0/24. Todos os outros são recusados."
+
+#: settings.php:300
+#, php-format
+msgid "This page came from %s."
+msgstr "Esta página foi aberta a partir de %s."
+
+#: settings.php:301
+msgid ""
+"A proxy in a container can get another address when it restarts. Enter its "
+"network then."
+msgstr ""
+"Um proxy em um contêiner pode receber outro endereço ao reiniciar. Nesse "
+"caso, informe a rede dele."
+
+#: settings.php:303
+msgid "Only allow requests with a header"
+msgstr "Permitir apenas solicitações com um cabeçalho"
+
+#: settings.php:304
+msgid ""
+"Your proxy has to add it. Anybody who can reach TasmoBackup without the "
+"proxy can fake it, so allow only the address of the proxy too."
+msgstr ""
+"O seu proxy precisa adicioná-lo. Quem conseguir acessar o TasmoBackup sem o "
+"proxy pode falsificá-lo, então permita também apenas o endereço do proxy."
+
+#: settings.php:312
+msgid "Header"
+msgstr "Cabeçalho"
+
+#: settings.php:312
+msgid ""
+"The list has the headers of this request. Open this page through the proxy "
+"to see those of the proxy."
+msgstr ""
+"A lista contém os cabeçalhos desta solicitação. Abra esta página pelo proxy "
+"para ver os dele."
+
+#: settings.php:315
+msgid "Its value contains"
+msgstr "O valor contém"
+
+#: settings.php:317
+msgid "Remove version numbers, or the next update of the proxy locks you out."
+msgstr ""
+"Remova os números de versão, ou a próxima atualização do proxy vai bloquear "
+"o seu acesso."
+
+#: settings.php:319
+msgid "Empty takes every value."
+msgstr "Vazio aceita qualquer valor."
+
+#: settings.php:321
+msgid "Only allow these user groups"
+msgstr "Permitir apenas estes grupos de usuários"
+
+#: settings.php:322
+msgid "Groups of Home Assistant. Administrators are in system-admin."
+msgstr "Grupos do Home Assistant. Os administradores estão em system-admin."
+
+#: settings.php:324
+msgid "User groups"
+msgstr "Grupos de usuários"
+
+#: settings.php:327
+#, php-format
+msgid "You are in %s."
+msgstr "Você está em %s."
+
+#: upgrade.php:42
 msgid "Upgrade"
 msgstr "Atualização"
 
-#: upgrade.php:37
+#: upgrade.php:43
 msgid "Upgrade complete"
 msgstr "Atualização concluída"

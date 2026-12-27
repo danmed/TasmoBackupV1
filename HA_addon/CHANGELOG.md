@@ -6,6 +6,10 @@ Michael Geiger found most of these and sent the fixes. Thank you.
 
 - A scan sent the device password to every address in the range. Now a scan only gives it to something that asks for a login the way a Tasmota or an OpenBeken does. If there was something in that range you do not trust, change the password
 
+## New
+
+- Settings > Advanced > Access can refuse everybody who does not come through the sidebar, such as other apps, and can look at the user group too. It is off by default. The option Switch off the access rules is the way back in
+
 ## Changes
 
 - The theme keeps working in Home Assistant 2027.12, which no longer sends the header it used

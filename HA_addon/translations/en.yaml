@@ -12,5 +12,8 @@ configuration:
     name: MySQL user
   MYSQL_PASSWORD:
     name: MySQL password
+  ACCESS_OFF:
+    name: Switch off the access rules
+    description: The way back in when the rules under Settings > Advanced > Access lock you out. Turn it on, restart, correct the rules, turn it off and restart again.
 network:
   80/tcp: Web page without a login. Leave it empty to only use the sidebar.

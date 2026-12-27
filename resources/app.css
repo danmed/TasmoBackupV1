@@ -127,8 +127,8 @@ table.t { width: 100%; border-collapse: collapse; margin: 0 !important; }
 .facts div { min-width: 0; overflow-wrap: anywhere; } .facts div span { display: block; color: var(--tb-muted); font-size: 13px; }
 
 .set { max-width: 780px; margin: 0 auto; } .set h2 { font-size: 15px; font-weight: 650; margin: 26px 0 10px; }
-.row1 { display: grid; grid-template-columns: 1fr 280px; gap: 6px 24px; align-items: center; padding: 13px 18px; border-bottom: 1px solid var(--tb-line); margin: 0; }
-.row1 > * { min-width: 0; overflow-wrap: anywhere; } .row1:last-child { border-bottom: 0; } .row1 > div:last-child { justify-self: end; width: 100%; display: flex; justify-content: flex-end; }
+.row1 { display: grid; grid-template-columns: 1fr 280px; gap: 6px 24px; align-items: center; padding: 13px 18px; margin: 0; } .row1 + .row1 { border-top: 1px solid var(--tb-line); }
+.row1 > * { min-width: 0; overflow-wrap: anywhere; } .row1 > div:last-child { justify-self: end; width: 100%; display: flex; justify-content: flex-end; }
 .sw { appearance: none; width: 42px; height: 24px; border-radius: 12px; background: var(--tb-raised); border: 1px solid var(--tb-muted); position: relative; cursor: pointer; margin: 0; flex: none; }
 .sw::after { content: ""; position: absolute; inset-inline-start: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--tb-muted); transition: .15s; }
 .sw:checked { background: var(--tb-accent); border-color: var(--tb-accent); } .sw:checked::after { inset-inline-start: 21px; background: var(--tb-on-accent); }
@@ -148,6 +148,7 @@ dialog label.f small { font-weight: 400; color: var(--tb-muted); }
 .empty { text-align: center; padding: 56px 20px; } .empty h2 { font-size: 19px; margin: 0 0 6px; } .empty p { color: var(--tb-muted); margin: 0 0 20px; }
 .by { max-width: 1240px; margin: 0 auto; padding: 0 24px 24px; font-size: 13px; text-align: end; } .by a { color: var(--tb-muted); }
 .set:has([type=checkbox][name=mqtt_enabled]:not(:checked)) .mq { display: none; }
+.set:has([type=checkbox][name=access_ip_use]:not(:checked)) .by-ip, .set:has([type=checkbox][name=access_header_use]:not(:checked)) .by-header, .set:has([name=access_header] [value=home-assistant]:checked) .by-value, .set:not(:has([name=access_header] [value=home-assistant]:checked)) .by-ha, .set:has([type=checkbox][name=access_group_use]:not(:checked)) .by-group { display: none; }
 .adv { margin-top: 26px; } .adv summary { font-weight: 650; cursor: pointer; padding: 4px 0; margin-bottom: 8px; width: fit-content; }
 #tb_mqtt_said.good { color: var(--tb-ok); } #tb_mqtt_said.bad { color: var(--tb-bad); }
 [dir=rtl] .back svg, [dir=rtl] .item [href$=box-arrow-up-right] { transform: scaleX(-1); }

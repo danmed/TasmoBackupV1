@@ -29,6 +29,8 @@ welcome if you have a way to improve them.
 - TasmoBackup has no login. Anyone who can open the web port can use it,
   read the device passwords and restore configs. Keep the port off the
   internet. In Home Assistant, leave the port unset and use the sidebar.
+  Behind a proxy with a login, turn on the rules under Settings > Advanced >
+  Access. They are off by default.
 - It answers to any host name. A hostile web page can point a name of its
   own at the address of TasmoBackup (DNS rebinding) and then use it through
   your browser, if the browser lets public pages reach your network. A login

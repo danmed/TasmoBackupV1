@@ -249,8 +249,10 @@ test('#55 every field of the settings page is stored', function () {
             $v = preg_match_all('/<option value="([^"]*)"/', $f[3], $o)
                 ? end($o[1]) : '';
         else
+            // The address and the name of this server, others lock us out.
             $v = $name === 'backup_folder' ? $keep[$name]
-                : 'a "'.$name.'" & <b>';
+                : (strpos($name, 'access_') === 0 ? '127.0.0.1'
+                : 'a "'.$name.'" & <b>');
         $post[$name] = $v;
         $want[$name === 'sortoption' ? 'sort' : $name] = $v;
     }

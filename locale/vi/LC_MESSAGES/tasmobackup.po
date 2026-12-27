@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-27 06:21+0000\n"
+"POT-Creation-Date: 2026-12-27 06:04+0000\n"
 "Language: vi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -159,12 +159,12 @@ msgstr "Các bản sao lưu của chúng cũng bị xóa."
 msgid "Clear selection"
 msgstr "Bỏ chọn"
 
-#: index.php:190 listbackups.php:223 scan.php:131 settings.php:210
+#: index.php:190 listbackups.php:223 scan.php:131 settings.php:216
 msgid "Name"
 msgstr "Tên"
 
 #: index.php:191 listbackups.php:146 listbackups.php:224 scan.php:131
-#: settings.php:210
+#: settings.php:216 settings.php:297
 msgid "IP address"
 msgstr "Địa chỉ IP"
 
@@ -172,15 +172,15 @@ msgstr "Địa chỉ IP"
 msgid "MAC address"
 msgstr "Địa chỉ MAC"
 
-#: index.php:193 listbackups.php:152 scan.php:131 settings.php:210
+#: index.php:193 listbackups.php:152 scan.php:131 settings.php:216
 msgid "Firmware"
 msgstr "Firmware"
 
-#: index.php:194 listbackups.php:113 listbackups.php:160 settings.php:216
+#: index.php:194 listbackups.php:113 listbackups.php:160 settings.php:222
 msgid "Backups"
 msgstr "Bản sao lưu"
 
-#: index.php:194 listbackups.php:154 settings.php:211
+#: index.php:194 listbackups.php:154 settings.php:217
 msgid "Last backup"
 msgstr "Lần sao lưu cuối"
 
@@ -245,56 +245,71 @@ msgstr "Tìm thiết bị"
 msgid "Searching..."
 msgstr "Đang tìm..."
 
-#: lib/functions.inc.php:108
+#: lib/access.inc.php:122
+msgid "The access rules of TasmoBackup refuse this request."
+msgstr "Quy tắc truy cập của TasmoBackup từ chối yêu cầu này."
+
+#: lib/access.inc.php:212
+msgid "Fill in IP addresses or networks, such as 192.0.2.0/24."
+msgstr "Hãy nhập địa chỉ IP hoặc mạng, ví dụ 192.0.2.0/24."
+
+#: lib/access.inc.php:214
+msgid ""
+"The access rules were not saved, they would have locked you out right away."
+msgstr ""
+"Quy tắc truy cập chưa được lưu, vì chúng sẽ khiến bạn không vào được ngay "
+"lập tức."
+
+#: lib/functions.inc.php:110
 msgid ""
 "This request did not come from a TasmoBackup page. Reload the page and try "
 "again."
 msgstr ""
 "Yêu cầu này không đến từ trang của TasmoBackup. Hãy tải lại trang và thử lại."
 
-#: lib/functions.inc.php:2418 lib/functions.inc.php:2487
-#: lib/functions.inc.php:2497 lib/functions.inc.php:2534
-#: lib/functions.inc.php:2542
+#: lib/functions.inc.php:2420 lib/functions.inc.php:2489
+#: lib/functions.inc.php:2499 lib/functions.inc.php:2536
+#: lib/functions.inc.php:2544
 #, php-format
 msgid "%1$s: %2$s already exists in the database!"
 msgstr "%1$s: %2$s đã có trong cơ sở dữ liệu!"
 
-#: lib/functions.inc.php:2425
+#: lib/functions.inc.php:2427
 #, php-format
 msgid "%s: Device not found."
 msgstr "%s: Không tìm thấy thiết bị."
 
-#: lib/functions.inc.php:2440 lib/functions.inc.php:2512 listbackups.php:83
+#: lib/functions.inc.php:2442 lib/functions.inc.php:2514 listbackups.php:83
 #, php-format
 msgid "%s: Device not responding to status request."
 msgstr "%s: Thiết bị không phản hồi yêu cầu trạng thái."
 
-#: lib/functions.inc.php:2468
+#: lib/functions.inc.php:2470
 #, php-format
 msgid "%s: Device not responding to status5 request."
 msgstr "%s: Thiết bị không phản hồi yêu cầu status5."
 
-#: lib/functions.inc.php:2477
+#: lib/functions.inc.php:2479
 #, php-format
 msgid "%s: Device not responding to status2 request."
 msgstr "%s: Thiết bị không phản hồi yêu cầu status2."
 
-#: lib/functions.inc.php:2494 lib/functions.inc.php:2539
+#: lib/functions.inc.php:2496 lib/functions.inc.php:2541
 #, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s: Đã cập nhật thông tin của %2$s!"
 
-#: lib/functions.inc.php:2505 lib/functions.inc.php:2552
+#: lib/functions.inc.php:2507 lib/functions.inc.php:2554
 #, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s: Đã thêm %2$s thành công!"
 
-#: lib/functions.inc.php:2509
+#: lib/functions.inc.php:2511
 #, php-format
 msgid "%1$s: Error adding %2$s to the database."
 msgstr "%1$s: Lỗi khi thêm %2$s vào cơ sở dữ liệu."
 
-#: lib/functions.inc.php:2557
+#: lib/functions.inc.php:2559
 #, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s: Thiết bị này đã có trong cơ sở dữ liệu!"
@@ -305,11 +320,11 @@ msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
 #: lib/ui.inc.php:67 listbackups.php:116 listbackups.php:137 scan.php:58
-#: settings.php:228
+#: settings.php:234
 msgid "Devices"
 msgstr "Thiết bị"
 
-#: lib/ui.inc.php:67 settings.php:196 settings.php:203
+#: lib/ui.inc.php:67 settings.php:198 settings.php:209
 msgid "Settings"
 msgstr "Cài đặt"
 
@@ -415,7 +430,7 @@ msgstr "Không thể kết nối tới %1$s: %2$s"
 msgid "The broker refused the username or password."
 msgstr "Broker đã từ chối tên người dùng hoặc mật khẩu."
 
-#: lib/ui.inc.php:358 settings.php:252
+#: lib/ui.inc.php:358 settings.php:258
 msgid "The broker did not answer."
 msgstr "Broker không trả lời."
 
@@ -527,7 +542,7 @@ msgstr "Đã gửi bản sao lưu tới %s, thiết bị khởi động lại đ
 msgid "Restore to %s failed, the device did not accept the upload"
 msgstr "Khôi phục %s không thành công, thiết bị không chấp nhận tệp tải lên"
 
-#: listbackups.php:131 settings.php:249
+#: listbackups.php:131 settings.php:255
 msgid "Password"
 msgstr "Mật khẩu"
 
@@ -614,7 +629,7 @@ msgstr "Đã khóa"
 msgid "Edit %s"
 msgstr "Chỉnh sửa %s"
 
-#: listbackups.php:226 settings.php:203
+#: listbackups.php:226 settings.php:209
 msgid "Save"
 msgstr "Lưu"
 
@@ -666,89 +681,93 @@ msgstr "Thêm %d mục đã chọn"
 msgid "Adding..."
 msgstr "Đang thêm..."
 
-#: settings.php:184
+#: settings.php:186
 msgid "Automatic"
 msgstr "Tự động"
 
-#: settings.php:184
+#: settings.php:186
 msgid "Light"
 msgstr "Sáng"
 
-#: settings.php:185
+#: settings.php:187
 msgid "Dark"
 msgstr "Tối"
 
-#: settings.php:189
+#: settings.php:191
 msgid "Automatic (browser)"
 msgstr "Tự động (trình duyệt)"
 
-#: settings.php:198
+#: settings.php:200
 msgid "Settings saved"
 msgstr "Đã lưu cài đặt"
 
-#: settings.php:204
+#: settings.php:203
+msgid "The access rules do nothing now, the configuration switches them off."
+msgstr "Quy tắc truy cập hiện không có tác dụng, cấu hình đang tắt chúng."
+
+#: settings.php:210
 msgid "Appearance"
 msgstr "Hiển thị"
 
-#: settings.php:206
+#: settings.php:212
 msgid "Theme"
 msgstr "Giao diện"
 
-#: settings.php:207
+#: settings.php:213
 msgid "Automatic follows your system, and in Home Assistant its theme."
 msgstr ""
 "Tự động theo hệ thống của bạn, còn trong Home Assistant thì theo giao diện "
 "của nó."
 
-#: settings.php:208
+#: settings.php:214
 msgid "Language"
 msgstr "Ngôn ngữ"
 
-#: settings.php:209
+#: settings.php:215
 msgid "Sort devices by"
 msgstr "Sắp xếp thiết bị theo"
 
-#: settings.php:212
+#: settings.php:218
 msgid "Show hostname"
 msgstr "Hiện tên máy chủ"
 
-#: settings.php:213
+#: settings.php:219
 msgid "Show MAC address"
 msgstr "Hiện địa chỉ MAC"
 
-#: settings.php:218
+#: settings.php:224
 msgid "Back up every"
 msgstr "Sao lưu mỗi"
 
-#: settings.php:218
+#: settings.php:224
 msgid "hours"
 msgstr "giờ"
 
-#: settings.php:219
+#: settings.php:225
 msgid "0 turns scheduled backups off"
 msgstr "0 sẽ tắt sao lưu theo lịch"
 
-#: settings.php:220
+#: settings.php:226
 msgid "Keep for"
 msgstr "Giữ trong"
 
-#: settings.php:220
+#: settings.php:226
 msgid "days"
 msgstr "ngày"
 
-#: settings.php:221
+#: settings.php:227
 msgid "Empty keeps them forever. Locked backups always stay."
 msgstr "Để trống để giữ mãi mãi. Các bản sao lưu đã khóa luôn được giữ lại."
 
-#: settings.php:222
+#: settings.php:228
 msgid "Keep at most"
 msgstr "Giữ tối đa"
 
-#: settings.php:223
+#: settings.php:229
 msgid "per device"
 msgstr "mỗi thiết bị"
 
-#: settings.php:224
+#: settings.php:230
 msgid ""
 "With days set too, only backups older than that are deleted, and at least "
 "this many stay."
@@ -756,87 +775,87 @@ msgstr ""
 "Nếu cũng đặt số ngày, chỉ các bản sao lưu cũ hơn bị xóa và ít nhất chừng này "
 "bản được giữ lại."
 
-#: settings.php:230
+#: settings.php:236
 msgid "Default password"
 msgstr "Mật khẩu mặc định"
 
-#: settings.php:231
+#: settings.php:237
 msgid "Name devices by"
 msgstr "Đặt tên thiết bị theo"
 
-#: settings.php:232
+#: settings.php:238
 msgid "Device name"
 msgstr "Tên thiết bị"
 
-#: settings.php:232
+#: settings.php:238
 msgid "MQTT topic"
 msgstr "Chủ đề MQTT"
 
-#: settings.php:233
+#: settings.php:239
 msgid "Full MQTT topic"
 msgstr "Chủ đề MQTT đầy đủ"
 
-#: settings.php:234
+#: settings.php:240
 msgid "Update names on backup"
 msgstr "Cập nhật tên khi sao lưu"
 
-#: settings.php:235
+#: settings.php:241
 msgid "Add new devices automatically"
 msgstr "Tự động thêm thiết bị mới"
 
-#: settings.php:236
+#: settings.php:242
 msgid "Sends the default password to devices found over MQTT."
 msgstr "Gửi mật khẩu mặc định tới các thiết bị tìm thấy qua MQTT."
 
-#: settings.php:237
+#: settings.php:243
 msgid "Export devices"
 msgstr "Xuất thiết bị"
 
-#: settings.php:238
+#: settings.php:244
 msgid "CSV"
 msgstr "CSV"
 
-#: settings.php:239
+#: settings.php:245
 msgid "Includes the saved passwords."
 msgstr "Bao gồm các mật khẩu đã lưu."
 
-#: settings.php:244
+#: settings.php:250
 msgid "Use MQTT"
 msgstr "Dùng MQTT"
 
-#: settings.php:245
+#: settings.php:251
 msgid "Finds Tasmota devices through your broker."
 msgstr "Tìm thiết bị Tasmota qua broker của bạn."
 
-#: settings.php:246
+#: settings.php:252
 msgid "Broker"
 msgstr "Broker"
 
-#: settings.php:247
+#: settings.php:253
 msgid "Port"
 msgstr "Cổng"
 
-#: settings.php:248
+#: settings.php:254
 msgid "Username"
 msgstr "Tên người dùng"
 
-#: settings.php:253
+#: settings.php:259
 msgid "Test connection"
 msgstr "Kiểm tra kết nối"
 
-#: settings.php:253
+#: settings.php:259
 msgid "Testing..."
 msgstr "Đang kiểm tra..."
 
-#: settings.php:256
+#: settings.php:262
 msgid "Advanced"
 msgstr "Nâng cao"
 
-#: settings.php:258
+#: settings.php:264
 msgid "Include device files"
 msgstr "Bao gồm các tệp của thiết bị"
 
-#: settings.php:259
+#: settings.php:265
 msgid ""
 "Scripts, apps and display settings of Tasmota32, LED maps and palettes of "
 "WLED, files of OpenBeken."
@@ -844,38 +863,126 @@ msgstr ""
 "Tập lệnh, ứng dụng và cài đặt màn hình của Tasmota32, bản đồ LED và bảng màu "
 "của WLED, tệp của OpenBeken."
 
-#: settings.php:261
+#: settings.php:267
 msgid "Backup folder"
 msgstr "Thư mục sao lưu"
 
-#: settings.php:262
+#: settings.php:268
 msgid "MQTT group topic"
 msgstr "Chủ đề nhóm MQTT"
 
-#: settings.php:263
+#: settings.php:269
 msgid "MQTT topic format"
 msgstr "Định dạng chủ đề MQTT"
 
-#: settings.php:265
+#: settings.php:271
 msgid "Allow public IP addresses"
 msgstr "Cho phép địa chỉ IP công cộng"
 
-#: settings.php:266
+#: settings.php:272
 msgid "When off, MQTT only finds devices on private and link-local addresses."
 msgstr "Khi tắt, MQTT chỉ tìm thiết bị có địa chỉ riêng và link-local."
 
-#: settings.php:268
+#: settings.php:274
 msgid "Debug log"
 msgstr "Nhật ký gỡ lỗi"
 
-#: settings.php:269
+#: settings.php:275
 msgid "Written to the container log."
 msgstr "Được ghi vào nhật ký của container."
 
-#: upgrade.php:36
+#: settings.php:278
+msgid "Access"
+msgstr "Truy cập"
+
+#: settings.php:288
+msgid "Home Assistant, any version"
+msgstr "Home Assistant, mọi phiên bản"
+
+#: settings.php:294
+msgid "Only allow these addresses"
+msgstr "Chỉ cho phép các địa chỉ này"
+
+#: settings.php:295
+msgid ""
+"Of your proxy, or a network such as 192.0.2.0/24. Everybody else is refused."
+msgstr ""
+"Địa chỉ proxy của bạn, hoặc một mạng như 192.0.2.0/24. Mọi địa chỉ khác đều "
+"bị từ chối."
+
+#: settings.php:300
+#, php-format
+msgid "This page came from %s."
+msgstr "Trang này được mở từ %s."
+
+#: settings.php:301
+msgid ""
+"A proxy in a container can get another address when it restarts. Enter its "
+"network then."
+msgstr ""
+"Proxy trong container có thể nhận địa chỉ khác khi khởi động lại. Khi đó hãy "
+"nhập mạng của nó."
+
+#: settings.php:303
+msgid "Only allow requests with a header"
+msgstr "Chỉ cho phép yêu cầu có một header"
+
+#: settings.php:304
+msgid ""
+"Your proxy has to add it. Anybody who can reach TasmoBackup without the "
+"proxy can fake it, so allow only the address of the proxy too."
+msgstr ""
+"Proxy của bạn phải thêm header này. Ai truy cập được TasmoBackup mà không "
+"qua proxy đều có thể giả mạo nó, vì vậy hãy chỉ cho phép cả địa chỉ của "
+"proxy."
+
+#: settings.php:312
+msgid "Header"
+msgstr "Header"
+
+#: settings.php:312
+msgid ""
+"The list has the headers of this request. Open this page through the proxy "
+"to see those of the proxy."
+msgstr ""
+"Danh sách có các header của yêu cầu này. Hãy mở trang này qua proxy để thấy "
+"header của proxy."
+
+#: settings.php:315
+msgid "Its value contains"
+msgstr "Giá trị có chứa"
+
+#: settings.php:317
+msgid "Remove version numbers, or the next update of the proxy locks you out."
+msgstr ""
+"Hãy xóa số phiên bản, nếu không bản cập nhật tiếp theo của proxy sẽ khiến "
+"bạn không vào được."
+
+#: settings.php:319
+msgid "Empty takes every value."
+msgstr "Để trống thì chấp nhận mọi giá trị."
+
+#: settings.php:321
+msgid "Only allow these user groups"
+msgstr "Chỉ cho phép các nhóm người dùng này"
+
+#: settings.php:322
+msgid "Groups of Home Assistant. Administrators are in system-admin."
+msgstr "Các nhóm của Home Assistant. Quản trị viên thuộc nhóm system-admin."
+
+#: settings.php:324
+msgid "User groups"
+msgstr "Nhóm người dùng"
+
+#: settings.php:327
+#, php-format
+msgid "You are in %s."
+msgstr "Bạn thuộc nhóm %s."
+
+#: upgrade.php:42
 msgid "Upgrade"
 msgstr "Nâng cấp"
 
-#: upgrade.php:37
+#: upgrade.php:43
 msgid "Upgrade complete"
 msgstr "Nâng cấp hoàn tất"

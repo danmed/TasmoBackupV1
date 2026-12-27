@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-27 06:21+0000\n"
+"POT-Creation-Date: 2026-12-27 06:04+0000\n"
 "Language: zh-Hant\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -157,12 +157,12 @@ msgstr "這些裝置的備份也會一併刪除。"
 msgid "Clear selection"
 msgstr "清除選擇"
 
-#: index.php:190 listbackups.php:223 scan.php:131 settings.php:210
+#: index.php:190 listbackups.php:223 scan.php:131 settings.php:216
 msgid "Name"
 msgstr "名稱"
 
 #: index.php:191 listbackups.php:146 listbackups.php:224 scan.php:131
-#: settings.php:210
+#: settings.php:216 settings.php:297
 msgid "IP address"
 msgstr "IP 位址"
 
@@ -170,15 +170,15 @@ msgstr "IP 位址"
 msgid "MAC address"
 msgstr "MAC 位址"
 
-#: index.php:193 listbackups.php:152 scan.php:131 settings.php:210
+#: index.php:193 listbackups.php:152 scan.php:131 settings.php:216
 msgid "Firmware"
 msgstr "韌體"
 
-#: index.php:194 listbackups.php:113 listbackups.php:160 settings.php:216
+#: index.php:194 listbackups.php:113 listbackups.php:160 settings.php:222
 msgid "Backups"
 msgstr "備份"
 
-#: index.php:194 listbackups.php:154 settings.php:211
+#: index.php:194 listbackups.php:154 settings.php:217
 msgid "Last backup"
 msgstr "上次備份"
 
@@ -243,55 +243,68 @@ msgstr "尋找裝置"
 msgid "Searching..."
 msgstr "正在搜尋..."
 
-#: lib/functions.inc.php:108
+#: lib/access.inc.php:122
+msgid "The access rules of TasmoBackup refuse this request."
+msgstr "TasmoBackup 的存取規則拒絕了此要求。"
+
+#: lib/access.inc.php:212
+msgid "Fill in IP addresses or networks, such as 192.0.2.0/24."
+msgstr "請填寫 IP 位址或網路，例如 192.0.2.0/24。"
+
+#: lib/access.inc.php:214
+msgid ""
+"The access rules were not saved, they would have locked you out right away."
+msgstr "存取規則未儲存，否則你會立即無法存取。"
+
+#: lib/functions.inc.php:110
 msgid ""
 "This request did not come from a TasmoBackup page. Reload the page and try "
 "again."
 msgstr "此要求並非來自 TasmoBackup 頁面。請重新載入頁面後再試一次。"
 
-#: lib/functions.inc.php:2418 lib/functions.inc.php:2487
-#: lib/functions.inc.php:2497 lib/functions.inc.php:2534
-#: lib/functions.inc.php:2542
+#: lib/functions.inc.php:2420 lib/functions.inc.php:2489
+#: lib/functions.inc.php:2499 lib/functions.inc.php:2536
+#: lib/functions.inc.php:2544
 #, php-format
 msgid "%1$s: %2$s already exists in the database!"
 msgstr "%1$s：%2$s 已存在於資料庫中！"
 
-#: lib/functions.inc.php:2425
+#: lib/functions.inc.php:2427
 #, php-format
 msgid "%s: Device not found."
 msgstr "%s：找不到裝置。"
 
-#: lib/functions.inc.php:2440 lib/functions.inc.php:2512 listbackups.php:83
+#: lib/functions.inc.php:2442 lib/functions.inc.php:2514 listbackups.php:83
 #, php-format
 msgid "%s: Device not responding to status request."
 msgstr "%s：裝置未回應狀態要求。"
 
-#: lib/functions.inc.php:2468
+#: lib/functions.inc.php:2470
 #, php-format
 msgid "%s: Device not responding to status5 request."
 msgstr "%s：裝置未回應 status5 要求。"
 
-#: lib/functions.inc.php:2477
+#: lib/functions.inc.php:2479
 #, php-format
 msgid "%s: Device not responding to status2 request."
 msgstr "%s：裝置未回應 status2 要求。"
 
-#: lib/functions.inc.php:2494 lib/functions.inc.php:2539
+#: lib/functions.inc.php:2496 lib/functions.inc.php:2541
 #, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s：%2$s 的資訊已更新！"
 
-#: lib/functions.inc.php:2505 lib/functions.inc.php:2552
+#: lib/functions.inc.php:2507 lib/functions.inc.php:2554
 #, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s：%2$s 已成功新增！"
 
-#: lib/functions.inc.php:2509
+#: lib/functions.inc.php:2511
 #, php-format
 msgid "%1$s: Error adding %2$s to the database."
 msgstr "%1$s：將 %2$s 新增至資料庫時發生錯誤。"
 
-#: lib/functions.inc.php:2557
+#: lib/functions.inc.php:2559
 #, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s：此裝置已存在於資料庫中！"
@@ -302,11 +315,11 @@ msgid "TasmoBackup: %s"
 msgstr "TasmoBackup：%s"
 
 #: lib/ui.inc.php:67 listbackups.php:116 listbackups.php:137 scan.php:58
-#: settings.php:228
+#: settings.php:234
 msgid "Devices"
 msgstr "裝置"
 
-#: lib/ui.inc.php:67 settings.php:196 settings.php:203
+#: lib/ui.inc.php:67 settings.php:198 settings.php:209
 msgid "Settings"
 msgstr "設定"
 
@@ -411,7 +424,7 @@ msgstr "無法連線至 %1$s：%2$s"
 msgid "The broker refused the username or password."
 msgstr "Broker 拒絕了使用者名稱或密碼。"
 
-#: lib/ui.inc.php:358 settings.php:252
+#: lib/ui.inc.php:358 settings.php:258
 msgid "The broker did not answer."
 msgstr "Broker 沒有回應。"
 
@@ -523,7 +536,7 @@ msgstr "已將備份傳送至 %s，裝置正在重新啟動以套用備份"
 msgid "Restore to %s failed, the device did not accept the upload"
 msgstr "還原 %s 失敗，裝置未接受上傳"
 
-#: listbackups.php:131 settings.php:249
+#: listbackups.php:131 settings.php:255
 msgid "Password"
 msgstr "密碼"
 
@@ -608,7 +621,7 @@ msgstr "已鎖定"
 msgid "Edit %s"
 msgstr "編輯 %s"
 
-#: listbackups.php:226 settings.php:203
+#: listbackups.php:226 settings.php:209
 msgid "Save"
 msgstr "儲存"
 
@@ -660,173 +673,177 @@ msgstr "新增所選的 %d 台"
 msgid "Adding..."
 msgstr "正在新增..."
 
-#: settings.php:184
+#: settings.php:186
 msgid "Automatic"
 msgstr "自動"
 
-#: settings.php:184
+#: settings.php:186
 msgid "Light"
 msgstr "淺色"
 
-#: settings.php:185
+#: settings.php:187
 msgid "Dark"
 msgstr "深色"
 
-#: settings.php:189
+#: settings.php:191
 msgid "Automatic (browser)"
 msgstr "自動（瀏覽器）"
 
-#: settings.php:198
+#: settings.php:200
 msgid "Settings saved"
 msgstr "設定已儲存"
 
-#: settings.php:204
+#: settings.php:203
+msgid "The access rules do nothing now, the configuration switches them off."
+msgstr "存取規則目前沒有作用，設定檔已將其關閉。"
+
+#: settings.php:210
 msgid "Appearance"
 msgstr "外觀"
 
-#: settings.php:206
+#: settings.php:212
 msgid "Theme"
 msgstr "佈景主題"
 
-#: settings.php:207
+#: settings.php:213
 msgid "Automatic follows your system, and in Home Assistant its theme."
 msgstr "自動：跟隨系統，在 Home Assistant 中則跟隨其佈景主題。"
 
-#: settings.php:208
+#: settings.php:214
 msgid "Language"
 msgstr "語言"
 
-#: settings.php:209
+#: settings.php:215
 msgid "Sort devices by"
 msgstr "裝置排序方式"
 
-#: settings.php:212
+#: settings.php:218
 msgid "Show hostname"
 msgstr "顯示主機名稱"
 
-#: settings.php:213
+#: settings.php:219
 msgid "Show MAC address"
 msgstr "顯示 MAC 位址"
 
-#: settings.php:218
+#: settings.php:224
 msgid "Back up every"
 msgstr "備份間隔"
 
-#: settings.php:218
+#: settings.php:224
 msgid "hours"
 msgstr "小時"
 
-#: settings.php:219
+#: settings.php:225
 msgid "0 turns scheduled backups off"
 msgstr "設為 0 會關閉排程備份"
 
-#: settings.php:220
+#: settings.php:226
 msgid "Keep for"
 msgstr "保留時間"
 
-#: settings.php:220
+#: settings.php:226
 msgid "days"
 msgstr "天"
 
-#: settings.php:221
+#: settings.php:227
 msgid "Empty keeps them forever. Locked backups always stay."
 msgstr "留空則永久保留。已鎖定的備份一律保留。"
 
-#: settings.php:222
+#: settings.php:228
 msgid "Keep at most"
 msgstr "每台裝置最多保留"
 
-#: settings.php:223
+#: settings.php:229
 msgid "per device"
 msgstr "個備份"
 
-#: settings.php:224
+#: settings.php:230
 msgid ""
 "With days set too, only backups older than that are deleted, and at least "
 "this many stay."
 msgstr "同時設定天數時，只刪除更早的備份，並至少保留這個數量。"
 
-#: settings.php:230
+#: settings.php:236
 msgid "Default password"
 msgstr "預設密碼"
 
-#: settings.php:231
+#: settings.php:237
 msgid "Name devices by"
 msgstr "裝置命名方式"
 
-#: settings.php:232
+#: settings.php:238
 msgid "Device name"
 msgstr "裝置名稱"
 
-#: settings.php:232
+#: settings.php:238
 msgid "MQTT topic"
 msgstr "MQTT 主題"
 
-#: settings.php:233
+#: settings.php:239
 msgid "Full MQTT topic"
 msgstr "MQTT 完整主題"
 
-#: settings.php:234
+#: settings.php:240
 msgid "Update names on backup"
 msgstr "備份時更新名稱"
 
-#: settings.php:235
+#: settings.php:241
 msgid "Add new devices automatically"
 msgstr "自動新增裝置"
 
-#: settings.php:236
+#: settings.php:242
 msgid "Sends the default password to devices found over MQTT."
 msgstr "會將預設密碼傳送給透過 MQTT 找到的裝置。"
 
-#: settings.php:237
+#: settings.php:243
 msgid "Export devices"
 msgstr "匯出裝置"
 
-#: settings.php:238
+#: settings.php:244
 msgid "CSV"
 msgstr "CSV"
 
-#: settings.php:239
+#: settings.php:245
 msgid "Includes the saved passwords."
 msgstr "包含已儲存的密碼。"
 
-#: settings.php:244
+#: settings.php:250
 msgid "Use MQTT"
 msgstr "使用 MQTT"
 
-#: settings.php:245
+#: settings.php:251
 msgid "Finds Tasmota devices through your broker."
 msgstr "透過 Broker 尋找 Tasmota 裝置。"
 
-#: settings.php:246
+#: settings.php:252
 msgid "Broker"
 msgstr "Broker"
 
-#: settings.php:247
+#: settings.php:253
 msgid "Port"
 msgstr "通訊埠"
 
-#: settings.php:248
+#: settings.php:254
 msgid "Username"
 msgstr "使用者名稱"
 
-#: settings.php:253
+#: settings.php:259
 msgid "Test connection"
 msgstr "測試連線"
 
-#: settings.php:253
+#: settings.php:259
 msgid "Testing..."
 msgstr "正在測試..."
 
-#: settings.php:256
+#: settings.php:262
 msgid "Advanced"
 msgstr "進階"
 
-#: settings.php:258
+#: settings.php:264
 msgid "Include device files"
 msgstr "包含裝置檔案"
 
-#: settings.php:259
+#: settings.php:265
 msgid ""
 "Scripts, apps and display settings of Tasmota32, LED maps and palettes of "
 "WLED, files of OpenBeken."
@@ -834,38 +851,119 @@ msgstr ""
 "Tasmota32 的指令碼、應用程式和顯示設定，WLED 的 LED 對應和調色盤，OpenBeken "
 "的檔案。"
 
-#: settings.php:261
+#: settings.php:267
 msgid "Backup folder"
 msgstr "備份資料夾"
 
-#: settings.php:262
+#: settings.php:268
 msgid "MQTT group topic"
 msgstr "MQTT 群組主題"
 
-#: settings.php:263
+#: settings.php:269
 msgid "MQTT topic format"
 msgstr "MQTT 主題格式"
 
-#: settings.php:265
+#: settings.php:271
 msgid "Allow public IP addresses"
 msgstr "允許公用 IP 位址"
 
-#: settings.php:266
+#: settings.php:272
 msgid "When off, MQTT only finds devices on private and link-local addresses."
 msgstr "關閉時，MQTT 只會尋找使用私人位址和連結本機位址的裝置。"
 
-#: settings.php:268
+#: settings.php:274
 msgid "Debug log"
 msgstr "除錯日誌"
 
-#: settings.php:269
+#: settings.php:275
 msgid "Written to the container log."
 msgstr "寫入容器日誌。"
 
-#: upgrade.php:36
+#: settings.php:278
+msgid "Access"
+msgstr "存取"
+
+#: settings.php:288
+msgid "Home Assistant, any version"
+msgstr "Home Assistant，任何版本"
+
+#: settings.php:294
+msgid "Only allow these addresses"
+msgstr "僅允許這些位址"
+
+#: settings.php:295
+msgid ""
+"Of your proxy, or a network such as 192.0.2.0/24. Everybody else is refused."
+msgstr "代理伺服器的位址，或 192.0.2.0/24 這類網路。其他存取一律拒絕。"
+
+#: settings.php:300
+#, php-format
+msgid "This page came from %s."
+msgstr "此頁面是從 %s 開啟的。"
+
+#: settings.php:301
+msgid ""
+"A proxy in a container can get another address when it restarts. Enter its "
+"network then."
+msgstr ""
+"容器中的代理伺服器重新啟動後可能會取得其他位址。這種情況下請填寫其網路。"
+
+#: settings.php:303
+msgid "Only allow requests with a header"
+msgstr "僅允許帶有特定標頭的要求"
+
+#: settings.php:304
+msgid ""
+"Your proxy has to add it. Anybody who can reach TasmoBackup without the "
+"proxy can fake it, so allow only the address of the proxy too."
+msgstr ""
+"該標頭必須由你的代理伺服器加入。任何能繞過代理伺服器存取 TasmoBackup 的人都可"
+"以偽造它，因此請同時僅允許代理伺服器的位址。"
+
+#: settings.php:312
+msgid "Header"
+msgstr "標頭"
+
+#: settings.php:312
+msgid ""
+"The list has the headers of this request. Open this page through the proxy "
+"to see those of the proxy."
+msgstr ""
+"清單中是此要求的標頭。請透過代理伺服器開啟此頁面，以查看代理伺服器的標頭。"
+
+#: settings.php:315
+msgid "Its value contains"
+msgstr "其值包含"
+
+#: settings.php:317
+msgid "Remove version numbers, or the next update of the proxy locks you out."
+msgstr "請移除版本號碼，否則代理伺服器下次更新後你將無法存取。"
+
+#: settings.php:319
+msgid "Empty takes every value."
+msgstr "留空則接受任何值。"
+
+#: settings.php:321
+msgid "Only allow these user groups"
+msgstr "僅允許這些使用者群組"
+
+#: settings.php:322
+msgid "Groups of Home Assistant. Administrators are in system-admin."
+msgstr "Home Assistant 的使用者群組。管理員屬於 system-admin。"
+
+#: settings.php:324
+msgid "User groups"
+msgstr "使用者群組"
+
+#: settings.php:327
+#, php-format
+msgid "You are in %s."
+msgstr "你屬於 %s。"
+
+#: upgrade.php:42
 msgid "Upgrade"
 msgstr "升級"
 
-#: upgrade.php:37
+#: upgrade.php:43
 msgid "Upgrade complete"
 msgstr "升級完成"

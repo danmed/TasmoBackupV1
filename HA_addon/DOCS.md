@@ -25,6 +25,7 @@ one within the hour.
 | Database | `sqlite` keeps everything in one file and needs nothing else. `mysql` is for a MySQL or MariaDB server |
 | Database name | The name on the MySQL server. Leave it as it is for sqlite |
 | MySQL server, user, password | Only for `mysql`. The MariaDB app is `core-mariadb` |
+| Switch off the access rules | The way back in when the rules under Settings > Advanced > Access lock you out, see Who can open it |
 
 Changing the database starts with an empty list. The devices and backups of the
 old one are not copied.
@@ -35,6 +36,20 @@ newer refuse everybody else, older ones only hide the entry.
 
 The port under Network is off. When you set one, anybody who can reach it can
 read the device passwords and restore configs, there is no login.
+
+Other apps can reach TasmoBackup over the internal network of Home Assistant,
+also without that port. To let only the sidebar in, open TasmoBackup from there,
+go to Settings > Advanced > Access and turn on both rules. The address of the
+sidebar and "Home Assistant, any version" are filled in already. This also closes
+the port under Network.
+
+Below them, from Supervisor 2026.10.4 on, Only allow these user groups makes
+TasmoBackup look at the groups of the user as well, `system-admin` for
+administrators. It cannot let in anybody whom Home Assistant refuses.
+
+If a Home Assistant update ever locks you out, turn on the option Switch off the
+access rules, restart the app and correct the rules. Then turn it off and restart
+the app once more, only then the rules count again.
 
 # When something does not work
 Turn on Settings > Advanced > Debug log and look at the Log tab of the app. It

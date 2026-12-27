@@ -359,6 +359,34 @@ test('#3 no style, script or picture names another host', function () {
     assertTrue($n >= 4);
 });
 
+test('the app only calls what the php of the image has', function () {
+    // The php of these tests has more extensions, such as ctype and mbstring.
+    preg_match_all('/^ +php\$\{PHP\}-(\w+) /m', tb_file('Dockerfile'), $m);
+    $has = array_merge(array('core', 'standard', 'date', 'pcre', 'json', 'spl',
+        'hash', 'filter', 'random', 'pdo'), array_map('strtolower', $m[1]));
+    $called = 0;
+    foreach (tb_php_files() as $f) {
+        $t = array_values(array_filter(token_get_all(tb_file($f)),
+            function ($t) { return !is_array($t) || !in_array($t[0],
+                array(T_WHITESPACE, T_COMMENT, T_DOC_COMMENT)); }));
+        foreach ($t as $i => $is) {
+            if (!is_array($is) || !in_array($is[0], array(T_STRING,
+                    T_NAME_FULLY_QUALIFIED)) || ($t[$i + 1] ?? '') !== '(' ||
+                    is_array($t[$i - 1]) && in_array($t[$i - 1][0], array(
+                        T_OBJECT_OPERATOR, T_DOUBLE_COLON, T_FUNCTION, T_NEW)) ||
+                    !function_exists($is[1]))
+                continue;
+            $in = (new ReflectionFunction($is[1]))->getExtensionName();
+            if ($in === false)
+                continue; // one of our own
+            $called++;
+            assertTrue(in_array(strtolower($in), $has),
+                $is[1].'() in '.$f.':'.$is[2].' is from '.$in);
+        }
+    }
+    assertTrue($called > 500, 'only '.$called.' calls found');
+});
+
 test('the example config works as it is', function () {
     // 1.03.07 The database ended up in another folder than data.
     $dir = TB_TMP.'/raw';

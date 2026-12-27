@@ -291,6 +291,18 @@ start_ha() {
     # Ingress asks the container by its address, from another one.
     check "ingress by address" docker exec "$RUN-device" php -r "
         exit(strpos((string)file_get_contents('http://$(address "$CASE" v4 4)/'), 'TasmoBackup') ? 0 : 1);"
+    # Only that one gets in, and an option of the app is the way back.
+    php "$CASE" "dbSettingsUpdate('access_ip', '$(address device v4 4)'); dbSettingsUpdate('access_ip_use', 'Y');"
+    check "its address still gets in" docker exec "$RUN-device" php -r "
+        exit(strpos((string)file_get_contents('http://$(address "$CASE" v4 4)/'), 'TasmoBackup</b>') ? 0 : 1);"
+    check "everybody else does not" sh -c "curl -s http://$(port "$CASE")/ | grep -q '^The access rules'"
+    check "docker still calls it healthy" docker exec "$RUN-$CASE" /etc/tasmobackup/healthcheck.sh
+    docker rm -f "$RUN-$CASE" >/dev/null
+    docker run --rm -v "$RUN-$CASE:/data" --entrypoint sh "$IMAGE" -c \
+        'echo "{\"DBTYPE\":\"sqlite\",\"DBNAME\":\"data/tasmobackupdb\",\"ACCESS_OFF\":true}" > /data/options.json'
+    app "$CASE" --init --network "$RUN-v4" -p 127.0.0.1::80 -v "$RUN-$CASE:/data"
+    until_ok 30 healthy "$CASE"
+    check "the option lets everybody in again" sh -c "curl -s http://$(port "$CASE")/ | grep -q 'TasmoBackup</b>'"
     finish "$CASE"
 }
 start_env() {
@@ -298,6 +310,8 @@ start_env() {
     local pw='p$a"s'\''s\w|o&r;d #1' s=$CASE-db
     start "$s" --network "$RUN-v4" --network-alias "$s" -e MARIADB_ROOT_PASSWORD="$pw" "$DB" --innodb-buffer-pool-size=16M
     mode 80 -e DBTYPE=MySQL -e MYSQL_SERVER="$s;port=3306" -e MYSQL_USERNAME=root -e MYSQL_PASSWORD="$pw" -e DBNAME=mysql
+    check "mysql keeps the access rules" sh -c "curl -s -d 'access_ip_use=Y&access_ip=0.0.0.0/0' http://$(port "$CASE")/settings.php |
+        grep -q 'Settings saved' && curl -s http://$(port "$CASE")/settings.php | grep -q 'name=\"access_ip\"[^>]*0.0.0.0/0'"
     finish "$CASE"
 }
 start_late_mysql() {

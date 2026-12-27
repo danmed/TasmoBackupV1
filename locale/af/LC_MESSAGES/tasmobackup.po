@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-27 06:21+0000\n"
+"POT-Creation-Date: 2026-12-27 06:04+0000\n"
 "Language: af\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -159,12 +159,12 @@ msgstr "Dit vee ook hul rugsteune uit."
 msgid "Clear selection"
 msgstr "Ontkies alles"
 
-#: index.php:190 listbackups.php:223 scan.php:131 settings.php:210
+#: index.php:190 listbackups.php:223 scan.php:131 settings.php:216
 msgid "Name"
 msgstr "Naam"
 
 #: index.php:191 listbackups.php:146 listbackups.php:224 scan.php:131
-#: settings.php:210
+#: settings.php:216 settings.php:297
 msgid "IP address"
 msgstr "IP-adres"
 
@@ -172,15 +172,15 @@ msgstr "IP-adres"
 msgid "MAC address"
 msgstr "MAC-adres"
 
-#: index.php:193 listbackups.php:152 scan.php:131 settings.php:210
+#: index.php:193 listbackups.php:152 scan.php:131 settings.php:216
 msgid "Firmware"
 msgstr "Firmware"
 
-#: index.php:194 listbackups.php:113 listbackups.php:160 settings.php:216
+#: index.php:194 listbackups.php:113 listbackups.php:160 settings.php:222
 msgid "Backups"
 msgstr "Rugsteune"
 
-#: index.php:194 listbackups.php:154 settings.php:211
+#: index.php:194 listbackups.php:154 settings.php:217
 msgid "Last backup"
 msgstr "Laaste rugsteun"
 
@@ -246,7 +246,21 @@ msgstr "Soek toestelle"
 msgid "Searching..."
 msgstr "Soek tans..."
 
-#: lib/functions.inc.php:108
+#: lib/access.inc.php:122
+msgid "The access rules of TasmoBackup refuse this request."
+msgstr "Die toegangsreëls van TasmoBackup weier hierdie versoek."
+
+#: lib/access.inc.php:212
+msgid "Fill in IP addresses or networks, such as 192.0.2.0/24."
+msgstr "Vul IP-adresse of netwerke in, soos 192.0.2.0/24."
+
+#: lib/access.inc.php:214
+msgid ""
+"The access rules were not saved, they would have locked you out right away."
+msgstr ""
+"Die toegangsreëls is nie gestoor nie, hulle sou jou dadelik uitgesluit het."
+
+#: lib/functions.inc.php:110
 msgid ""
 "This request did not come from a TasmoBackup page. Reload the page and try "
 "again."
@@ -254,49 +268,49 @@ msgstr ""
 "Hierdie versoek het nie van 'n TasmoBackup-bladsy af gekom nie. Herlaai die "
 "bladsy en probeer weer."
 
-#: lib/functions.inc.php:2418 lib/functions.inc.php:2487
-#: lib/functions.inc.php:2497 lib/functions.inc.php:2534
-#: lib/functions.inc.php:2542
+#: lib/functions.inc.php:2420 lib/functions.inc.php:2489
+#: lib/functions.inc.php:2499 lib/functions.inc.php:2536
+#: lib/functions.inc.php:2544
 #, php-format
 msgid "%1$s: %2$s already exists in the database!"
 msgstr "%1$s: %2$s is reeds in die databasis!"
 
-#: lib/functions.inc.php:2425
+#: lib/functions.inc.php:2427
 #, php-format
 msgid "%s: Device not found."
 msgstr "%s: Toestel nie gevind nie."
 
-#: lib/functions.inc.php:2440 lib/functions.inc.php:2512 listbackups.php:83
+#: lib/functions.inc.php:2442 lib/functions.inc.php:2514 listbackups.php:83
 #, php-format
 msgid "%s: Device not responding to status request."
 msgstr "%s: Toestel reageer nie op die statusversoek nie."
 
-#: lib/functions.inc.php:2468
+#: lib/functions.inc.php:2470
 #, php-format
 msgid "%s: Device not responding to status5 request."
 msgstr "%s: Toestel reageer nie op die status5-versoek nie."
 
-#: lib/functions.inc.php:2477
+#: lib/functions.inc.php:2479
 #, php-format
 msgid "%s: Device not responding to status2 request."
 msgstr "%s: Toestel reageer nie op die status2-versoek nie."
 
-#: lib/functions.inc.php:2494 lib/functions.inc.php:2539
+#: lib/functions.inc.php:2496 lib/functions.inc.php:2541
 #, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s: inligting van %2$s is bygewerk!"
 
-#: lib/functions.inc.php:2505 lib/functions.inc.php:2552
+#: lib/functions.inc.php:2507 lib/functions.inc.php:2554
 #, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s: %2$s is bygevoeg!"
 
-#: lib/functions.inc.php:2509
+#: lib/functions.inc.php:2511
 #, php-format
 msgid "%1$s: Error adding %2$s to the database."
 msgstr "%1$s: Kon %2$s nie by die databasis voeg nie."
 
-#: lib/functions.inc.php:2557
+#: lib/functions.inc.php:2559
 #, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s: Hierdie toestel is reeds in die databasis!"
@@ -307,11 +321,11 @@ msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
 #: lib/ui.inc.php:67 listbackups.php:116 listbackups.php:137 scan.php:58
-#: settings.php:228
+#: settings.php:234
 msgid "Devices"
 msgstr "Toestelle"
 
-#: lib/ui.inc.php:67 settings.php:196 settings.php:203
+#: lib/ui.inc.php:67 settings.php:198 settings.php:209
 msgid "Settings"
 msgstr "Instellings"
 
@@ -421,7 +435,7 @@ msgstr "Kan %1$s nie bereik nie: %2$s"
 msgid "The broker refused the username or password."
 msgstr "Die broker het die gebruikersnaam of wagwoord geweier."
 
-#: lib/ui.inc.php:358 settings.php:252
+#: lib/ui.inc.php:358 settings.php:258
 msgid "The broker did not answer."
 msgstr "Die broker het nie geantwoord nie."
 
@@ -535,7 +549,7 @@ msgstr "Rugsteun is na %s gestuur, die toestel herbegin om dit toe te pas"
 msgid "Restore to %s failed, the device did not accept the upload"
 msgstr "Herstel van %s het misluk, die toestel het nie die oplaai aanvaar nie"
 
-#: listbackups.php:131 settings.php:249
+#: listbackups.php:131 settings.php:255
 msgid "Password"
 msgstr "Wagwoord"
 
@@ -621,7 +635,7 @@ msgstr "Gesluit"
 msgid "Edit %s"
 msgstr "Wysig %s"
 
-#: listbackups.php:226 settings.php:203
+#: listbackups.php:226 settings.php:209
 msgid "Save"
 msgstr "Stoor"
 
@@ -675,87 +689,91 @@ msgstr "Voeg %d gekose by"
 msgid "Adding..."
 msgstr "Voeg tans by..."
 
-#: settings.php:184
+#: settings.php:186
 msgid "Automatic"
 msgstr "Outomaties"
 
-#: settings.php:184
+#: settings.php:186
 msgid "Light"
 msgstr "Lig"
 
-#: settings.php:185
+#: settings.php:187
 msgid "Dark"
 msgstr "Donker"
 
-#: settings.php:189
+#: settings.php:191
 msgid "Automatic (browser)"
 msgstr "Outomaties (blaaier)"
 
-#: settings.php:198
+#: settings.php:200
 msgid "Settings saved"
 msgstr "Instellings is gestoor"
 
-#: settings.php:204
+#: settings.php:203
+msgid "The access rules do nothing now, the configuration switches them off."
+msgstr "Die toegangsreëls doen nou niks nie, die konfigurasie skakel hulle af."
+
+#: settings.php:210
 msgid "Appearance"
 msgstr "Voorkoms"
 
-#: settings.php:206
+#: settings.php:212
 msgid "Theme"
 msgstr "Tema"
 
-#: settings.php:207
+#: settings.php:213
 msgid "Automatic follows your system, and in Home Assistant its theme."
 msgstr "Outomaties volg jou stelsel, en in Home Assistant die tema daarvan."
 
-#: settings.php:208
+#: settings.php:214
 msgid "Language"
 msgstr "Taal"
 
-#: settings.php:209
+#: settings.php:215
 msgid "Sort devices by"
 msgstr "Sorteer toestelle volgens"
 
-#: settings.php:212
+#: settings.php:218
 msgid "Show hostname"
 msgstr "Wys gasheernaam"
 
-#: settings.php:213
+#: settings.php:219
 msgid "Show MAC address"
 msgstr "Wys MAC-adres"
 
-#: settings.php:218
+#: settings.php:224
 msgid "Back up every"
 msgstr "Rugsteun elke"
 
-#: settings.php:218
+#: settings.php:224
 msgid "hours"
 msgstr "uur"
 
-#: settings.php:219
+#: settings.php:225
 msgid "0 turns scheduled backups off"
 msgstr "0 skakel geskeduleerde rugsteune af"
 
-#: settings.php:220
+#: settings.php:226
 msgid "Keep for"
 msgstr "Hou vir"
 
-#: settings.php:220
+#: settings.php:226
 msgid "days"
 msgstr "dae"
 
-#: settings.php:221
+#: settings.php:227
 msgid "Empty keeps them forever. Locked backups always stay."
 msgstr "Laat leeg om hulle vir altyd te hou. Geslote rugsteune bly altyd."
 
-#: settings.php:222
+#: settings.php:228
 msgid "Keep at most"
 msgstr "Hou hoogstens"
 
-#: settings.php:223
+#: settings.php:229
 msgid "per device"
 msgstr "per toestel"
 
-#: settings.php:224
+#: settings.php:230
 msgid ""
 "With days set too, only backups older than that are deleted, and at least "
 "this many stay."
@@ -763,87 +781,87 @@ msgstr ""
 "As dae ook gestel is, word net ouer rugsteune uitgevee, en ten minste soveel "
 "bly."
 
-#: settings.php:230
+#: settings.php:236
 msgid "Default password"
 msgstr "Verstekwagwoord"
 
-#: settings.php:231
+#: settings.php:237
 msgid "Name devices by"
 msgstr "Benoem toestelle volgens"
 
-#: settings.php:232
+#: settings.php:238
 msgid "Device name"
 msgstr "Toestelnaam"
 
-#: settings.php:232
+#: settings.php:238
 msgid "MQTT topic"
 msgstr "MQTT-onderwerp"
 
-#: settings.php:233
+#: settings.php:239
 msgid "Full MQTT topic"
 msgstr "Volledige MQTT-onderwerp"
 
-#: settings.php:234
+#: settings.php:240
 msgid "Update names on backup"
 msgstr "Werk name by tydens rugsteun"
 
-#: settings.php:235
+#: settings.php:241
 msgid "Add new devices automatically"
 msgstr "Voeg nuwe toestelle outomaties by"
 
-#: settings.php:236
+#: settings.php:242
 msgid "Sends the default password to devices found over MQTT."
 msgstr "Stuur die verstekwagwoord na toestelle wat oor MQTT gevind word."
 
-#: settings.php:237
+#: settings.php:243
 msgid "Export devices"
 msgstr "Voer toestelle uit"
 
-#: settings.php:238
+#: settings.php:244
 msgid "CSV"
 msgstr "CSV"
 
-#: settings.php:239
+#: settings.php:245
 msgid "Includes the saved passwords."
 msgstr "Bevat die gestoorde wagwoorde."
 
-#: settings.php:244
+#: settings.php:250
 msgid "Use MQTT"
 msgstr "Gebruik MQTT"
 
-#: settings.php:245
+#: settings.php:251
 msgid "Finds Tasmota devices through your broker."
 msgstr "Vind Tasmota-toestelle deur jou broker."
 
-#: settings.php:246
+#: settings.php:252
 msgid "Broker"
 msgstr "Broker"
 
-#: settings.php:247
+#: settings.php:253
 msgid "Port"
 msgstr "Poort"
 
-#: settings.php:248
+#: settings.php:254
 msgid "Username"
 msgstr "Gebruikersnaam"
 
-#: settings.php:253
+#: settings.php:259
 msgid "Test connection"
 msgstr "Toets verbinding"
 
-#: settings.php:253
+#: settings.php:259
 msgid "Testing..."
 msgstr "Toets tans..."
 
-#: settings.php:256
+#: settings.php:262
 msgid "Advanced"
 msgstr "Gevorderd"
 
-#: settings.php:258
+#: settings.php:264
 msgid "Include device files"
 msgstr "Sluit toestellêers in"
 
-#: settings.php:259
+#: settings.php:265
 msgid ""
 "Scripts, apps and display settings of Tasmota32, LED maps and palettes of "
 "WLED, files of OpenBeken."
@@ -851,40 +869,128 @@ msgstr ""
 "Skripte, toepassings en skerminstellings van Tasmota32, LED-kaarte en "
 "palette van WLED, lêers van OpenBeken."
 
-#: settings.php:261
+#: settings.php:267
 msgid "Backup folder"
 msgstr "Rugsteunvouer"
 
-#: settings.php:262
+#: settings.php:268
 msgid "MQTT group topic"
 msgstr "MQTT-groeponderwerp"
 
-#: settings.php:263
+#: settings.php:269
 msgid "MQTT topic format"
 msgstr "Formaat van MQTT-onderwerp"
 
-#: settings.php:265
+#: settings.php:271
 msgid "Allow public IP addresses"
 msgstr "Laat openbare IP-adresse toe"
 
-#: settings.php:266
+#: settings.php:272
 msgid "When off, MQTT only finds devices on private and link-local addresses."
 msgstr ""
 "Wanneer dit af is, vind MQTT slegs toestelle met private en link-local-"
 "adresse."
 
-#: settings.php:268
+#: settings.php:274
 msgid "Debug log"
 msgstr "Ontfoutingslog"
 
-#: settings.php:269
+#: settings.php:275
 msgid "Written to the container log."
 msgstr "Word in die houer se log geskryf."
 
-#: upgrade.php:36
+#: settings.php:278
+msgid "Access"
+msgstr "Toegang"
+
+#: settings.php:288
+msgid "Home Assistant, any version"
+msgstr "Home Assistant, enige weergawe"
+
+#: settings.php:294
+msgid "Only allow these addresses"
+msgstr "Laat slegs hierdie adresse toe"
+
+#: settings.php:295
+msgid ""
+"Of your proxy, or a network such as 192.0.2.0/24. Everybody else is refused."
+msgstr ""
+"Dié van jou instaanbediener, of 'n netwerk soos 192.0.2.0/24. Almal anders "
+"word geweier."
+
+#: settings.php:300
+#, php-format
+msgid "This page came from %s."
+msgstr "Hierdie bladsy het van %s af gekom."
+
+#: settings.php:301
+msgid ""
+"A proxy in a container can get another address when it restarts. Enter its "
+"network then."
+msgstr ""
+"'n Instaanbediener in 'n houer kan 'n ander adres kry wanneer dit herbegin. "
+"Vul dan sy netwerk in."
+
+#: settings.php:303
+msgid "Only allow requests with a header"
+msgstr "Laat slegs versoeke met 'n kopveld toe"
+
+#: settings.php:304
+msgid ""
+"Your proxy has to add it. Anybody who can reach TasmoBackup without the "
+"proxy can fake it, so allow only the address of the proxy too."
+msgstr ""
+"Jou instaanbediener moet dit byvoeg. Enigiemand wat TasmoBackup sonder die "
+"instaanbediener kan bereik, kan dit namaak, so laat ook slegs die adres van "
+"die instaanbediener toe."
+
+#: settings.php:312
+msgid "Header"
+msgstr "Kopveld"
+
+#: settings.php:312
+msgid ""
+"The list has the headers of this request. Open this page through the proxy "
+"to see those of the proxy."
+msgstr ""
+"Die lys het die kopvelde van hierdie versoek. Maak hierdie bladsy deur die "
+"instaanbediener oop om dié van die instaanbediener te sien."
+
+#: settings.php:315
+msgid "Its value contains"
+msgstr "Die waarde bevat"
+
+#: settings.php:317
+msgid "Remove version numbers, or the next update of the proxy locks you out."
+msgstr ""
+"Verwyder weergawenommers, anders sluit die volgende opdatering van die "
+"instaanbediener jou uit."
+
+#: settings.php:319
+msgid "Empty takes every value."
+msgstr "Leeg aanvaar enige waarde."
+
+#: settings.php:321
+msgid "Only allow these user groups"
+msgstr "Laat slegs hierdie gebruikersgroepe toe"
+
+#: settings.php:322
+msgid "Groups of Home Assistant. Administrators are in system-admin."
+msgstr "Groepe van Home Assistant. Administrateurs is in system-admin."
+
+#: settings.php:324
+msgid "User groups"
+msgstr "Gebruikersgroepe"
+
+#: settings.php:327
+#, php-format
+msgid "You are in %s."
+msgstr "Jy is in %s."
+
+#: upgrade.php:42
 msgid "Upgrade"
 msgstr "Opgradering"
 
-#: upgrade.php:37
+#: upgrade.php:43
 msgid "Upgrade complete"
 msgstr "Opgradering voltooi"

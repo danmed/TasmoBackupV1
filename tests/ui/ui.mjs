@@ -307,6 +307,62 @@ async function settings() {
   await picture('dark');
 }
 
+// Both rules are off, show what this request says, and refuse to lock us out.
+async function access() {
+  await open('settings.php');
+  await page(`$('.adv summary').click()`);
+  const seen = () => page(`['access_ip', 'access_header', 'access_value'].map(n => visible('[name=' + n + ']'))`);
+  await check('the access rules are off', await seen(), [false, false, false]);
+  await page(`$('.sw[name=access_ip_use]').click()`);
+  await page(`$('.sw[name=access_header_use]').click()`);
+  await check('their switches show them', await seen(), [true, true, true]);
+  const filled = () => page(`['access_ip', 'access_header', 'access_value'].map(n => $('[name=' + n + ']').value)`);
+  await check('there is no proxy to suggest', filled, ['', 'Host', new URL(BASE).host]);
+  // The same page through one, it says for whom it asks.
+  await send('Network.enable');
+  await send('Network.setExtraHTTPHeaders', { headers: { 'X-Forwarded-For': '192.0.2.77', Via: '1.1 Caddy/2.10.2' } });
+  await open('settings.php');
+  await page(`$('.adv summary').click()`);
+  await page(`$('.sw[name=access_ip_use]').click()`);
+  await page(`$('.sw[name=access_header_use]').click()`);
+  await check('the proxy is filled in', filled, [await page(`$('.by-ip .sub').textContent.match(/from ([\\d.]+)\\. /)[1]`), 'Via', '1.1 Caddy/2.10.2']);
+  await page(`$('[name=access_ip]').scrollIntoView({ block: 'center' })`);
+  await picture('access');
+  await type('[name=access_value]', 'elsewhere');
+  await next(() => click('Save'));
+  await check('a rule that locks us out is refused', async () => (await note()).startsWith('The access rules were not saved'));
+  await check('and stays in the form', () => page(`[visible('[name=access_value]'), $('[name=access_value]').value]`), [true, 'elsewhere']);
+  await type('[name=access_value]', 'caddy');
+  await next(() => click('Save'));
+  await check('one that lets us in is saved', () => note(), 'Settings saved');
+  await page(`$('.adv summary').click()`);
+  await page(`$('.sw[name=access_ip_use]').click()`);
+  await page(`$('.sw[name=access_header_use]').click()`);
+  await next(() => click('Save'));
+  await open('settings.php');
+  await check('and off again', () => page(`[$('.sw[name=access_ip_use]').checked, $('.sw[name=access_header_use]').checked]`), [false, false]);
+  // The groups are only there for a user of Home Assistant.
+  await check('no groups without home assistant', () => page(`$('[name=access_group]')`), null);
+  await send('Network.setExtraHTTPHeaders', { headers: { 'X-Forwarded-For': '192.0.2.77',
+    'X-Forwarded-Prefix': '/api/hassio_ingress/x', 'X-Remote-User-Groups': 'system-admin' } });
+  await open('settings.php');
+  await page(`$('.adv summary').click()`);
+  const groups = () => page(`['access_value', 'access_group_use', 'access_group'].map(n => visible('[name=' + n + ']:not([type=hidden])'))`);
+  await check('they wait for the header rule', groups, [false, false, false]);
+  await page(`$('.sw[name=access_header_use]').click()`);
+  await check('with it they can be turned on', groups, [false, true, false]);
+  await page(`$('.sw[name=access_group_use]').click()`);
+  await check('and show who we are', () => page(`[visible('[name=access_group]'), $('[name=access_group]').value, $('.by-group .sub').textContent]`),
+    [true, 'system-admin', 'You are in system-admin.']);
+  await page(`$('.sw[name=access_ip_use]').click()`);
+  await page(`$('[name=access_group]').scrollIntoView({ block: 'end' })`);
+  await sleep(300);
+  await picture('access-ha');
+  await page(`(s => { s.value = 'X-Forwarded-For'; s.dispatchEvent(new Event('change', { bubbles: true })); })($('[name=access_header]'))`);
+  await check('another header has none', groups, [true, false, false]);
+  await send('Network.setExtraHTTPHeaders', { headers: {} });
+}
+
 // A page of the same server around ours that has the colors of Home Assistant.
 // Nothing else tells us that we are in there.
 async function homeAssistant() {
@@ -425,7 +481,7 @@ async function languages() {
 }
 
 try {
-  for (const part of [list, picking, menus, adding, device, settings, homeAssistant, still, languages])
+  for (const part of [list, picking, menus, adding, device, settings, access, homeAssistant, still, languages])
     await part();
 } catch (e) {
   await check('the test ran to its end: ' + e.message, false);

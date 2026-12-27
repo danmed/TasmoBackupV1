@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-27 06:21+0000\n"
+"POT-Creation-Date: 2026-12-27 06:04+0000\n"
 "Language: hu\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -159,12 +159,12 @@ msgstr "A biztonsági mentéseik is törlődnek."
 msgid "Clear selection"
 msgstr "Kijelölés megszüntetése"
 
-#: index.php:190 listbackups.php:223 scan.php:131 settings.php:210
+#: index.php:190 listbackups.php:223 scan.php:131 settings.php:216
 msgid "Name"
 msgstr "Név"
 
 #: index.php:191 listbackups.php:146 listbackups.php:224 scan.php:131
-#: settings.php:210
+#: settings.php:216 settings.php:297
 msgid "IP address"
 msgstr "IP-cím"
 
@@ -172,15 +172,15 @@ msgstr "IP-cím"
 msgid "MAC address"
 msgstr "MAC-cím"
 
-#: index.php:193 listbackups.php:152 scan.php:131 settings.php:210
+#: index.php:193 listbackups.php:152 scan.php:131 settings.php:216
 msgid "Firmware"
 msgstr "Firmware"
 
-#: index.php:194 listbackups.php:113 listbackups.php:160 settings.php:216
+#: index.php:194 listbackups.php:113 listbackups.php:160 settings.php:222
 msgid "Backups"
 msgstr "Biztonsági mentések"
 
-#: index.php:194 listbackups.php:154 settings.php:211
+#: index.php:194 listbackups.php:154 settings.php:217
 msgid "Last backup"
 msgstr "Utolsó mentés"
 
@@ -247,7 +247,20 @@ msgstr "Eszközök keresése"
 msgid "Searching..."
 msgstr "Keresés..."
 
-#: lib/functions.inc.php:108
+#: lib/access.inc.php:122
+msgid "The access rules of TasmoBackup refuse this request."
+msgstr "A TasmoBackup hozzáférési szabályai elutasítják ezt a kérést."
+
+#: lib/access.inc.php:212
+msgid "Fill in IP addresses or networks, such as 192.0.2.0/24."
+msgstr "Adjon meg IP-címeket vagy hálózatokat, például 192.0.2.0/24."
+
+#: lib/access.inc.php:214
+msgid ""
+"The access rules were not saved, they would have locked you out right away."
+msgstr "A hozzáférési szabályok nem lettek mentve, azonnal kizárták volna Önt."
+
+#: lib/functions.inc.php:110
 msgid ""
 "This request did not come from a TasmoBackup page. Reload the page and try "
 "again."
@@ -255,49 +268,49 @@ msgstr ""
 "Ez a kérés nem egy TasmoBackup oldalról érkezett. Töltse újra az oldalt, és "
 "próbálja meg ismét."
 
-#: lib/functions.inc.php:2418 lib/functions.inc.php:2487
-#: lib/functions.inc.php:2497 lib/functions.inc.php:2534
-#: lib/functions.inc.php:2542
+#: lib/functions.inc.php:2420 lib/functions.inc.php:2489
+#: lib/functions.inc.php:2499 lib/functions.inc.php:2536
+#: lib/functions.inc.php:2544
 #, php-format
 msgid "%1$s: %2$s already exists in the database!"
 msgstr "%1$s: %2$s már szerepel az adatbázisban!"
 
-#: lib/functions.inc.php:2425
+#: lib/functions.inc.php:2427
 #, php-format
 msgid "%s: Device not found."
 msgstr "%s: Az eszköz nem található."
 
-#: lib/functions.inc.php:2440 lib/functions.inc.php:2512 listbackups.php:83
+#: lib/functions.inc.php:2442 lib/functions.inc.php:2514 listbackups.php:83
 #, php-format
 msgid "%s: Device not responding to status request."
 msgstr "%s: Az eszköz nem válaszol az állapotkérésre."
 
-#: lib/functions.inc.php:2468
+#: lib/functions.inc.php:2470
 #, php-format
 msgid "%s: Device not responding to status5 request."
 msgstr "%s: Az eszköz nem válaszol a status5 kérésre."
 
-#: lib/functions.inc.php:2477
+#: lib/functions.inc.php:2479
 #, php-format
 msgid "%s: Device not responding to status2 request."
 msgstr "%s: Az eszköz nem válaszol a status2 kérésre."
 
-#: lib/functions.inc.php:2494 lib/functions.inc.php:2539
+#: lib/functions.inc.php:2496 lib/functions.inc.php:2541
 #, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s: %2$s adatai frissültek!"
 
-#: lib/functions.inc.php:2505 lib/functions.inc.php:2552
+#: lib/functions.inc.php:2507 lib/functions.inc.php:2554
 #, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s: %2$s sikeresen hozzáadva!"
 
-#: lib/functions.inc.php:2509
+#: lib/functions.inc.php:2511
 #, php-format
 msgid "%1$s: Error adding %2$s to the database."
 msgstr "%1$s: Hiba történt %2$s adatbázishoz való hozzáadásakor."
 
-#: lib/functions.inc.php:2557
+#: lib/functions.inc.php:2559
 #, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s: Ez az eszköz már szerepel az adatbázisban!"
@@ -308,11 +321,11 @@ msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
 #: lib/ui.inc.php:67 listbackups.php:116 listbackups.php:137 scan.php:58
-#: settings.php:228
+#: settings.php:234
 msgid "Devices"
 msgstr "Eszközök"
 
-#: lib/ui.inc.php:67 settings.php:196 settings.php:203
+#: lib/ui.inc.php:67 settings.php:198 settings.php:209
 msgid "Settings"
 msgstr "Beállítások"
 
@@ -422,7 +435,7 @@ msgstr "%1$s nem érhető el: %2$s"
 msgid "The broker refused the username or password."
 msgstr "A bróker elutasította a felhasználónevet vagy a jelszót."
 
-#: lib/ui.inc.php:358 settings.php:252
+#: lib/ui.inc.php:358 settings.php:258
 msgid "The broker did not answer."
 msgstr "A bróker nem válaszolt."
 
@@ -538,7 +551,7 @@ msgstr "Visszaállítás elküldve: %s, az eszköz újraindul az alkalmazásáho
 msgid "Restore to %s failed, the device did not accept the upload"
 msgstr "A visszaállítás sikertelen: %s, az eszköz nem fogadta el a feltöltést"
 
-#: listbackups.php:131 settings.php:249
+#: listbackups.php:131 settings.php:255
 msgid "Password"
 msgstr "Jelszó"
 
@@ -625,7 +638,7 @@ msgstr "Zárolva"
 msgid "Edit %s"
 msgstr "%s szerkesztése"
 
-#: listbackups.php:226 settings.php:203
+#: listbackups.php:226 settings.php:209
 msgid "Save"
 msgstr "Mentés"
 
@@ -679,90 +692,95 @@ msgstr "Kijelöltek hozzáadása (%d)"
 msgid "Adding..."
 msgstr "Hozzáadás..."
 
-#: settings.php:184
+#: settings.php:186
 msgid "Automatic"
 msgstr "Automatikus"
 
-#: settings.php:184
+#: settings.php:186
 msgid "Light"
 msgstr "Világos"
 
-#: settings.php:185
+#: settings.php:187
 msgid "Dark"
 msgstr "Sötét"
 
-#: settings.php:189
+#: settings.php:191
 msgid "Automatic (browser)"
 msgstr "Automatikus (böngésző)"
 
-#: settings.php:198
+#: settings.php:200
 msgid "Settings saved"
 msgstr "Beállítások mentve"
 
-#: settings.php:204
+#: settings.php:203
+msgid "The access rules do nothing now, the configuration switches them off."
+msgstr ""
+"A hozzáférési szabályok most hatástalanok, a konfiguráció kikapcsolja őket."
+
+#: settings.php:210
 msgid "Appearance"
 msgstr "Megjelenés"
 
-#: settings.php:206
+#: settings.php:212
 msgid "Theme"
 msgstr "Téma"
 
-#: settings.php:207
+#: settings.php:213
 msgid "Automatic follows your system, and in Home Assistant its theme."
 msgstr ""
 "Az automatikus a rendszer témáját követi, a Home Assistantban pedig annak "
 "témáját."
 
-#: settings.php:208
+#: settings.php:214
 msgid "Language"
 msgstr "Nyelv"
 
-#: settings.php:209
+#: settings.php:215
 msgid "Sort devices by"
 msgstr "Eszközök rendezése"
 
-#: settings.php:212
+#: settings.php:218
 msgid "Show hostname"
 msgstr "Gépnév megjelenítése"
 
-#: settings.php:213
+#: settings.php:219
 msgid "Show MAC address"
 msgstr "MAC-cím megjelenítése"
 
-#: settings.php:218
+#: settings.php:224
 msgid "Back up every"
 msgstr "Biztonsági mentés"
 
-#: settings.php:218
+#: settings.php:224
 msgid "hours"
 msgstr "óránként"
 
-#: settings.php:219
+#: settings.php:225
 msgid "0 turns scheduled backups off"
 msgstr "A 0 kikapcsolja az ütemezett biztonsági mentéseket"
 
-#: settings.php:220
+#: settings.php:226
 msgid "Keep for"
 msgstr "Megőrzés"
 
-#: settings.php:220
+#: settings.php:226
 msgid "days"
 msgstr "napig"
 
-#: settings.php:221
+#: settings.php:227
 msgid "Empty keeps them forever. Locked backups always stay."
 msgstr ""
 "Ha üres, örökre megmaradnak. A zárolt biztonsági mentések mindig megmaradnak."
 
-#: settings.php:222
+#: settings.php:228
 msgid "Keep at most"
 msgstr "Megőrzés legfeljebb"
 
-#: settings.php:223
+#: settings.php:229
 msgid "per device"
 msgstr "eszközönként"
 
-#: settings.php:224
+#: settings.php:230
 msgid ""
 "With days set too, only backups older than that are deleted, and at least "
 "this many stay."
@@ -770,87 +788,87 @@ msgstr ""
 "Ha napok is meg vannak adva, csak a régebbi mentések törlődnek, és legalább "
 "ennyi megmarad."
 
-#: settings.php:230
+#: settings.php:236
 msgid "Default password"
 msgstr "Alapértelmezett jelszó"
 
-#: settings.php:231
+#: settings.php:237
 msgid "Name devices by"
 msgstr "Eszközök elnevezése"
 
-#: settings.php:232
+#: settings.php:238
 msgid "Device name"
 msgstr "Eszköznév"
 
-#: settings.php:232
+#: settings.php:238
 msgid "MQTT topic"
 msgstr "MQTT topic"
 
-#: settings.php:233
+#: settings.php:239
 msgid "Full MQTT topic"
 msgstr "Teljes MQTT topic"
 
-#: settings.php:234
+#: settings.php:240
 msgid "Update names on backup"
 msgstr "Nevek frissítése mentéskor"
 
-#: settings.php:235
+#: settings.php:241
 msgid "Add new devices automatically"
 msgstr "Új eszközök automatikus hozzáadása"
 
-#: settings.php:236
+#: settings.php:242
 msgid "Sends the default password to devices found over MQTT."
 msgstr "Elküldi az alapértelmezett jelszót az MQTT-n talált eszközöknek."
 
-#: settings.php:237
+#: settings.php:243
 msgid "Export devices"
 msgstr "Eszközök exportálása"
 
-#: settings.php:238
+#: settings.php:244
 msgid "CSV"
 msgstr "CSV"
 
-#: settings.php:239
+#: settings.php:245
 msgid "Includes the saved passwords."
 msgstr "Tartalmazza a mentett jelszavakat."
 
-#: settings.php:244
+#: settings.php:250
 msgid "Use MQTT"
 msgstr "MQTT használata"
 
-#: settings.php:245
+#: settings.php:251
 msgid "Finds Tasmota devices through your broker."
 msgstr "Tasmota eszközöket keres a brókeren keresztül."
 
-#: settings.php:246
+#: settings.php:252
 msgid "Broker"
 msgstr "Bróker"
 
-#: settings.php:247
+#: settings.php:253
 msgid "Port"
 msgstr "Port"
 
-#: settings.php:248
+#: settings.php:254
 msgid "Username"
 msgstr "Felhasználónév"
 
-#: settings.php:253
+#: settings.php:259
 msgid "Test connection"
 msgstr "Kapcsolat tesztelése"
 
-#: settings.php:253
+#: settings.php:259
 msgid "Testing..."
 msgstr "Tesztelés..."
 
-#: settings.php:256
+#: settings.php:262
 msgid "Advanced"
 msgstr "Speciális beállítások"
 
-#: settings.php:258
+#: settings.php:264
 msgid "Include device files"
 msgstr "Az eszköz fájljainak mentése"
 
-#: settings.php:259
+#: settings.php:265
 msgid ""
 "Scripts, apps and display settings of Tasmota32, LED maps and palettes of "
 "WLED, files of OpenBeken."
@@ -858,38 +876,126 @@ msgstr ""
 "A Tasmota32 szkriptjei, alkalmazásai és kijelzőbeállításai, a WLED LED-"
 "térképei és palettái, az OpenBeken fájljai."
 
-#: settings.php:261
+#: settings.php:267
 msgid "Backup folder"
 msgstr "Biztonsági mentések mappája"
 
-#: settings.php:262
+#: settings.php:268
 msgid "MQTT group topic"
 msgstr "MQTT csoport topic"
 
-#: settings.php:263
+#: settings.php:269
 msgid "MQTT topic format"
 msgstr "MQTT topic formátuma"
 
-#: settings.php:265
+#: settings.php:271
 msgid "Allow public IP addresses"
 msgstr "Nyilvános IP-címek engedélyezése"
 
-#: settings.php:266
+#: settings.php:272
 msgid "When off, MQTT only finds devices on private and link-local addresses."
 msgstr "Kikapcsolva az MQTT csak privát és link-local című eszközöket talál."
 
-#: settings.php:268
+#: settings.php:274
 msgid "Debug log"
 msgstr "Hibakeresési napló"
 
-#: settings.php:269
+#: settings.php:275
 msgid "Written to the container log."
 msgstr "A konténer naplójába kerül."
 
-#: upgrade.php:36
+#: settings.php:278
+msgid "Access"
+msgstr "Hozzáférés"
+
+#: settings.php:288
+msgid "Home Assistant, any version"
+msgstr "Home Assistant, bármely verzió"
+
+#: settings.php:294
+msgid "Only allow these addresses"
+msgstr "Csak ezek a címek engedélyezettek"
+
+#: settings.php:295
+msgid ""
+"Of your proxy, or a network such as 192.0.2.0/24. Everybody else is refused."
+msgstr ""
+"A proxy címe, vagy egy hálózat, például 192.0.2.0/24. Mindenki más "
+"elutasításra kerül."
+
+#: settings.php:300
+#, php-format
+msgid "This page came from %s."
+msgstr "Ezt az oldalt innen nyitották meg: %s."
+
+#: settings.php:301
+msgid ""
+"A proxy in a container can get another address when it restarts. Enter its "
+"network then."
+msgstr ""
+"Egy konténerben futó proxy újraindításkor más címet kaphat. Ilyenkor a "
+"hálózatát adja meg."
+
+#: settings.php:303
+msgid "Only allow requests with a header"
+msgstr "Csak a megadott fejlécet tartalmazó kérések engedélyezettek"
+
+#: settings.php:304
+msgid ""
+"Your proxy has to add it. Anybody who can reach TasmoBackup without the "
+"proxy can fake it, so allow only the address of the proxy too."
+msgstr ""
+"A proxynak kell hozzáadnia. Aki a proxy nélkül is eléri a TasmoBackupot, "
+"hamisíthatja, ezért csak a proxy címét is engedélyezze."
+
+#: settings.php:312
+msgid "Header"
+msgstr "Fejléc"
+
+#: settings.php:312
+msgid ""
+"The list has the headers of this request. Open this page through the proxy "
+"to see those of the proxy."
+msgstr ""
+"A lista ennek a kérésnek a fejléceit tartalmazza. Nyissa meg ezt az oldalt a "
+"proxyn keresztül, hogy annak fejléceit lássa."
+
+#: settings.php:315
+msgid "Its value contains"
+msgstr "Az értéke tartalmazza"
+
+#: settings.php:317
+msgid "Remove version numbers, or the next update of the proxy locks you out."
+msgstr ""
+"Törölje a verziószámokat, különben a proxy következő frissítése kizárja Önt."
+
+#: settings.php:319
+msgid "Empty takes every value."
+msgstr "Üresen bármilyen értéket elfogad."
+
+#: settings.php:321
+msgid "Only allow these user groups"
+msgstr "Csak ezek a felhasználói csoportok engedélyezettek"
+
+#: settings.php:322
+msgid "Groups of Home Assistant. Administrators are in system-admin."
+msgstr ""
+"A Home Assistant csoportjai. Az adminisztrátorok a system-admin csoportban "
+"vannak."
+
+#: settings.php:324
+msgid "User groups"
+msgstr "Felhasználói csoportok"
+
+#: settings.php:327
+#, php-format
+msgid "You are in %s."
+msgstr "Az Ön csoportjai: %s."
+
+#: upgrade.php:42
 msgid "Upgrade"
 msgstr "Frissítés"
 
-#: upgrade.php:37
+#: upgrade.php:43
 msgid "Upgrade complete"
 msgstr "A frissítés befejeződött"

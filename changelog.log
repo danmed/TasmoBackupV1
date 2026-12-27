@@ -11,6 +11,7 @@
 * Fix every page staying English on systems without an installed locale, such as Debian 13, Ubuntu 24.04, Fedora and Arch
 * The gettext extension of PHP is not needed any more
 * Close the whole data folder in the .htaccess, the backup folder can have another name
+* Add access rules under Settings > Advanced, off by default, that only let the proxy in, by its address or a header, and in Home Assistant only some user groups
 * The theme keeps working in Home Assistant 2027.12, which no longer sends the header it used
 * Most of these are from Michael Geiger
 ##v2.00.00

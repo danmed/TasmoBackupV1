@@ -133,6 +133,16 @@
     });
   });
 
+  // ---- the header of the proxy ----
+
+  document.querySelectorAll('[name=access_header]').forEach(function (s) {
+    s.addEventListener('change', function () {
+      var value = s.form.elements.access_value;
+      value.value = s.selectedOptions[0].dataset.is;
+      value.placeholder = s.selectedOptions[0].dataset.now;
+    });
+  });
+
   // ---- does the broker take these settings ----
 
   document.querySelectorAll('[data-mqtt-test]').forEach(function (b) {

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-27 06:21+0000\n"
+"POT-Creation-Date: 2026-12-27 06:04+0000\n"
 "Language: he\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -158,12 +158,12 @@ msgstr "גם הגיבויים שלהם יימחקו."
 msgid "Clear selection"
 msgstr "ניקוי הבחירה"
 
-#: index.php:190 listbackups.php:223 scan.php:131 settings.php:210
+#: index.php:190 listbackups.php:223 scan.php:131 settings.php:216
 msgid "Name"
 msgstr "שם"
 
 #: index.php:191 listbackups.php:146 listbackups.php:224 scan.php:131
-#: settings.php:210
+#: settings.php:216 settings.php:297
 msgid "IP address"
 msgstr "כתובת IP"
 
@@ -171,15 +171,15 @@ msgstr "כתובת IP"
 msgid "MAC address"
 msgstr "כתובת MAC"
 
-#: index.php:193 listbackups.php:152 scan.php:131 settings.php:210
+#: index.php:193 listbackups.php:152 scan.php:131 settings.php:216
 msgid "Firmware"
 msgstr "קושחה"
 
-#: index.php:194 listbackups.php:113 listbackups.php:160 settings.php:216
+#: index.php:194 listbackups.php:113 listbackups.php:160 settings.php:222
 msgid "Backups"
 msgstr "גיבויים"
 
-#: index.php:194 listbackups.php:154 settings.php:211
+#: index.php:194 listbackups.php:154 settings.php:217
 msgid "Last backup"
 msgstr "גיבוי אחרון"
 
@@ -246,56 +246,69 @@ msgstr "חיפוש מכשירים"
 msgid "Searching..."
 msgstr "מתבצע חיפוש..."
 
-#: lib/functions.inc.php:108
+#: lib/access.inc.php:122
+msgid "The access rules of TasmoBackup refuse this request."
+msgstr "כללי הגישה של TasmoBackup דוחים את הבקשה הזו."
+
+#: lib/access.inc.php:212
+msgid "Fill in IP addresses or networks, such as 192.0.2.0/24."
+msgstr "יש למלא כתובות IP או רשתות, למשל 192.0.2.0/24."
+
+#: lib/access.inc.php:214
+msgid ""
+"The access rules were not saved, they would have locked you out right away."
+msgstr "כללי הגישה לא נשמרו, הם היו חוסמים אותך מיד."
+
+#: lib/functions.inc.php:110
 msgid ""
 "This request did not come from a TasmoBackup page. Reload the page and try "
 "again."
 msgstr ""
 "הבקשה הזו לא הגיעה מדף של TasmoBackup. יש לטעון מחדש את הדף ולנסות שוב."
 
-#: lib/functions.inc.php:2418 lib/functions.inc.php:2487
-#: lib/functions.inc.php:2497 lib/functions.inc.php:2534
-#: lib/functions.inc.php:2542
+#: lib/functions.inc.php:2420 lib/functions.inc.php:2489
+#: lib/functions.inc.php:2499 lib/functions.inc.php:2536
+#: lib/functions.inc.php:2544
 #, php-format
 msgid "%1$s: %2$s already exists in the database!"
 msgstr "%1$s: %2$s כבר קיים במסד הנתונים!"
 
-#: lib/functions.inc.php:2425
+#: lib/functions.inc.php:2427
 #, php-format
 msgid "%s: Device not found."
 msgstr "%s: המכשיר לא נמצא."
 
-#: lib/functions.inc.php:2440 lib/functions.inc.php:2512 listbackups.php:83
+#: lib/functions.inc.php:2442 lib/functions.inc.php:2514 listbackups.php:83
 #, php-format
 msgid "%s: Device not responding to status request."
 msgstr "%s: המכשיר אינו מגיב לבקשת הסטטוס."
 
-#: lib/functions.inc.php:2468
+#: lib/functions.inc.php:2470
 #, php-format
 msgid "%s: Device not responding to status5 request."
 msgstr "%s: המכשיר אינו מגיב לבקשת status5."
 
-#: lib/functions.inc.php:2477
+#: lib/functions.inc.php:2479
 #, php-format
 msgid "%s: Device not responding to status2 request."
 msgstr "%s: המכשיר אינו מגיב לבקשת status2."
 
-#: lib/functions.inc.php:2494 lib/functions.inc.php:2539
+#: lib/functions.inc.php:2496 lib/functions.inc.php:2541
 #, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s: המידע של %2$s עודכן!"
 
-#: lib/functions.inc.php:2505 lib/functions.inc.php:2552
+#: lib/functions.inc.php:2507 lib/functions.inc.php:2554
 #, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s: %2$s נוסף בהצלחה!"
 
-#: lib/functions.inc.php:2509
+#: lib/functions.inc.php:2511
 #, php-format
 msgid "%1$s: Error adding %2$s to the database."
 msgstr "%1$s: שגיאה בהוספת %2$s למסד הנתונים."
 
-#: lib/functions.inc.php:2557
+#: lib/functions.inc.php:2559
 #, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s: המכשיר הזה כבר קיים במסד הנתונים!"
@@ -306,11 +319,11 @@ msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
 #: lib/ui.inc.php:67 listbackups.php:116 listbackups.php:137 scan.php:58
-#: settings.php:228
+#: settings.php:234
 msgid "Devices"
 msgstr "מכשירים"
 
-#: lib/ui.inc.php:67 settings.php:196 settings.php:203
+#: lib/ui.inc.php:67 settings.php:198 settings.php:209
 msgid "Settings"
 msgstr "הגדרות"
 
@@ -423,7 +436,7 @@ msgstr "לא ניתן להתחבר אל %1$s: %2$s"
 msgid "The broker refused the username or password."
 msgstr "הברוקר דחה את שם המשתמש או את הסיסמה."
 
-#: lib/ui.inc.php:358 settings.php:252
+#: lib/ui.inc.php:358 settings.php:258
 msgid "The broker did not answer."
 msgstr "הברוקר לא ענה."
 
@@ -539,7 +552,7 @@ msgstr "השחזור נשלח אל %s, המכשיר מופעל מחדש כדי �
 msgid "Restore to %s failed, the device did not accept the upload"
 msgstr "השחזור של %s נכשל, המכשיר לא קיבל את ההעלאה"
 
-#: listbackups.php:131 settings.php:249
+#: listbackups.php:131 settings.php:255
 msgid "Password"
 msgstr "סיסמה"
 
@@ -624,7 +637,7 @@ msgstr "נעול"
 msgid "Edit %s"
 msgstr "עריכת %s"
 
-#: listbackups.php:226 settings.php:203
+#: listbackups.php:226 settings.php:209
 msgid "Save"
 msgstr "שמירה"
 
@@ -680,173 +693,177 @@ msgstr "הוספת הנבחרים (%d)"
 msgid "Adding..."
 msgstr "מתבצעת הוספה..."
 
-#: settings.php:184
+#: settings.php:186
 msgid "Automatic"
 msgstr "אוטומטי"
 
-#: settings.php:184
+#: settings.php:186
 msgid "Light"
 msgstr "בהיר"
 
-#: settings.php:185
+#: settings.php:187
 msgid "Dark"
 msgstr "כהה"
 
-#: settings.php:189
+#: settings.php:191
 msgid "Automatic (browser)"
 msgstr "אוטומטי (דפדפן)"
 
-#: settings.php:198
+#: settings.php:200
 msgid "Settings saved"
 msgstr "ההגדרות נשמרו"
 
-#: settings.php:204
+#: settings.php:203
+msgid "The access rules do nothing now, the configuration switches them off."
+msgstr "כללי הגישה אינם פעילים כעת, התצורה מכבה אותם."
+
+#: settings.php:210
 msgid "Appearance"
 msgstr "מראה"
 
-#: settings.php:206
+#: settings.php:212
 msgid "Theme"
 msgstr "ערכת נושא"
 
-#: settings.php:207
+#: settings.php:213
 msgid "Automatic follows your system, and in Home Assistant its theme."
 msgstr "אוטומטי: לפי המערכת שלך, ובתוך Home Assistant לפי ערכת הנושא שלו."
 
-#: settings.php:208
+#: settings.php:214
 msgid "Language"
 msgstr "שפה"
 
-#: settings.php:209
+#: settings.php:215
 msgid "Sort devices by"
 msgstr "מיון מכשירים לפי"
 
-#: settings.php:212
+#: settings.php:218
 msgid "Show hostname"
 msgstr "הצגת שם המארח"
 
-#: settings.php:213
+#: settings.php:219
 msgid "Show MAC address"
 msgstr "הצגת כתובת MAC"
 
-#: settings.php:218
+#: settings.php:224
 msgid "Back up every"
 msgstr "גיבוי כל"
 
-#: settings.php:218
+#: settings.php:224
 msgid "hours"
 msgstr "שעות"
 
-#: settings.php:219
+#: settings.php:225
 msgid "0 turns scheduled backups off"
 msgstr "הערך 0 מכבה את הגיבויים המתוזמנים"
 
-#: settings.php:220
+#: settings.php:226
 msgid "Keep for"
 msgstr "שמירה למשך"
 
-#: settings.php:220
+#: settings.php:226
 msgid "days"
 msgstr "ימים"
 
-#: settings.php:221
+#: settings.php:227
 msgid "Empty keeps them forever. Locked backups always stay."
 msgstr "יש להשאיר ריק כדי לשמור אותם לתמיד. גיבויים נעולים נשמרים תמיד."
 
-#: settings.php:222
+#: settings.php:228
 msgid "Keep at most"
 msgstr "שמירה של עד"
 
-#: settings.php:223
+#: settings.php:229
 msgid "per device"
 msgstr "לכל מכשיר"
 
-#: settings.php:224
+#: settings.php:230
 msgid ""
 "With days set too, only backups older than that are deleted, and at least "
 "this many stay."
 msgstr "אם הוגדרו גם ימים, נמחקים רק גיבויים ישנים יותר, ולפחות מספר זה נשמר."
 
-#: settings.php:230
+#: settings.php:236
 msgid "Default password"
 msgstr "סיסמת ברירת מחדל"
 
-#: settings.php:231
+#: settings.php:237
 msgid "Name devices by"
 msgstr "שמות המכשירים לפי"
 
-#: settings.php:232
+#: settings.php:238
 msgid "Device name"
 msgstr "שם המכשיר"
 
-#: settings.php:232
+#: settings.php:238
 msgid "MQTT topic"
 msgstr "נושא MQTT"
 
-#: settings.php:233
+#: settings.php:239
 msgid "Full MQTT topic"
 msgstr "נושא MQTT מלא"
 
-#: settings.php:234
+#: settings.php:240
 msgid "Update names on backup"
 msgstr "עדכון שמות בעת גיבוי"
 
-#: settings.php:235
+#: settings.php:241
 msgid "Add new devices automatically"
 msgstr "הוספה אוטומטית של מכשירים חדשים"
 
-#: settings.php:236
+#: settings.php:242
 msgid "Sends the default password to devices found over MQTT."
 msgstr "שולח את סיסמת ברירת המחדל למכשירים שנמצאו דרך MQTT."
 
-#: settings.php:237
+#: settings.php:243
 msgid "Export devices"
 msgstr "ייצוא מכשירים"
 
-#: settings.php:238
+#: settings.php:244
 msgid "CSV"
 msgstr "CSV"
 
-#: settings.php:239
+#: settings.php:245
 msgid "Includes the saved passwords."
 msgstr "כולל את הסיסמאות השמורות."
 
-#: settings.php:244
+#: settings.php:250
 msgid "Use MQTT"
 msgstr "שימוש ב-MQTT"
 
-#: settings.php:245
+#: settings.php:251
 msgid "Finds Tasmota devices through your broker."
 msgstr "מוצא מכשירי Tasmota דרך הברוקר שלך."
 
-#: settings.php:246
+#: settings.php:252
 msgid "Broker"
 msgstr "ברוקר"
 
-#: settings.php:247
+#: settings.php:253
 msgid "Port"
 msgstr "פורט"
 
-#: settings.php:248
+#: settings.php:254
 msgid "Username"
 msgstr "שם משתמש"
 
-#: settings.php:253
+#: settings.php:259
 msgid "Test connection"
 msgstr "בדיקת החיבור"
 
-#: settings.php:253
+#: settings.php:259
 msgid "Testing..."
 msgstr "מתבצעת בדיקה..."
 
-#: settings.php:256
+#: settings.php:262
 msgid "Advanced"
 msgstr "מתקדם"
 
-#: settings.php:258
+#: settings.php:264
 msgid "Include device files"
 msgstr "לכלול את קובצי המכשיר"
 
-#: settings.php:259
+#: settings.php:265
 msgid ""
 "Scripts, apps and display settings of Tasmota32, LED maps and palettes of "
 "WLED, files of OpenBeken."
@@ -854,39 +871,122 @@ msgstr ""
 "סקריפטים, אפליקציות והגדרות תצוגה של Tasmota32, מפות LED ופלטות של WLED, "
 "קבצים של OpenBeken."
 
-#: settings.php:261
+#: settings.php:267
 msgid "Backup folder"
 msgstr "תיקיית הגיבויים"
 
-#: settings.php:262
+#: settings.php:268
 msgid "MQTT group topic"
 msgstr "נושא קבוצתי של MQTT"
 
-#: settings.php:263
+#: settings.php:269
 msgid "MQTT topic format"
 msgstr "תבנית נושא MQTT"
 
-#: settings.php:265
+#: settings.php:271
 msgid "Allow public IP addresses"
 msgstr "לאפשר כתובות IP ציבוריות"
 
-#: settings.php:266
+#: settings.php:272
 msgid "When off, MQTT only finds devices on private and link-local addresses."
 msgstr ""
 "כשהאפשרות כבויה, MQTT מוצא רק מכשירים בכתובות פרטיות ובכתובות link-local."
 
-#: settings.php:268
+#: settings.php:274
 msgid "Debug log"
 msgstr "יומן ניפוי באגים"
 
-#: settings.php:269
+#: settings.php:275
 msgid "Written to the container log."
 msgstr "נכתב ליומן הקונטיינר."
 
-#: upgrade.php:36
+#: settings.php:278
+msgid "Access"
+msgstr "גישה"
+
+#: settings.php:288
+msgid "Home Assistant, any version"
+msgstr "Home Assistant, כל גרסה"
+
+#: settings.php:294
+msgid "Only allow these addresses"
+msgstr "לאפשר רק את הכתובות האלה"
+
+#: settings.php:295
+msgid ""
+"Of your proxy, or a network such as 192.0.2.0/24. Everybody else is refused."
+msgstr "של שרת הפרוקסי שלך, או רשת כמו 192.0.2.0/24. כל השאר נדחים."
+
+#: settings.php:300
+#, php-format
+msgid "This page came from %s."
+msgstr "הדף הזה נפתח מהכתובת %s."
+
+#: settings.php:301
+msgid ""
+"A proxy in a container can get another address when it restarts. Enter its "
+"network then."
+msgstr ""
+"שרת פרוקסי בקונטיינר יכול לקבל כתובת אחרת כשהוא מופעל מחדש. במקרה כזה יש "
+"למלא את הרשת שלו."
+
+#: settings.php:303
+msgid "Only allow requests with a header"
+msgstr "לאפשר רק בקשות עם כותרת"
+
+#: settings.php:304
+msgid ""
+"Your proxy has to add it. Anybody who can reach TasmoBackup without the "
+"proxy can fake it, so allow only the address of the proxy too."
+msgstr ""
+"שרת הפרוקסי שלך צריך להוסיף אותה. מי שיכול להגיע אל TasmoBackup בלי הפרוקסי "
+"יכול לזייף אותה, לכן כדאי לאפשר גם רק את הכתובת של הפרוקסי."
+
+#: settings.php:312
+msgid "Header"
+msgstr "כותרת"
+
+#: settings.php:312
+msgid ""
+"The list has the headers of this request. Open this page through the proxy "
+"to see those of the proxy."
+msgstr ""
+"הרשימה מכילה את הכותרות של הבקשה הזו. יש לפתוח את הדף דרך הפרוקסי כדי לראות "
+"את הכותרות שלו."
+
+#: settings.php:315
+msgid "Its value contains"
+msgstr "הערך שלה מכיל"
+
+#: settings.php:317
+msgid "Remove version numbers, or the next update of the proxy locks you out."
+msgstr "יש להסיר מספרי גרסה, אחרת העדכון הבא של הפרוקסי יחסום אותך."
+
+#: settings.php:319
+msgid "Empty takes every value."
+msgstr "שדה ריק מקבל כל ערך."
+
+#: settings.php:321
+msgid "Only allow these user groups"
+msgstr "לאפשר רק את קבוצות המשתמשים האלה"
+
+#: settings.php:322
+msgid "Groups of Home Assistant. Administrators are in system-admin."
+msgstr "קבוצות של Home Assistant. מנהלים נמצאים ב-system-admin."
+
+#: settings.php:324
+msgid "User groups"
+msgstr "קבוצות משתמשים"
+
+#: settings.php:327
+#, php-format
+msgid "You are in %s."
+msgstr "הקבוצות שלך: %s."
+
+#: upgrade.php:42
 msgid "Upgrade"
 msgstr "שדרוג"
 
-#: upgrade.php:37
+#: upgrade.php:43
 msgid "Upgrade complete"
 msgstr "השדרוג הושלם"

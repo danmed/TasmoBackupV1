@@ -8,10 +8,9 @@ global $settings;
 global $db_upgrade;
 global $db_wait;
 
-$db_upgrade = true;
-
 if (PHP_SAPI === 'cli') {
     chdir(__DIR__);
+    $db_upgrade = true;
     $db_wait = 60;
     require_once(__DIR__.'/lib/functions.inc.php');
     // A config from 1.x has the values of its first start in it. Say so
@@ -31,7 +30,14 @@ if (PHP_SAPI === 'cli') {
     exit(0);
 }
 
+// This ends for who may not be here, before the work starts.
 require_once(__DIR__.'/lib/functions.inc.php');
+require_once(__DIR__.'/lib/schema.inc.php');
+try {
+    dbMigrate(true);
+} catch (Exception $e) {
+    dbUnavailable($e);
+}
 
 TBHeader(t('Upgrade'), '', 10);
 echo tbNote(t('Upgrade complete'));

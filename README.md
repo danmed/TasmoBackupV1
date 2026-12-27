@@ -268,6 +268,34 @@ TasmoBackup has no login of its own. Anyone who can open the web port can read
 the device passwords and restore configs, so keep the port off the internet. In
 Home Assistant leave the port unset and open it from the sidebar.
 
+Behind a proxy with a login, Settings > Advanced > Access can refuse everybody
+who does not come through it. Both rules are off until you turn them on.
+
+* Only allow these addresses takes the address of the proxy or a network. Open
+  the settings through the proxy and its address is filled in already. The field
+  stays empty when the proxy sends no `X-Forwarded-For` header. A proxy in a
+  container can get another address when it restarts, so give it a fixed one or
+  enter its network. If Docker shows its own gateway for every visitor, this rule
+  cannot tell them apart.
+* Only allow requests with a header takes one that your proxy adds. Open the
+  settings through the proxy, pick the header and shorten its value to the part
+  that stays the same after an update. For the sidebar of Home Assistant pick
+  "Home Assistant, any version". Whoever reaches the port without the proxy can
+  send the same header, so use the address too. Without a value the header only
+  has to be there. What it says now is shown in gray, that can be about you or
+  this page only.
+* Only allow these user groups comes with that Home Assistant choice, when
+  Home Assistant says in which groups you are. That is since Supervisor
+  2026.10.4. Administrators are in `system-admin`.
+
+The rules count for backupall.php too. When cron on your own web server opens it
+with curl, use `php backupall.php --scheduled` there.
+
+A rule that would refuse your own request is not saved. When the proxy changes
+later and you are locked out, put `$AccessOff = true;` right below the first line
+of data/config.inc.php, correct the rules and remove the line again. The Home Assistant app has the
+option Switch off the access rules for that. `/health.php` always answers.
+
 MQTT discovery trusts the broker. Anyone who can publish to it can name an
 address, and with Add new devices automatically on, TasmoBackup sends the default
 Tasmota password there. Only private and link-local addresses are contacted
@@ -276,7 +304,7 @@ your devices can do it.
 
 # Scheduled Backups
 * The container and the Home Assistant add-on do this by themselves, 8 minutes past every hour. A device gets a new backup when its last one is older than Back up every in the settings.
-* On your own web server, schedule `php backupall.php --scheduled` in cron, or open backupall.php with your chosen means (nodered, curl, scheduled tasks etc)
+* On your own web server, schedule `php backupall.php --scheduled` in cron, or open backupall.php with your chosen means (nodered, curl, scheduled tasks etc). The access rules in the settings refuse the second way unless it comes through your proxy
 
 # Devices with a new address
 A backup looks at the MAC address, the hostname and the name of the device that

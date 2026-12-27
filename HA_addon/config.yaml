@@ -19,12 +19,14 @@ ingress_port: 80
 options:
   DBTYPE: "sqlite"
   DBNAME: "data/tasmobackupdb"
+  ACCESS_OFF: false
 schema:
   DBTYPE: "list(sqlite|mysql)"
   DBNAME: "str"
   MYSQL_SERVER: "str?"
   MYSQL_USERNAME: "str?"
   MYSQL_PASSWORD: "password?"
+  ACCESS_OFF: "bool"
 panel_icon: "mdi:backup-restore"
 panel_admin: true
 ports:

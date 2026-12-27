@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-27 06:21+0000\n"
+"POT-Creation-Date: 2026-12-27 06:04+0000\n"
 "Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -157,12 +157,12 @@ msgstr "해당 기기의 백업도 삭제됩니다."
 msgid "Clear selection"
 msgstr "선택 해제"
 
-#: index.php:190 listbackups.php:223 scan.php:131 settings.php:210
+#: index.php:190 listbackups.php:223 scan.php:131 settings.php:216
 msgid "Name"
 msgstr "이름"
 
 #: index.php:191 listbackups.php:146 listbackups.php:224 scan.php:131
-#: settings.php:210
+#: settings.php:216 settings.php:297
 msgid "IP address"
 msgstr "IP 주소"
 
@@ -170,15 +170,15 @@ msgstr "IP 주소"
 msgid "MAC address"
 msgstr "MAC 주소"
 
-#: index.php:193 listbackups.php:152 scan.php:131 settings.php:210
+#: index.php:193 listbackups.php:152 scan.php:131 settings.php:216
 msgid "Firmware"
 msgstr "펌웨어"
 
-#: index.php:194 listbackups.php:113 listbackups.php:160 settings.php:216
+#: index.php:194 listbackups.php:113 listbackups.php:160 settings.php:222
 msgid "Backups"
 msgstr "백업"
 
-#: index.php:194 listbackups.php:154 settings.php:211
+#: index.php:194 listbackups.php:154 settings.php:217
 msgid "Last backup"
 msgstr "마지막 백업"
 
@@ -243,7 +243,21 @@ msgstr "기기 찾기"
 msgid "Searching..."
 msgstr "검색 중..."
 
-#: lib/functions.inc.php:108
+#: lib/access.inc.php:122
+msgid "The access rules of TasmoBackup refuse this request."
+msgstr "TasmoBackup의 접근 규칙이 이 요청을 거부했습니다."
+
+#: lib/access.inc.php:212
+msgid "Fill in IP addresses or networks, such as 192.0.2.0/24."
+msgstr "192.0.2.0/24처럼 IP 주소나 네트워크를 입력하세요."
+
+#: lib/access.inc.php:214
+msgid ""
+"The access rules were not saved, they would have locked you out right away."
+msgstr ""
+"접근 규칙을 저장하지 않았습니다. 저장했다면 바로 접속이 차단되었을 것입니다."
+
+#: lib/functions.inc.php:110
 msgid ""
 "This request did not come from a TasmoBackup page. Reload the page and try "
 "again."
@@ -251,49 +265,49 @@ msgstr ""
 "이 요청은 TasmoBackup 페이지에서 보낸 것이 아닙니다. 페이지를 새로 고친 후 다"
 "시 시도하세요."
 
-#: lib/functions.inc.php:2418 lib/functions.inc.php:2487
-#: lib/functions.inc.php:2497 lib/functions.inc.php:2534
-#: lib/functions.inc.php:2542
+#: lib/functions.inc.php:2420 lib/functions.inc.php:2489
+#: lib/functions.inc.php:2499 lib/functions.inc.php:2536
+#: lib/functions.inc.php:2544
 #, php-format
 msgid "%1$s: %2$s already exists in the database!"
 msgstr "%1$s: 데이터베이스에 이미 있는 기기입니다: %2$s!"
 
-#: lib/functions.inc.php:2425
+#: lib/functions.inc.php:2427
 #, php-format
 msgid "%s: Device not found."
 msgstr "%s: 기기를 찾을 수 없습니다."
 
-#: lib/functions.inc.php:2440 lib/functions.inc.php:2512 listbackups.php:83
+#: lib/functions.inc.php:2442 lib/functions.inc.php:2514 listbackups.php:83
 #, php-format
 msgid "%s: Device not responding to status request."
 msgstr "%s: 기기가 상태 요청에 응답하지 않습니다."
 
-#: lib/functions.inc.php:2468
+#: lib/functions.inc.php:2470
 #, php-format
 msgid "%s: Device not responding to status5 request."
 msgstr "%s: 기기가 status5 요청에 응답하지 않습니다."
 
-#: lib/functions.inc.php:2477
+#: lib/functions.inc.php:2479
 #, php-format
 msgid "%s: Device not responding to status2 request."
 msgstr "%s: 기기가 status2 요청에 응답하지 않습니다."
 
-#: lib/functions.inc.php:2494 lib/functions.inc.php:2539
+#: lib/functions.inc.php:2496 lib/functions.inc.php:2541
 #, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s: %2$s 정보를 업데이트했습니다!"
 
-#: lib/functions.inc.php:2505 lib/functions.inc.php:2552
+#: lib/functions.inc.php:2507 lib/functions.inc.php:2554
 #, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s: %2$s 추가 완료!"
 
-#: lib/functions.inc.php:2509
+#: lib/functions.inc.php:2511
 #, php-format
 msgid "%1$s: Error adding %2$s to the database."
 msgstr "%1$s: %2$s 기기를 데이터베이스에 추가하지 못했습니다."
 
-#: lib/functions.inc.php:2557
+#: lib/functions.inc.php:2559
 #, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s: 이 기기는 이미 데이터베이스에 있습니다!"
@@ -304,11 +318,11 @@ msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
 #: lib/ui.inc.php:67 listbackups.php:116 listbackups.php:137 scan.php:58
-#: settings.php:228
+#: settings.php:234
 msgid "Devices"
 msgstr "기기"
 
-#: lib/ui.inc.php:67 settings.php:196 settings.php:203
+#: lib/ui.inc.php:67 settings.php:198 settings.php:209
 msgid "Settings"
 msgstr "설정"
 
@@ -413,7 +427,7 @@ msgstr "%1$s에 연결할 수 없습니다: %2$s"
 msgid "The broker refused the username or password."
 msgstr "브로커가 사용자 이름 또는 비밀번호를 거부했습니다."
 
-#: lib/ui.inc.php:358 settings.php:252
+#: lib/ui.inc.php:358 settings.php:258
 msgid "The broker did not answer."
 msgstr "브로커가 응답하지 않았습니다."
 
@@ -526,7 +540,7 @@ msgstr "%s에 백업을 보냈습니다. 적용하기 위해 기기가 재시작
 msgid "Restore to %s failed, the device did not accept the upload"
 msgstr "%s 복원에 실패했습니다. 기기가 업로드를 받아들이지 않았습니다"
 
-#: listbackups.php:131 settings.php:249
+#: listbackups.php:131 settings.php:255
 msgid "Password"
 msgstr "비밀번호"
 
@@ -611,7 +625,7 @@ msgstr "잠김"
 msgid "Edit %s"
 msgstr "%s 편집"
 
-#: listbackups.php:226 settings.php:203
+#: listbackups.php:226 settings.php:209
 msgid "Save"
 msgstr "저장"
 
@@ -663,175 +677,179 @@ msgstr "선택한 %d개 추가"
 msgid "Adding..."
 msgstr "추가 중..."
 
-#: settings.php:184
+#: settings.php:186
 msgid "Automatic"
 msgstr "자동"
 
-#: settings.php:184
+#: settings.php:186
 msgid "Light"
 msgstr "밝게"
 
-#: settings.php:185
+#: settings.php:187
 msgid "Dark"
 msgstr "어둡게"
 
-#: settings.php:189
+#: settings.php:191
 msgid "Automatic (browser)"
 msgstr "자동 (브라우저)"
 
-#: settings.php:198
+#: settings.php:200
 msgid "Settings saved"
 msgstr "설정을 저장했습니다"
 
-#: settings.php:204
+#: settings.php:203
+msgid "The access rules do nothing now, the configuration switches them off."
+msgstr "접근 규칙이 지금은 적용되지 않습니다. 구성에서 꺼져 있습니다."
+
+#: settings.php:210
 msgid "Appearance"
 msgstr "모양"
 
-#: settings.php:206
+#: settings.php:212
 msgid "Theme"
 msgstr "테마"
 
-#: settings.php:207
+#: settings.php:213
 msgid "Automatic follows your system, and in Home Assistant its theme."
 msgstr ""
 "자동은 시스템 설정을 따르고, Home Assistant 안에서는 그 테마를 따릅니다."
 
-#: settings.php:208
+#: settings.php:214
 msgid "Language"
 msgstr "언어"
 
-#: settings.php:209
+#: settings.php:215
 msgid "Sort devices by"
 msgstr "기기 정렬 기준"
 
-#: settings.php:212
+#: settings.php:218
 msgid "Show hostname"
 msgstr "호스트 이름 표시"
 
-#: settings.php:213
+#: settings.php:219
 msgid "Show MAC address"
 msgstr "MAC 주소 표시"
 
-#: settings.php:218
+#: settings.php:224
 msgid "Back up every"
 msgstr "백업 주기"
 
-#: settings.php:218
+#: settings.php:224
 msgid "hours"
 msgstr "시간"
 
-#: settings.php:219
+#: settings.php:225
 msgid "0 turns scheduled backups off"
 msgstr "0으로 설정하면 예약 백업이 꺼집니다"
 
-#: settings.php:220
+#: settings.php:226
 msgid "Keep for"
 msgstr "보관 기간"
 
-#: settings.php:220
+#: settings.php:226
 msgid "days"
 msgstr "일"
 
-#: settings.php:221
+#: settings.php:227
 msgid "Empty keeps them forever. Locked backups always stay."
 msgstr "비워 두면 계속 보관합니다. 잠긴 백업은 항상 유지됩니다."
 
-#: settings.php:222
+#: settings.php:228
 msgid "Keep at most"
 msgstr "기기당 최대 보관 수"
 
-#: settings.php:223
+#: settings.php:229
 msgid "per device"
 msgstr "개"
 
-#: settings.php:224
+#: settings.php:230
 msgid ""
 "With days set too, only backups older than that are deleted, and at least "
 "this many stay."
 msgstr ""
 "일수도 설정하면 그보다 오래된 백업만 삭제되고, 최소한 이 개수는 남습니다."
 
-#: settings.php:230
+#: settings.php:236
 msgid "Default password"
 msgstr "기본 비밀번호"
 
-#: settings.php:231
+#: settings.php:237
 msgid "Name devices by"
 msgstr "기기 이름 지정 기준"
 
-#: settings.php:232
+#: settings.php:238
 msgid "Device name"
 msgstr "기기 이름"
 
-#: settings.php:232
+#: settings.php:238
 msgid "MQTT topic"
 msgstr "MQTT 토픽"
 
-#: settings.php:233
+#: settings.php:239
 msgid "Full MQTT topic"
 msgstr "전체 MQTT 토픽"
 
-#: settings.php:234
+#: settings.php:240
 msgid "Update names on backup"
 msgstr "백업할 때 이름 업데이트"
 
-#: settings.php:235
+#: settings.php:241
 msgid "Add new devices automatically"
 msgstr "새 기기 자동 추가"
 
-#: settings.php:236
+#: settings.php:242
 msgid "Sends the default password to devices found over MQTT."
 msgstr "MQTT로 찾은 기기에 기본 비밀번호를 보냅니다."
 
-#: settings.php:237
+#: settings.php:243
 msgid "Export devices"
 msgstr "기기 내보내기"
 
-#: settings.php:238
+#: settings.php:244
 msgid "CSV"
 msgstr "CSV"
 
-#: settings.php:239
+#: settings.php:245
 msgid "Includes the saved passwords."
 msgstr "저장된 비밀번호가 포함됩니다."
 
-#: settings.php:244
+#: settings.php:250
 msgid "Use MQTT"
 msgstr "MQTT 사용"
 
-#: settings.php:245
+#: settings.php:251
 msgid "Finds Tasmota devices through your broker."
 msgstr "브로커를 통해 Tasmota 기기를 찾습니다."
 
-#: settings.php:246
+#: settings.php:252
 msgid "Broker"
 msgstr "브로커"
 
-#: settings.php:247
+#: settings.php:253
 msgid "Port"
 msgstr "포트"
 
-#: settings.php:248
+#: settings.php:254
 msgid "Username"
 msgstr "사용자 이름"
 
-#: settings.php:253
+#: settings.php:259
 msgid "Test connection"
 msgstr "연결 테스트"
 
-#: settings.php:253
+#: settings.php:259
 msgid "Testing..."
 msgstr "테스트 중..."
 
-#: settings.php:256
+#: settings.php:262
 msgid "Advanced"
 msgstr "고급"
 
-#: settings.php:258
+#: settings.php:264
 msgid "Include device files"
 msgstr "기기 파일 포함"
 
-#: settings.php:259
+#: settings.php:265
 msgid ""
 "Scripts, apps and display settings of Tasmota32, LED maps and palettes of "
 "WLED, files of OpenBeken."
@@ -839,38 +857,126 @@ msgstr ""
 "Tasmota32의 스크립트, 앱, 디스플레이 설정, WLED의 LED 맵과 팔레트, OpenBeken"
 "의 파일."
 
-#: settings.php:261
+#: settings.php:267
 msgid "Backup folder"
 msgstr "백업 폴더"
 
-#: settings.php:262
+#: settings.php:268
 msgid "MQTT group topic"
 msgstr "MQTT 그룹 토픽"
 
-#: settings.php:263
+#: settings.php:269
 msgid "MQTT topic format"
 msgstr "MQTT 토픽 형식"
 
-#: settings.php:265
+#: settings.php:271
 msgid "Allow public IP addresses"
 msgstr "공인 IP 주소 허용"
 
-#: settings.php:266
+#: settings.php:272
 msgid "When off, MQTT only finds devices on private and link-local addresses."
 msgstr "끄면 MQTT는 사설 주소와 링크 로컬 주소의 기기만 찾습니다."
 
-#: settings.php:268
+#: settings.php:274
 msgid "Debug log"
 msgstr "디버그 로그"
 
-#: settings.php:269
+#: settings.php:275
 msgid "Written to the container log."
 msgstr "컨테이너 로그에 기록됩니다."
 
-#: upgrade.php:36
+#: settings.php:278
+msgid "Access"
+msgstr "접근"
+
+#: settings.php:288
+msgid "Home Assistant, any version"
+msgstr "Home Assistant, 모든 버전"
+
+#: settings.php:294
+msgid "Only allow these addresses"
+msgstr "이 주소만 허용"
+
+#: settings.php:295
+msgid ""
+"Of your proxy, or a network such as 192.0.2.0/24. Everybody else is refused."
+msgstr ""
+"프록시의 주소 또는 192.0.2.0/24 같은 네트워크입니다. 그 외에는 모두 거부됩니"
+"다."
+
+#: settings.php:300
+#, php-format
+msgid "This page came from %s."
+msgstr "이 페이지는 %s에서 열었습니다."
+
+#: settings.php:301
+msgid ""
+"A proxy in a container can get another address when it restarts. Enter its "
+"network then."
+msgstr ""
+"컨테이너에서 실행되는 프록시는 다시 시작하면 주소가 바뀔 수 있습니다. 그런 경"
+"우에는 네트워크를 입력하세요."
+
+#: settings.php:303
+msgid "Only allow requests with a header"
+msgstr "특정 헤더가 있는 요청만 허용"
+
+#: settings.php:304
+msgid ""
+"Your proxy has to add it. Anybody who can reach TasmoBackup without the "
+"proxy can fake it, so allow only the address of the proxy too."
+msgstr ""
+"프록시가 추가하는 헤더여야 합니다. 프록시를 거치지 않고 TasmoBackup에 접속할 "
+"수 있는 사람은 헤더를 위조할 수 있으니 프록시의 주소만 허용하는 설정도 함께 "
+"사용하세요."
+
+#: settings.php:312
+msgid "Header"
+msgstr "헤더"
+
+#: settings.php:312
+msgid ""
+"The list has the headers of this request. Open this page through the proxy "
+"to see those of the proxy."
+msgstr ""
+"목록에는 이 요청의 헤더가 표시됩니다. 프록시의 헤더를 보려면 프록시를 통해 "
+"이 페이지를 여세요."
+
+#: settings.php:315
+msgid "Its value contains"
+msgstr "값에 포함된 내용"
+
+#: settings.php:317
+msgid "Remove version numbers, or the next update of the proxy locks you out."
+msgstr ""
+"버전 번호는 지우세요. 그대로 두면 프록시의 다음 업데이트 후 접속이 차단됩니"
+"다."
+
+#: settings.php:319
+msgid "Empty takes every value."
+msgstr "비워 두면 모든 값을 허용합니다."
+
+#: settings.php:321
+msgid "Only allow these user groups"
+msgstr "이 사용자 그룹만 허용"
+
+#: settings.php:322
+msgid "Groups of Home Assistant. Administrators are in system-admin."
+msgstr "Home Assistant의 그룹입니다. 관리자는 system-admin에 속합니다."
+
+#: settings.php:324
+msgid "User groups"
+msgstr "사용자 그룹"
+
+#: settings.php:327
+#, php-format
+msgid "You are in %s."
+msgstr "내 그룹: %s"
+
+#: upgrade.php:42
 msgid "Upgrade"
 msgstr "업그레이드"
 
-#: upgrade.php:37
+#: upgrade.php:43
 msgid "Upgrade complete"
 msgstr "업그레이드 완료"

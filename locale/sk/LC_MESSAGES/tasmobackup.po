@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-27 06:21+0000\n"
+"POT-Creation-Date: 2026-12-27 06:04+0000\n"
 "Language: sk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -159,12 +159,12 @@ msgstr "Odstránia sa aj ich zálohy."
 msgid "Clear selection"
 msgstr "Zrušiť výber"
 
-#: index.php:190 listbackups.php:223 scan.php:131 settings.php:210
+#: index.php:190 listbackups.php:223 scan.php:131 settings.php:216
 msgid "Name"
 msgstr "Názov"
 
 #: index.php:191 listbackups.php:146 listbackups.php:224 scan.php:131
-#: settings.php:210
+#: settings.php:216 settings.php:297
 msgid "IP address"
 msgstr "IP adresa"
 
@@ -172,15 +172,15 @@ msgstr "IP adresa"
 msgid "MAC address"
 msgstr "MAC adresa"
 
-#: index.php:193 listbackups.php:152 scan.php:131 settings.php:210
+#: index.php:193 listbackups.php:152 scan.php:131 settings.php:216
 msgid "Firmware"
 msgstr "Firmware"
 
-#: index.php:194 listbackups.php:113 listbackups.php:160 settings.php:216
+#: index.php:194 listbackups.php:113 listbackups.php:160 settings.php:222
 msgid "Backups"
 msgstr "Zálohy"
 
-#: index.php:194 listbackups.php:154 settings.php:211
+#: index.php:194 listbackups.php:154 settings.php:217
 msgid "Last backup"
 msgstr "Posledná záloha"
 
@@ -247,7 +247,20 @@ msgstr "Nájsť zariadenia"
 msgid "Searching..."
 msgstr "Hľadá sa..."
 
-#: lib/functions.inc.php:108
+#: lib/access.inc.php:122
+msgid "The access rules of TasmoBackup refuse this request."
+msgstr "Pravidlá prístupu TasmoBackup túto požiadavku odmietajú."
+
+#: lib/access.inc.php:212
+msgid "Fill in IP addresses or networks, such as 192.0.2.0/24."
+msgstr "Zadajte IP adresy alebo siete, napríklad 192.0.2.0/24."
+
+#: lib/access.inc.php:214
+msgid ""
+"The access rules were not saved, they would have locked you out right away."
+msgstr "Pravidlá prístupu neboli uložené, okamžite by vám znemožnili prístup."
+
+#: lib/functions.inc.php:110
 msgid ""
 "This request did not come from a TasmoBackup page. Reload the page and try "
 "again."
@@ -255,49 +268,49 @@ msgstr ""
 "Táto požiadavka neprišla zo stránky TasmoBackup. Načítajte stránku znova a "
 "skúste to ešte raz."
 
-#: lib/functions.inc.php:2418 lib/functions.inc.php:2487
-#: lib/functions.inc.php:2497 lib/functions.inc.php:2534
-#: lib/functions.inc.php:2542
+#: lib/functions.inc.php:2420 lib/functions.inc.php:2489
+#: lib/functions.inc.php:2499 lib/functions.inc.php:2536
+#: lib/functions.inc.php:2544
 #, php-format
 msgid "%1$s: %2$s already exists in the database!"
 msgstr "%1$s: zariadenie %2$s už v databáze existuje!"
 
-#: lib/functions.inc.php:2425
+#: lib/functions.inc.php:2427
 #, php-format
 msgid "%s: Device not found."
 msgstr "%s: Zariadenie sa nenašlo."
 
-#: lib/functions.inc.php:2440 lib/functions.inc.php:2512 listbackups.php:83
+#: lib/functions.inc.php:2442 lib/functions.inc.php:2514 listbackups.php:83
 #, php-format
 msgid "%s: Device not responding to status request."
 msgstr "%s: Zariadenie neodpovedá na požiadavku status."
 
-#: lib/functions.inc.php:2468
+#: lib/functions.inc.php:2470
 #, php-format
 msgid "%s: Device not responding to status5 request."
 msgstr "%s: Zariadenie neodpovedá na požiadavku status5."
 
-#: lib/functions.inc.php:2477
+#: lib/functions.inc.php:2479
 #, php-format
 msgid "%s: Device not responding to status2 request."
 msgstr "%s: Zariadenie neodpovedá na požiadavku status2."
 
-#: lib/functions.inc.php:2494 lib/functions.inc.php:2539
+#: lib/functions.inc.php:2496 lib/functions.inc.php:2541
 #, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s: informácie o zariadení %2$s boli aktualizované!"
 
-#: lib/functions.inc.php:2505 lib/functions.inc.php:2552
+#: lib/functions.inc.php:2507 lib/functions.inc.php:2554
 #, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s: zariadenie %2$s bolo pridané!"
 
-#: lib/functions.inc.php:2509
+#: lib/functions.inc.php:2511
 #, php-format
 msgid "%1$s: Error adding %2$s to the database."
 msgstr "%1$s: Chyba pri pridávaní zariadenia %2$s do databázy."
 
-#: lib/functions.inc.php:2557
+#: lib/functions.inc.php:2559
 #, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s: Toto zariadenie už v databáze existuje!"
@@ -308,11 +321,11 @@ msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
 #: lib/ui.inc.php:67 listbackups.php:116 listbackups.php:137 scan.php:58
-#: settings.php:228
+#: settings.php:234
 msgid "Devices"
 msgstr "Zariadenia"
 
-#: lib/ui.inc.php:67 settings.php:196 settings.php:203
+#: lib/ui.inc.php:67 settings.php:198 settings.php:209
 msgid "Settings"
 msgstr "Nastavenia"
 
@@ -426,7 +439,7 @@ msgstr "Nedá sa pripojiť k %1$s: %2$s"
 msgid "The broker refused the username or password."
 msgstr "Broker odmietol používateľské meno alebo heslo."
 
-#: lib/ui.inc.php:358 settings.php:252
+#: lib/ui.inc.php:358 settings.php:258
 msgid "The broker did not answer."
 msgstr "Broker neodpovedal."
 
@@ -544,7 +557,7 @@ msgstr "Záloha bola odoslaná na %s, zariadenie sa reštartuje, aby ju použilo
 msgid "Restore to %s failed, the device did not accept the upload"
 msgstr "Obnovenie na %s zlyhalo, zariadenie odmietlo nahranie zálohy"
 
-#: listbackups.php:131 settings.php:249
+#: listbackups.php:131 settings.php:255
 msgid "Password"
 msgstr "Heslo"
 
@@ -631,7 +644,7 @@ msgstr "Zamknutá"
 msgid "Edit %s"
 msgstr "Upraviť %s"
 
-#: listbackups.php:226 settings.php:203
+#: listbackups.php:226 settings.php:209
 msgid "Save"
 msgstr "Uložiť"
 
@@ -687,174 +700,178 @@ msgstr "Pridať vybrané (%d)"
 msgid "Adding..."
 msgstr "Pridáva sa..."
 
-#: settings.php:184
+#: settings.php:186
 msgid "Automatic"
 msgstr "Automatická"
 
-#: settings.php:184
+#: settings.php:186
 msgid "Light"
 msgstr "Svetlá"
 
-#: settings.php:185
+#: settings.php:187
 msgid "Dark"
 msgstr "Tmavá"
 
-#: settings.php:189
+#: settings.php:191
 msgid "Automatic (browser)"
 msgstr "Automaticky (prehliadač)"
 
-#: settings.php:198
+#: settings.php:200
 msgid "Settings saved"
 msgstr "Nastavenia boli uložené"
 
-#: settings.php:204
+#: settings.php:203
+msgid "The access rules do nothing now, the configuration switches them off."
+msgstr "Pravidlá prístupu teraz nič nerobia, konfigurácia ich vypína."
+
+#: settings.php:210
 msgid "Appearance"
 msgstr "Vzhľad"
 
-#: settings.php:206
+#: settings.php:212
 msgid "Theme"
 msgstr "Téma"
 
-#: settings.php:207
+#: settings.php:213
 msgid "Automatic follows your system, and in Home Assistant its theme."
 msgstr "Automatická: podľa vášho systému, v Home Assistant podľa jeho témy."
 
-#: settings.php:208
+#: settings.php:214
 msgid "Language"
 msgstr "Jazyk"
 
-#: settings.php:209
+#: settings.php:215
 msgid "Sort devices by"
 msgstr "Zoradenie zariadení"
 
-#: settings.php:212
+#: settings.php:218
 msgid "Show hostname"
 msgstr "Zobraziť názov hostiteľa"
 
-#: settings.php:213
+#: settings.php:219
 msgid "Show MAC address"
 msgstr "Zobraziť MAC adresu"
 
-#: settings.php:218
+#: settings.php:224
 msgid "Back up every"
 msgstr "Zálohovať každých"
 
-#: settings.php:218
+#: settings.php:224
 msgid "hours"
 msgstr "hodín"
 
-#: settings.php:219
+#: settings.php:225
 msgid "0 turns scheduled backups off"
 msgstr "0 vypne plánované zálohovanie"
 
-#: settings.php:220
+#: settings.php:226
 msgid "Keep for"
 msgstr "Uchovávať počas"
 
-#: settings.php:220
+#: settings.php:226
 msgid "days"
 msgstr "dní"
 
-#: settings.php:221
+#: settings.php:227
 msgid "Empty keeps them forever. Locked backups always stay."
 msgstr "Prázdne pole znamená navždy. Zamknuté zálohy zostávajú vždy."
 
-#: settings.php:222
+#: settings.php:228
 msgid "Keep at most"
 msgstr "Uchovávať najviac"
 
-#: settings.php:223
+#: settings.php:229
 msgid "per device"
 msgstr "na zariadenie"
 
-#: settings.php:224
+#: settings.php:230
 msgid ""
 "With days set too, only backups older than that are deleted, and at least "
 "this many stay."
 msgstr ""
 "Ak sú nastavené aj dni, mažú sa len staršie zálohy a aspoň toľko ich zostane."
 
-#: settings.php:230
+#: settings.php:236
 msgid "Default password"
 msgstr "Predvolené heslo"
 
-#: settings.php:231
+#: settings.php:237
 msgid "Name devices by"
 msgstr "Zdroj názvov zariadení"
 
-#: settings.php:232
+#: settings.php:238
 msgid "Device name"
 msgstr "Názov zariadenia"
 
-#: settings.php:232
+#: settings.php:238
 msgid "MQTT topic"
 msgstr "MQTT topic"
 
-#: settings.php:233
+#: settings.php:239
 msgid "Full MQTT topic"
 msgstr "Celý MQTT topic"
 
-#: settings.php:234
+#: settings.php:240
 msgid "Update names on backup"
 msgstr "Aktualizovať názvy pri zálohovaní"
 
-#: settings.php:235
+#: settings.php:241
 msgid "Add new devices automatically"
 msgstr "Automaticky pridávať nové zariadenia"
 
-#: settings.php:236
+#: settings.php:242
 msgid "Sends the default password to devices found over MQTT."
 msgstr "Odosiela predvolené heslo zariadeniam nájdeným cez MQTT."
 
-#: settings.php:237
+#: settings.php:243
 msgid "Export devices"
 msgstr "Exportovať zariadenia"
 
-#: settings.php:238
+#: settings.php:244
 msgid "CSV"
 msgstr "CSV"
 
-#: settings.php:239
+#: settings.php:245
 msgid "Includes the saved passwords."
 msgstr "Obsahuje uložené heslá."
 
-#: settings.php:244
+#: settings.php:250
 msgid "Use MQTT"
 msgstr "Používať MQTT"
 
-#: settings.php:245
+#: settings.php:251
 msgid "Finds Tasmota devices through your broker."
 msgstr "Hľadá zariadenia Tasmota cez váš broker."
 
-#: settings.php:246
+#: settings.php:252
 msgid "Broker"
 msgstr "Broker"
 
-#: settings.php:247
+#: settings.php:253
 msgid "Port"
 msgstr "Port"
 
-#: settings.php:248
+#: settings.php:254
 msgid "Username"
 msgstr "Používateľské meno"
 
-#: settings.php:253
+#: settings.php:259
 msgid "Test connection"
 msgstr "Otestovať pripojenie"
 
-#: settings.php:253
+#: settings.php:259
 msgid "Testing..."
 msgstr "Testuje sa..."
 
-#: settings.php:256
+#: settings.php:262
 msgid "Advanced"
 msgstr "Pokročilé"
 
-#: settings.php:258
+#: settings.php:264
 msgid "Include device files"
 msgstr "Zahrnúť súbory zariadenia"
 
-#: settings.php:259
+#: settings.php:265
 msgid ""
 "Scripts, apps and display settings of Tasmota32, LED maps and palettes of "
 "WLED, files of OpenBeken."
@@ -862,40 +879,126 @@ msgstr ""
 "Skripty, aplikácie a nastavenia displeja Tasmota32, mapy LED a palety WLED, "
 "súbory OpenBeken."
 
-#: settings.php:261
+#: settings.php:267
 msgid "Backup folder"
 msgstr "Priečinok pre zálohy"
 
-#: settings.php:262
+#: settings.php:268
 msgid "MQTT group topic"
 msgstr "MQTT topic skupiny"
 
-#: settings.php:263
+#: settings.php:269
 msgid "MQTT topic format"
 msgstr "Formát MQTT topicu"
 
-#: settings.php:265
+#: settings.php:271
 msgid "Allow public IP addresses"
 msgstr "Povoliť verejné IP adresy"
 
-#: settings.php:266
+#: settings.php:272
 msgid "When off, MQTT only finds devices on private and link-local addresses."
 msgstr ""
 "Keď je vypnuté, MQTT nájde iba zariadenia so súkromnými a link-local "
 "adresami."
 
-#: settings.php:268
+#: settings.php:274
 msgid "Debug log"
 msgstr "Ladiaci protokol"
 
-#: settings.php:269
+#: settings.php:275
 msgid "Written to the container log."
 msgstr "Zapisuje sa do protokolu kontajnera."
 
-#: upgrade.php:36
+#: settings.php:278
+msgid "Access"
+msgstr "Prístup"
+
+#: settings.php:288
+msgid "Home Assistant, any version"
+msgstr "Home Assistant, ľubovoľná verzia"
+
+#: settings.php:294
+msgid "Only allow these addresses"
+msgstr "Povoliť iba tieto adresy"
+
+#: settings.php:295
+msgid ""
+"Of your proxy, or a network such as 192.0.2.0/24. Everybody else is refused."
+msgstr ""
+"Adresa vašej proxy alebo sieť, napríklad 192.0.2.0/24. Všetci ostatní sú "
+"odmietnutí."
+
+#: settings.php:300
+#, php-format
+msgid "This page came from %s."
+msgstr "Táto stránka bola otvorená z adresy %s."
+
+#: settings.php:301
+msgid ""
+"A proxy in a container can get another address when it restarts. Enter its "
+"network then."
+msgstr ""
+"Proxy v kontajneri môže po reštarte dostať inú adresu. V tom prípade zadajte "
+"jej sieť."
+
+#: settings.php:303
+msgid "Only allow requests with a header"
+msgstr "Povoliť iba požiadavky s hlavičkou"
+
+#: settings.php:304
+msgid ""
+"Your proxy has to add it. Anybody who can reach TasmoBackup without the "
+"proxy can fake it, so allow only the address of the proxy too."
+msgstr ""
+"Musí ju pridávať vaša proxy. Kto sa k TasmoBackup dostane bez proxy, môže ju "
+"sfalšovať, preto povoľte aj iba adresu proxy."
+
+#: settings.php:312
+msgid "Header"
+msgstr "Hlavička"
+
+#: settings.php:312
+msgid ""
+"The list has the headers of this request. Open this page through the proxy "
+"to see those of the proxy."
+msgstr ""
+"Zoznam obsahuje hlavičky tejto požiadavky. Otvorte túto stránku cez proxy, "
+"aby ste videli jej hlavičky."
+
+#: settings.php:315
+msgid "Its value contains"
+msgstr "Jej hodnota obsahuje"
+
+#: settings.php:317
+msgid "Remove version numbers, or the next update of the proxy locks you out."
+msgstr ""
+"Odstráňte čísla verzií, inak vám ďalšia aktualizácia proxy znemožní prístup."
+
+#: settings.php:319
+msgid "Empty takes every value."
+msgstr "Prázdne pole prijme akúkoľvek hodnotu."
+
+#: settings.php:321
+msgid "Only allow these user groups"
+msgstr "Povoliť iba tieto skupiny používateľov"
+
+#: settings.php:322
+msgid "Groups of Home Assistant. Administrators are in system-admin."
+msgstr "Skupiny Home Assistant. Správcovia sú v system-admin."
+
+#: settings.php:324
+msgid "User groups"
+msgstr "Skupiny používateľov"
+
+#: settings.php:327
+#, php-format
+msgid "You are in %s."
+msgstr "Ste v %s."
+
+#: upgrade.php:42
 msgid "Upgrade"
 msgstr "Aktualizácia"
 
-#: upgrade.php:37
+#: upgrade.php:43
 msgid "Upgrade complete"
 msgstr "Aktualizácia dokončená"

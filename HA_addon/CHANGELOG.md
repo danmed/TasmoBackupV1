@@ -1,3 +1,24 @@
+# 2.00.01
+
+Michael Geiger found most of these and sent the fixes. Thank you.
+
+## Security
+
+- A scan sent the device password to every address in the range. Now a scan only gives it to something that asks for a login the way a Tasmota or an OpenBeken does. If there was something in that range you do not trust, change the password
+
+## Changes
+
+- A restore to a device that is not in the list asks first. Choose Restore again to do it anyway
+- A device that still answers at its old address stays there when another one says to be it
+- A device that is listed by its name keeps it when a scan finds its address
+
+## Fixes
+
+- The saved PIN of a WLED stays when a scan finds it again
+- The row shows that a backup or a restore from its menu is running
+- An address that cannot be one is refused, and an empty MQTT port means 1883
+- The zip file of a download that was stopped no longer stays on the disk
+
 # 2.00.00
 
 ## New interface

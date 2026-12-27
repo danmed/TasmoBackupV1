@@ -37,6 +37,12 @@ welcome if you have a way to improve them.
 - Other pages can show TasmoBackup in a frame, dashboards need that.
 - It talks to devices over plain http, so their passwords cross your
   network unencrypted.
+- A scan sends the default password to whatever asks for a login the way a
+  Tasmota or an OpenBeken does. Something else that asks the same way gets it
+  too.
+- A scan stores the default password with every device it adds, also when the
+  device did not ask for one. A backup or a restore sends the saved password to
+  the address in the list, even when something else has that address by now.
 - MQTT discovery trusts the broker. With "Add new devices automatically" on,
   someone who can publish there can have the default Tasmota password sent
   to an address on your network. Use a login on the broker, and TLS if your

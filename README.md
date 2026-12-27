@@ -2,6 +2,8 @@
 Backup the configs of all your Tasmota devices
 
 # Latest Changes
+* a scan sends the device password only to something that asks for it like a tasmota or an openbeken, it went to every address before
+* every language works without an installed locale and without the gettext extension
 * new interface for 2.0, made for phones too, light and dark, one page per device
 * new small image with alpine and php 8.5, no 32-bit arm and i386, see Upgrading to 2.0 below
 * works with only ipv4, only ipv6 or both, as any user, read only, and in kubernetes
@@ -249,7 +251,9 @@ Make sure the data directory is owned by the user php runs as, or it will
 not be able to save your backups or create/update the sqlite file
 
 The data directory must not be reachable from the browser. Apache reads
-that from the .htaccess file when AllowOverride permits it. For nginx add
+that from the .htaccess file when AllowOverride permits it. It closes every
+address with /data/ in it, so TasmoBackup itself cannot be in a folder below
+one of that name. For nginx add
 
 ```
 location ^~ /data/ { deny all; }

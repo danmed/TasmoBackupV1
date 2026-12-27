@@ -69,42 +69,8 @@ switch ($task) {
         break;
     case 'restorebackup':
         $backup = $mine($backupid);
-        if ($device === false || $backup === false) {
-            $result = $gone;
-        } else if (($who = tbWhoAnswers($device)) !== false &&
-                $who['other'] !== false) {
-            $result = array(false,
-                tbMovedText($who['other']['id'], $device['ip']));
-        } else if ($who !== false && $who['unknown'] &&
-                !tbRestoreConfirmed($id, $who['mac'])) {
-            // A new board, or a device that got the address by chance.
-            $mac = dbNormalizeMac($who['mac']);
-            $result = array(false, array_merge($mac === ''
-                ? array(sprintf(t('%s: Device not responding to status '.
-                    'request.'), $device['name']))
-                : array(sprintf(t('%1$s: a device that is not in the list '.
-                    'answers at %2$s.'), $device['name'], $device['ip']),
-                    t('MAC address').': '.$mac),
-                array(t('Nothing was restored yet, choose Restore again to '.
-                    'do it anyway.'))));
-        } else if ($who !== false && !tbWrongPins($backup, $device) &&
-                tbWrongPins($backup, $who + $device)) {
-            // It was updated after its last backup, so the question before
-            // this did not say it.
-            dbDeviceUpdate($id, NULL, NULL, $who['version']);
-            $result = array(false, tbWrongPinsText().' '.t('Nothing was '.
-                'restored yet, choose Restore again to do it anyway.'));
-        } else if (sleep(1) === 0 && restoreTasmotaBackup($device['ip'], 'admin',
-                $device['password'], $backup['filename'], $device['type'])) {
-            if ($who !== false && dbNormalizeMac($who['mac']) !== '' &&
-                    dbNormalizeMac($who['mac']) !== $device['mac'])
-                dbDeviceNewBoard($id, $who['mac'], $who['hostname']);
-            $result = array(true, sprintf(t('Restore sent to %s, the '.
-                'device reboots to apply it'), $device['ip']));
-        } else {
-            $result = array(false, sprintf(t('Restore to %s failed, the '.
-                'device did not accept the upload'), $device['ip']));
-        }
+        $result = $device === false || $backup === false ? $gone
+            : tbRunRestore($device, $backup);
         break;
 }
 

@@ -54,6 +54,24 @@ if (isset($_POST['backup_maxdays'])) {
 if (isset($_POST['backup_maxcount'])) {
     dbSettingsUpdate('backup_maxcount',intval($_POST['backup_maxcount']));
 }
+// The order of the methods, and a - before each one that is off.
+if (preg_grep('/^method_/', array_keys($_POST))) {
+    $order = isset($_POST['method_order']) && is_string($_POST['method_order'])
+        ? explode(',', $_POST['method_order']) : array();
+    $methods = tbMethods();
+    foreach (array_unique(array_merge(array_intersect($order,
+            array_keys($methods)), array_keys($methods))) as $name) {
+        $on = isset($_POST['method_'.$name]) ? in_array(strtolower(
+            $_POST['method_'.$name]), array('y', 'yes', 'true', 't'))
+            : $methods[$name];
+        $save[] = ($on ? '' : '-').$name;
+    }
+    dbSettingsUpdate('backup_methods', implode(',', $save));
+}
+if (isset($_POST['mqtt_device_password']) &&
+        $_POST['mqtt_device_password'] !== TB_SAVED) {
+    dbSettingsUpdate('mqtt_device_password',$_POST['mqtt_device_password']);
+}
 if (isset($_POST['backup_folder'])) {
     dbSettingsUpdate('backup_folder',trim($_POST['backup_folder']) === ''
         ? 'data/backups/' : $_POST['backup_folder']);
@@ -151,6 +169,67 @@ function tbSwitch($name, $label, $default, $help='', $on='Y', $class='')
         '></div></label>';
 }
 
+/* A few names, and how many more there are. */
+function tbNames($rows)
+{
+    $names = array_column($rows, 'name');
+    return tbHtml(implode(', ', array_slice($names, 0, 6))).
+        (count($names) > 6 ? ' +'.(count($names) - 6) : '');
+}
+
+/*
+ * The methods in their order, with what each one is for and which of the
+ * devices cannot use it.
+ */
+function tbMethodRows()
+{
+    $devices = dbDevices();
+    $methods = tbMethods();
+    $names = array('http' => 'HTTP', 'mqtt' => 'MQTT');
+    $about = array('http' => t('Straight from the device, settings and files.'),
+        'mqtt' => t('The settings of a Tasmota 9.5 or newer. Everybody who '.
+            'reads along on the broker sees the passwords in them.'));
+    $lost = array_filter($devices, function ($d) { return !tbMethodsFor($d); });
+    $out = tbRow(t('Backup methods'), '<input type="hidden" '.
+        'name="method_order" value="'.implode(',', array_keys($methods)).'">',
+        t('The first one that works is used, for '.
+        'a restore too.').($lost ? '<span class="bad">'.sprintf(
+        t('No method for %s, they get no backups.'), tbNames($lost)).
+        '</span>' : ''), 'ways');
+    foreach ($methods as $name => $on) {
+        $not = array('firmware' => array(), 'topic' => array());
+        foreach ($devices as $d) {
+            if (($why = tbMethodLacks($name, $d)) !== '')
+                $not[$why][] = $d;
+        }
+        $warn = array();
+        if ($name === 'mqtt' && !tbUseMqtt())
+            $warn[] = t('MQTT is off or has no broker, see below.');
+        if ($not['firmware'])
+            $warn[] = sprintf(t('%1$d of %2$d devices cannot use it: %3$s'),
+                count($not['firmware']), count($devices),
+                tbNames($not['firmware']));
+        if ($not['topic'])
+            $warn[] = sprintf(t('%1$d of %2$d devices have no topic yet, a '.
+                'backup over HTTP or a search over MQTT finds it: %3$s'),
+                count($not['topic']), count($devices),
+                tbNames($not['topic']));
+        $out .= '<div class="row1 line way" data-way="'.$name.'"><div>'.
+            '<b class="n">'.$names[$name].'</b><span class="sub">'.
+            $about[$name].'</span>'.($warn ? '<span class="sub'.
+            ($on ? ' warn' : '').'">'.implode('</span><span class="sub'.
+            ($on ? ' warn' : '').'">', $warn).'</span>' : '').
+            '</div><div><button '.
+            'type="button" class="b icon" data-up aria-label="'.tbHtml(sprintf(
+            t('Move %s up'), $names[$name])).'">'.tbIcon('arrow-up').
+            '</button><input type="hidden" name="method_'.$name.'" value="N">'.
+            '<input type="checkbox" role="switch" class="sw" name="method_'.
+            $name.'" value="Y" aria-label="'.$names[$name].'"'.
+            ($on ? ' checked' : '').'></div></div>';
+    }
+    return $out;
+}
+
 function tbText($name, $default='', $type='text')
 {
     return '<input class="in" type="'.$type.'" name="'.$name.
@@ -229,6 +308,7 @@ echo tbRow(t('Keep at most'), tbNumber('backup_maxcount', '',
     t('per device'), true),
     t('With days set too, only backups older than that are deleted, and at '.
         'least this many stay.'));
+echo tbMethodRows();
 ?>
 </div>
 <h2><?php echo t('Devices'); ?></h2><div class="box">
@@ -253,6 +333,9 @@ echo tbRow(t('Broker'), tbText('mqtt_host'), '', 'mq');
 echo tbRow(t('Port'), tbNumber('mqtt_port', 1883), '', 'mq');
 echo tbRow(t('Username'), tbText('mqtt_user'), '', 'mq');
 echo tbRow(t('Password'), tbText('mqtt_password', '', 'password'), '', 'mq');
+echo tbRow(t('Password of the devices'), tbText('mqtt_device_password', '',
+    'password'), t('Only for backups over MQTT, which send it through the '.
+    'broker. Empty sends the one above.'), 'mq');
 echo tbRow('<span class="sub" id="tb_mqtt_said" role="status"></span>',
     '<button type="button" class="b" data-mqtt-test data-failed="'.
     tbHtml(t('The broker did not answer.')).'">'.

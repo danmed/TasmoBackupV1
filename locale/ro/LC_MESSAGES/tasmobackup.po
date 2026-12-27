@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-27 06:04+0000\n"
+"POT-Creation-Date: 2026-12-27 08:33+0000\n"
 "Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -21,48 +21,48 @@ msgstr "Backup-urile programate sunt dezactivate."
 msgid "You didn't select any devices."
 msgstr "Nu ai selectat niciun dispozitiv."
 
-#: index.php:60 listbackups.php:16
+#: index.php:62 listbackups.php:16
 msgid "None of the selected backups could be found."
 msgstr "Niciunul dintre backup-urile selectate nu a fost găsit."
 
-#: index.php:87
+#: index.php:89
 #, php-format
 msgid "%s: latest backup locked"
 msgstr "%s: ultimul backup a fost blocat"
 
-#: index.php:88
+#: index.php:90
 #, php-format
 msgid "%s: no backup to lock yet"
 msgstr "%s: încă nu există niciun backup de blocat"
 
-#: index.php:97
+#: index.php:99
 msgid "No backups were available for the selected devices."
 msgstr "Nu există backup-uri pentru dispozitivele selectate."
 
-#: index.php:105
+#: index.php:107
 msgid "Enter a command to send."
 msgstr "Introdu o comandă de trimis."
 
-#: index.php:111
+#: index.php:113
 #, php-format
 msgid "%s: WLED devices do not support console commands."
 msgstr "%s: dispozitivele WLED nu acceptă comenzi de consolă."
 
-#: index.php:118
+#: index.php:120
 #, php-format
 msgid "%s: command sent"
 msgstr "%s: comanda a fost trimisă"
 
-#: index.php:119
+#: index.php:121
 #, php-format
 msgid "%s: command failed"
 msgstr "%s: comanda a eșuat"
 
-#: index.php:155 index.php:172 index.php:223 scan.php:126
+#: index.php:157 index.php:174 index.php:225 scan.php:132
 msgid "Add devices"
 msgstr "Adaugă dispozitive"
 
-#: index.php:155
+#: index.php:157
 msgid ""
 "Find the Tasmota, WLED and OpenBeken devices on your network to start "
 "backing them up."
@@ -70,140 +70,140 @@ msgstr ""
 "Caută dispozitivele Tasmota, WLED și OpenBeken din rețeaua ta pentru a "
 "începe să le faci backup."
 
-#: index.php:155
+#: index.php:157
 msgid "No devices yet"
 msgstr "Încă nu există dispozitive"
 
-#: index.php:161
+#: index.php:163
 msgid "Search"
 msgstr "Caută"
 
-#: index.php:163
+#: index.php:165
 #, php-format
 msgid "All %d"
 msgstr "Toate %d"
 
-#: index.php:165
+#: index.php:167
 #, php-format
 msgid "Overdue %d"
 msgstr "Întârziate %d"
 
-#: index.php:167
+#: index.php:169
 #, php-format
 msgid "Never backed up %d"
 msgstr "Fără backup %d"
 
-#: index.php:171
+#: index.php:173
 msgid "Back up all"
 msgstr "Backup la toate"
 
-#: index.php:171 index.php:203 listbackups.php:140
+#: index.php:173 index.php:205 listbackups.php:106
 msgid "Backing up..."
 msgstr "Se face backup..."
 
-#: index.php:174
+#: index.php:176
 msgid "Send a command"
 msgstr "Trimite o comandă"
 
-#: index.php:175
+#: index.php:177
 msgid "Console command"
 msgstr "Comandă de consolă"
 
-#: index.php:175
+#: index.php:177
 msgid "Runs on every selected Tasmota and OpenBeken device."
 msgstr "Rulează pe fiecare dispozitiv Tasmota și OpenBeken selectat."
 
-#: index.php:176
+#: index.php:178
 msgid "Send"
 msgstr "Trimite"
 
-#: index.php:176
+#: index.php:178
 msgid "Sending..."
 msgstr "Se trimite..."
 
-#: index.php:180 listbackups.php:165
+#: index.php:182 listbackups.php:131
 #, php-format
 msgid "%d selected"
 msgstr "Selectate: %d"
 
-#: index.php:181 index.php:190 listbackups.php:166 listbackups.php:175
-#: scan.php:131
+#: index.php:183 index.php:192 listbackups.php:132 listbackups.php:141
+#: scan.php:137
 msgid "Select all"
 msgstr "Selectează tot"
 
-#: index.php:182 listbackups.php:167 listbackups.php:192 listbackups.php:213
+#: index.php:184 listbackups.php:133 listbackups.php:158 listbackups.php:179
 msgid "Download"
 msgstr "Descarcă"
 
-#: index.php:183
+#: index.php:185
 msgid "Lock latest"
 msgstr "Blochează ultimul"
 
-#: index.php:184
+#: index.php:186
 msgid "Command"
 msgstr "Comandă"
 
-#: index.php:185 lib/ui.inc.php:220 lib/ui.inc.php:225 listbackups.php:170
-#: listbackups.php:196 listbackups.php:201
+#: index.php:187 lib/ui.inc.php:220 lib/ui.inc.php:225 listbackups.php:136
+#: listbackups.php:162 listbackups.php:167
 msgid "Delete"
 msgstr "Șterge"
 
-#: index.php:185
+#: index.php:187
 msgid "Delete the selected devices?"
 msgstr "Ștergi dispozitivele selectate?"
 
-#: index.php:185
+#: index.php:187
 msgid "This also deletes their backups."
 msgstr "Se șterg și backup-urile lor."
 
-#: index.php:186 listbackups.php:171
+#: index.php:188 listbackups.php:137
 msgid "Clear selection"
 msgstr "Anulează selecția"
 
-#: index.php:190 listbackups.php:223 scan.php:131 settings.php:216
+#: index.php:192 listbackups.php:189 scan.php:137 settings.php:295
 msgid "Name"
 msgstr "Nume"
 
-#: index.php:191 listbackups.php:146 listbackups.php:224 scan.php:131
-#: settings.php:216 settings.php:297
+#: index.php:193 listbackups.php:112 listbackups.php:190 scan.php:137
+#: settings.php:295 settings.php:381
 msgid "IP address"
 msgstr "Adresă IP"
 
-#: index.php:192 listbackups.php:87 listbackups.php:150
+#: index.php:194 lib/ui.inc.php:493 listbackups.php:116
 msgid "MAC address"
 msgstr "Adresă MAC"
 
-#: index.php:193 listbackups.php:152 scan.php:131 settings.php:216
+#: index.php:195 listbackups.php:118 scan.php:137 settings.php:295
 msgid "Firmware"
 msgstr "Firmware"
 
-#: index.php:194 listbackups.php:113 listbackups.php:160 settings.php:222
+#: index.php:196 listbackups.php:79 listbackups.php:126 settings.php:301
 msgid "Backups"
 msgstr "Backup-uri"
 
-#: index.php:194 listbackups.php:154 settings.php:217
+#: index.php:196 listbackups.php:120 settings.php:296
 msgid "Last backup"
 msgstr "Ultimul backup"
 
-#: index.php:201 listbackups.php:140
+#: index.php:203 listbackups.php:106
 msgid "Back up now"
 msgstr "Fă backup acum"
 
-#: index.php:204 listbackups.php:139 listbackups.php:142
+#: index.php:206 listbackups.php:105 listbackups.php:108
 msgid "Edit"
 msgstr "Editează"
 
-#: index.php:207 lib/ui.inc.php:328 listbackups.php:210
+#: index.php:209 lib/ui.inc.php:328 listbackups.php:176
 #, php-format
 msgid "Select %s"
 msgstr "Selectează %s"
 
-#: index.php:215 listbackups.php:141 listbackups.php:213
+#: index.php:217 listbackups.php:107 listbackups.php:179
 #, php-format
 msgid "Actions for %s"
 msgstr "Acțiuni pentru %s"
 
-#: index.php:219
+#: index.php:221
 #, php-format
 msgid "%d device"
 msgid_plural "%d devices"
@@ -211,40 +211,40 @@ msgstr[0] "%d dispozitiv"
 msgstr[1] "%d dispozitive"
 msgstr[2] "%d de dispozitive"
 
-#: index.php:228
+#: index.php:230
 msgid "Ask over MQTT"
 msgstr "Interoghează prin MQTT"
 
-#: index.php:228
+#: index.php:230
 msgid "Scan the network"
 msgstr "Scanează rețeaua"
 
-#: index.php:232
+#: index.php:234
 msgid "Address or range"
 msgstr "Adresă sau interval"
 
-#: index.php:232
+#: index.php:234
 #, php-format
 msgid "For example %1$s or %2$s"
 msgstr "De exemplu %1$s sau %2$s"
 
-#: index.php:234
+#: index.php:236
 msgid "Group topic"
 msgstr "Topic de grup"
 
-#: index.php:236
+#: index.php:238
 msgid "Device password"
 msgstr "Parola dispozitivului"
 
-#: index.php:236
+#: index.php:238
 msgid "Leave empty to use the default password from the settings."
 msgstr "Lasă gol pentru a folosi parola implicită din setări."
 
-#: index.php:237
+#: index.php:239
 msgid "Find devices"
 msgstr "Caută dispozitive"
 
-#: index.php:237 scan.php:62
+#: index.php:239 scan.php:62
 msgid "Searching..."
 msgstr "Se caută..."
 
@@ -252,16 +252,16 @@ msgstr "Se caută..."
 msgid "The access rules of TasmoBackup refuse this request."
 msgstr "Regulile de acces ale TasmoBackup refuză această cerere."
 
-#: lib/access.inc.php:212
+#: lib/access.inc.php:218
 msgid "Fill in IP addresses or networks, such as 192.0.2.0/24."
 msgstr "Completează adrese IP sau rețele, precum 192.0.2.0/24."
 
-#: lib/access.inc.php:214
+#: lib/access.inc.php:220
 msgid ""
 "The access rules were not saved, they would have locked you out right away."
 msgstr "Regulile de acces nu au fost salvate, ți-ar fi blocat accesul imediat."
 
-#: lib/functions.inc.php:110
+#: lib/functions.inc.php:111
 msgid ""
 "This request did not come from a TasmoBackup page. Reload the page and try "
 "again."
@@ -269,49 +269,49 @@ msgstr ""
 "Această cerere nu a venit dintr-o pagină TasmoBackup. Reîncarcă pagina și "
 "încearcă din nou."
 
-#: lib/functions.inc.php:2420 lib/functions.inc.php:2489
-#: lib/functions.inc.php:2499 lib/functions.inc.php:2536
-#: lib/functions.inc.php:2544
+#: lib/functions.inc.php:2548 lib/functions.inc.php:2634
+#: lib/functions.inc.php:2645 lib/functions.inc.php:2683
+#: lib/functions.inc.php:2692
 #, php-format
 msgid "%1$s: %2$s already exists in the database!"
 msgstr "%1$s: %2$s există deja în baza de date!"
 
-#: lib/functions.inc.php:2427
+#: lib/functions.inc.php:2567
 #, php-format
 msgid "%s: Device not found."
 msgstr "%s: Dispozitivul nu a fost găsit."
 
-#: lib/functions.inc.php:2442 lib/functions.inc.php:2514 listbackups.php:83
+#: lib/functions.inc.php:2587 lib/functions.inc.php:2661 lib/ui.inc.php:491
 #, php-format
 msgid "%s: Device not responding to status request."
 msgstr "%s: Dispozitivul nu răspunde la cererea de stare."
 
-#: lib/functions.inc.php:2470
+#: lib/functions.inc.php:2615
 #, php-format
 msgid "%s: Device not responding to status5 request."
 msgstr "%s: Dispozitivul nu răspunde la cererea status5."
 
-#: lib/functions.inc.php:2479
+#: lib/functions.inc.php:2624
 #, php-format
 msgid "%s: Device not responding to status2 request."
 msgstr "%s: Dispozitivul nu răspunde la cererea status2."
 
-#: lib/functions.inc.php:2496 lib/functions.inc.php:2541
+#: lib/functions.inc.php:2642 lib/functions.inc.php:2689
 #, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s: informațiile despre %2$s au fost actualizate!"
 
-#: lib/functions.inc.php:2507 lib/functions.inc.php:2554
+#: lib/functions.inc.php:2654 lib/functions.inc.php:2703
 #, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s: %2$s a fost adăugat cu succes!"
 
-#: lib/functions.inc.php:2511
+#: lib/functions.inc.php:2658
 #, php-format
 msgid "%1$s: Error adding %2$s to the database."
 msgstr "%1$s: Eroare la adăugarea %2$s în baza de date."
 
-#: lib/functions.inc.php:2559
+#: lib/functions.inc.php:2708
 #, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s: Acest dispozitiv există deja în baza de date!"
@@ -321,12 +321,12 @@ msgstr "%s: Acest dispozitiv există deja în baza de date!"
 msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
-#: lib/ui.inc.php:67 listbackups.php:116 listbackups.php:137 scan.php:58
-#: settings.php:234
+#: lib/ui.inc.php:67 listbackups.php:82 listbackups.php:103 scan.php:58
+#: settings.php:314
 msgid "Devices"
 msgstr "Dispozitive"
 
-#: lib/ui.inc.php:67 settings.php:198 settings.php:209
+#: lib/ui.inc.php:67 settings.php:277 settings.php:288
 msgid "Settings"
 msgstr "Setări"
 
@@ -410,7 +410,7 @@ msgstr[0] "Acum %d zi"
 msgstr[1] "Acum %d zile"
 msgstr[2] "Acum %d de zile"
 
-#: lib/ui.inc.php:291 listbackups.php:217
+#: lib/ui.inc.php:291 listbackups.php:183
 #, php-format
 msgid "%d backup"
 msgid_plural "%d backups"
@@ -440,7 +440,7 @@ msgstr "Nu se poate accesa %1$s: %2$s"
 msgid "The broker refused the username or password."
 msgstr "Brokerul a refuzat numele de utilizator sau parola."
 
-#: lib/ui.inc.php:358 settings.php:258
+#: lib/ui.inc.php:358 settings.php:341
 msgid "The broker did not answer."
 msgstr "Brokerul nu a răspuns."
 
@@ -448,39 +448,85 @@ msgstr "Brokerul nu a răspuns."
 msgid "Connected."
 msgstr "Conectat."
 
-#: lib/ui.inc.php:392 listbackups.php:85
+#: lib/ui.inc.php:388 lib/ui.inc.php:434
 #, php-format
-msgid "%1$s: a device that is not in the list answers at %2$s."
-msgstr "%1$s: la %2$s răspunde un dispozitiv care nu este în listă."
+msgid "%s: no backup method that is on works with this device."
+msgstr ""
+"%s: nicio metodă de backup activată nu funcționează cu acest dispozitiv."
 
-#: lib/ui.inc.php:395
+#: lib/ui.inc.php:401
 #, php-format
 msgid "%s: backup failed"
 msgstr "%s: backup-ul a eșuat"
 
-#: lib/ui.inc.php:396
+#: lib/ui.inc.php:403
+#, php-format
+msgid "%s: backed up without its files, they need HTTP"
+msgstr "%s: backup făcut fără fișiere, ele necesită HTTP"
+
+#: lib/ui.inc.php:404
 #, php-format
 msgid "%s: backed up"
 msgstr "%s: backup realizat"
 
-#: lib/ui.inc.php:399 lib/ui.inc.php:461 listbackups.php:114
+#: lib/ui.inc.php:407 lib/ui.inc.php:585 listbackups.php:80
 msgid "This device is not in the list."
 msgstr "Acest dispozitiv nu este în listă."
 
-#: lib/ui.inc.php:422
+#: lib/ui.inc.php:445 lib/ui.inc.php:528
+#, php-format
+msgid "Restore to %s failed, the device did not accept the upload"
+msgstr "Restaurarea la %s a eșuat, dispozitivul nu a acceptat încărcarea"
+
+#: lib/ui.inc.php:494 lib/ui.inc.php:503
+msgid "Nothing was restored yet, choose Restore again to do it anyway."
+msgstr ""
+"Încă nu s-a restaurat nimic, alege din nou Restaurează pentru a o face "
+"totuși."
+
+#: lib/ui.inc.php:520
+#, php-format
+msgid "Restore sent to %s, the device reboots to apply it"
+msgstr ""
+"Restaurarea a fost trimisă la %s, dispozitivul repornește pentru a o aplica"
+
+#: lib/ui.inc.php:523
+#, php-format
+msgid "%d file of the backup was left out, files need HTTP."
+msgid_plural "%d files of the backup were left out, files need HTTP."
+msgstr[0] "%d fișier din backup a fost omis, fișierele necesită HTTP."
+msgstr[1] "%d fișiere din backup au fost omise, fișierele necesită HTTP."
+msgstr[2] "%d de fișiere din backup au fost omise, fișierele necesită HTTP."
+
+#: lib/ui.inc.php:535
+#, php-format
+msgid "%1$s: a device that is not in the list answers on the topic %2$s."
+msgstr "%1$s: un dispozitiv care nu este în listă răspunde pe topicul %2$s."
+
+#: lib/ui.inc.php:537
+#, php-format
+msgid "%1$s: a device that is not in the list answers at %2$s."
+msgstr "%1$s: la %2$s răspunde un dispozitiv care nu este în listă."
+
+#: lib/ui.inc.php:544
+#, php-format
+msgid "%1$s answers on the topic %2$s, so nothing was done."
+msgstr "%1$s răspunde pe topicul %2$s, așa că nu s-a făcut nimic."
+
+#: lib/ui.inc.php:546
 #, php-format
 msgid "%1$s now has the address %2$s, so nothing was done."
 msgstr "%1$s are acum adresa %2$s, așa că nu s-a făcut nimic."
 
-#: lib/ui.inc.php:429
+#: lib/ui.inc.php:553
 msgid "All devices are already being backed up."
 msgstr "Backup-ul tuturor dispozitivelor este deja în curs."
 
-#: lib/ui.inc.php:432
+#: lib/ui.inc.php:556
 msgid "All backups are up to date"
 msgstr "Toate backup-urile sunt la zi"
 
-#: lib/ui.inc.php:435
+#: lib/ui.inc.php:559
 #, php-format
 msgid "%d backup completed successfully!"
 msgid_plural "All %d backups completed successfully!"
@@ -488,36 +534,36 @@ msgstr[0] "%d backup a fost finalizat cu succes!"
 msgstr[1] "Toate cele %d backup-uri au fost finalizate cu succes!"
 msgstr[2] "Toate cele %d de backup-uri au fost finalizate cu succes!"
 
-#: lib/ui.inc.php:438
+#: lib/ui.inc.php:562
 #, php-format
 msgid "%1$d of %2$d backups failed."
 msgstr "Backup-uri eșuate: %1$d din %2$d."
 
-#: lib/ui.inc.php:455
+#: lib/ui.inc.php:579
 #, php-format
 msgid "%s deleted successfully from the database."
 msgstr "%s a fost șters din baza de date."
 
-#: lib/ui.inc.php:457
+#: lib/ui.inc.php:581
 #, php-format
 msgid "%s has locked backups. Unlock them first."
 msgstr "%s are backup-uri blocate. Deblochează-le mai întâi."
 
-#: lib/ui.inc.php:458
+#: lib/ui.inc.php:582
 #, php-format
 msgid "Error deleting %s"
 msgstr "Eroare la ștergerea %s"
 
-#: lib/ui.inc.php:492
+#: lib/ui.inc.php:616
 msgid "A device needs an address."
 msgstr "Un dispozitiv are nevoie de o adresă."
 
-#: lib/ui.inc.php:505
+#: lib/ui.inc.php:630
 #, php-format
 msgid "%s updated successfully"
 msgstr "%s a fost actualizat"
 
-#: lib/ui.inc.php:507
+#: lib/ui.inc.php:632
 #, php-format
 msgid "Error updating record for %1$s %2$s"
 msgstr "Eroare la actualizarea înregistrării pentru %1$s %2$s"
@@ -526,7 +572,7 @@ msgstr "Eroare la actualizarea înregistrării pentru %1$s %2$s"
 msgid "You didn't select any backups."
 msgstr "Nu ai selectat niciun backup."
 
-#: listbackups.php:38 listbackups.php:198
+#: listbackups.php:38 listbackups.php:164
 msgid "Locked backups cannot be deleted"
 msgstr "Backup-urile blocate nu pot fi șterse"
 
@@ -542,113 +588,96 @@ msgstr[0] "%d backup blocat nu a fost șters."
 msgstr[1] "%d backup-uri blocate nu au fost șterse."
 msgstr[2] "%d de backup-uri blocate nu au fost șterse."
 
-#: listbackups.php:88 listbackups.php:95
-msgid "Nothing was restored yet, choose Restore again to do it anyway."
-msgstr ""
-"Încă nu s-a restaurat nimic, alege din nou Restaurează pentru a o face "
-"totuși."
-
-#: listbackups.php:102
-#, php-format
-msgid "Restore sent to %s, the device reboots to apply it"
-msgstr ""
-"Restaurarea a fost trimisă la %s, dispozitivul repornește pentru a o aplica"
-
-#: listbackups.php:105
-#, php-format
-msgid "Restore to %s failed, the device did not accept the upload"
-msgstr "Restaurarea la %s a eșuat, dispozitivul nu a acceptat încărcarea"
-
-#: listbackups.php:131 settings.php:255
+#: listbackups.php:97 settings.php:335
 msgid "Password"
 msgstr "Parolă"
 
-#: listbackups.php:131
+#: listbackups.php:97
 msgid "Settings PIN"
 msgstr "PIN pentru setări"
 
-#: listbackups.php:148
+#: listbackups.php:114
 msgid "Hostname"
 msgstr "Nume gazdă"
 
-#: listbackups.php:153
+#: listbackups.php:119
 msgid "None"
 msgstr "Niciuna"
 
-#: listbackups.php:153
+#: listbackups.php:119
 msgid "Saved"
 msgstr "Salvată"
 
-#: listbackups.php:157
+#: listbackups.php:123
 msgid "Back up now to make the first one."
 msgstr "Fă backup acum pentru a-l crea pe primul."
 
-#: listbackups.php:157
+#: listbackups.php:123
 msgid "No backups yet"
 msgstr "Încă nu există backup-uri"
 
-#: listbackups.php:168 listbackups.php:195
+#: listbackups.php:134 listbackups.php:161
 msgid "Lock"
 msgstr "Blochează"
 
-#: listbackups.php:169 listbackups.php:194
+#: listbackups.php:135 listbackups.php:160
 msgid "Unlock"
 msgstr "Deblochează"
 
-#: listbackups.php:170
+#: listbackups.php:136
 msgid "Delete the selected backups?"
 msgstr "Ștergi backup-urile selectate?"
 
-#: listbackups.php:170
+#: listbackups.php:136
 msgid "Locked backups are kept."
 msgstr "Backup-urile blocate sunt păstrate."
 
-#: listbackups.php:175
+#: listbackups.php:141
 msgid "Backup"
 msgstr "Backup"
 
-#: listbackups.php:175
+#: listbackups.php:141
 msgid "Version"
 msgstr "Versiune"
 
-#: listbackups.php:183
+#: listbackups.php:149
 #, php-format
 msgid "Restore this backup to %s?"
 msgstr "Restaurezi acest backup pe %s?"
 
-#: listbackups.php:184
+#: listbackups.php:150
 #, php-format
 msgid ""
 "The device gets the settings from the backup of %s. Its current settings are "
 "lost."
 msgstr "Dispozitivul primește setările din %s. Setările sale actuale se pierd."
 
-#: listbackups.php:187 listbackups.php:191 listbackups.php:213
+#: listbackups.php:153 listbackups.php:157 listbackups.php:179
 msgid "Restore"
 msgstr "Restaurează"
 
-#: listbackups.php:187 listbackups.php:213
+#: listbackups.php:153 listbackups.php:179
 msgid "Restoring..."
 msgstr "Se restaurează..."
 
-#: listbackups.php:200
+#: listbackups.php:166
 msgid "Delete this backup?"
 msgstr "Ștergi acest backup?"
 
-#: listbackups.php:211
+#: listbackups.php:177
 msgid "Locked"
 msgstr "Blocat"
 
-#: listbackups.php:219
+#: listbackups.php:185
 #, php-format
 msgid "Edit %s"
 msgstr "Editează %s"
 
-#: listbackups.php:226 settings.php:209
+#: listbackups.php:192 settings.php:288
 msgid "Save"
 msgstr "Salvează"
 
-#: listbackups.php:226
+#: listbackups.php:192
 msgid "Saving..."
 msgstr "Se salvează..."
 
@@ -671,7 +700,7 @@ msgstr "Nu s-a putut realiza conexiunea la brokerul MQTT %s"
 msgid "Scan results"
 msgstr "Rezultatele scanării"
 
-#: scan.php:112
+#: scan.php:118
 #, php-format
 msgid "%d device added"
 msgid_plural "%d devices added"
@@ -679,11 +708,11 @@ msgstr[0] "%d dispozitiv adăugat"
 msgstr[1] "%d dispozitive adăugate"
 msgstr[2] "%d de dispozitive adăugate"
 
-#: scan.php:115
+#: scan.php:121
 msgid "No new devices found"
 msgstr "Nu s-au găsit dispozitive noi"
 
-#: scan.php:116
+#: scan.php:122
 #, php-format
 msgid "%d new device found"
 msgid_plural "%d new devices found"
@@ -691,103 +720,151 @@ msgstr[0] "%d dispozitiv nou găsit"
 msgstr[1] "%d dispozitive noi găsite"
 msgstr[2] "%d de dispozitive noi găsite"
 
-#: scan.php:126
+#: scan.php:132
 #, php-format
 msgid "Add %d selected"
 msgstr "Adaugă selecția (%d)"
 
-#: scan.php:126
+#: scan.php:132
 msgid "Adding..."
 msgstr "Se adaugă..."
 
-#: settings.php:186
+#: settings.php:189
+msgid "Straight from the device, settings and files."
+msgstr "Direct de pe dispozitiv, setări și fișiere."
+
+#: settings.php:190
+msgid ""
+"The settings of a Tasmota 9.5 or newer. Everybody who reads along on the "
+"broker sees the passwords in them."
+msgstr ""
+"Setările unui Tasmota 9.5 sau mai nou. Oricine citește mesajele de pe broker "
+"vede parolele din ele."
+
+#: settings.php:193
+msgid "Backup methods"
+msgstr "Metode de backup"
+
+#: settings.php:195
+msgid "The first one that works is used, for a restore too."
+msgstr "Se folosește prima care funcționează, și la restaurare."
+
+#: settings.php:197
+#, php-format
+msgid "No method for %s, they get no backups."
+msgstr "Nicio metodă pentru %s, nu li se fac backupuri."
+
+#: settings.php:207
+msgid "MQTT is off or has no broker, see below."
+msgstr "MQTT este dezactivat sau nu are broker, vezi mai jos."
+
+#: settings.php:209
+#, php-format
+msgid "%1$d of %2$d devices cannot use it: %3$s"
+msgstr "%1$d din %2$d dispozitive nu o pot folosi: %3$s"
+
+#: settings.php:213
+#, php-format
+msgid ""
+"%1$d of %2$d devices have no topic yet, a backup over HTTP or a search over "
+"MQTT finds it: %3$s"
+msgstr ""
+"%1$d din %2$d dispozitive nu au încă topic, îl găsește un backup prin HTTP "
+"sau o căutare prin MQTT: %3$s"
+
+#: settings.php:224
+#, php-format
+msgid "Move %s up"
+msgstr "Mută %s mai sus"
+
+#: settings.php:265
 msgid "Automatic"
 msgstr "Automată"
 
-#: settings.php:186
+#: settings.php:265
 msgid "Light"
 msgstr "Luminoasă"
 
-#: settings.php:187
+#: settings.php:266
 msgid "Dark"
 msgstr "Întunecată"
 
-#: settings.php:191
+#: settings.php:270
 msgid "Automatic (browser)"
 msgstr "Automat (browser)"
 
-#: settings.php:200
+#: settings.php:279
 msgid "Settings saved"
 msgstr "Setările au fost salvate"
 
-#: settings.php:203
+#: settings.php:282
 msgid "The access rules do nothing now, the configuration switches them off."
 msgstr "Regulile de acces nu au efect acum, configurația le dezactivează."
 
-#: settings.php:210
+#: settings.php:289
 msgid "Appearance"
 msgstr "Aspect"
 
-#: settings.php:212
+#: settings.php:291
 msgid "Theme"
 msgstr "Temă"
 
-#: settings.php:213
+#: settings.php:292
 msgid "Automatic follows your system, and in Home Assistant its theme."
 msgstr ""
 "Tema automată urmează sistemul tău, iar în Home Assistant tema acestuia."
 
-#: settings.php:214
+#: settings.php:293
 msgid "Language"
 msgstr "Limbă"
 
-#: settings.php:215
+#: settings.php:294
 msgid "Sort devices by"
 msgstr "Sortează dispozitivele după"
 
-#: settings.php:218
+#: settings.php:297
 msgid "Show hostname"
 msgstr "Afișează numele gazdei"
 
-#: settings.php:219
+#: settings.php:298
 msgid "Show MAC address"
 msgstr "Afișează adresa MAC"
 
-#: settings.php:224
+#: settings.php:303
 msgid "Back up every"
 msgstr "Fă backup la fiecare"
 
-#: settings.php:224
+#: settings.php:303
 msgid "hours"
 msgstr "ore"
 
-#: settings.php:225
+#: settings.php:304
 msgid "0 turns scheduled backups off"
 msgstr "0 dezactivează backup-urile programate"
 
-#: settings.php:226
+#: settings.php:305
 msgid "Keep for"
 msgstr "Păstrează timp de"
 
-#: settings.php:226
+#: settings.php:305
 msgid "days"
 msgstr "zile"
 
-#: settings.php:227
+#: settings.php:306
 msgid "Empty keeps them forever. Locked backups always stay."
 msgstr ""
 "Lasă gol pentru a le păstra pentru totdeauna. Backup-urile blocate rămân "
 "mereu."
 
-#: settings.php:228
+#: settings.php:307
 msgid "Keep at most"
 msgstr "Păstrează cel mult"
 
-#: settings.php:229
+#: settings.php:308
 msgid "per device"
 msgstr "per dispozitiv"
 
-#: settings.php:230
+#: settings.php:309
 msgid ""
 "With days set too, only backups older than that are deleted, and at least "
 "this many stay."
@@ -795,87 +872,99 @@ msgstr ""
 "Dacă sunt setate și zile, se șterg doar backup-urile mai vechi și rămân cel "
 "puțin atâtea."
 
-#: settings.php:236
+#: settings.php:316
 msgid "Default password"
 msgstr "Parolă implicită"
 
-#: settings.php:237
+#: settings.php:317
 msgid "Name devices by"
 msgstr "Denumește dispozitivele după"
 
-#: settings.php:238
+#: settings.php:318
 msgid "Device name"
 msgstr "Numele dispozitivului"
 
-#: settings.php:238
+#: settings.php:318
 msgid "MQTT topic"
 msgstr "Topic MQTT"
 
-#: settings.php:239
+#: settings.php:319
 msgid "Full MQTT topic"
 msgstr "Topic MQTT complet"
 
-#: settings.php:240
+#: settings.php:320
 msgid "Update names on backup"
 msgstr "Actualizează numele la backup"
 
-#: settings.php:241
+#: settings.php:321
 msgid "Add new devices automatically"
 msgstr "Adaugă automat dispozitivele noi"
 
-#: settings.php:242
+#: settings.php:322
 msgid "Sends the default password to devices found over MQTT."
 msgstr "Trimite parola implicită dispozitivelor găsite prin MQTT."
 
-#: settings.php:243
+#: settings.php:323
 msgid "Export devices"
 msgstr "Exportă dispozitivele"
 
-#: settings.php:244
+#: settings.php:324
 msgid "CSV"
 msgstr "CSV"
 
-#: settings.php:245
+#: settings.php:325
 msgid "Includes the saved passwords."
 msgstr "Include parolele salvate."
 
-#: settings.php:250
+#: settings.php:330
 msgid "Use MQTT"
 msgstr "Folosește MQTT"
 
-#: settings.php:251
+#: settings.php:331
 msgid "Finds Tasmota devices through your broker."
 msgstr "Găsește dispozitivele Tasmota prin brokerul tău."
 
-#: settings.php:252
+#: settings.php:332
 msgid "Broker"
 msgstr "Broker"
 
-#: settings.php:253
+#: settings.php:333
 msgid "Port"
 msgstr "Port"
 
-#: settings.php:254
+#: settings.php:334
 msgid "Username"
 msgstr "Nume de utilizator"
 
-#: settings.php:259
+#: settings.php:336
+msgid "Password of the devices"
+msgstr "Parola dispozitivelor"
+
+#: settings.php:337
+msgid ""
+"Only for backups over MQTT, which send it through the broker. Empty sends "
+"the one above."
+msgstr ""
+"Doar pentru backupuri prin MQTT, care o trimit prin broker. Gol trimite "
+"parola de mai sus."
+
+#: settings.php:342
 msgid "Test connection"
 msgstr "Testează conexiunea"
 
-#: settings.php:259
+#: settings.php:342
 msgid "Testing..."
 msgstr "Se testează..."
 
-#: settings.php:262
+#: settings.php:345
 msgid "Advanced"
 msgstr "Avansat"
 
-#: settings.php:264
+#: settings.php:347
 msgid "Include device files"
 msgstr "Include fișierele dispozitivului"
 
-#: settings.php:265
+#: settings.php:348
 msgid ""
 "Scripts, apps and display settings of Tasmota32, LED maps and palettes of "
 "WLED, files of OpenBeken."
@@ -883,61 +972,61 @@ msgstr ""
 "Scripturile, aplicațiile și setările ecranului din Tasmota32, hărțile LED și "
 "paletele din WLED, fișierele din OpenBeken."
 
-#: settings.php:267
+#: settings.php:350
 msgid "Backup folder"
 msgstr "Dosar pentru backup-uri"
 
-#: settings.php:268
+#: settings.php:351
 msgid "MQTT group topic"
 msgstr "Topic de grup MQTT"
 
-#: settings.php:269
+#: settings.php:352
 msgid "MQTT topic format"
 msgstr "Formatul topicului MQTT"
 
-#: settings.php:271
+#: settings.php:354
 msgid "Allow public IP addresses"
 msgstr "Permite adrese IP publice"
 
-#: settings.php:272
+#: settings.php:355
 msgid "When off, MQTT only finds devices on private and link-local addresses."
 msgstr ""
 "Când este dezactivat, MQTT găsește doar dispozitive cu adrese private sau "
 "link-local."
 
-#: settings.php:274
+#: settings.php:357
 msgid "Debug log"
 msgstr "Jurnal de depanare"
 
-#: settings.php:275
+#: settings.php:358
 msgid "Written to the container log."
 msgstr "Se scrie în jurnalul containerului."
 
-#: settings.php:278
+#: settings.php:361
 msgid "Access"
 msgstr "Acces"
 
-#: settings.php:288
+#: settings.php:371
 msgid "Home Assistant, any version"
 msgstr "Home Assistant, orice versiune"
 
-#: settings.php:294
+#: settings.php:378
 msgid "Only allow these addresses"
 msgstr "Permite doar aceste adrese"
 
-#: settings.php:295
+#: settings.php:379
 msgid ""
 "Of your proxy, or a network such as 192.0.2.0/24. Everybody else is refused."
 msgstr ""
 "A proxy-ului tău sau o rețea precum 192.0.2.0/24. Toți ceilalți sunt "
 "refuzați."
 
-#: settings.php:300
+#: settings.php:384
 #, php-format
 msgid "This page came from %s."
 msgstr "Această pagină a fost deschisă de la %s."
 
-#: settings.php:301
+#: settings.php:385
 msgid ""
 "A proxy in a container can get another address when it restarts. Enter its "
 "network then."
@@ -945,11 +1034,11 @@ msgstr ""
 "Un proxy dintr-un container poate primi altă adresă când repornește. În "
 "acest caz completează rețeaua lui."
 
-#: settings.php:303
+#: settings.php:387
 msgid "Only allow requests with a header"
 msgstr "Permite doar cereri cu un antet"
 
-#: settings.php:304
+#: settings.php:388
 msgid ""
 "Your proxy has to add it. Anybody who can reach TasmoBackup without the "
 "proxy can fake it, so allow only the address of the proxy too."
@@ -957,11 +1046,11 @@ msgstr ""
 "Proxy-ul tău trebuie să îl adauge. Oricine poate ajunge la TasmoBackup fără "
 "proxy îl poate falsifica, așa că permite și doar adresa proxy-ului."
 
-#: settings.php:312
+#: settings.php:397
 msgid "Header"
 msgstr "Antet"
 
-#: settings.php:312
+#: settings.php:397
 msgid ""
 "The list has the headers of this request. Open this page through the proxy "
 "to see those of the proxy."
@@ -969,33 +1058,33 @@ msgstr ""
 "Lista conține antetele acestei cereri. Deschide această pagină prin proxy "
 "pentru a le vedea pe ale lui."
 
-#: settings.php:315
+#: settings.php:400
 msgid "Its value contains"
 msgstr "Valoarea lui conține"
 
-#: settings.php:317
+#: settings.php:403
 msgid "Remove version numbers, or the next update of the proxy locks you out."
 msgstr ""
 "Elimină numerele de versiune, altfel următoarea actualizare a proxy-ului îți "
 "va bloca accesul."
 
-#: settings.php:319
+#: settings.php:405
 msgid "Empty takes every value."
 msgstr "Gol acceptă orice valoare."
 
-#: settings.php:321
+#: settings.php:407
 msgid "Only allow these user groups"
 msgstr "Permite doar aceste grupuri de utilizatori"
 
-#: settings.php:322
+#: settings.php:408
 msgid "Groups of Home Assistant. Administrators are in system-admin."
 msgstr "Grupuri din Home Assistant. Administratorii sunt în system-admin."
 
-#: settings.php:324
+#: settings.php:410
 msgid "User groups"
 msgstr "Grupuri de utilizatori"
 
-#: settings.php:327
+#: settings.php:413
 #, php-format
 msgid "You are in %s."
 msgstr "Ești în %s."

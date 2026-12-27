@@ -48,6 +48,7 @@ class phpMQTT
 	public $answered = false;	/* the broker has answered the login */
 	public $timeout = 10;		/* seconds to wait for an answer */
 	public $maxsize = 8192;		/* longer messages are skipped, no answer of a device comes close */
+	public $retained = false;	/* the last message is one the broker has kept */
 	public $idle = true;		/* nothing was waiting at the last proc() */
 	public $will;				/* stores the will of the client */
 	protected $username;			/* stores username */
@@ -474,7 +475,7 @@ class phpMQTT
 				}
 
 				if (is_callable($top['function'])) {
-					call_user_func($top['function'], $topic, $msg);
+					call_user_func($top['function'], $topic, $msg, $this->retained);
 				} else {
 					$this->_errorMessage('Message received on topic ' . $topic. ' but function is not callable.');
 				}
@@ -558,6 +559,7 @@ class phpMQTT
 			if ($cmd) {
 				switch ($cmd) {
 					case 3: //Publish MSG
+						$this->retained = (ord($byte) & 1) === 1;
 						$return = $this->message($string);
 						if (is_bool($return) === false) {
 							return $return;

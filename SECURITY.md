@@ -45,6 +45,10 @@ welcome if you have a way to improve them.
 - A scan stores the default password with every device it adds, also when the
   device did not ask for one. A backup or a restore sends the saved password to
   the address in the list, even when something else has that address by now.
+- With backups over MQTT, which are off by default, the settings of a device go
+  through the broker, with all passwords in them. So does the MQTT password that
+  starts the transfer, which is the one of TasmoBackup itself unless you enter
+  another one. Whoever may read those topics sees them.
 - MQTT discovery trusts the broker. With "Add new devices automatically" on,
   someone who can publish there can have the default Tasmota password sent
   to an address on your network. Use a login on the broker, and TLS if your

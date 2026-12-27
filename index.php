@@ -42,7 +42,9 @@ switch ($task) {
                     ? $types[$i][0] : null;
                 $result[1][] = addTasmotaDevice($i, $user, $password,
                     $type !== null, false, $type, $ok,
-                    $type === null || $types[$i][1] ? null : '');
+                    $type === null || $types[$i][1] ? null : '',
+                    isset($types[$i][2]) && is_string($types[$i][2])
+                    ? $types[$i][2] : '');
                 $result[0] = $result[0] && $ok;
             }
         }

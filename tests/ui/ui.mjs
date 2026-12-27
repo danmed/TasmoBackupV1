@@ -307,6 +307,30 @@ async function settings() {
   await picture('dark');
 }
 
+// The order can be changed, and it says who cannot use a method.
+async function methods() {
+  await open('settings.php');
+  const ways = () => page(`$$('.way').map(w => [w.dataset.way, $('.sw', w).checked, getComputedStyle($('[data-up]', w)).visibility])`);
+  await check('http first, mqtt off', ways, [['http', true, 'hidden'], ['mqtt', false, 'visible']]);
+  await check('who cannot use mqtt', () => page(`$('[data-way=mqtt]').innerText.includes('devices cannot use it: ') &&
+    $('[data-way=mqtt]').innerText.includes('Porch lights')`));
+  await page(`$('[data-way=mqtt] [data-up]').click()`);
+  await check('the arrow moves it up', ways, [['mqtt', false, 'hidden'], ['http', true, 'visible']]);
+  await page(`$('.sw[name=method_mqtt]').click()`);
+  await page(`$('.sw[name=method_http]').click()`);
+  await next(() => click('Save'));
+  await check('the order is saved', () => note(), 'Settings saved');
+  await check('and what is on', ways, [['mqtt', true, 'hidden'], ['http', false, 'visible']]);
+  await check('it names who gets no backup now', () => page(`/^No method for .*Bookshelf strip.*, they get no backups\\.$/.test($('.ways .bad').innerText)`));
+  await page(`$('.ways').scrollIntoView({ block: 'center' })`);
+  await picture('methods');
+  await page(`$('[data-way=http] [data-up]').click()`);
+  await page(`$('.sw[name=method_mqtt]').click()`);
+  await page(`$('.sw[name=method_http]').click()`);
+  await next(() => click('Save'));
+  await check('and back', ways, [['http', true, 'hidden'], ['mqtt', false, 'visible']]);
+}
+
 // Both rules are off, show what this request says, and refuse to lock us out.
 async function access() {
   await open('settings.php');
@@ -481,7 +505,7 @@ async function languages() {
 }
 
 try {
-  for (const part of [list, picking, menus, adding, device, settings, access, homeAssistant, still, languages])
+  for (const part of [list, picking, menus, adding, device, settings, methods, access, homeAssistant, still, languages])
     await part();
 } catch (e) {
   await check('the test ran to its end: ' + e.message, false);

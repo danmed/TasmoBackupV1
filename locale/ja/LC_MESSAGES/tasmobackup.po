@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-27 06:04+0000\n"
+"POT-Creation-Date: 2026-12-27 08:33+0000\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -20,48 +20,48 @@ msgstr "スケジュールバックアップはオフになっています。"
 msgid "You didn't select any devices."
 msgstr "デバイスが選択されていません。"
 
-#: index.php:60 listbackups.php:16
+#: index.php:62 listbackups.php:16
 msgid "None of the selected backups could be found."
 msgstr "選択したバックアップが見つかりませんでした。"
 
-#: index.php:87
+#: index.php:89
 #, php-format
 msgid "%s: latest backup locked"
 msgstr "%s: 最新のバックアップをロックしました"
 
-#: index.php:88
+#: index.php:90
 #, php-format
 msgid "%s: no backup to lock yet"
 msgstr "%s: ロックできるバックアップはまだありません"
 
-#: index.php:97
+#: index.php:99
 msgid "No backups were available for the selected devices."
 msgstr "選択したデバイスのバックアップはありません。"
 
-#: index.php:105
+#: index.php:107
 msgid "Enter a command to send."
 msgstr "送信するコマンドを入力してください。"
 
-#: index.php:111
+#: index.php:113
 #, php-format
 msgid "%s: WLED devices do not support console commands."
 msgstr "%s: WLED デバイスはコンソールコマンドに対応していません。"
 
-#: index.php:118
+#: index.php:120
 #, php-format
 msgid "%s: command sent"
 msgstr "%s: コマンドを送信しました"
 
-#: index.php:119
+#: index.php:121
 #, php-format
 msgid "%s: command failed"
 msgstr "%s: コマンドが失敗しました"
 
-#: index.php:155 index.php:172 index.php:223 scan.php:126
+#: index.php:157 index.php:174 index.php:225 scan.php:132
 msgid "Add devices"
 msgstr "デバイスを追加"
 
-#: index.php:155
+#: index.php:157
 msgid ""
 "Find the Tasmota, WLED and OpenBeken devices on your network to start "
 "backing them up."
@@ -69,179 +69,179 @@ msgstr ""
 "ネットワーク上の Tasmota、WLED、OpenBeken デバイスを探して、バックアップを始"
 "めましょう。"
 
-#: index.php:155
+#: index.php:157
 msgid "No devices yet"
 msgstr "デバイスはまだありません"
 
-#: index.php:161
+#: index.php:163
 msgid "Search"
 msgstr "検索"
 
-#: index.php:163
+#: index.php:165
 #, php-format
 msgid "All %d"
 msgstr "すべて %d"
 
-#: index.php:165
+#: index.php:167
 #, php-format
 msgid "Overdue %d"
 msgstr "期限超過 %d"
 
-#: index.php:167
+#: index.php:169
 #, php-format
 msgid "Never backed up %d"
 msgstr "未バックアップ %d"
 
-#: index.php:171
+#: index.php:173
 msgid "Back up all"
 msgstr "すべてバックアップ"
 
-#: index.php:171 index.php:203 listbackups.php:140
+#: index.php:173 index.php:205 listbackups.php:106
 msgid "Backing up..."
 msgstr "バックアップ中..."
 
-#: index.php:174
+#: index.php:176
 msgid "Send a command"
 msgstr "コマンドを送信"
 
-#: index.php:175
+#: index.php:177
 msgid "Console command"
 msgstr "コンソールコマンド"
 
-#: index.php:175
+#: index.php:177
 msgid "Runs on every selected Tasmota and OpenBeken device."
 msgstr "選択したすべての Tasmota および OpenBeken デバイスで実行されます。"
 
-#: index.php:176
+#: index.php:178
 msgid "Send"
 msgstr "送信"
 
-#: index.php:176
+#: index.php:178
 msgid "Sending..."
 msgstr "送信中..."
 
-#: index.php:180 listbackups.php:165
+#: index.php:182 listbackups.php:131
 #, php-format
 msgid "%d selected"
 msgstr "%d 件選択中"
 
-#: index.php:181 index.php:190 listbackups.php:166 listbackups.php:175
-#: scan.php:131
+#: index.php:183 index.php:192 listbackups.php:132 listbackups.php:141
+#: scan.php:137
 msgid "Select all"
 msgstr "すべて選択"
 
-#: index.php:182 listbackups.php:167 listbackups.php:192 listbackups.php:213
+#: index.php:184 listbackups.php:133 listbackups.php:158 listbackups.php:179
 msgid "Download"
 msgstr "ダウンロード"
 
-#: index.php:183
+#: index.php:185
 msgid "Lock latest"
 msgstr "最新をロック"
 
-#: index.php:184
+#: index.php:186
 msgid "Command"
 msgstr "コマンド"
 
-#: index.php:185 lib/ui.inc.php:220 lib/ui.inc.php:225 listbackups.php:170
-#: listbackups.php:196 listbackups.php:201
+#: index.php:187 lib/ui.inc.php:220 lib/ui.inc.php:225 listbackups.php:136
+#: listbackups.php:162 listbackups.php:167
 msgid "Delete"
 msgstr "削除"
 
-#: index.php:185
+#: index.php:187
 msgid "Delete the selected devices?"
 msgstr "選択したデバイスを削除しますか？"
 
-#: index.php:185
+#: index.php:187
 msgid "This also deletes their backups."
 msgstr "これらのデバイスのバックアップも削除されます。"
 
-#: index.php:186 listbackups.php:171
+#: index.php:188 listbackups.php:137
 msgid "Clear selection"
 msgstr "選択を解除"
 
-#: index.php:190 listbackups.php:223 scan.php:131 settings.php:216
+#: index.php:192 listbackups.php:189 scan.php:137 settings.php:295
 msgid "Name"
 msgstr "名前"
 
-#: index.php:191 listbackups.php:146 listbackups.php:224 scan.php:131
-#: settings.php:216 settings.php:297
+#: index.php:193 listbackups.php:112 listbackups.php:190 scan.php:137
+#: settings.php:295 settings.php:381
 msgid "IP address"
 msgstr "IP アドレス"
 
-#: index.php:192 listbackups.php:87 listbackups.php:150
+#: index.php:194 lib/ui.inc.php:493 listbackups.php:116
 msgid "MAC address"
 msgstr "MAC アドレス"
 
-#: index.php:193 listbackups.php:152 scan.php:131 settings.php:216
+#: index.php:195 listbackups.php:118 scan.php:137 settings.php:295
 msgid "Firmware"
 msgstr "ファームウェア"
 
-#: index.php:194 listbackups.php:113 listbackups.php:160 settings.php:222
+#: index.php:196 listbackups.php:79 listbackups.php:126 settings.php:301
 msgid "Backups"
 msgstr "バックアップ"
 
-#: index.php:194 listbackups.php:154 settings.php:217
+#: index.php:196 listbackups.php:120 settings.php:296
 msgid "Last backup"
 msgstr "最終バックアップ"
 
-#: index.php:201 listbackups.php:140
+#: index.php:203 listbackups.php:106
 msgid "Back up now"
 msgstr "今すぐバックアップ"
 
-#: index.php:204 listbackups.php:139 listbackups.php:142
+#: index.php:206 listbackups.php:105 listbackups.php:108
 msgid "Edit"
 msgstr "編集"
 
-#: index.php:207 lib/ui.inc.php:328 listbackups.php:210
+#: index.php:209 lib/ui.inc.php:328 listbackups.php:176
 #, php-format
 msgid "Select %s"
 msgstr "%s を選択"
 
-#: index.php:215 listbackups.php:141 listbackups.php:213
+#: index.php:217 listbackups.php:107 listbackups.php:179
 #, php-format
 msgid "Actions for %s"
 msgstr "%s の操作"
 
-#: index.php:219
+#: index.php:221
 #, php-format
 msgid "%d device"
 msgid_plural "%d devices"
 msgstr[0] "%d 台のデバイス"
 
-#: index.php:228
+#: index.php:230
 msgid "Ask over MQTT"
 msgstr "MQTT で問い合わせ"
 
-#: index.php:228
+#: index.php:230
 msgid "Scan the network"
 msgstr "ネットワークをスキャン"
 
-#: index.php:232
+#: index.php:234
 msgid "Address or range"
 msgstr "アドレスまたは範囲"
 
-#: index.php:232
+#: index.php:234
 #, php-format
 msgid "For example %1$s or %2$s"
 msgstr "例: %1$s または %2$s"
 
-#: index.php:234
+#: index.php:236
 msgid "Group topic"
 msgstr "グループトピック"
 
-#: index.php:236
+#: index.php:238
 msgid "Device password"
 msgstr "デバイスのパスワード"
 
-#: index.php:236
+#: index.php:238
 msgid "Leave empty to use the default password from the settings."
 msgstr "空欄にすると、設定のデフォルトパスワードを使用します。"
 
-#: index.php:237
+#: index.php:239
 msgid "Find devices"
 msgstr "デバイスを探す"
 
-#: index.php:237 scan.php:62
+#: index.php:239 scan.php:62
 msgid "Searching..."
 msgstr "検索中..."
 
@@ -249,19 +249,19 @@ msgstr "検索中..."
 msgid "The access rules of TasmoBackup refuse this request."
 msgstr "TasmoBackup のアクセスルールにより、このリクエストは拒否されました。"
 
-#: lib/access.inc.php:212
+#: lib/access.inc.php:218
 msgid "Fill in IP addresses or networks, such as 192.0.2.0/24."
 msgstr ""
 "192.0.2.0/24 のように IP アドレスまたはネットワークを入力してください。"
 
-#: lib/access.inc.php:214
+#: lib/access.inc.php:220
 msgid ""
 "The access rules were not saved, they would have locked you out right away."
 msgstr ""
 "アクセスルールは保存されませんでした。保存すると、すぐにアクセスできなくなる"
 "ところでした。"
 
-#: lib/functions.inc.php:110
+#: lib/functions.inc.php:111
 msgid ""
 "This request did not come from a TasmoBackup page. Reload the page and try "
 "again."
@@ -269,49 +269,49 @@ msgstr ""
 "このリクエストは TasmoBackup のページから送信されたものではありません。ページ"
 "を再読み込みして、もう一度お試しください。"
 
-#: lib/functions.inc.php:2420 lib/functions.inc.php:2489
-#: lib/functions.inc.php:2499 lib/functions.inc.php:2536
-#: lib/functions.inc.php:2544
+#: lib/functions.inc.php:2548 lib/functions.inc.php:2634
+#: lib/functions.inc.php:2645 lib/functions.inc.php:2683
+#: lib/functions.inc.php:2692
 #, php-format
 msgid "%1$s: %2$s already exists in the database!"
 msgstr "%1$s: %2$s はすでにデータベースに存在します！"
 
-#: lib/functions.inc.php:2427
+#: lib/functions.inc.php:2567
 #, php-format
 msgid "%s: Device not found."
 msgstr "%s: デバイスが見つかりません。"
 
-#: lib/functions.inc.php:2442 lib/functions.inc.php:2514 listbackups.php:83
+#: lib/functions.inc.php:2587 lib/functions.inc.php:2661 lib/ui.inc.php:491
 #, php-format
 msgid "%s: Device not responding to status request."
 msgstr "%s: デバイスがステータス要求に応答しません。"
 
-#: lib/functions.inc.php:2470
+#: lib/functions.inc.php:2615
 #, php-format
 msgid "%s: Device not responding to status5 request."
 msgstr "%s: デバイスが status5 要求に応答しません。"
 
-#: lib/functions.inc.php:2479
+#: lib/functions.inc.php:2624
 #, php-format
 msgid "%s: Device not responding to status2 request."
 msgstr "%s: デバイスが status2 要求に応答しません。"
 
-#: lib/functions.inc.php:2496 lib/functions.inc.php:2541
+#: lib/functions.inc.php:2642 lib/functions.inc.php:2689
 #, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s: %2$s の情報を更新しました！"
 
-#: lib/functions.inc.php:2507 lib/functions.inc.php:2554
+#: lib/functions.inc.php:2654 lib/functions.inc.php:2703
 #, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s: %2$s を追加しました！"
 
-#: lib/functions.inc.php:2511
+#: lib/functions.inc.php:2658
 #, php-format
 msgid "%1$s: Error adding %2$s to the database."
 msgstr "%1$s: %2$s をデータベースに追加できませんでした。"
 
-#: lib/functions.inc.php:2559
+#: lib/functions.inc.php:2708
 #, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s: このデバイスはすでにデータベースに存在します！"
@@ -321,12 +321,12 @@ msgstr "%s: このデバイスはすでにデータベースに存在します�
 msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
-#: lib/ui.inc.php:67 listbackups.php:116 listbackups.php:137 scan.php:58
-#: settings.php:234
+#: lib/ui.inc.php:67 listbackups.php:82 listbackups.php:103 scan.php:58
+#: settings.php:314
 msgid "Devices"
 msgstr "デバイス"
 
-#: lib/ui.inc.php:67 settings.php:198 settings.php:209
+#: lib/ui.inc.php:67 settings.php:277 settings.php:288
 msgid "Settings"
 msgstr "設定"
 
@@ -404,7 +404,7 @@ msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "%d 日前"
 
-#: lib/ui.inc.php:291 listbackups.php:217
+#: lib/ui.inc.php:291 listbackups.php:183
 #, php-format
 msgid "%d backup"
 msgid_plural "%d backups"
@@ -432,7 +432,7 @@ msgstr "%1$s に接続できません: %2$s"
 msgid "The broker refused the username or password."
 msgstr "ブローカーがユーザー名またはパスワードを拒否しました。"
 
-#: lib/ui.inc.php:358 settings.php:258
+#: lib/ui.inc.php:358 settings.php:341
 msgid "The broker did not answer."
 msgstr "ブローカーが応答しませんでした。"
 
@@ -440,75 +440,120 @@ msgstr "ブローカーが応答しませんでした。"
 msgid "Connected."
 msgstr "接続しました。"
 
-#: lib/ui.inc.php:392 listbackups.php:85
+#: lib/ui.inc.php:388 lib/ui.inc.php:434
 #, php-format
-msgid "%1$s: a device that is not in the list answers at %2$s."
-msgstr "%1$s: %2$s で応答しているのは一覧にないデバイスです。"
+msgid "%s: no backup method that is on works with this device."
+msgstr ""
+"%s: オンになっているバックアップ方法はいずれもこのデバイスでは使えません。"
 
-#: lib/ui.inc.php:395
+#: lib/ui.inc.php:401
 #, php-format
 msgid "%s: backup failed"
 msgstr "%s: バックアップに失敗しました"
 
-#: lib/ui.inc.php:396
+#: lib/ui.inc.php:403
+#, php-format
+msgid "%s: backed up without its files, they need HTTP"
+msgstr "%s: ファイルを除いてバックアップしました。ファイルには HTTP が必要です"
+
+#: lib/ui.inc.php:404
 #, php-format
 msgid "%s: backed up"
 msgstr "%s: バックアップしました"
 
-#: lib/ui.inc.php:399 lib/ui.inc.php:461 listbackups.php:114
+#: lib/ui.inc.php:407 lib/ui.inc.php:585 listbackups.php:80
 msgid "This device is not in the list."
 msgstr "このデバイスはリストにありません。"
 
-#: lib/ui.inc.php:422
+#: lib/ui.inc.php:445 lib/ui.inc.php:528
+#, php-format
+msgid "Restore to %s failed, the device did not accept the upload"
+msgstr "%s の復元に失敗しました。デバイスがアップロードを受け付けませんでした"
+
+#: lib/ui.inc.php:494 lib/ui.inc.php:503
+msgid "Nothing was restored yet, choose Restore again to do it anyway."
+msgstr ""
+"まだ何も復元されていません。それでも復元する場合は、もう一度「復元」を選んで"
+"ください。"
+
+#: lib/ui.inc.php:520
+#, php-format
+msgid "Restore sent to %s, the device reboots to apply it"
+msgstr "%s に復元データを送信しました。適用のためデバイスが再起動します"
+
+#: lib/ui.inc.php:523
+#, php-format
+msgid "%d file of the backup was left out, files need HTTP."
+msgid_plural "%d files of the backup were left out, files need HTTP."
+msgstr[0] ""
+"バックアップ内の %d 個のファイルを除外しました。ファイルには HTTP が必要で"
+"す。"
+
+#: lib/ui.inc.php:535
+#, php-format
+msgid "%1$s: a device that is not in the list answers on the topic %2$s."
+msgstr "%1$s: トピック %2$s では一覧にないデバイスが応答しています。"
+
+#: lib/ui.inc.php:537
+#, php-format
+msgid "%1$s: a device that is not in the list answers at %2$s."
+msgstr "%1$s: %2$s で応答しているのは一覧にないデバイスです。"
+
+#: lib/ui.inc.php:544
+#, php-format
+msgid "%1$s answers on the topic %2$s, so nothing was done."
+msgstr "トピック %2$s では %1$s が応答しているため、何も行いませんでした。"
+
+#: lib/ui.inc.php:546
 #, php-format
 msgid "%1$s now has the address %2$s, so nothing was done."
 msgstr "アドレス %2$s は現在 %1$s が使用しているため、何も実行しませんでした。"
 
-#: lib/ui.inc.php:429
+#: lib/ui.inc.php:553
 msgid "All devices are already being backed up."
 msgstr "すべてのデバイスはすでにバックアップ中です。"
 
-#: lib/ui.inc.php:432
+#: lib/ui.inc.php:556
 msgid "All backups are up to date"
 msgstr "すべてのバックアップは最新です"
 
-#: lib/ui.inc.php:435
+#: lib/ui.inc.php:559
 #, php-format
 msgid "%d backup completed successfully!"
 msgid_plural "All %d backups completed successfully!"
 msgstr[0] "%d 件のバックアップが正常に完了しました！"
 
-#: lib/ui.inc.php:438
+#: lib/ui.inc.php:562
 #, php-format
 msgid "%1$d of %2$d backups failed."
 msgstr "%2$d 件のバックアップのうち %1$d 件が失敗しました。"
 
-#: lib/ui.inc.php:455
+#: lib/ui.inc.php:579
 #, php-format
 msgid "%s deleted successfully from the database."
 msgstr "%s をデータベースから削除しました。"
 
-#: lib/ui.inc.php:457
+#: lib/ui.inc.php:581
 #, php-format
 msgid "%s has locked backups. Unlock them first."
 msgstr ""
 "%s にはロック済みのバックアップがあります。先にロックを解除してください。"
 
-#: lib/ui.inc.php:458
+#: lib/ui.inc.php:582
 #, php-format
 msgid "Error deleting %s"
 msgstr "%s を削除できませんでした"
 
-#: lib/ui.inc.php:492
+#: lib/ui.inc.php:616
 msgid "A device needs an address."
 msgstr "デバイスにはアドレスが必要です。"
 
-#: lib/ui.inc.php:505
+#: lib/ui.inc.php:630
 #, php-format
 msgid "%s updated successfully"
 msgstr "%s を更新しました"
 
-#: lib/ui.inc.php:507
+#: lib/ui.inc.php:632
 #, php-format
 msgid "Error updating record for %1$s %2$s"
 msgstr "%1$s %2$s の情報を更新できませんでした"
@@ -517,7 +562,7 @@ msgstr "%1$s %2$s の情報を更新できませんでした"
 msgid "You didn't select any backups."
 msgstr "バックアップが選択されていません。"
 
-#: listbackups.php:38 listbackups.php:198
+#: listbackups.php:38 listbackups.php:164
 msgid "Locked backups cannot be deleted"
 msgstr "ロック済みのバックアップは削除できません"
 
@@ -531,80 +576,64 @@ msgid "%d locked backup was not deleted."
 msgid_plural "%d locked backups were not deleted."
 msgstr[0] "ロック済みのバックアップ %d 件は削除されませんでした。"
 
-#: listbackups.php:88 listbackups.php:95
-msgid "Nothing was restored yet, choose Restore again to do it anyway."
-msgstr ""
-"まだ何も復元されていません。それでも復元する場合は、もう一度「復元」を選んで"
-"ください。"
-
-#: listbackups.php:102
-#, php-format
-msgid "Restore sent to %s, the device reboots to apply it"
-msgstr "%s に復元データを送信しました。適用のためデバイスが再起動します"
-
-#: listbackups.php:105
-#, php-format
-msgid "Restore to %s failed, the device did not accept the upload"
-msgstr "%s の復元に失敗しました。デバイスがアップロードを受け付けませんでした"
-
-#: listbackups.php:131 settings.php:255
+#: listbackups.php:97 settings.php:335
 msgid "Password"
 msgstr "パスワード"
 
-#: listbackups.php:131
+#: listbackups.php:97
 msgid "Settings PIN"
 msgstr "設定の PIN"
 
-#: listbackups.php:148
+#: listbackups.php:114
 msgid "Hostname"
 msgstr "ホスト名"
 
-#: listbackups.php:153
+#: listbackups.php:119
 msgid "None"
 msgstr "なし"
 
-#: listbackups.php:153
+#: listbackups.php:119
 msgid "Saved"
 msgstr "保存済み"
 
-#: listbackups.php:157
+#: listbackups.php:123
 msgid "Back up now to make the first one."
 msgstr "今すぐバックアップして、最初のバックアップを作成しましょう。"
 
-#: listbackups.php:157
+#: listbackups.php:123
 msgid "No backups yet"
 msgstr "バックアップはまだありません"
 
-#: listbackups.php:168 listbackups.php:195
+#: listbackups.php:134 listbackups.php:161
 msgid "Lock"
 msgstr "ロック"
 
-#: listbackups.php:169 listbackups.php:194
+#: listbackups.php:135 listbackups.php:160
 msgid "Unlock"
 msgstr "ロック解除"
 
-#: listbackups.php:170
+#: listbackups.php:136
 msgid "Delete the selected backups?"
 msgstr "選択したバックアップを削除しますか？"
 
-#: listbackups.php:170
+#: listbackups.php:136
 msgid "Locked backups are kept."
 msgstr "ロック済みのバックアップは残ります。"
 
-#: listbackups.php:175
+#: listbackups.php:141
 msgid "Backup"
 msgstr "バックアップ"
 
-#: listbackups.php:175
+#: listbackups.php:141
 msgid "Version"
 msgstr "バージョン"
 
-#: listbackups.php:183
+#: listbackups.php:149
 #, php-format
 msgid "Restore this backup to %s?"
 msgstr "このバックアップを %s に復元しますか？"
 
-#: listbackups.php:184
+#: listbackups.php:150
 #, php-format
 msgid ""
 "The device gets the settings from the backup of %s. Its current settings are "
@@ -612,32 +641,32 @@ msgid ""
 msgstr ""
 "デバイスに %s のバックアップの設定が適用されます。現在の設定は失われます。"
 
-#: listbackups.php:187 listbackups.php:191 listbackups.php:213
+#: listbackups.php:153 listbackups.php:157 listbackups.php:179
 msgid "Restore"
 msgstr "復元"
 
-#: listbackups.php:187 listbackups.php:213
+#: listbackups.php:153 listbackups.php:179
 msgid "Restoring..."
 msgstr "復元中..."
 
-#: listbackups.php:200
+#: listbackups.php:166
 msgid "Delete this backup?"
 msgstr "このバックアップを削除しますか？"
 
-#: listbackups.php:211
+#: listbackups.php:177
 msgid "Locked"
 msgstr "ロック済み"
 
-#: listbackups.php:219
+#: listbackups.php:185
 #, php-format
 msgid "Edit %s"
 msgstr "%s を編集"
 
-#: listbackups.php:226 settings.php:209
+#: listbackups.php:192 settings.php:288
 msgid "Save"
 msgstr "保存"
 
-#: listbackups.php:226
+#: listbackups.php:192
 msgid "Saving..."
 msgstr "保存中..."
 
@@ -660,118 +689,167 @@ msgstr "MQTT ブローカー %s に接続できませんでした"
 msgid "Scan results"
 msgstr "スキャン結果"
 
-#: scan.php:112
+#: scan.php:118
 #, php-format
 msgid "%d device added"
 msgid_plural "%d devices added"
 msgstr[0] "%d 台のデバイスを追加しました"
 
-#: scan.php:115
+#: scan.php:121
 msgid "No new devices found"
 msgstr "新しいデバイスは見つかりませんでした"
 
-#: scan.php:116
+#: scan.php:122
 #, php-format
 msgid "%d new device found"
 msgid_plural "%d new devices found"
 msgstr[0] "新しいデバイスが %d 台見つかりました"
 
-#: scan.php:126
+#: scan.php:132
 #, php-format
 msgid "Add %d selected"
 msgstr "選択した %d 台を追加"
 
-#: scan.php:126
+#: scan.php:132
 msgid "Adding..."
 msgstr "追加中..."
 
-#: settings.php:186
+#: settings.php:189
+msgid "Straight from the device, settings and files."
+msgstr "デバイスから直接、設定とファイルを取得します。"
+
+#: settings.php:190
+msgid ""
+"The settings of a Tasmota 9.5 or newer. Everybody who reads along on the "
+"broker sees the passwords in them."
+msgstr ""
+"Tasmota 9.5 以降の設定のみです。ブローカーのメッセージを読める人には、その中"
+"のパスワードが見えます。"
+
+#: settings.php:193
+msgid "Backup methods"
+msgstr "バックアップ方法"
+
+#: settings.php:195
+msgid "The first one that works is used, for a restore too."
+msgstr "最初に成功した方法を使います。復元でも同じです。"
+
+#: settings.php:197
+#, php-format
+msgid "No method for %s, they get no backups."
+msgstr "%s に使える方法がないため、バックアップされません。"
+
+#: settings.php:207
+msgid "MQTT is off or has no broker, see below."
+msgstr ""
+"MQTT がオフか、ブローカーが設定されていません。下の設定をご覧ください。"
+
+#: settings.php:209
+#, php-format
+msgid "%1$d of %2$d devices cannot use it: %3$s"
+msgstr "%2$d 台中 %1$d 台のデバイスでは使えません: %3$s"
+
+#: settings.php:213
+#, php-format
+msgid ""
+"%1$d of %2$d devices have no topic yet, a backup over HTTP or a search over "
+"MQTT finds it: %3$s"
+msgstr ""
+"%2$d 台中 %1$d 台のデバイスはまだトピックが不明です。HTTP でのバックアップか "
+"MQTT での検索で見つかります: %3$s"
+
+#: settings.php:224
+#, php-format
+msgid "Move %s up"
+msgstr "%s を上へ移動"
+
+#: settings.php:265
 msgid "Automatic"
 msgstr "自動"
 
-#: settings.php:186
+#: settings.php:265
 msgid "Light"
 msgstr "ライト"
 
-#: settings.php:187
+#: settings.php:266
 msgid "Dark"
 msgstr "ダーク"
 
-#: settings.php:191
+#: settings.php:270
 msgid "Automatic (browser)"
 msgstr "自動 (ブラウザ)"
 
-#: settings.php:200
+#: settings.php:279
 msgid "Settings saved"
 msgstr "設定を保存しました"
 
-#: settings.php:203
+#: settings.php:282
 msgid "The access rules do nothing now, the configuration switches them off."
 msgstr "アクセスルールは現在無効です。設定ファイルでオフになっています。"
 
-#: settings.php:210
+#: settings.php:289
 msgid "Appearance"
 msgstr "外観"
 
-#: settings.php:212
+#: settings.php:291
 msgid "Theme"
 msgstr "テーマ"
 
-#: settings.php:213
+#: settings.php:292
 msgid "Automatic follows your system, and in Home Assistant its theme."
 msgstr ""
 "自動ではシステムの設定に従い、Home Assistant 内ではそのテーマに従います。"
 
-#: settings.php:214
+#: settings.php:293
 msgid "Language"
 msgstr "言語"
 
-#: settings.php:215
+#: settings.php:294
 msgid "Sort devices by"
 msgstr "デバイスの並べ替え"
 
-#: settings.php:218
+#: settings.php:297
 msgid "Show hostname"
 msgstr "ホスト名を表示"
 
-#: settings.php:219
+#: settings.php:298
 msgid "Show MAC address"
 msgstr "MAC アドレスを表示"
 
-#: settings.php:224
+#: settings.php:303
 msgid "Back up every"
 msgstr "バックアップ間隔"
 
-#: settings.php:224
+#: settings.php:303
 msgid "hours"
 msgstr "時間"
 
-#: settings.php:225
+#: settings.php:304
 msgid "0 turns scheduled backups off"
 msgstr "0 にするとスケジュールバックアップがオフになります"
 
-#: settings.php:226
+#: settings.php:305
 msgid "Keep for"
 msgstr "保存期間"
 
-#: settings.php:226
+#: settings.php:305
 msgid "days"
 msgstr "日"
 
-#: settings.php:227
+#: settings.php:306
 msgid "Empty keeps them forever. Locked backups always stay."
 msgstr ""
 "空欄にすると無期限に保存されます。ロック済みのバックアップは常に残ります。"
 
-#: settings.php:228
+#: settings.php:307
 msgid "Keep at most"
 msgstr "デバイスごとの最大保存数"
 
-#: settings.php:229
+#: settings.php:308
 msgid "per device"
 msgstr "件"
 
-#: settings.php:230
+#: settings.php:309
 msgid ""
 "With days set too, only backups older than that are deleted, and at least "
 "this many stay."
@@ -779,87 +857,99 @@ msgstr ""
 "日数も設定すると、それより古いバックアップだけが削除され、少なくともこの数は"
 "残ります。"
 
-#: settings.php:236
+#: settings.php:316
 msgid "Default password"
 msgstr "デフォルトパスワード"
 
-#: settings.php:237
+#: settings.php:317
 msgid "Name devices by"
 msgstr "デバイス名に使う項目"
 
-#: settings.php:238
+#: settings.php:318
 msgid "Device name"
 msgstr "デバイス名"
 
-#: settings.php:238
+#: settings.php:318
 msgid "MQTT topic"
 msgstr "MQTT トピック"
 
-#: settings.php:239
+#: settings.php:319
 msgid "Full MQTT topic"
 msgstr "MQTT フルトピック"
 
-#: settings.php:240
+#: settings.php:320
 msgid "Update names on backup"
 msgstr "バックアップ時に名前を更新"
 
-#: settings.php:241
+#: settings.php:321
 msgid "Add new devices automatically"
 msgstr "新しいデバイスを自動的に追加"
 
-#: settings.php:242
+#: settings.php:322
 msgid "Sends the default password to devices found over MQTT."
 msgstr "MQTT で見つかったデバイスにデフォルトパスワードを送信します。"
 
-#: settings.php:243
+#: settings.php:323
 msgid "Export devices"
 msgstr "デバイスをエクスポート"
 
-#: settings.php:244
+#: settings.php:324
 msgid "CSV"
 msgstr "CSV"
 
-#: settings.php:245
+#: settings.php:325
 msgid "Includes the saved passwords."
 msgstr "保存済みのパスワードも含まれます。"
 
-#: settings.php:250
+#: settings.php:330
 msgid "Use MQTT"
 msgstr "MQTT を使用"
 
-#: settings.php:251
+#: settings.php:331
 msgid "Finds Tasmota devices through your broker."
 msgstr "ブローカー経由で Tasmota デバイスを探します。"
 
-#: settings.php:252
+#: settings.php:332
 msgid "Broker"
 msgstr "ブローカー"
 
-#: settings.php:253
+#: settings.php:333
 msgid "Port"
 msgstr "ポート"
 
-#: settings.php:254
+#: settings.php:334
 msgid "Username"
 msgstr "ユーザー名"
 
-#: settings.php:259
+#: settings.php:336
+msgid "Password of the devices"
+msgstr "デバイスのパスワード"
+
+#: settings.php:337
+msgid ""
+"Only for backups over MQTT, which send it through the broker. Empty sends "
+"the one above."
+msgstr ""
+"MQTT でのバックアップ専用で、ブローカー経由で送信されます。空欄の場合は上のパ"
+"スワードを送信します。"
+
+#: settings.php:342
 msgid "Test connection"
 msgstr "接続をテスト"
 
-#: settings.php:259
+#: settings.php:342
 msgid "Testing..."
 msgstr "テスト中..."
 
-#: settings.php:262
+#: settings.php:345
 msgid "Advanced"
 msgstr "詳細設定"
 
-#: settings.php:264
+#: settings.php:347
 msgid "Include device files"
 msgstr "デバイスのファイルを含める"
 
-#: settings.php:265
+#: settings.php:348
 msgid ""
 "Scripts, apps and display settings of Tasmota32, LED maps and palettes of "
 "WLED, files of OpenBeken."
@@ -867,61 +957,61 @@ msgstr ""
 "Tasmota32 のスクリプト、アプリ、ディスプレイ設定、WLED の LED マップとパレッ"
 "ト、OpenBeken のファイル。"
 
-#: settings.php:267
+#: settings.php:350
 msgid "Backup folder"
 msgstr "バックアップフォルダー"
 
-#: settings.php:268
+#: settings.php:351
 msgid "MQTT group topic"
 msgstr "MQTT グループトピック"
 
-#: settings.php:269
+#: settings.php:352
 msgid "MQTT topic format"
 msgstr "MQTT トピックの形式"
 
-#: settings.php:271
+#: settings.php:354
 msgid "Allow public IP addresses"
 msgstr "パブリック IP アドレスを許可"
 
-#: settings.php:272
+#: settings.php:355
 msgid "When off, MQTT only finds devices on private and link-local addresses."
 msgstr ""
 "オフの場合、MQTT で見つかるのはプライベートアドレスとリンクローカルアドレスの"
 "デバイスのみです。"
 
-#: settings.php:274
+#: settings.php:357
 msgid "Debug log"
 msgstr "デバッグログ"
 
-#: settings.php:275
+#: settings.php:358
 msgid "Written to the container log."
 msgstr "コンテナのログに書き込まれます。"
 
-#: settings.php:278
+#: settings.php:361
 msgid "Access"
 msgstr "アクセス"
 
-#: settings.php:288
+#: settings.php:371
 msgid "Home Assistant, any version"
 msgstr "Home Assistant（すべてのバージョン）"
 
-#: settings.php:294
+#: settings.php:378
 msgid "Only allow these addresses"
 msgstr "以下のアドレスのみ許可"
 
-#: settings.php:295
+#: settings.php:379
 msgid ""
 "Of your proxy, or a network such as 192.0.2.0/24. Everybody else is refused."
 msgstr ""
 "プロキシのアドレス、または 192.0.2.0/24 のようなネットワークです。それ以外は"
 "すべて拒否されます。"
 
-#: settings.php:300
+#: settings.php:384
 #, php-format
 msgid "This page came from %s."
 msgstr "このページは %s から開かれています。"
 
-#: settings.php:301
+#: settings.php:385
 msgid ""
 "A proxy in a container can get another address when it restarts. Enter its "
 "network then."
@@ -929,11 +1019,11 @@ msgstr ""
 "コンテナで動くプロキシは、再起動するとアドレスが変わることがあります。その場"
 "合はネットワークを入力してください。"
 
-#: settings.php:303
+#: settings.php:387
 msgid "Only allow requests with a header"
 msgstr "特定のヘッダーがあるリクエストのみ許可"
 
-#: settings.php:304
+#: settings.php:388
 msgid ""
 "Your proxy has to add it. Anybody who can reach TasmoBackup without the "
 "proxy can fake it, so allow only the address of the proxy too."
@@ -942,11 +1032,11 @@ msgstr ""
 "TasmoBackup に接続できる人はヘッダーを偽装できるため、プロキシのアドレスのみ"
 "の許可も併用してください。"
 
-#: settings.php:312
+#: settings.php:397
 msgid "Header"
 msgstr "ヘッダー"
 
-#: settings.php:312
+#: settings.php:397
 msgid ""
 "The list has the headers of this request. Open this page through the proxy "
 "to see those of the proxy."
@@ -954,33 +1044,33 @@ msgstr ""
 "一覧にはこのリクエストのヘッダーが表示されます。プロキシのヘッダーを表示する"
 "には、プロキシ経由でこのページを開いてください。"
 
-#: settings.php:315
+#: settings.php:400
 msgid "Its value contains"
 msgstr "値に含まれる文字列"
 
-#: settings.php:317
+#: settings.php:403
 msgid "Remove version numbers, or the next update of the proxy locks you out."
 msgstr ""
 "バージョン番号は削除してください。残しておくと、プロキシの次回の更新後にアク"
 "セスできなくなります。"
 
-#: settings.php:319
+#: settings.php:405
 msgid "Empty takes every value."
 msgstr "空欄の場合はどの値でも許可します。"
 
-#: settings.php:321
+#: settings.php:407
 msgid "Only allow these user groups"
 msgstr "以下のユーザーグループのみ許可"
 
-#: settings.php:322
+#: settings.php:408
 msgid "Groups of Home Assistant. Administrators are in system-admin."
 msgstr "Home Assistant のグループです。管理者は system-admin に属します。"
 
-#: settings.php:324
+#: settings.php:410
 msgid "User groups"
 msgstr "ユーザーグループ"
 
-#: settings.php:327
+#: settings.php:413
 #, php-format
 msgid "You are in %s."
 msgstr "あなたのグループ: %s"

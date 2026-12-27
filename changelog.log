@@ -1,7 +1,7 @@
 ##v2.00.01
 * A scan sends the device password only to something that asks for it like a Tasmota or an OpenBeken, before it went to every address in the range
 * A device that still answers at its old address stays there, and the old address is asked without the password first
-* A device that is listed by its name keeps it when a scan finds its address
+* A device that is listed by its name keeps it when a scan or a backup of all devices finds its address
 * Ask before a restore to a device that is not in the list
 * Keep the saved PIN of a WLED when a scan finds it again
 * Show the row at work while a backup or a restore from its menu runs
@@ -11,6 +11,7 @@
 * Fix every page staying English on systems without an installed locale, such as Debian 13, Ubuntu 24.04, Fedora and Arch
 * The gettext extension of PHP is not needed any more
 * Close the whole data folder in the .htaccess, the backup folder can have another name
+* Back up and restore a Tasmota over MQTT too, off by default, with HTTP and MQTT in the order you want
 * Add access rules under Settings > Advanced, off by default, that only let the proxy in, by its address or a header, and in Home Assistant only some user groups
 * The theme keeps working in Home Assistant 2027.12, which no longer sends the header it used
 * Most of these are from Michael Geiger

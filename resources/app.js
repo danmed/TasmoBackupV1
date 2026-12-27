@@ -133,6 +133,20 @@
     });
   });
 
+  // ---- the order of the backup methods ----
+
+  document.addEventListener('click', function (e) {
+    var up = e.target.closest('[data-up]');
+    if (!up)
+      return;
+    var way = up.closest('.way');
+    way.parentNode.insertBefore(way, way.previousElementSibling);
+    way.closest('form').elements.method_order.value = [].map.call(
+      document.querySelectorAll('.way'), function (w) { return w.dataset.way; }).join();
+    // The button is gone in the first row, the switch is next to it.
+    way.querySelector('.sw').focus();
+  });
+
   // ---- the header of the proxy ----
 
   document.querySelectorAll('[name=access_header]').forEach(function (s) {

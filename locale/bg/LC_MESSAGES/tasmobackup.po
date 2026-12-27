@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-27 06:04+0000\n"
+"POT-Creation-Date: 2026-12-27 08:33+0000\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -20,48 +20,48 @@ msgstr "Планираните резервни копия са изключен
 msgid "You didn't select any devices."
 msgstr "Не сте избрали нито едно устройство."
 
-#: index.php:60 listbackups.php:16
+#: index.php:62 listbackups.php:16
 msgid "None of the selected backups could be found."
 msgstr "Нито едно от избраните резервни копия не беше намерено."
 
-#: index.php:87
+#: index.php:89
 #, php-format
 msgid "%s: latest backup locked"
 msgstr "%s: последното резервно копие е заключено"
 
-#: index.php:88
+#: index.php:90
 #, php-format
 msgid "%s: no backup to lock yet"
 msgstr "%s: все още няма резервно копие за заключване"
 
-#: index.php:97
+#: index.php:99
 msgid "No backups were available for the selected devices."
 msgstr "Няма резервни копия за избраните устройства."
 
-#: index.php:105
+#: index.php:107
 msgid "Enter a command to send."
 msgstr "Въведете команда за изпращане."
 
-#: index.php:111
+#: index.php:113
 #, php-format
 msgid "%s: WLED devices do not support console commands."
 msgstr "%s: WLED устройствата не поддържат конзолни команди."
 
-#: index.php:118
+#: index.php:120
 #, php-format
 msgid "%s: command sent"
 msgstr "%s: командата е изпратена"
 
-#: index.php:119
+#: index.php:121
 #, php-format
 msgid "%s: command failed"
 msgstr "%s: командата е неуспешна"
 
-#: index.php:155 index.php:172 index.php:223 scan.php:126
+#: index.php:157 index.php:174 index.php:225 scan.php:132
 msgid "Add devices"
 msgstr "Добавяне на устройства"
 
-#: index.php:155
+#: index.php:157
 msgid ""
 "Find the Tasmota, WLED and OpenBeken devices on your network to start "
 "backing them up."
@@ -69,181 +69,181 @@ msgstr ""
 "Намерете устройствата с Tasmota, WLED и OpenBeken във вашата мрежа, за да "
 "започнете да им правите резервни копия."
 
-#: index.php:155
+#: index.php:157
 msgid "No devices yet"
 msgstr "Все още няма устройства"
 
-#: index.php:161
+#: index.php:163
 msgid "Search"
 msgstr "Търсене"
 
-#: index.php:163
+#: index.php:165
 #, php-format
 msgid "All %d"
 msgstr "Всички %d"
 
-#: index.php:165
+#: index.php:167
 #, php-format
 msgid "Overdue %d"
 msgstr "Просрочени %d"
 
-#: index.php:167
+#: index.php:169
 #, php-format
 msgid "Never backed up %d"
 msgstr "Без копие %d"
 
-#: index.php:171
+#: index.php:173
 msgid "Back up all"
 msgstr "Копие на всички"
 
-#: index.php:171 index.php:203 listbackups.php:140
+#: index.php:173 index.php:205 listbackups.php:106
 msgid "Backing up..."
 msgstr "Копиране..."
 
-#: index.php:174
+#: index.php:176
 msgid "Send a command"
 msgstr "Изпращане на команда"
 
-#: index.php:175
+#: index.php:177
 msgid "Console command"
 msgstr "Конзолна команда"
 
-#: index.php:175
+#: index.php:177
 msgid "Runs on every selected Tasmota and OpenBeken device."
 msgstr "Изпълнява се на всяко избрано устройство с Tasmota и OpenBeken."
 
-#: index.php:176
+#: index.php:178
 msgid "Send"
 msgstr "Изпращане"
 
-#: index.php:176
+#: index.php:178
 msgid "Sending..."
 msgstr "Изпраща се..."
 
-#: index.php:180 listbackups.php:165
+#: index.php:182 listbackups.php:131
 #, php-format
 msgid "%d selected"
 msgstr "Избрани: %d"
 
-#: index.php:181 index.php:190 listbackups.php:166 listbackups.php:175
-#: scan.php:131
+#: index.php:183 index.php:192 listbackups.php:132 listbackups.php:141
+#: scan.php:137
 msgid "Select all"
 msgstr "Избиране на всички"
 
-#: index.php:182 listbackups.php:167 listbackups.php:192 listbackups.php:213
+#: index.php:184 listbackups.php:133 listbackups.php:158 listbackups.php:179
 msgid "Download"
 msgstr "Изтегляне"
 
-#: index.php:183
+#: index.php:185
 msgid "Lock latest"
 msgstr "Заключете последното"
 
-#: index.php:184
+#: index.php:186
 msgid "Command"
 msgstr "Команда"
 
-#: index.php:185 lib/ui.inc.php:220 lib/ui.inc.php:225 listbackups.php:170
-#: listbackups.php:196 listbackups.php:201
+#: index.php:187 lib/ui.inc.php:220 lib/ui.inc.php:225 listbackups.php:136
+#: listbackups.php:162 listbackups.php:167
 msgid "Delete"
 msgstr "Изтриване"
 
-#: index.php:185
+#: index.php:187
 msgid "Delete the selected devices?"
 msgstr "Да се изтрият ли избраните устройства?"
 
-#: index.php:185
+#: index.php:187
 msgid "This also deletes their backups."
 msgstr "Ще бъдат изтрити и резервните им копия."
 
-#: index.php:186 listbackups.php:171
+#: index.php:188 listbackups.php:137
 msgid "Clear selection"
 msgstr "Изчистване на избора"
 
-#: index.php:190 listbackups.php:223 scan.php:131 settings.php:216
+#: index.php:192 listbackups.php:189 scan.php:137 settings.php:295
 msgid "Name"
 msgstr "Име"
 
-#: index.php:191 listbackups.php:146 listbackups.php:224 scan.php:131
-#: settings.php:216 settings.php:297
+#: index.php:193 listbackups.php:112 listbackups.php:190 scan.php:137
+#: settings.php:295 settings.php:381
 msgid "IP address"
 msgstr "IP адрес"
 
-#: index.php:192 listbackups.php:87 listbackups.php:150
+#: index.php:194 lib/ui.inc.php:493 listbackups.php:116
 msgid "MAC address"
 msgstr "MAC адрес"
 
-#: index.php:193 listbackups.php:152 scan.php:131 settings.php:216
+#: index.php:195 listbackups.php:118 scan.php:137 settings.php:295
 msgid "Firmware"
 msgstr "Фърмуер"
 
-#: index.php:194 listbackups.php:113 listbackups.php:160 settings.php:222
+#: index.php:196 listbackups.php:79 listbackups.php:126 settings.php:301
 msgid "Backups"
 msgstr "Резервни копия"
 
-#: index.php:194 listbackups.php:154 settings.php:217
+#: index.php:196 listbackups.php:120 settings.php:296
 msgid "Last backup"
 msgstr "Последно копие"
 
-#: index.php:201 listbackups.php:140
+#: index.php:203 listbackups.php:106
 msgid "Back up now"
 msgstr "Ново копие"
 
-#: index.php:204 listbackups.php:139 listbackups.php:142
+#: index.php:206 listbackups.php:105 listbackups.php:108
 msgid "Edit"
 msgstr "Редактиране"
 
-#: index.php:207 lib/ui.inc.php:328 listbackups.php:210
+#: index.php:209 lib/ui.inc.php:328 listbackups.php:176
 #, php-format
 msgid "Select %s"
 msgstr "Избор на %s"
 
-#: index.php:215 listbackups.php:141 listbackups.php:213
+#: index.php:217 listbackups.php:107 listbackups.php:179
 #, php-format
 msgid "Actions for %s"
 msgstr "Действия за %s"
 
-#: index.php:219
+#: index.php:221
 #, php-format
 msgid "%d device"
 msgid_plural "%d devices"
 msgstr[0] "%d устройство"
 msgstr[1] "%d устройства"
 
-#: index.php:228
+#: index.php:230
 msgid "Ask over MQTT"
 msgstr "Запитване по MQTT"
 
-#: index.php:228
+#: index.php:230
 msgid "Scan the network"
 msgstr "Сканиране на мрежата"
 
-#: index.php:232
+#: index.php:234
 msgid "Address or range"
 msgstr "Адрес или диапазон"
 
-#: index.php:232
+#: index.php:234
 #, php-format
 msgid "For example %1$s or %2$s"
 msgstr "Например %1$s или %2$s"
 
-#: index.php:234
+#: index.php:236
 msgid "Group topic"
 msgstr "Групова MQTT тема"
 
-#: index.php:236
+#: index.php:238
 msgid "Device password"
 msgstr "Парола на устройството"
 
-#: index.php:236
+#: index.php:238
 msgid "Leave empty to use the default password from the settings."
 msgstr ""
 "Оставете празно, за да се използва паролата по подразбиране от настройките."
 
-#: index.php:237
+#: index.php:239
 msgid "Find devices"
 msgstr "Търсене на устройства"
 
-#: index.php:237 scan.php:62
+#: index.php:239 scan.php:62
 msgid "Searching..."
 msgstr "Търси се..."
 
@@ -251,17 +251,17 @@ msgstr "Търси се..."
 msgid "The access rules of TasmoBackup refuse this request."
 msgstr "Правилата за достъп на TasmoBackup отказват тази заявка."
 
-#: lib/access.inc.php:212
+#: lib/access.inc.php:218
 msgid "Fill in IP addresses or networks, such as 192.0.2.0/24."
 msgstr "Въведете IP адреси или мрежи, например 192.0.2.0/24."
 
-#: lib/access.inc.php:214
+#: lib/access.inc.php:220
 msgid ""
 "The access rules were not saved, they would have locked you out right away."
 msgstr ""
 "Правилата за достъп не са запазени, защото веднага биха ви заключили отвън."
 
-#: lib/functions.inc.php:110
+#: lib/functions.inc.php:111
 msgid ""
 "This request did not come from a TasmoBackup page. Reload the page and try "
 "again."
@@ -269,49 +269,49 @@ msgstr ""
 "Тази заявка не е изпратена от страница на TasmoBackup. Презаредете "
 "страницата и опитайте отново."
 
-#: lib/functions.inc.php:2420 lib/functions.inc.php:2489
-#: lib/functions.inc.php:2499 lib/functions.inc.php:2536
-#: lib/functions.inc.php:2544
+#: lib/functions.inc.php:2548 lib/functions.inc.php:2634
+#: lib/functions.inc.php:2645 lib/functions.inc.php:2683
+#: lib/functions.inc.php:2692
 #, php-format
 msgid "%1$s: %2$s already exists in the database!"
 msgstr "%1$s: %2$s вече съществува в базата данни!"
 
-#: lib/functions.inc.php:2427
+#: lib/functions.inc.php:2567
 #, php-format
 msgid "%s: Device not found."
 msgstr "%s: Устройството не е намерено."
 
-#: lib/functions.inc.php:2442 lib/functions.inc.php:2514 listbackups.php:83
+#: lib/functions.inc.php:2587 lib/functions.inc.php:2661 lib/ui.inc.php:491
 #, php-format
 msgid "%s: Device not responding to status request."
 msgstr "%s: Устройството не отговаря на заявката за състояние."
 
-#: lib/functions.inc.php:2470
+#: lib/functions.inc.php:2615
 #, php-format
 msgid "%s: Device not responding to status5 request."
 msgstr "%s: Устройството не отговаря на заявката status5."
 
-#: lib/functions.inc.php:2479
+#: lib/functions.inc.php:2624
 #, php-format
 msgid "%s: Device not responding to status2 request."
 msgstr "%s: Устройството не отговаря на заявката status2."
 
-#: lib/functions.inc.php:2496 lib/functions.inc.php:2541
+#: lib/functions.inc.php:2642 lib/functions.inc.php:2689
 #, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s: информацията за %2$s е обновена!"
 
-#: lib/functions.inc.php:2507 lib/functions.inc.php:2554
+#: lib/functions.inc.php:2654 lib/functions.inc.php:2703
 #, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s: %2$s е добавено успешно!"
 
-#: lib/functions.inc.php:2511
+#: lib/functions.inc.php:2658
 #, php-format
 msgid "%1$s: Error adding %2$s to the database."
 msgstr "%1$s: Грешка при добавяне на %2$s в базата данни."
 
-#: lib/functions.inc.php:2559
+#: lib/functions.inc.php:2708
 #, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s: Това устройство вече съществува в базата данни!"
@@ -321,12 +321,12 @@ msgstr "%s: Това устройство вече съществува в ба�
 msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
-#: lib/ui.inc.php:67 listbackups.php:116 listbackups.php:137 scan.php:58
-#: settings.php:234
+#: lib/ui.inc.php:67 listbackups.php:82 listbackups.php:103 scan.php:58
+#: settings.php:314
 msgid "Devices"
 msgstr "Устройства"
 
-#: lib/ui.inc.php:67 settings.php:198 settings.php:209
+#: lib/ui.inc.php:67 settings.php:277 settings.php:288
 msgid "Settings"
 msgstr "Настройки"
 
@@ -407,7 +407,7 @@ msgid_plural "%d days ago"
 msgstr[0] "Преди %d ден"
 msgstr[1] "Преди %d дни"
 
-#: lib/ui.inc.php:291 listbackups.php:217
+#: lib/ui.inc.php:291 listbackups.php:183
 #, php-format
 msgid "%d backup"
 msgid_plural "%d backups"
@@ -436,7 +436,7 @@ msgstr "Няма връзка с %1$s: %2$s"
 msgid "The broker refused the username or password."
 msgstr "Брокерът отхвърли потребителското име или паролата."
 
-#: lib/ui.inc.php:358 settings.php:258
+#: lib/ui.inc.php:358 settings.php:341
 msgid "The broker did not answer."
 msgstr "Брокерът не отговори."
 
@@ -444,75 +444,121 @@ msgstr "Брокерът не отговори."
 msgid "Connected."
 msgstr "Свързано."
 
-#: lib/ui.inc.php:392 listbackups.php:85
+#: lib/ui.inc.php:388 lib/ui.inc.php:434
 #, php-format
-msgid "%1$s: a device that is not in the list answers at %2$s."
-msgstr "%1$s: на %2$s отговаря устройство, което не е в списъка."
+msgid "%s: no backup method that is on works with this device."
+msgstr ""
+"%s: никой от включените методи за архивиране не работи с това устройство."
 
-#: lib/ui.inc.php:395
+#: lib/ui.inc.php:401
 #, php-format
 msgid "%s: backup failed"
 msgstr "%s: неуспешно създаване на резервно копие"
 
-#: lib/ui.inc.php:396
+#: lib/ui.inc.php:403
+#, php-format
+msgid "%s: backed up without its files, they need HTTP"
+msgstr "%s: архивирано без файловете, за тях е нужен HTTP"
+
+#: lib/ui.inc.php:404
 #, php-format
 msgid "%s: backed up"
 msgstr "%s: резервното копие е създадено"
 
-#: lib/ui.inc.php:399 lib/ui.inc.php:461 listbackups.php:114
+#: lib/ui.inc.php:407 lib/ui.inc.php:585 listbackups.php:80
 msgid "This device is not in the list."
 msgstr "Това устройство не е в списъка."
 
-#: lib/ui.inc.php:422
+#: lib/ui.inc.php:445 lib/ui.inc.php:528
+#, php-format
+msgid "Restore to %s failed, the device did not accept the upload"
+msgstr "Възстановяването на %s е неуспешно, устройството не прие качването"
+
+#: lib/ui.inc.php:494 lib/ui.inc.php:503
+msgid "Nothing was restored yet, choose Restore again to do it anyway."
+msgstr ""
+"Все още нищо не е възстановено, изберете отново Възстановяване, за да го "
+"направите въпреки това."
+
+#: lib/ui.inc.php:520
+#, php-format
+msgid "Restore sent to %s, the device reboots to apply it"
+msgstr ""
+"Резервното копие е изпратено на %s, устройството се рестартира, за да го "
+"приложи"
+
+#: lib/ui.inc.php:523
+#, php-format
+msgid "%d file of the backup was left out, files need HTTP."
+msgid_plural "%d files of the backup were left out, files need HTTP."
+msgstr[0] "%d файл от архива беше пропуснат, за файловете е нужен HTTP."
+msgstr[1] "%d файла от архива бяха пропуснати, за файловете е нужен HTTP."
+
+#: lib/ui.inc.php:535
+#, php-format
+msgid "%1$s: a device that is not in the list answers on the topic %2$s."
+msgstr "%1$s: по темата %2$s отговаря устройство, което не е в списъка."
+
+#: lib/ui.inc.php:537
+#, php-format
+msgid "%1$s: a device that is not in the list answers at %2$s."
+msgstr "%1$s: на %2$s отговаря устройство, което не е в списъка."
+
+#: lib/ui.inc.php:544
+#, php-format
+msgid "%1$s answers on the topic %2$s, so nothing was done."
+msgstr "%1$s отговаря по темата %2$s, затова нищо не беше направено."
+
+#: lib/ui.inc.php:546
 #, php-format
 msgid "%1$s now has the address %2$s, so nothing was done."
 msgstr "%1$s вече е на адрес %2$s, затова не е направено нищо."
 
-#: lib/ui.inc.php:429
+#: lib/ui.inc.php:553
 msgid "All devices are already being backed up."
 msgstr "Вече се прави резервно копие на всички устройства."
 
-#: lib/ui.inc.php:432
+#: lib/ui.inc.php:556
 msgid "All backups are up to date"
 msgstr "Всички резервни копия са актуални"
 
-#: lib/ui.inc.php:435
+#: lib/ui.inc.php:559
 #, php-format
 msgid "%d backup completed successfully!"
 msgid_plural "All %d backups completed successfully!"
 msgstr[0] "%d резервно копие е създадено успешно!"
 msgstr[1] "Всички %d резервни копия са създадени успешно!"
 
-#: lib/ui.inc.php:438
+#: lib/ui.inc.php:562
 #, php-format
 msgid "%1$d of %2$d backups failed."
 msgstr "Неуспешни резервни копия: %1$d от %2$d."
 
-#: lib/ui.inc.php:455
+#: lib/ui.inc.php:579
 #, php-format
 msgid "%s deleted successfully from the database."
 msgstr "%s е изтрито от базата данни."
 
-#: lib/ui.inc.php:457
+#: lib/ui.inc.php:581
 #, php-format
 msgid "%s has locked backups. Unlock them first."
 msgstr "%s има заключени резервни копия. Първо ги отключете."
 
-#: lib/ui.inc.php:458
+#: lib/ui.inc.php:582
 #, php-format
 msgid "Error deleting %s"
 msgstr "Грешка при изтриване на %s"
 
-#: lib/ui.inc.php:492
+#: lib/ui.inc.php:616
 msgid "A device needs an address."
 msgstr "Устройството трябва да има адрес."
 
-#: lib/ui.inc.php:505
+#: lib/ui.inc.php:630
 #, php-format
 msgid "%s updated successfully"
 msgstr "%s е обновено"
 
-#: lib/ui.inc.php:507
+#: lib/ui.inc.php:632
 #, php-format
 msgid "Error updating record for %1$s %2$s"
 msgstr "Грешка при обновяване на записа за %1$s %2$s"
@@ -521,7 +567,7 @@ msgstr "Грешка при обновяване на записа за %1$s %2$
 msgid "You didn't select any backups."
 msgstr "Не сте избрали нито едно резервно копие."
 
-#: listbackups.php:38 listbackups.php:198
+#: listbackups.php:38 listbackups.php:164
 msgid "Locked backups cannot be deleted"
 msgstr "Заключените резервни копия не могат да бъдат изтрити"
 
@@ -536,82 +582,64 @@ msgid_plural "%d locked backups were not deleted."
 msgstr[0] "%d заключено резервно копие не беше изтрито."
 msgstr[1] "%d заключени резервни копия не бяха изтрити."
 
-#: listbackups.php:88 listbackups.php:95
-msgid "Nothing was restored yet, choose Restore again to do it anyway."
-msgstr ""
-"Все още нищо не е възстановено, изберете отново Възстановяване, за да го "
-"направите въпреки това."
-
-#: listbackups.php:102
-#, php-format
-msgid "Restore sent to %s, the device reboots to apply it"
-msgstr ""
-"Резервното копие е изпратено на %s, устройството се рестартира, за да го "
-"приложи"
-
-#: listbackups.php:105
-#, php-format
-msgid "Restore to %s failed, the device did not accept the upload"
-msgstr "Възстановяването на %s е неуспешно, устройството не прие качването"
-
-#: listbackups.php:131 settings.php:255
+#: listbackups.php:97 settings.php:335
 msgid "Password"
 msgstr "Парола"
 
-#: listbackups.php:131
+#: listbackups.php:97
 msgid "Settings PIN"
 msgstr "PIN за настройките"
 
-#: listbackups.php:148
+#: listbackups.php:114
 msgid "Hostname"
 msgstr "Име на хост"
 
-#: listbackups.php:153
+#: listbackups.php:119
 msgid "None"
 msgstr "Няма"
 
-#: listbackups.php:153
+#: listbackups.php:119
 msgid "Saved"
 msgstr "Запазена"
 
-#: listbackups.php:157
+#: listbackups.php:123
 msgid "Back up now to make the first one."
 msgstr "Създайте първото копие сега."
 
-#: listbackups.php:157
+#: listbackups.php:123
 msgid "No backups yet"
 msgstr "Все още няма резервни копия"
 
-#: listbackups.php:168 listbackups.php:195
+#: listbackups.php:134 listbackups.php:161
 msgid "Lock"
 msgstr "Заключване"
 
-#: listbackups.php:169 listbackups.php:194
+#: listbackups.php:135 listbackups.php:160
 msgid "Unlock"
 msgstr "Отключване"
 
-#: listbackups.php:170
+#: listbackups.php:136
 msgid "Delete the selected backups?"
 msgstr "Да се изтрият ли избраните резервни копия?"
 
-#: listbackups.php:170
+#: listbackups.php:136
 msgid "Locked backups are kept."
 msgstr "Заключените резервни копия се запазват."
 
-#: listbackups.php:175
+#: listbackups.php:141
 msgid "Backup"
 msgstr "Резервно копие"
 
-#: listbackups.php:175
+#: listbackups.php:141
 msgid "Version"
 msgstr "Версия"
 
-#: listbackups.php:183
+#: listbackups.php:149
 #, php-format
 msgid "Restore this backup to %s?"
 msgstr "Да се възстанови ли това резервно копие върху %s?"
 
-#: listbackups.php:184
+#: listbackups.php:150
 #, php-format
 msgid ""
 "The device gets the settings from the backup of %s. Its current settings are "
@@ -620,32 +648,32 @@ msgstr ""
 "Устройството получава настройките от %s. Текущите му настройки ще бъдат "
 "загубени."
 
-#: listbackups.php:187 listbackups.php:191 listbackups.php:213
+#: listbackups.php:153 listbackups.php:157 listbackups.php:179
 msgid "Restore"
 msgstr "Възстановяване"
 
-#: listbackups.php:187 listbackups.php:213
+#: listbackups.php:153 listbackups.php:179
 msgid "Restoring..."
 msgstr "Възстановява се..."
 
-#: listbackups.php:200
+#: listbackups.php:166
 msgid "Delete this backup?"
 msgstr "Да се изтрие ли това резервно копие?"
 
-#: listbackups.php:211
+#: listbackups.php:177
 msgid "Locked"
 msgstr "Заключено"
 
-#: listbackups.php:219
+#: listbackups.php:185
 #, php-format
 msgid "Edit %s"
 msgstr "Редактиране на %s"
 
-#: listbackups.php:226 settings.php:209
+#: listbackups.php:192 settings.php:288
 msgid "Save"
 msgstr "Запазване"
 
-#: listbackups.php:226
+#: listbackups.php:192
 msgid "Saving..."
 msgstr "Запазване..."
 
@@ -668,120 +696,168 @@ msgstr "Неуспешно свързване с MQTT брокера %s"
 msgid "Scan results"
 msgstr "Резултати от сканирането"
 
-#: scan.php:112
+#: scan.php:118
 #, php-format
 msgid "%d device added"
 msgid_plural "%d devices added"
 msgstr[0] "Добавено е %d устройство"
 msgstr[1] "Добавени са %d устройства"
 
-#: scan.php:115
+#: scan.php:121
 msgid "No new devices found"
 msgstr "Няма намерени нови устройства"
 
-#: scan.php:116
+#: scan.php:122
 #, php-format
 msgid "%d new device found"
 msgid_plural "%d new devices found"
 msgstr[0] "Намерено е %d ново устройство"
 msgstr[1] "Намерени са %d нови устройства"
 
-#: scan.php:126
+#: scan.php:132
 #, php-format
 msgid "Add %d selected"
 msgstr "Добавяне на избраните (%d)"
 
-#: scan.php:126
+#: scan.php:132
 msgid "Adding..."
 msgstr "Добавя се..."
 
-#: settings.php:186
+#: settings.php:189
+msgid "Straight from the device, settings and files."
+msgstr "Направо от устройството, настройки и файлове."
+
+#: settings.php:190
+msgid ""
+"The settings of a Tasmota 9.5 or newer. Everybody who reads along on the "
+"broker sees the passwords in them."
+msgstr ""
+"Настройките на Tasmota 9.5 или по-нова. Всеки, който чете съобщенията в "
+"брокера, вижда паролите в тях."
+
+#: settings.php:193
+msgid "Backup methods"
+msgstr "Методи за архивиране"
+
+#: settings.php:195
+msgid "The first one that works is used, for a restore too."
+msgstr "Използва се първият, който работи, също и при възстановяване."
+
+#: settings.php:197
+#, php-format
+msgid "No method for %s, they get no backups."
+msgstr "Няма метод за %s, за тях не се правят архиви."
+
+#: settings.php:207
+msgid "MQTT is off or has no broker, see below."
+msgstr "MQTT е изключен или няма брокер, вижте по-долу."
+
+#: settings.php:209
+#, php-format
+msgid "%1$d of %2$d devices cannot use it: %3$s"
+msgstr "%1$d от %2$d устройства не могат да го използват: %3$s"
+
+#: settings.php:213
+#, php-format
+msgid ""
+"%1$d of %2$d devices have no topic yet, a backup over HTTP or a search over "
+"MQTT finds it: %3$s"
+msgstr ""
+"%1$d от %2$d устройства още нямат тема, архивиране по HTTP или търсене по "
+"MQTT я намира: %3$s"
+
+#: settings.php:224
+#, php-format
+msgid "Move %s up"
+msgstr "Преместване на %s нагоре"
+
+#: settings.php:265
 msgid "Automatic"
 msgstr "Автоматична"
 
-#: settings.php:186
+#: settings.php:265
 msgid "Light"
 msgstr "Светла"
 
-#: settings.php:187
+#: settings.php:266
 msgid "Dark"
 msgstr "Тъмна"
 
-#: settings.php:191
+#: settings.php:270
 msgid "Automatic (browser)"
 msgstr "Автоматично (браузър)"
 
-#: settings.php:200
+#: settings.php:279
 msgid "Settings saved"
 msgstr "Настройките са запазени"
 
-#: settings.php:203
+#: settings.php:282
 msgid "The access rules do nothing now, the configuration switches them off."
 msgstr "Правилата за достъп сега не действат, конфигурацията ги изключва."
 
-#: settings.php:210
+#: settings.php:289
 msgid "Appearance"
 msgstr "Външен вид"
 
-#: settings.php:212
+#: settings.php:291
 msgid "Theme"
 msgstr "Тема"
 
-#: settings.php:213
+#: settings.php:292
 msgid "Automatic follows your system, and in Home Assistant its theme."
 msgstr ""
 "Автоматична: според вашата система, а в Home Assistant според неговата тема."
 
-#: settings.php:214
+#: settings.php:293
 msgid "Language"
 msgstr "Език"
 
-#: settings.php:215
+#: settings.php:294
 msgid "Sort devices by"
 msgstr "Подреждане на устройствата по"
 
-#: settings.php:218
+#: settings.php:297
 msgid "Show hostname"
 msgstr "Показване на името на хоста"
 
-#: settings.php:219
+#: settings.php:298
 msgid "Show MAC address"
 msgstr "Показване на MAC адреса"
 
-#: settings.php:224
+#: settings.php:303
 msgid "Back up every"
 msgstr "Резервно копие на всеки"
 
-#: settings.php:224
+#: settings.php:303
 msgid "hours"
 msgstr "часа"
 
-#: settings.php:225
+#: settings.php:304
 msgid "0 turns scheduled backups off"
 msgstr "0 изключва планираните резервни копия"
 
-#: settings.php:226
+#: settings.php:305
 msgid "Keep for"
 msgstr "Съхраняване за"
 
-#: settings.php:226
+#: settings.php:305
 msgid "days"
 msgstr "дни"
 
-#: settings.php:227
+#: settings.php:306
 msgid "Empty keeps them forever. Locked backups always stay."
 msgstr ""
 "Празно поле означава завинаги. Заключените резервни копия остават винаги."
 
-#: settings.php:228
+#: settings.php:307
 msgid "Keep at most"
 msgstr "Съхраняване на най-много"
 
-#: settings.php:229
+#: settings.php:308
 msgid "per device"
 msgstr "за устройство"
 
-#: settings.php:230
+#: settings.php:309
 msgid ""
 "With days set too, only backups older than that are deleted, and at least "
 "this many stay."
@@ -789,87 +865,99 @@ msgstr ""
 "Ако са зададени и дни, се изтриват само по-старите резервни копия и остават "
 "поне толкова."
 
-#: settings.php:236
+#: settings.php:316
 msgid "Default password"
 msgstr "Парола по подразбиране"
 
-#: settings.php:237
+#: settings.php:317
 msgid "Name devices by"
 msgstr "Именуване на устройствата по"
 
-#: settings.php:238
+#: settings.php:318
 msgid "Device name"
 msgstr "Име на устройството"
 
-#: settings.php:238
+#: settings.php:318
 msgid "MQTT topic"
 msgstr "MQTT тема"
 
-#: settings.php:239
+#: settings.php:319
 msgid "Full MQTT topic"
 msgstr "Пълна MQTT тема"
 
-#: settings.php:240
+#: settings.php:320
 msgid "Update names on backup"
 msgstr "Обновяване на имената при резервно копие"
 
-#: settings.php:241
+#: settings.php:321
 msgid "Add new devices automatically"
 msgstr "Автоматично добавяне на нови устройства"
 
-#: settings.php:242
+#: settings.php:322
 msgid "Sends the default password to devices found over MQTT."
 msgstr "Изпраща паролата по подразбиране на устройствата, намерени по MQTT."
 
-#: settings.php:243
+#: settings.php:323
 msgid "Export devices"
 msgstr "Експортиране на устройства"
 
-#: settings.php:244
+#: settings.php:324
 msgid "CSV"
 msgstr "CSV"
 
-#: settings.php:245
+#: settings.php:325
 msgid "Includes the saved passwords."
 msgstr "Съдържа запазените пароли."
 
-#: settings.php:250
+#: settings.php:330
 msgid "Use MQTT"
 msgstr "Използване на MQTT"
 
-#: settings.php:251
+#: settings.php:331
 msgid "Finds Tasmota devices through your broker."
 msgstr "Намира устройства с Tasmota чрез вашия брокер."
 
-#: settings.php:252
+#: settings.php:332
 msgid "Broker"
 msgstr "Брокер"
 
-#: settings.php:253
+#: settings.php:333
 msgid "Port"
 msgstr "Порт"
 
-#: settings.php:254
+#: settings.php:334
 msgid "Username"
 msgstr "Потребителско име"
 
-#: settings.php:259
+#: settings.php:336
+msgid "Password of the devices"
+msgstr "Парола на устройствата"
+
+#: settings.php:337
+msgid ""
+"Only for backups over MQTT, which send it through the broker. Empty sends "
+"the one above."
+msgstr ""
+"Само за архиви по MQTT, които я изпращат през брокера. Ако е празно, се "
+"изпраща горната."
+
+#: settings.php:342
 msgid "Test connection"
 msgstr "Проверка на връзката"
 
-#: settings.php:259
+#: settings.php:342
 msgid "Testing..."
 msgstr "Проверява се..."
 
-#: settings.php:262
+#: settings.php:345
 msgid "Advanced"
 msgstr "Разширени"
 
-#: settings.php:264
+#: settings.php:347
 msgid "Include device files"
 msgstr "Включване на файловете от устройството"
 
-#: settings.php:265
+#: settings.php:348
 msgid ""
 "Scripts, apps and display settings of Tasmota32, LED maps and palettes of "
 "WLED, files of OpenBeken."
@@ -877,60 +965,60 @@ msgstr ""
 "Скриптове, приложения и настройки на дисплея на Tasmota32, LED карти и "
 "палитри на WLED, файлове на OpenBeken."
 
-#: settings.php:267
+#: settings.php:350
 msgid "Backup folder"
 msgstr "Папка за резервни копия"
 
-#: settings.php:268
+#: settings.php:351
 msgid "MQTT group topic"
 msgstr "Групова MQTT тема"
 
-#: settings.php:269
+#: settings.php:352
 msgid "MQTT topic format"
 msgstr "Формат на MQTT темата"
 
-#: settings.php:271
+#: settings.php:354
 msgid "Allow public IP addresses"
 msgstr "Разрешаване на публични IP адреси"
 
-#: settings.php:272
+#: settings.php:355
 msgid "When off, MQTT only finds devices on private and link-local addresses."
 msgstr ""
 "Когато е изключено, MQTT намира само устройства с частни и link-local адреси."
 
-#: settings.php:274
+#: settings.php:357
 msgid "Debug log"
 msgstr "Журнал за отстраняване на грешки"
 
-#: settings.php:275
+#: settings.php:358
 msgid "Written to the container log."
 msgstr "Записва се в журнала на контейнера."
 
-#: settings.php:278
+#: settings.php:361
 msgid "Access"
 msgstr "Достъп"
 
-#: settings.php:288
+#: settings.php:371
 msgid "Home Assistant, any version"
 msgstr "Home Assistant, всяка версия"
 
-#: settings.php:294
+#: settings.php:378
 msgid "Only allow these addresses"
 msgstr "Разрешаване само на тези адреси"
 
-#: settings.php:295
+#: settings.php:379
 msgid ""
 "Of your proxy, or a network such as 192.0.2.0/24. Everybody else is refused."
 msgstr ""
 "На вашия прокси сървър или мрежа като 192.0.2.0/24. Всички останали "
 "получават отказ."
 
-#: settings.php:300
+#: settings.php:384
 #, php-format
 msgid "This page came from %s."
 msgstr "Тази страница е отворена от %s."
 
-#: settings.php:301
+#: settings.php:385
 msgid ""
 "A proxy in a container can get another address when it restarts. Enter its "
 "network then."
@@ -938,11 +1026,11 @@ msgstr ""
 "Прокси сървър в контейнер може да получи друг адрес при рестартиране. Тогава "
 "въведете неговата мрежа."
 
-#: settings.php:303
+#: settings.php:387
 msgid "Only allow requests with a header"
 msgstr "Разрешаване само на заявки с хедър"
 
-#: settings.php:304
+#: settings.php:388
 msgid ""
 "Your proxy has to add it. Anybody who can reach TasmoBackup without the "
 "proxy can fake it, so allow only the address of the proxy too."
@@ -951,11 +1039,11 @@ msgstr ""
 "TasmoBackup без прокси сървъра, може да го подправи, затова разрешете и само "
 "адреса на прокси сървъра."
 
-#: settings.php:312
+#: settings.php:397
 msgid "Header"
 msgstr "Хедър"
 
-#: settings.php:312
+#: settings.php:397
 msgid ""
 "The list has the headers of this request. Open this page through the proxy "
 "to see those of the proxy."
@@ -963,33 +1051,33 @@ msgstr ""
 "Списъкът съдържа хедърите на тази заявка. Отворете страницата през прокси "
 "сървъра, за да видите неговите."
 
-#: settings.php:315
+#: settings.php:400
 msgid "Its value contains"
 msgstr "Стойността му съдържа"
 
-#: settings.php:317
+#: settings.php:403
 msgid "Remove version numbers, or the next update of the proxy locks you out."
 msgstr ""
 "Премахнете номерата на версии, иначе следващата актуализация на прокси "
 "сървъра ще ви заключи отвън."
 
-#: settings.php:319
+#: settings.php:405
 msgid "Empty takes every value."
 msgstr "Празно приема всяка стойност."
 
-#: settings.php:321
+#: settings.php:407
 msgid "Only allow these user groups"
 msgstr "Разрешаване само на тези потребителски групи"
 
-#: settings.php:322
+#: settings.php:408
 msgid "Groups of Home Assistant. Administrators are in system-admin."
 msgstr "Групи на Home Assistant. Администраторите са в system-admin."
 
-#: settings.php:324
+#: settings.php:410
 msgid "User groups"
 msgstr "Потребителски групи"
 
-#: settings.php:327
+#: settings.php:413
 #, php-format
 msgid "You are in %s."
 msgstr "Вие сте в %s."

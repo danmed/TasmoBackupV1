@@ -18,6 +18,7 @@ function dbMigrations()
         4 => 'dbMigrateMacSpelling',
         5 => 'dbMigrateLocked',         // from before 1.08
         6 => 'dbMigrateHttpApi',        // from before 2.00
+        7 => 'dbMigrateTopic',          // from before 2.00.01
     );
 }
 
@@ -213,4 +214,10 @@ function dbMigrateLocked($mysql)
 function dbMigrateHttpApi($mysql)
 {
     dbAddColumn($mysql, 'devices', 'http_api', 'integer default null');
+}
+
+function dbMigrateTopic($mysql)
+{
+    dbAddColumn($mysql, 'devices', 'topic',
+        "varchar(128) not null default ''");
 }

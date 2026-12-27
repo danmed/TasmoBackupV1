@@ -306,11 +306,41 @@ your devices can do it.
 * The container and the Home Assistant add-on do this by themselves, 8 minutes past every hour. A device gets a new backup when its last one is older than Back up every in the settings.
 * On your own web server, schedule `php backupall.php --scheduled` in cron, or open backupall.php with your chosen means (nodered, curl, scheduled tasks etc). The access rules in the settings refuse the second way unless it comes through your proxy
 
+# HTTP or MQTT
+Settings > Backups > Backup methods has the ways to a device in their order. The
+first one that is on and works is used, the next one when it fails. A restore
+does the same.
+
+* HTTP asks the device itself. It gets the settings, and the scripts and other
+  files with them. WLED and OpenBeken only have this one.
+* MQTT asks a Tasmota through your broker, for the same settings. It needs
+  Tasmota 9.5 or newer and not the minimal build. Files stay out of it. With HTTP
+  on they still come from the device. When that fails, a device that had files
+  before is shown as backed up without them, and its newest backup that has them
+  stays, whatever Keep at most says.
+
+MQTT is off until you turn it on. The settings of a Tasmota have your Wi-Fi
+password and all others in them, and everybody who may read the topics of the
+devices on the broker can see them. The firmware also wants its MQTT password in
+the message that starts a transfer. TasmoBackup sends the one under Password of
+the devices, or its own when that is empty.
+
+With only MQTT on, TasmoBackup finds, adds, backs up and restores a Tasmota
+without its web server. The page lists the devices that cannot use a method. One
+that has no topic yet gets it from its next backup over HTTP or from a search
+over MQTT. Give every device a topic of its own. When two answer on the same one,
+TasmoBackup backs up and restores neither of them over MQTT.
+
+A Tasmota in a WireGuard VPN needs nothing of its own here. Add an ESP32 with its
+VPN address, when the machine with TasmoBackup is in the VPN too. The web server
+of an ESP8266 does not answer while its VPN is up, use MQTT there.
+
 # Devices with a new address
 A backup looks at the MAC address, the hostname and the name of the device that
 answers, not only at its address. When a device turns up at the old address of
 another one, the next run over all devices backs it up there and saves the new
-address. A scan and MQTT discovery find it anywhere else.
+address. It does not look there when MQTT is the first method and the files are
+off. A scan and MQTT discovery find it anywhere.
 
 After you replace a board, switch it on, then change the address with Edit or
 restore a backup to it. TasmoBackup asks the board who it is and goes on with

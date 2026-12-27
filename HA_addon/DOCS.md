@@ -8,6 +8,10 @@ the Mosquitto app the broker is `core-mosquitto`.
 
 If your devices have a web password, enter it as Default password first.
 
+Backups can go over MQTT too, see Backup methods in the settings. That is off by
+default, the settings of a Tasmota have your Wi-Fi password in them and everybody
+on the broker could read it.
+
 # Backups
 TasmoBackup looks at 8 minutes past every hour which devices are due. A device
 gets a new backup when its last one is older than Back up every, 23 hours unless

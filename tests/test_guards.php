@@ -101,31 +101,52 @@ function () {
         'it read all of them');
 });
 
+function tb_second($at)
+{
+    $pipes = array();
+    $p = proc_open('exec '.escapeshellarg(PHP_BINARY).' -S '.$at.' '.
+        escapeshellarg(TB_TMP.'/second.php'), array(1 => array('file',
+        '/dev/null', 'w'), 2 => array('file', '/dev/null', 'w')), $pipes);
+    $stop = function () use (&$p) {
+        if ($p) {
+            proc_terminate($p);
+            proc_close($p);
+        }
+        $p = null;
+    };
+    register_shutdown_function($stop);
+    for ($i = 0; $i < 100 && !@fsockopen('tcp://'.$at); $i++)
+        usleep(50000);
+    return $stop;
+}
+
 // Two fake devices, and rows that can point at either.
 function tb_two($rows)
 {
     global $addr, $addr2, $db_handle;
     if (!isset($addr2)) {
         $f = TB_TMP.'/second.php';
-        file_put_contents($f, '<?php $net = array("StatusNET" => array('.
+        // With second.fail there, it does not answer under its name until it
+        // was asked under its address.
+        file_put_contents($f, '<?php $f = __DIR__."/second.fail";
+            if (is_file($f)) {
+                if (strpos($_SERVER["HTTP_HOST"], "localhost") === 0) {
+                    http_response_code(500);
+                    exit;
+                }
+                unlink($f);
+            }
+            $net = array("StatusNET" => array('.
             '"Mac" => "02:00:00:00:00:02", "Hostname" => "second"));
             if (strpos($_SERVER["REQUEST_URI"], "/dl") === 0) exit("SECOND");
+            if ($_SERVER["REQUEST_URI"] === "/") exit("Tasmota");
             if (strpos($_SERVER["REQUEST_URI"], "/cm") !== 0) { http_response_code(404); exit; }
             echo json_encode(array("Status" => array("DeviceName" => "Second"),
             "StatusFWR" => array("Version" => "15.1.0")) + $net);');
         $s = stream_socket_server('tcp://127.0.0.1:0');
         $addr2 = stream_socket_get_name($s, false);
         fclose($s);
-        $pipes = array();
-        $p = proc_open('exec '.escapeshellarg(PHP_BINARY).' -S '.$addr2.' '.
-            escapeshellarg($f), array(1 => array('file', '/dev/null', 'w'),
-            2 => array('file', '/dev/null', 'w')), $pipes);
-        register_shutdown_function(function () use ($p) {
-            proc_terminate($p);
-            proc_close($p);
-        });
-        for ($i = 0; $i < 100 && !@fsockopen('tcp://'.$addr2); $i++)
-            usleep(50000);
+        tb_second($addr2);
     }
     tb_stub_set(array('status' => 200, 'dl' => 200,
         'mac' => '02:00:00:00:00:01', 'hostname' => 'first',
@@ -183,6 +204,34 @@ test('a device that answers at two addresses is not moved', function () {
             '02:00:00:00:00:01', 'first')));
     assertSame(array(1, 2, array('Gone')), $result);
     assertSame('localhost', explode(':', $have['First'][0])[0]);
+});
+
+test('one request that failed does not change the address', function () {
+    global $addr2;
+    // A name with a port is asked again, one without is looked up. That needs
+    // port 80, which is free in a container.
+    $port = ':'.explode(':', $addr2)[1];
+    $ports = array($port);
+    $stop = null;
+    if ($s = @stream_socket_server('tcp://127.0.0.1:80')) {
+        fclose($s);
+        $stop = tb_second('127.0.0.1:80');
+        $ports[] = '';
+    }
+    try {
+        foreach ($ports as $port) {
+            touch(TB_TMP.'/second.fail');
+            list($have, $result) = tb_two(array(array('Second', 'localhost'.
+                $port, '02:00:00:00:00:02', 'second'), array('Gone',
+                '127.0.0.1'.$port, '02:00:00:00:00:09', 'gone')));
+            assertFalse(is_file(TB_TMP.'/second.fail'));
+            assertSame(array(1, 2, array('Gone')), $result);
+            assertSame(array('localhost'.$port, 'second'), $have['Second']);
+        }
+    } finally {
+        if ($stop)
+            $stop();
+    }
 });
 
 test('a device that claims to be another one does not get its password',
@@ -595,10 +644,11 @@ test('no page has a saved password in it', function () {
     $db_handle->exec("update devices set password = 'dev''s \"secret'");
     dbSettingsUpdate('tasmota_password', 'default "secret');
     dbSettingsUpdate('mqtt_password', 'broker "secret');
+    dbSettingsUpdate('mqtt_device_password', 'devices "secret');
     $all = function () use ($id) {
         $s = dbLoadSettings();
         return array(dbDeviceId($id)['password'], $s['tasmota_password'],
-            $s['mqtt_password']);
+            $s['mqtt_password'], $s['mqtt_device_password']);
     };
     $was = $all();
     foreach (array('index.php', 'settings.php', 'listbackups.php?id='.$id)
@@ -607,7 +657,7 @@ test('no page has a saved password in it', function () {
     // The forms come back as they were printed.
     preg_match_all('/ name="(\w*password)"[^>]* value="([^"]*)"/',
         tb_web('settings.php'), $m);
-    assertCount(2, $m[1]);
+    assertCount(3, $m[1]);
     tb_web('settings.php', array_combine($m[1], $m[2]));
     preg_match('/ name="password"[^>]* value="([^"]*)"/',
         tb_web('listbackups.php?id='.$id), $m);
@@ -616,9 +666,9 @@ test('no page has a saved password in it', function () {
     assertSame($was, $all());
     // An emptied field still takes the password away.
     tb_web('settings.php', array('tasmota_password' => '',
-        'mqtt_password' => ''));
+        'mqtt_password' => '', 'mqtt_device_password' => ''));
     tb_web('listbackups.php', $edit + array('password' => ''));
-    assertSame(array('', '', ''), $all());
+    assertSame(array('', '', '', ''), $all());
 });
 
 test('a web server that only looks like OpenBeken is not added',

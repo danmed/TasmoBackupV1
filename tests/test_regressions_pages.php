@@ -235,6 +235,8 @@ test('#55 every field of the settings page is stored', function () {
     foreach ($m as $f) {
         preg_match('/\bname=["\'](\w+)["\']/', $f[2], $name);
         $name = $name[1];
+        if (strpos($name, 'method_') === 0)
+            continue; // these are one setting, see test_methods.php
         preg_match('/\btype=["\'](\w+)["\']/', $f[2], $type);
         $type = $f[1] === 'select' ? 'select' : $type[1];
         if ($type === 'hidden')

@@ -312,6 +312,9 @@ start_env() {
     mode 80 -e DBTYPE=MySQL -e MYSQL_SERVER="$s;port=3306" -e MYSQL_USERNAME=root -e MYSQL_PASSWORD="$pw" -e DBNAME=mysql
     check "mysql keeps the access rules" sh -c "curl -s -d 'access_ip_use=Y&access_ip=0.0.0.0/0' http://$(port "$CASE")/settings.php |
         grep -q 'Settings saved' && curl -s http://$(port "$CASE")/settings.php | grep -q 'name=\"access_ip\"[^>]*0.0.0.0/0'"
+    check "a topic is told apart by its case" php "$CASE" '
+        dbDeviceAdd("a", "192.0.2.8", "1", "", ""); $id = dbDevices()[0]["id"];
+        dbDeviceTopic($id, "Lamp"); dbDeviceTopic($id, "lamp"); exit(dbDeviceId($id)["topic"] === "lamp" ? 0 : 1);'
     finish "$CASE"
 }
 start_late_mysql() {
@@ -484,6 +487,47 @@ page_scan() {
         "curl -s -m 30 -d 'task=discoverall&ip[]=$dev' http://$(port "$CASE")/index.php | grep -q 'Added Successfully'"
     got=$(scan "$CASE" "task=scan&range=$dev")
     [ "$got" = "No new devices found|$dev Kitchen Light" ] && ok "a second scan works too (#98)" || fail "second scan: $got"
+    finish "$CASE"
+}
+page_mqtt_backup() {
+    # A Tasmota that only answers on a real broker, found, added, backed up and
+    # restored there, with HTTP off. Its address answers nobody.
+    local b=$CASE-broker d=$CASE-lamp at got lamp=$OUT/lamp want=$OUT/lamp.want
+    mkdir -p "$lamp"; chmod 777 "$lamp"
+    echo '{"password":"s3cret","ip":"192.0.2.77","name":"Desk","topic":"desk","format":"%topic%/%prefix%"}' > "$lamp/conf.json"
+    awk 'BEGIN { for (i = 0; i < 700; i++) printf "config" }' > "$want"
+    start "$b" --cpus 0.3 --network "$RUN-v4" "$BROKER" sh -c '
+        mosquitto_passwd -b -c /tmp/pw tb s3cret 2>/dev/null; chown mosquitto /tmp/pw
+        printf "listener 1883\nallow_anonymous true\npassword_file /tmp/pw\n" > /tmp/m.conf
+        exec mosquitto -c /tmp/m.conf'
+    start "$d" --network "$RUN-v4" -v "$TESTS/stub_mqtt.php:/x/tests/stub_mqtt.php:ro" -v "$TESTS/../lib:/x/lib:ro" \
+        -v "$lamp:/lamp" --user 0 --entrypoint php "$IMAGE" /x/tests/stub_mqtt.php /lamp "$RUN-$b" 1883
+    app "$CASE" --network "$RUN-v4" -p 127.0.0.1::80
+    until_ok 30 healthy "$CASE" || fail "healthy"
+    at=http://$(port "$CASE")
+    curl -s -m 20 -o /dev/null -d mqtt_enabled=Y -d "mqtt_host=$RUN-$b" -d mqtt_port=1883 -d mqtt_user=tb -d mqtt_password=s3cret \
+        -d mqtt_topic=tasmotas -d mqtt_public_ip=Y -d method_http=N -d method_mqtt=Y "$at/settings.php"
+    until_ok 20 sh -c "docker exec $RUN-$b mosquitto_pub -t desk/cmnd/STATUS -m 5 && sleep 0.5 && test -s $lamp/asked.txt" ||
+        fail "the broker or the device did not start"
+    got=$(scan "$CASE" "task=mqtt&mqtt_topic=tasmotas")
+    [ "$got" = "1 new device found|192.0.2.77 Desk" ] && ok "the device is found" || fail "found: $got"
+    curl -s -m 40 -d 'task=discoverall&ip[]=192.0.2.77' --data-urlencode 'types={"192.0.2.77":[null,true,"desk"]}' \
+        "$at/index.php" > "$OUT/lamp.html"
+    check "and added over mqtt" grep -q 'Added Successfully' "$OUT/lamp.html"
+    curl -s -m 60 -d task=singlebackup -d id=1 "$at/index.php" > "$OUT/lamp.html"
+    check "backed up over it" grep -q 'Desk: backed up' "$OUT/lamp.html"
+    curl -s -m 20 -d task=download -d backupid=1 "$at/index.php" > "$OUT/lamp.dmp"
+    check "with all of its settings" cmp "$OUT/lamp.dmp" "$want"
+    curl -s -m 60 -d task=restorebackup -d id=1 -d backupid=1 "$at/listbackups.php" > "$OUT/lamp.html"
+    check "and restored over it" grep -q 'Restore sent' "$OUT/lamp.html"
+    check "with the same settings" cmp "$lamp/restored.dmp" "$want"
+    # A device drops a transfer when the next one starts.
+    for got in 1 2; do
+        curl -s -m 60 -d task=singlebackup -d id=1 "$at/index.php" > "$OUT/lamp.$got" &
+        sleep 0.7
+    done
+    wait
+    check "two backups at once wait for each other" [ "$(grep -l 'Desk: backed up' "$OUT/lamp.1" "$OUT/lamp.2" | wc -l)" = 2 ]
     finish "$CASE"
 }
 page_mqtt_topics() {

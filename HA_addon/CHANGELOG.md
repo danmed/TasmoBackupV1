@@ -8,6 +8,7 @@ Michael Geiger found most of these and sent the fixes. Thank you.
 
 ## New
 
+- Backups and restores of a Tasmota over MQTT, for devices whose web server is off or cannot be reached. It is off by default. Settings > Backup methods sets the order of HTTP and MQTT and names the devices that cannot use one
 - Settings > Advanced > Access can refuse everybody who does not come through the sidebar, such as other apps, and can look at the user group too. It is off by default. The option Switch off the access rules is the way back in
 
 ## Changes
@@ -15,7 +16,7 @@ Michael Geiger found most of these and sent the fixes. Thank you.
 - The theme keeps working in Home Assistant 2027.12, which no longer sends the header it used
 - A restore to a device that is not in the list asks first. Choose Restore again to do it anyway
 - A device that still answers at its old address stays there when another one says to be it
-- A device that is listed by its name keeps it when a scan finds its address
+- A device that is listed by its name keeps it when a scan or a backup of all devices finds its address
 
 ## Fixes
 

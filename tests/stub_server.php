@@ -28,6 +28,7 @@
  *   ufs          when false, /ufsd and /ufsu answer 404, modelling a
  *                build with no USE_UFILESYS (any esp8266 device)
  *   ufs_files    path => contents for the /ufsd listing and downloads
+ *   ufs_status   http status for /ufsd, when its list does not come
  *   ufsu_status  http status for the /ufsu berry script upload
  *   obk_info_status / obk_pins_status  http status for /api/info and
  *                GET+POST /api/pins (default 200)
@@ -651,6 +652,8 @@ if ($path === '/ufsd') {
     // route at all, which conf 'ufs' => false models.
     if (empty($conf['ufs']))
         return tb_stub_fail(404);
+    if (isset($conf['ufs_status']))
+        return tb_stub_fail($conf['ufs_status']);
 
     $files = isset($conf['ufs_files']) ? $conf['ufs_files']
         : array('/autoexec.be' => "# autoexec\nprint('hi')\n");

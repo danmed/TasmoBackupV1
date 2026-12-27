@@ -384,41 +384,165 @@ function tbRunBackup($devices)
     $lines = array();
     $ok = count($devices) > 0;
     foreach ($devices as $d) {
+        if (!tbMethodsFor($d)) {
+            $lines[] = sprintf(t('%s: no backup method that is on works '.
+                'with this device.'), $d['name']);
+            $ok = false;
+            continue;
+        }
         $failed = backupSingle($d['id'], $d['name'], $d['ip'], 'admin',
-            $d['password'], $d['type'], $other);
+            $d['password'], $d['type'], $other, $info);
+        $at = $info['over'] === 'mqtt' ? $d['topic'] : '';
         if ($other > 0)
-            $lines[] = tbMovedText($other, $d['ip']);
+            $lines[] = tbMovedText($other, $d['ip'], $at);
         else if ($other === 0)
-            $lines[] = sprintf(t('%1$s: a device that is not in the list '.
-                'answers at %2$s.'), $d['name'], $d['ip']);
+            $lines[] = tbStrangerText($d, $at);
         else
             $lines[] = sprintf($failed ? t('%s: backup failed')
-                : t('%s: backed up'), $d['name']);
+                : ($info['full'] && $info['over'] === 'mqtt'
+                ? t('%s: backed up without its files, they need HTTP')
+                : t('%s: backed up')), $d['name']);
         $ok = $ok && !$failed;
     }
     return array($ok, $lines ? $lines : t('This device is not in the list.'));
 }
 
 /*
- * Whether this is not the first Restore within ten minutes while the same
- * unknown device answers. The first one only asks.
+ * The macs that the last Restore of this device has asked about, when that is
+ * not longer ago than ten minutes. Choosing it again is the answer.
  */
-function tbRestoreConfirmed($id, $mac)
+function tbRestoreAsked($id)
 {
     global $settings;
 
-    $want = intval($id).' '.dbNormalizeMac($mac);
     $asked = explode(' ', isset($settings['restore_asked'])
-        ? $settings['restore_asked'] : '0', 2);
-    if (isset($asked[1]) && $asked[1] === $want &&
-            abs(time() - intval($asked[0])) < 600)
-        return true;
-    dbSettingsUpdate('restore_asked', time().' '.$want);
-    return false;
+        ? $settings['restore_asked'] : '', 3);
+    return isset($asked[2]) && $asked[1] === (string)intval($id) &&
+        abs(time() - intval($asked[0])) < 600 ? explode(',', $asked[2])
+        : array();
 }
 
-function tbMovedText($id, $ip)
+/*
+ * Restores a backup with the first method that works. Each one asks who is
+ * there before it sends anything, on the topic it can be another device than at
+ * the address.
+ */
+function tbRunRestore($device, $backup)
 {
+    $methods = tbMethodsFor($device);
+    if (!$methods)
+        return array(false, sprintf(t('%s: no backup method that is on works '.
+            'with this device.'), $device['name']));
+    $said = null; // what matters more than that another one failed as well
+    $shown = null; // the mac in it, when it is the question about a stranger
+    $yes = array(); // those that this click has answered it for
+    foreach ($methods as $n => $method) {
+        $mqtt = $method === 'mqtt' ? tbMqttDevice($device['topic']) : null;
+        if ($method === 'http' || $mqtt !== null)
+            $result = tbRestoreBy($device, $backup, $mqtt, $again, $stranger, $yes);
+        else {
+            $again = 'failed';
+            $result = array(false, sprintf(t('Restore to %s failed, the '.
+                'device did not accept the upload'), $device['name']));
+        }
+        if ($mqtt !== null)
+            $mqtt->close();
+        if ($again === '')
+            return $result;
+        if ($again === 'other' && $said === null) {
+            $said = $result;
+            $shown = $stranger;
+        }
+        if (isset($methods[$n + 1]))
+            tbLog('restore', $device['ip'].': no restore over '.$method.
+                ', trying '.$methods[$n + 1]);
+    }
+    // Only a question that somebody has seen can be answered.
+    if ($shown !== null)
+        dbSettingsUpdate('restore_asked', time().' '.$device['id'].' '.
+            implode(',', array_merge($yes, array($shown))));
+    return $said !== null ? $said : $result;
+}
+
+/*
+ * $again is '' when that was it. With 'failed' another method can still work,
+ * and with 'other' as well, when it was not this device that answered.
+ */
+function tbRestoreBy($device, $backup, $mqtt, &$again, &$stranger, &$yes)
+{
+    $again = 'other';
+    $stranger = null;
+    $left = 0;
+    $id = $device['id'];
+    $at = $mqtt !== null ? $mqtt->topic : '';
+    $who = tbWhoAnswers($device, $mqtt);
+    if ($who !== false && $who['other'] !== false)
+        return array(false, tbMovedText($who['other']['id'], $device['ip'],
+            $at));
+    $mac = $who === false ? '' : dbNormalizeMac($who['mac']);
+    $asked = $who !== false && $who['unknown'] &&
+        in_array($mac, tbRestoreAsked($id), true);
+    if ($asked)
+        $yes[] = $mac;
+    if ($who !== false && $who['unknown'] && !$asked) {
+        // A new board, or a device that got the address by chance.
+        $stranger = $mac;
+        return array(false, array_merge($mac === ''
+            ? array(sprintf(t('%s: Device not responding to status '.
+                'request.'), $device['name']))
+            : array(tbStrangerText($device, $at), t('MAC address').': '.$mac),
+            array(t('Nothing was restored yet, choose Restore again to '.
+                'do it anyway.'))));
+    }
+    $again = '';
+    if ($who !== false && !tbWrongPins($backup, $device) &&
+            tbWrongPins($backup, $who + $device)) {
+        // It was updated after its last backup, so the question before
+        // this did not say it.
+        dbDeviceUpdate($id, NULL, NULL, $who['version']);
+        return array(false, tbWrongPinsText().' '.t('Nothing was '.
+            'restored yet, choose Restore again to do it anyway.'));
+    }
+    sleep(1);
+    // On its topic it is this device. Who has the address is another question,
+    // and that is where the files go.
+    $files = $mqtt === null || ($who !== false &&
+        substr($backup['filename'], -4) === '.zip' && tbSameOverHttp(
+        $device['ip'], 'admin', $device['password'], $mac));
+    // The address can be the one of another device by now.
+    $where = $mqtt === null ? $device['ip'] : $device['name'];
+    if (($mqtt === null || $who !== false) && restoreTasmotaBackup(
+            $device['ip'], 'admin', $device['password'], $backup['filename'],
+            $device['type'], $mqtt, $files, $left)) {
+        dbSettingsUpdate('restore_asked', '');
+        if ($mac !== '' && $mac !== $device['mac'])
+            dbDeviceNewBoard($id, $who['mac'], $who['hostname']);
+        $sent = sprintf(t('Restore sent to %s, the '.
+            'device reboots to apply it'), $where);
+        return array(true, $left < 1 ? $sent : array($sent, sprintf(tn(
+            '%d file of the backup was left out, files need HTTP.',
+            '%d files of the backup were left out, files need HTTP.', $left),
+            $left)));
+    }
+    $again = $left < 0 ? '' : 'failed';
+    return array(false, sprintf(t('Restore to %s failed, the '.
+        'device did not accept the upload'), $where));
+}
+
+/* Who answers in place of a device, at its address or on its topic. */
+function tbStrangerText($device, $topic='')
+{
+    return $topic !== '' ? sprintf(t('%1$s: a device that is not in the list '.
+        'answers on the topic %2$s.'), $device['name'], $topic)
+        : sprintf(t('%1$s: a device that is not in the list '.
+        'answers at %2$s.'), $device['name'], $device['ip']);
+}
+
+function tbMovedText($id, $ip, $topic='')
+{
+    if ($topic !== '')
+        return sprintf(t('%1$s answers on the topic %2$s, so nothing was done.'),
+            dbDeviceId($id)['name'], $topic);
     return sprintf(t('%1$s now has the address %2$s, so nothing was done.'),
         dbDeviceId($id)['name'], $ip);
 }
@@ -496,6 +620,7 @@ function tbRunEdit($id, $old_ip, $name, $ip, $password)
         // Whoever is at the new address is this device from now on, unless
         // it is another one of the list.
         if ($done && $row['ip'] !== $ip &&
+                tbMethods()['http'] &&
                 ($who = tbWhoAnswers(dbDeviceId($id))) !== false &&
                 $who['other'] === false && dbNormalizeMac($who['mac']) !== '')
             dbDeviceNewBoard($id, $who['mac'], $who['hostname']);

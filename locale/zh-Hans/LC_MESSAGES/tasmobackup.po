@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-27 06:04+0000\n"
+"POT-Creation-Date: 2026-12-27 08:33+0000\n"
 "Language: zh-Hans\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -20,226 +20,226 @@ msgstr "计划备份已关闭。"
 msgid "You didn't select any devices."
 msgstr "未选择任何设备。"
 
-#: index.php:60 listbackups.php:16
+#: index.php:62 listbackups.php:16
 msgid "None of the selected backups could be found."
 msgstr "找不到所选的备份。"
 
-#: index.php:87
+#: index.php:89
 #, php-format
 msgid "%s: latest backup locked"
 msgstr "%s：最新备份已锁定"
 
-#: index.php:88
+#: index.php:90
 #, php-format
 msgid "%s: no backup to lock yet"
 msgstr "%s：还没有可锁定的备份"
 
-#: index.php:97
+#: index.php:99
 msgid "No backups were available for the selected devices."
 msgstr "所选设备没有任何备份。"
 
-#: index.php:105
+#: index.php:107
 msgid "Enter a command to send."
 msgstr "请输入要发送的命令。"
 
-#: index.php:111
+#: index.php:113
 #, php-format
 msgid "%s: WLED devices do not support console commands."
 msgstr "%s：WLED 设备不支持控制台命令。"
 
-#: index.php:118
+#: index.php:120
 #, php-format
 msgid "%s: command sent"
 msgstr "%s：命令已发送"
 
-#: index.php:119
+#: index.php:121
 #, php-format
 msgid "%s: command failed"
 msgstr "%s：命令失败"
 
-#: index.php:155 index.php:172 index.php:223 scan.php:126
+#: index.php:157 index.php:174 index.php:225 scan.php:132
 msgid "Add devices"
 msgstr "添加设备"
 
-#: index.php:155
+#: index.php:157
 msgid ""
 "Find the Tasmota, WLED and OpenBeken devices on your network to start "
 "backing them up."
 msgstr "查找网络中的 Tasmota、WLED 和 OpenBeken 设备，开始备份。"
 
-#: index.php:155
+#: index.php:157
 msgid "No devices yet"
 msgstr "还没有设备"
 
-#: index.php:161
+#: index.php:163
 msgid "Search"
 msgstr "搜索"
 
-#: index.php:163
+#: index.php:165
 #, php-format
 msgid "All %d"
 msgstr "全部 %d"
 
-#: index.php:165
+#: index.php:167
 #, php-format
 msgid "Overdue %d"
 msgstr "逾期 %d"
 
-#: index.php:167
+#: index.php:169
 #, php-format
 msgid "Never backed up %d"
 msgstr "从未备份 %d"
 
-#: index.php:171
+#: index.php:173
 msgid "Back up all"
 msgstr "全部备份"
 
-#: index.php:171 index.php:203 listbackups.php:140
+#: index.php:173 index.php:205 listbackups.php:106
 msgid "Backing up..."
 msgstr "正在备份..."
 
-#: index.php:174
+#: index.php:176
 msgid "Send a command"
 msgstr "发送命令"
 
-#: index.php:175
+#: index.php:177
 msgid "Console command"
 msgstr "控制台命令"
 
-#: index.php:175
+#: index.php:177
 msgid "Runs on every selected Tasmota and OpenBeken device."
 msgstr "将在所选的每台 Tasmota 和 OpenBeken 设备上运行。"
 
-#: index.php:176
+#: index.php:178
 msgid "Send"
 msgstr "发送"
 
-#: index.php:176
+#: index.php:178
 msgid "Sending..."
 msgstr "正在发送..."
 
-#: index.php:180 listbackups.php:165
+#: index.php:182 listbackups.php:131
 #, php-format
 msgid "%d selected"
 msgstr "已选择 %d 项"
 
-#: index.php:181 index.php:190 listbackups.php:166 listbackups.php:175
-#: scan.php:131
+#: index.php:183 index.php:192 listbackups.php:132 listbackups.php:141
+#: scan.php:137
 msgid "Select all"
 msgstr "全选"
 
-#: index.php:182 listbackups.php:167 listbackups.php:192 listbackups.php:213
+#: index.php:184 listbackups.php:133 listbackups.php:158 listbackups.php:179
 msgid "Download"
 msgstr "下载"
 
-#: index.php:183
+#: index.php:185
 msgid "Lock latest"
 msgstr "锁定最新备份"
 
-#: index.php:184
+#: index.php:186
 msgid "Command"
 msgstr "命令"
 
-#: index.php:185 lib/ui.inc.php:220 lib/ui.inc.php:225 listbackups.php:170
-#: listbackups.php:196 listbackups.php:201
+#: index.php:187 lib/ui.inc.php:220 lib/ui.inc.php:225 listbackups.php:136
+#: listbackups.php:162 listbackups.php:167
 msgid "Delete"
 msgstr "删除"
 
-#: index.php:185
+#: index.php:187
 msgid "Delete the selected devices?"
 msgstr "删除所选设备？"
 
-#: index.php:185
+#: index.php:187
 msgid "This also deletes their backups."
 msgstr "这些设备的备份也会被删除。"
 
-#: index.php:186 listbackups.php:171
+#: index.php:188 listbackups.php:137
 msgid "Clear selection"
 msgstr "清除选择"
 
-#: index.php:190 listbackups.php:223 scan.php:131 settings.php:216
+#: index.php:192 listbackups.php:189 scan.php:137 settings.php:295
 msgid "Name"
 msgstr "名称"
 
-#: index.php:191 listbackups.php:146 listbackups.php:224 scan.php:131
-#: settings.php:216 settings.php:297
+#: index.php:193 listbackups.php:112 listbackups.php:190 scan.php:137
+#: settings.php:295 settings.php:381
 msgid "IP address"
 msgstr "IP 地址"
 
-#: index.php:192 listbackups.php:87 listbackups.php:150
+#: index.php:194 lib/ui.inc.php:493 listbackups.php:116
 msgid "MAC address"
 msgstr "MAC 地址"
 
-#: index.php:193 listbackups.php:152 scan.php:131 settings.php:216
+#: index.php:195 listbackups.php:118 scan.php:137 settings.php:295
 msgid "Firmware"
 msgstr "固件"
 
-#: index.php:194 listbackups.php:113 listbackups.php:160 settings.php:222
+#: index.php:196 listbackups.php:79 listbackups.php:126 settings.php:301
 msgid "Backups"
 msgstr "备份"
 
-#: index.php:194 listbackups.php:154 settings.php:217
+#: index.php:196 listbackups.php:120 settings.php:296
 msgid "Last backup"
 msgstr "上次备份"
 
-#: index.php:201 listbackups.php:140
+#: index.php:203 listbackups.php:106
 msgid "Back up now"
 msgstr "立即备份"
 
-#: index.php:204 listbackups.php:139 listbackups.php:142
+#: index.php:206 listbackups.php:105 listbackups.php:108
 msgid "Edit"
 msgstr "编辑"
 
-#: index.php:207 lib/ui.inc.php:328 listbackups.php:210
+#: index.php:209 lib/ui.inc.php:328 listbackups.php:176
 #, php-format
 msgid "Select %s"
 msgstr "选择 %s"
 
-#: index.php:215 listbackups.php:141 listbackups.php:213
+#: index.php:217 listbackups.php:107 listbackups.php:179
 #, php-format
 msgid "Actions for %s"
 msgstr "%s 的操作"
 
-#: index.php:219
+#: index.php:221
 #, php-format
 msgid "%d device"
 msgid_plural "%d devices"
 msgstr[0] "%d 台设备"
 
-#: index.php:228
+#: index.php:230
 msgid "Ask over MQTT"
 msgstr "通过 MQTT 查询"
 
-#: index.php:228
+#: index.php:230
 msgid "Scan the network"
 msgstr "扫描网络"
 
-#: index.php:232
+#: index.php:234
 msgid "Address or range"
 msgstr "地址或范围"
 
-#: index.php:232
+#: index.php:234
 #, php-format
 msgid "For example %1$s or %2$s"
 msgstr "例如 %1$s 或 %2$s"
 
-#: index.php:234
+#: index.php:236
 msgid "Group topic"
 msgstr "MQTT 群组主题"
 
-#: index.php:236
+#: index.php:238
 msgid "Device password"
 msgstr "设备密码"
 
-#: index.php:236
+#: index.php:238
 msgid "Leave empty to use the default password from the settings."
 msgstr "留空则使用设置中的默认密码。"
 
-#: index.php:237
+#: index.php:239
 msgid "Find devices"
 msgstr "查找设备"
 
-#: index.php:237 scan.php:62
+#: index.php:239 scan.php:62
 msgid "Searching..."
 msgstr "正在搜索..."
 
@@ -247,64 +247,64 @@ msgstr "正在搜索..."
 msgid "The access rules of TasmoBackup refuse this request."
 msgstr "TasmoBackup 的访问规则拒绝了此请求。"
 
-#: lib/access.inc.php:212
+#: lib/access.inc.php:218
 msgid "Fill in IP addresses or networks, such as 192.0.2.0/24."
 msgstr "请填写 IP 地址或网络，例如 192.0.2.0/24。"
 
-#: lib/access.inc.php:214
+#: lib/access.inc.php:220
 msgid ""
 "The access rules were not saved, they would have locked you out right away."
 msgstr "访问规则未保存，否则你会立即无法访问。"
 
-#: lib/functions.inc.php:110
+#: lib/functions.inc.php:111
 msgid ""
 "This request did not come from a TasmoBackup page. Reload the page and try "
 "again."
 msgstr "此请求并非来自 TasmoBackup 页面。请重新加载页面后重试。"
 
-#: lib/functions.inc.php:2420 lib/functions.inc.php:2489
-#: lib/functions.inc.php:2499 lib/functions.inc.php:2536
-#: lib/functions.inc.php:2544
+#: lib/functions.inc.php:2548 lib/functions.inc.php:2634
+#: lib/functions.inc.php:2645 lib/functions.inc.php:2683
+#: lib/functions.inc.php:2692
 #, php-format
 msgid "%1$s: %2$s already exists in the database!"
 msgstr "%1$s：%2$s 已存在于数据库中！"
 
-#: lib/functions.inc.php:2427
+#: lib/functions.inc.php:2567
 #, php-format
 msgid "%s: Device not found."
 msgstr "%s：未找到设备。"
 
-#: lib/functions.inc.php:2442 lib/functions.inc.php:2514 listbackups.php:83
+#: lib/functions.inc.php:2587 lib/functions.inc.php:2661 lib/ui.inc.php:491
 #, php-format
 msgid "%s: Device not responding to status request."
 msgstr "%s：设备未响应状态请求。"
 
-#: lib/functions.inc.php:2470
+#: lib/functions.inc.php:2615
 #, php-format
 msgid "%s: Device not responding to status5 request."
 msgstr "%s：设备未响应 status5 请求。"
 
-#: lib/functions.inc.php:2479
+#: lib/functions.inc.php:2624
 #, php-format
 msgid "%s: Device not responding to status2 request."
 msgstr "%s：设备未响应 status2 请求。"
 
-#: lib/functions.inc.php:2496 lib/functions.inc.php:2541
+#: lib/functions.inc.php:2642 lib/functions.inc.php:2689
 #, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s：%2$s 的信息已更新！"
 
-#: lib/functions.inc.php:2507 lib/functions.inc.php:2554
+#: lib/functions.inc.php:2654 lib/functions.inc.php:2703
 #, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s：%2$s 添加成功！"
 
-#: lib/functions.inc.php:2511
+#: lib/functions.inc.php:2658
 #, php-format
 msgid "%1$s: Error adding %2$s to the database."
 msgstr "%1$s：将 %2$s 添加到数据库时出错。"
 
-#: lib/functions.inc.php:2559
+#: lib/functions.inc.php:2708
 #, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s：此设备已存在于数据库中！"
@@ -314,12 +314,12 @@ msgstr "%s：此设备已存在于数据库中！"
 msgid "TasmoBackup: %s"
 msgstr "TasmoBackup：%s"
 
-#: lib/ui.inc.php:67 listbackups.php:116 listbackups.php:137 scan.php:58
-#: settings.php:234
+#: lib/ui.inc.php:67 listbackups.php:82 listbackups.php:103 scan.php:58
+#: settings.php:314
 msgid "Devices"
 msgstr "设备"
 
-#: lib/ui.inc.php:67 settings.php:198 settings.php:209
+#: lib/ui.inc.php:67 settings.php:277 settings.php:288
 msgid "Settings"
 msgstr "设置"
 
@@ -396,7 +396,7 @@ msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "%d 天前"
 
-#: lib/ui.inc.php:291 listbackups.php:217
+#: lib/ui.inc.php:291 listbackups.php:183
 #, php-format
 msgid "%d backup"
 msgid_plural "%d backups"
@@ -424,7 +424,7 @@ msgstr "无法连接 %1$s：%2$s"
 msgid "The broker refused the username or password."
 msgstr "Broker 拒绝了用户名或密码。"
 
-#: lib/ui.inc.php:358 settings.php:258
+#: lib/ui.inc.php:358 settings.php:341
 msgid "The broker did not answer."
 msgstr "Broker 没有响应。"
 
@@ -432,74 +432,114 @@ msgstr "Broker 没有响应。"
 msgid "Connected."
 msgstr "已连接。"
 
-#: lib/ui.inc.php:392 listbackups.php:85
+#: lib/ui.inc.php:388 lib/ui.inc.php:434
 #, php-format
-msgid "%1$s: a device that is not in the list answers at %2$s."
-msgstr "%1$s：在 %2$s 应答的设备不在列表中。"
+msgid "%s: no backup method that is on works with this device."
+msgstr "%s：已启用的备份方式都不适用于此设备。"
 
-#: lib/ui.inc.php:395
+#: lib/ui.inc.php:401
 #, php-format
 msgid "%s: backup failed"
 msgstr "%s：备份失败"
 
-#: lib/ui.inc.php:396
+#: lib/ui.inc.php:403
+#, php-format
+msgid "%s: backed up without its files, they need HTTP"
+msgstr "%s：已备份，但不含其文件，文件需要 HTTP"
+
+#: lib/ui.inc.php:404
 #, php-format
 msgid "%s: backed up"
 msgstr "%s：已备份"
 
-#: lib/ui.inc.php:399 lib/ui.inc.php:461 listbackups.php:114
+#: lib/ui.inc.php:407 lib/ui.inc.php:585 listbackups.php:80
 msgid "This device is not in the list."
 msgstr "此设备不在列表中。"
 
-#: lib/ui.inc.php:422
+#: lib/ui.inc.php:445 lib/ui.inc.php:528
+#, php-format
+msgid "Restore to %s failed, the device did not accept the upload"
+msgstr "还原 %s 失败，设备未接受上传"
+
+#: lib/ui.inc.php:494 lib/ui.inc.php:503
+msgid "Nothing was restored yet, choose Restore again to do it anyway."
+msgstr "尚未还原任何内容，如果仍要还原，请再次选择“还原”。"
+
+#: lib/ui.inc.php:520
+#, php-format
+msgid "Restore sent to %s, the device reboots to apply it"
+msgstr "已将备份发送到 %s，设备正在重启以应用备份"
+
+#: lib/ui.inc.php:523
+#, php-format
+msgid "%d file of the backup was left out, files need HTTP."
+msgid_plural "%d files of the backup were left out, files need HTTP."
+msgstr[0] "备份中有 %d 个文件被略过，文件需要 HTTP。"
+
+#: lib/ui.inc.php:535
+#, php-format
+msgid "%1$s: a device that is not in the list answers on the topic %2$s."
+msgstr "%1$s：在主题 %2$s 上应答的设备不在列表中。"
+
+#: lib/ui.inc.php:537
+#, php-format
+msgid "%1$s: a device that is not in the list answers at %2$s."
+msgstr "%1$s：在 %2$s 应答的设备不在列表中。"
+
+#: lib/ui.inc.php:544
+#, php-format
+msgid "%1$s answers on the topic %2$s, so nothing was done."
+msgstr "在主题 %2$s 上应答的是 %1$s，因此未执行任何操作。"
+
+#: lib/ui.inc.php:546
 #, php-format
 msgid "%1$s now has the address %2$s, so nothing was done."
 msgstr "地址 %2$s 现在属于 %1$s，因此未执行任何操作。"
 
-#: lib/ui.inc.php:429
+#: lib/ui.inc.php:553
 msgid "All devices are already being backed up."
 msgstr "所有设备已在备份中。"
 
-#: lib/ui.inc.php:432
+#: lib/ui.inc.php:556
 msgid "All backups are up to date"
 msgstr "所有备份均为最新"
 
-#: lib/ui.inc.php:435
+#: lib/ui.inc.php:559
 #, php-format
 msgid "%d backup completed successfully!"
 msgid_plural "All %d backups completed successfully!"
 msgstr[0] "已成功完成 %d 个备份！"
 
-#: lib/ui.inc.php:438
+#: lib/ui.inc.php:562
 #, php-format
 msgid "%1$d of %2$d backups failed."
 msgstr "%2$d 个备份中有 %1$d 个失败。"
 
-#: lib/ui.inc.php:455
+#: lib/ui.inc.php:579
 #, php-format
 msgid "%s deleted successfully from the database."
 msgstr "%s 已从数据库中删除。"
 
-#: lib/ui.inc.php:457
+#: lib/ui.inc.php:581
 #, php-format
 msgid "%s has locked backups. Unlock them first."
 msgstr "%s 有已锁定的备份。请先解锁。"
 
-#: lib/ui.inc.php:458
+#: lib/ui.inc.php:582
 #, php-format
 msgid "Error deleting %s"
 msgstr "删除 %s 时出错"
 
-#: lib/ui.inc.php:492
+#: lib/ui.inc.php:616
 msgid "A device needs an address."
 msgstr "设备必须有地址。"
 
-#: lib/ui.inc.php:505
+#: lib/ui.inc.php:630
 #, php-format
 msgid "%s updated successfully"
 msgstr "%s 更新成功"
 
-#: lib/ui.inc.php:507
+#: lib/ui.inc.php:632
 #, php-format
 msgid "Error updating record for %1$s %2$s"
 msgstr "更新 %1$s %2$s 的记录时出错"
@@ -508,7 +548,7 @@ msgstr "更新 %1$s %2$s 的记录时出错"
 msgid "You didn't select any backups."
 msgstr "未选择任何备份。"
 
-#: listbackups.php:38 listbackups.php:198
+#: listbackups.php:38 listbackups.php:164
 msgid "Locked backups cannot be deleted"
 msgstr "已锁定的备份无法删除"
 
@@ -522,110 +562,96 @@ msgid "%d locked backup was not deleted."
 msgid_plural "%d locked backups were not deleted."
 msgstr[0] "%d 个已锁定的备份未被删除。"
 
-#: listbackups.php:88 listbackups.php:95
-msgid "Nothing was restored yet, choose Restore again to do it anyway."
-msgstr "尚未还原任何内容，如果仍要还原，请再次选择“还原”。"
-
-#: listbackups.php:102
-#, php-format
-msgid "Restore sent to %s, the device reboots to apply it"
-msgstr "已将备份发送到 %s，设备正在重启以应用备份"
-
-#: listbackups.php:105
-#, php-format
-msgid "Restore to %s failed, the device did not accept the upload"
-msgstr "还原 %s 失败，设备未接受上传"
-
-#: listbackups.php:131 settings.php:255
+#: listbackups.php:97 settings.php:335
 msgid "Password"
 msgstr "密码"
 
-#: listbackups.php:131
+#: listbackups.php:97
 msgid "Settings PIN"
 msgstr "设置 PIN 码"
 
-#: listbackups.php:148
+#: listbackups.php:114
 msgid "Hostname"
 msgstr "主机名"
 
-#: listbackups.php:153
+#: listbackups.php:119
 msgid "None"
 msgstr "无"
 
-#: listbackups.php:153
+#: listbackups.php:119
 msgid "Saved"
 msgstr "已保存"
 
-#: listbackups.php:157
+#: listbackups.php:123
 msgid "Back up now to make the first one."
 msgstr "立即备份，创建第一个备份。"
 
-#: listbackups.php:157
+#: listbackups.php:123
 msgid "No backups yet"
 msgstr "还没有备份"
 
-#: listbackups.php:168 listbackups.php:195
+#: listbackups.php:134 listbackups.php:161
 msgid "Lock"
 msgstr "锁定"
 
-#: listbackups.php:169 listbackups.php:194
+#: listbackups.php:135 listbackups.php:160
 msgid "Unlock"
 msgstr "解锁"
 
-#: listbackups.php:170
+#: listbackups.php:136
 msgid "Delete the selected backups?"
 msgstr "删除所选备份？"
 
-#: listbackups.php:170
+#: listbackups.php:136
 msgid "Locked backups are kept."
 msgstr "已锁定的备份会保留。"
 
-#: listbackups.php:175
+#: listbackups.php:141
 msgid "Backup"
 msgstr "备份"
 
-#: listbackups.php:175
+#: listbackups.php:141
 msgid "Version"
 msgstr "版本"
 
-#: listbackups.php:183
+#: listbackups.php:149
 #, php-format
 msgid "Restore this backup to %s?"
 msgstr "将此备份还原到 %s？"
 
-#: listbackups.php:184
+#: listbackups.php:150
 #, php-format
 msgid ""
 "The device gets the settings from the backup of %s. Its current settings are "
 "lost."
 msgstr "设备将使用 %s 备份中的设置。当前设置将丢失。"
 
-#: listbackups.php:187 listbackups.php:191 listbackups.php:213
+#: listbackups.php:153 listbackups.php:157 listbackups.php:179
 msgid "Restore"
 msgstr "还原"
 
-#: listbackups.php:187 listbackups.php:213
+#: listbackups.php:153 listbackups.php:179
 msgid "Restoring..."
 msgstr "正在还原..."
 
-#: listbackups.php:200
+#: listbackups.php:166
 msgid "Delete this backup?"
 msgstr "删除此备份？"
 
-#: listbackups.php:211
+#: listbackups.php:177
 msgid "Locked"
 msgstr "已锁定"
 
-#: listbackups.php:219
+#: listbackups.php:185
 #, php-format
 msgid "Edit %s"
 msgstr "编辑 %s"
 
-#: listbackups.php:226 settings.php:209
+#: listbackups.php:192 settings.php:288
 msgid "Save"
 msgstr "保存"
 
-#: listbackups.php:226
+#: listbackups.php:192
 msgid "Saving..."
 msgstr "正在保存..."
 
@@ -648,202 +674,258 @@ msgstr "无法连接到 MQTT Broker %s"
 msgid "Scan results"
 msgstr "扫描结果"
 
-#: scan.php:112
+#: scan.php:118
 #, php-format
 msgid "%d device added"
 msgid_plural "%d devices added"
 msgstr[0] "已添加 %d 台设备"
 
-#: scan.php:115
+#: scan.php:121
 msgid "No new devices found"
 msgstr "未找到新设备"
 
-#: scan.php:116
+#: scan.php:122
 #, php-format
 msgid "%d new device found"
 msgid_plural "%d new devices found"
 msgstr[0] "找到 %d 台新设备"
 
-#: scan.php:126
+#: scan.php:132
 #, php-format
 msgid "Add %d selected"
 msgstr "添加所选的 %d 台"
 
-#: scan.php:126
+#: scan.php:132
 msgid "Adding..."
 msgstr "正在添加..."
 
-#: settings.php:186
+#: settings.php:189
+msgid "Straight from the device, settings and files."
+msgstr "直接从设备获取设置和文件。"
+
+#: settings.php:190
+msgid ""
+"The settings of a Tasmota 9.5 or newer. Everybody who reads along on the "
+"broker sees the passwords in them."
+msgstr ""
+"仅 Tasmota 9.5 或更高版本的设置。能读取 Broker 消息的人都能看到其中的密码。"
+
+#: settings.php:193
+msgid "Backup methods"
+msgstr "备份方式"
+
+#: settings.php:195
+msgid "The first one that works is used, for a restore too."
+msgstr "使用第一个可用的方式，恢复时也一样。"
+
+#: settings.php:197
+#, php-format
+msgid "No method for %s, they get no backups."
+msgstr "没有适用于 %s 的方式，它们不会被备份。"
+
+#: settings.php:207
+msgid "MQTT is off or has no broker, see below."
+msgstr "MQTT 已关闭或没有 Broker，请参见下方。"
+
+#: settings.php:209
+#, php-format
+msgid "%1$d of %2$d devices cannot use it: %3$s"
+msgstr "%2$d 台设备中有 %1$d 台无法使用：%3$s"
+
+#: settings.php:213
+#, php-format
+msgid ""
+"%1$d of %2$d devices have no topic yet, a backup over HTTP or a search over "
+"MQTT finds it: %3$s"
+msgstr ""
+"%2$d 台设备中有 %1$d 台尚无主题，通过 HTTP 备份或通过 MQTT 搜索即可找到：%3$s"
+
+#: settings.php:224
+#, php-format
+msgid "Move %s up"
+msgstr "上移 %s"
+
+#: settings.php:265
 msgid "Automatic"
 msgstr "自动"
 
-#: settings.php:186
+#: settings.php:265
 msgid "Light"
 msgstr "浅色"
 
-#: settings.php:187
+#: settings.php:266
 msgid "Dark"
 msgstr "深色"
 
-#: settings.php:191
+#: settings.php:270
 msgid "Automatic (browser)"
 msgstr "自动（浏览器）"
 
-#: settings.php:200
+#: settings.php:279
 msgid "Settings saved"
 msgstr "设置已保存"
 
-#: settings.php:203
+#: settings.php:282
 msgid "The access rules do nothing now, the configuration switches them off."
 msgstr "访问规则目前不起作用，配置文件已将其关闭。"
 
-#: settings.php:210
+#: settings.php:289
 msgid "Appearance"
 msgstr "外观"
 
-#: settings.php:212
+#: settings.php:291
 msgid "Theme"
 msgstr "主题"
 
-#: settings.php:213
+#: settings.php:292
 msgid "Automatic follows your system, and in Home Assistant its theme."
 msgstr "自动：跟随系统，在 Home Assistant 中则跟随其主题。"
 
-#: settings.php:214
+#: settings.php:293
 msgid "Language"
 msgstr "语言"
 
-#: settings.php:215
+#: settings.php:294
 msgid "Sort devices by"
 msgstr "设备排序方式"
 
-#: settings.php:218
+#: settings.php:297
 msgid "Show hostname"
 msgstr "显示主机名"
 
-#: settings.php:219
+#: settings.php:298
 msgid "Show MAC address"
 msgstr "显示 MAC 地址"
 
-#: settings.php:224
+#: settings.php:303
 msgid "Back up every"
 msgstr "备份间隔"
 
-#: settings.php:224
+#: settings.php:303
 msgid "hours"
 msgstr "小时"
 
-#: settings.php:225
+#: settings.php:304
 msgid "0 turns scheduled backups off"
 msgstr "设为 0 将关闭计划备份"
 
-#: settings.php:226
+#: settings.php:305
 msgid "Keep for"
 msgstr "保留时间"
 
-#: settings.php:226
+#: settings.php:305
 msgid "days"
 msgstr "天"
 
-#: settings.php:227
+#: settings.php:306
 msgid "Empty keeps them forever. Locked backups always stay."
 msgstr "留空则永久保留。已锁定的备份始终保留。"
 
-#: settings.php:228
+#: settings.php:307
 msgid "Keep at most"
 msgstr "每台设备最多保留"
 
-#: settings.php:229
+#: settings.php:308
 msgid "per device"
 msgstr "个备份"
 
-#: settings.php:230
+#: settings.php:309
 msgid ""
 "With days set too, only backups older than that are deleted, and at least "
 "this many stay."
 msgstr "同时设置天数时，只删除更早的备份，并至少保留这个数量。"
 
-#: settings.php:236
+#: settings.php:316
 msgid "Default password"
 msgstr "默认密码"
 
-#: settings.php:237
+#: settings.php:317
 msgid "Name devices by"
 msgstr "设备命名方式"
 
-#: settings.php:238
+#: settings.php:318
 msgid "Device name"
 msgstr "设备名称"
 
-#: settings.php:238
+#: settings.php:318
 msgid "MQTT topic"
 msgstr "MQTT 主题"
 
-#: settings.php:239
+#: settings.php:319
 msgid "Full MQTT topic"
 msgstr "MQTT 完整主题"
 
-#: settings.php:240
+#: settings.php:320
 msgid "Update names on backup"
 msgstr "备份时更新名称"
 
-#: settings.php:241
+#: settings.php:321
 msgid "Add new devices automatically"
 msgstr "自动添加新设备"
 
-#: settings.php:242
+#: settings.php:322
 msgid "Sends the default password to devices found over MQTT."
 msgstr "会将默认密码发送给通过 MQTT 找到的设备。"
 
-#: settings.php:243
+#: settings.php:323
 msgid "Export devices"
 msgstr "导出设备"
 
-#: settings.php:244
+#: settings.php:324
 msgid "CSV"
 msgstr "CSV"
 
-#: settings.php:245
+#: settings.php:325
 msgid "Includes the saved passwords."
 msgstr "包含已保存的密码。"
 
-#: settings.php:250
+#: settings.php:330
 msgid "Use MQTT"
 msgstr "使用 MQTT"
 
-#: settings.php:251
+#: settings.php:331
 msgid "Finds Tasmota devices through your broker."
 msgstr "通过 Broker 查找 Tasmota 设备。"
 
-#: settings.php:252
+#: settings.php:332
 msgid "Broker"
 msgstr "Broker"
 
-#: settings.php:253
+#: settings.php:333
 msgid "Port"
 msgstr "端口"
 
-#: settings.php:254
+#: settings.php:334
 msgid "Username"
 msgstr "用户名"
 
-#: settings.php:259
+#: settings.php:336
+msgid "Password of the devices"
+msgstr "设备的密码"
+
+#: settings.php:337
+msgid ""
+"Only for backups over MQTT, which send it through the broker. Empty sends "
+"the one above."
+msgstr "仅用于通过 MQTT 备份，会经 Broker 发送。留空则发送上面的密码。"
+
+#: settings.php:342
 msgid "Test connection"
 msgstr "测试连接"
 
-#: settings.php:259
+#: settings.php:342
 msgid "Testing..."
 msgstr "正在测试..."
 
-#: settings.php:262
+#: settings.php:345
 msgid "Advanced"
 msgstr "高级"
 
-#: settings.php:264
+#: settings.php:347
 msgid "Include device files"
 msgstr "包含设备文件"
 
-#: settings.php:265
+#: settings.php:348
 msgid ""
 "Scripts, apps and display settings of Tasmota32, LED maps and palettes of "
 "WLED, files of OpenBeken."
@@ -851,67 +933,67 @@ msgstr ""
 "Tasmota32 的脚本、应用和显示设置，WLED 的 LED 映射和调色板，OpenBeken 的文"
 "件。"
 
-#: settings.php:267
+#: settings.php:350
 msgid "Backup folder"
 msgstr "备份文件夹"
 
-#: settings.php:268
+#: settings.php:351
 msgid "MQTT group topic"
 msgstr "MQTT 群组主题"
 
-#: settings.php:269
+#: settings.php:352
 msgid "MQTT topic format"
 msgstr "MQTT 主题格式"
 
-#: settings.php:271
+#: settings.php:354
 msgid "Allow public IP addresses"
 msgstr "允许公网 IP 地址"
 
-#: settings.php:272
+#: settings.php:355
 msgid "When off, MQTT only finds devices on private and link-local addresses."
 msgstr "关闭时，MQTT 仅查找使用私有地址和链路本地地址的设备。"
 
-#: settings.php:274
+#: settings.php:357
 msgid "Debug log"
 msgstr "调试日志"
 
-#: settings.php:275
+#: settings.php:358
 msgid "Written to the container log."
 msgstr "写入容器日志。"
 
-#: settings.php:278
+#: settings.php:361
 msgid "Access"
 msgstr "访问"
 
-#: settings.php:288
+#: settings.php:371
 msgid "Home Assistant, any version"
 msgstr "Home Assistant，任何版本"
 
-#: settings.php:294
+#: settings.php:378
 msgid "Only allow these addresses"
 msgstr "仅允许这些地址"
 
-#: settings.php:295
+#: settings.php:379
 msgid ""
 "Of your proxy, or a network such as 192.0.2.0/24. Everybody else is refused."
 msgstr "代理的地址，或 192.0.2.0/24 这样的网络。其他访问一律拒绝。"
 
-#: settings.php:300
+#: settings.php:384
 #, php-format
 msgid "This page came from %s."
 msgstr "此页面是从 %s 打开的。"
 
-#: settings.php:301
+#: settings.php:385
 msgid ""
 "A proxy in a container can get another address when it restarts. Enter its "
 "network then."
 msgstr "容器中的代理重启后可能会获得其他地址。这种情况下请填写其网络。"
 
-#: settings.php:303
+#: settings.php:387
 msgid "Only allow requests with a header"
 msgstr "仅允许带有特定标头的请求"
 
-#: settings.php:304
+#: settings.php:388
 msgid ""
 "Your proxy has to add it. Anybody who can reach TasmoBackup without the "
 "proxy can fake it, so allow only the address of the proxy too."
@@ -919,41 +1001,41 @@ msgstr ""
 "该标头必须由你的代理添加。任何能绕过代理访问 TasmoBackup 的人都可以伪造它，因"
 "此请同时仅允许代理的地址。"
 
-#: settings.php:312
+#: settings.php:397
 msgid "Header"
 msgstr "标头"
 
-#: settings.php:312
+#: settings.php:397
 msgid ""
 "The list has the headers of this request. Open this page through the proxy "
 "to see those of the proxy."
 msgstr "列表中是此请求的标头。请通过代理打开此页面，以查看代理的标头。"
 
-#: settings.php:315
+#: settings.php:400
 msgid "Its value contains"
 msgstr "其值包含"
 
-#: settings.php:317
+#: settings.php:403
 msgid "Remove version numbers, or the next update of the proxy locks you out."
 msgstr "请删除版本号，否则代理下次更新后你将无法访问。"
 
-#: settings.php:319
+#: settings.php:405
 msgid "Empty takes every value."
 msgstr "留空则接受任何值。"
 
-#: settings.php:321
+#: settings.php:407
 msgid "Only allow these user groups"
 msgstr "仅允许这些用户组"
 
-#: settings.php:322
+#: settings.php:408
 msgid "Groups of Home Assistant. Administrators are in system-admin."
 msgstr "Home Assistant 的用户组。管理员属于 system-admin。"
 
-#: settings.php:324
+#: settings.php:410
 msgid "User groups"
 msgstr "用户组"
 
-#: settings.php:327
+#: settings.php:413
 #, php-format
 msgid "You are in %s."
 msgstr "你属于 %s。"

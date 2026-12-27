@@ -149,6 +149,8 @@ dialog label.f small { font-weight: 400; color: var(--tb-muted); }
 .by { max-width: 1240px; margin: 0 auto; padding: 0 24px 24px; font-size: 13px; text-align: end; } .by a { color: var(--tb-muted); }
 .set:has([type=checkbox][name=mqtt_enabled]:not(:checked)) .mq { display: none; }
 .set:has([type=checkbox][name=access_ip_use]:not(:checked)) .by-ip, .set:has([type=checkbox][name=access_header_use]:not(:checked)) .by-header, .set:has([name=access_header] [value=home-assistant]:checked) .by-value, .set:not(:has([name=access_header] [value=home-assistant]:checked)) .by-ha, .set:has([type=checkbox][name=access_group_use]:not(:checked)) .by-group { display: none; }
+.ways { counter-reset: way; } .way { counter-increment: way; } .way .n::before { content: counter(way) '. '; } .way > div:last-child { width: auto; align-items: center; gap: 10px; } .ways ~ .way:not(.way ~ .way) [data-up] { visibility: hidden; }
+.sub.warn, .sub .bad { color: var(--tb-warn); display: block; } .sub .bad { color: var(--tb-bad); }
 .adv { margin-top: 26px; } .adv summary { font-weight: 650; cursor: pointer; padding: 4px 0; margin-bottom: 8px; width: fit-content; }
 #tb_mqtt_said.good { color: var(--tb-ok); } #tb_mqtt_said.bad { color: var(--tb-bad); }
 [dir=rtl] .back svg, [dir=rtl] .item [href$=box-arrow-up-right] { transform: scaleX(-1); }

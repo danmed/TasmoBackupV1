@@ -10,7 +10,7 @@ global $db_upgrade; // true: check every migration, whatever the version says
 global $db_wait;    // seconds to wait for a mysql server that is starting
 
 // The number of the newest migration in schema.inc.php.
-define('TB_SCHEMA_VERSION', 6);
+define('TB_SCHEMA_VERSION', 7);
 
 $DBType = empty($DBType) ? 'sqlite' : strtolower($DBType);
 $GLOBALS['DBType'] = $DBType;
@@ -463,7 +463,7 @@ function dbBackupLockLatest($deviceid)
     return dbBackupSetLocked($list[0]['id'], true);
 }
 
-function dbBackupTrim($id,$days,$count,$all=false)
+function dbBackupTrim($id,$days,$count,$all=false,$keep=0)
 {
     global $db_handle;
 
@@ -479,15 +479,19 @@ function dbBackupTrim($id,$days,$count,$all=false)
     // and never counted against the max-count budget either, locking
     // one is meant to preserve it on top of the normal rotation, not
     // shrink how many regular backups that rotation otherwise keeps.
+    // $keep is one that stays this time, in the same way.
     $before=count($result);
-    $result=array_values(array_filter($result, function($b) {
-        return intval($b['locked'])!==1;
+    $result=array_values(array_filter($result, function($b) use ($keep) {
+        return intval($b['locked'])!==1 && intval($b['id'])!==intval($keep);
     }));
     $lockedCount=$before-count($result);
     if(count($result)<1)
         return true;
     if($count>0) {
         $unlocked=dbBackupCount($id,true);
+        // The locked ones are not in there, and neither is a kept one.
+        if($keep>0 && ($kept=dbBackupId($keep)) && intval($kept['locked'])!==1)
+            $unlocked--;
         $count=($unlocked-$count); // Number to save - total backups - Number over age = number to remove
         if($count>count($result))
             $count=count($result);
@@ -584,6 +588,19 @@ function dbDeviceNewBoard($id, $mac, $hostname)
 
     $db_handle->prepare('update devices set mac = ?, hostname = ? where id = ?')
         ->execute(array(dbNormalizeMac($mac), dbNormalizeHostname($hostname), $id));
+}
+
+/* Where a Tasmota is on the broker, only asked for in its own answers. */
+function dbDeviceTopic($id, $topic)
+{
+    global $db_handle;
+
+    // Compared here, mysql takes Lamp and lamp for the same.
+    $row = dbDeviceId($id);
+    if ($row !== false && (string)$topic !== '' &&
+            strpbrk($topic, "+#\0") === false && $row['topic'] !== dbFit($topic))
+        $db_handle->prepare('update devices set topic = ? where id = ?')
+            ->execute(array(dbFit($topic), $id));
 }
 
 /*

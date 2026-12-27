@@ -1,0 +1,179 @@
+<?php
+/*
+ * What a broker can do to a backup: two devices on a topic, old answers, false
+ * ones, and none.
+ */
+
+require_once(__DIR__.'/bootstrap.php');
+require_once(__DIR__.'/methods.php');
+require_once(TB_TMP.'/lib/mqtt.inc.php');
+
+$OTHER = array('mac' => '02:00:00:00:00:09', 'hostname' => 'x', 'name' => 'X');
+
+test('two devices on one topic get no backup and no restore', function () {
+    global $MQ, $OTHER;
+    $id = tb_both('-http,mqtt', array(), array('twin' => $OTHER));
+    assertFalse(tb_back_up($id));
+    assertSame('bad: Restore to', substr(tb_restore($id), 0, 15));
+    assertFalse(is_file($MQ.'/restored.dmp') || is_file($MQ.'/twin.dmp'));
+    // One that does not say who it is shows up when both take the transfer.
+    $id = tb_both('-http,mqtt', array(), array('twin' => array('mute' =>
+        array('STATUS'), 'noabort' => true)));
+    assertFalse(tb_back_up($id));
+    assertSame('bad: Restore to', substr(tb_restore($id), 0, 15));
+    assertFalse(is_file($MQ.'/restored.dmp') || is_file($MQ.'/twin.dmp'));
+});
+
+test('a scan over mqtt leaves the password alone', function () {
+    global $addr;
+    // It has one of its own, and the default one does not open its page.
+    $id = tb_both('http,mqtt', array('password' => 'own'));
+    dbDeviceUpdate($id, null, null, null, 'own');
+    addTasmotaDevice($addr, 'admin', 'default', false, false, null, $ok, null,
+        'lamp');
+    assertTrue($ok);
+    assertCount(1, dbDevices());
+    assertSame('own', dbDeviceId($id)['password']);
+});
+
+test('what the broker has kept is not an answer', function () {
+    // Of another device that had this topic, and the right one answers now.
+    $old = array('stat/lamp/STATUS' => '{"Status":{"DeviceName":"Old",'.
+        '"Topic":"lamp"}}', 'stat/lamp/STATUS2' => '{"StatusFWR":{"Version":'.
+        '"9.5.0(tasmota)"}}', 'stat/lamp/STATUS5' => '{"StatusNET":{"Mac":'.
+        '"02:00:00:00:00:09","Hostname":"x"}}');
+    $id = tb_both('-http,mqtt', array(), array('kept' => $old));
+    assertTrue(tb_back_up($id));
+    assertSame('Lamp 15.1.0(tasmota)', dbBackupList($id)[0]['name'].' '.
+        dbBackupList($id)[0]['version']);
+    // Discovery takes the topic that answers now, in any order.
+    global $mqtt_found;
+    $net = function ($ip) {
+        return '{"StatusNET":{"IPAddress":"'.$ip.'","Mac":"02:00:00:00:00:01"}}';
+    };
+    $mqtt_found = array();
+    collectMQTTStatus5('stat/old/STATUS5', $net('10.0.0.1'), true);
+    collectMQTTStatus5('stat/new/STATUS5', $net('10.0.0.9'), true);
+    collectMQTTStatus5('stat/new/STATUS5', $net('10.0.0.1'), false);
+    collectMQTTStatus5('stat/new/STATUS5', $net('10.0.0.9'), true);
+    $quiet = new class {
+        public $idle = true;
+        public function subscribe($t) { }
+        public function publish($t, $m) { }
+        public function close() { }
+        public function proc($l) { return false; }
+    };
+    $found = getTasmotaMQTTScan($quiet, 'tasmotas', '', '', true);
+    $mqtt_found = array();
+    assertCount(1, $found);
+    assertSame('10.0.0.1 new', $found[0]['ip'].' '.$found[0]['topic']);
+});
+
+test('a topic is only given up when nobody is on it', function () {
+    foreach (array(array(array(), 'lamp'), array(array('mute' =>
+            array('STATUS')), 'evil')) as list($mqtt, $topic)) {
+        $id = tb_both('http,mqtt', array(), $mqtt);
+        tbKeepTopic($id, 'evil');
+        assertSame($topic, dbDeviceId($id)['topic']);
+    }
+    dbDeviceTopic($id, 'Evil');
+    assertSame('Evil', dbDeviceId($id)['topic']);
+    // A device that is turned away leaves nothing behind.
+    $id = tb_both('http,-mqtt', array('topic' => 'evil'));
+    addTasmotaDevice(str_replace('127.0.0.1', 'localhost',
+        dbDeviceId($id)['ip']), 'admin', '', true, false, 0, $ok);
+    assertSame('lamp', dbDeviceId($id)['topic']);
+});
+
+test('a backup over mqtt leaves the address alone', function () {
+    global $OTHER, $addr;
+    // Http can fail for a moment, and the list may have a name or the address
+    // of a vpn. A scan and a search over mqtt save a new one.
+    foreach (array('http,mqtt', 'mqtt,http') as $order) {
+        foreach (array(array('status' => 500), $OTHER) as $http) {
+            $id = tb_both($order, $http, array('ip' => '10.1.2.3'));
+            assertTrue(tb_back_up($id));
+            assertSame($addr, dbDeviceId($id)['ip'], $order);
+        }
+    }
+    foreach (array(array('IPAddress' => '10.0.0.1'), array('IPAddress' =>
+            '0.0.0.0', 'Ethernet' => array('IPAddress' => '10.0.0.1')))
+            as $net)
+        assertSame('10.0.0.1', mqttAddress($net));
+    assertSame('', mqttAddress(array('IPAddress' => '127.0.0.1')));
+});
+
+test('it goes on when the broker has hung up in between', function () {
+    global $DUMP;
+    // While the files went over http, nobody was listening then.
+    tb_both('-http,mqtt', array(), array('hangup' => 3));
+    $d = tbMqttDevice('lamp');
+    assertTrue($d->status() !== false);
+    sleep(3);
+    assertSame($DUMP, $d->download('secret'));
+    $d->close();
+});
+
+test('a transfer waits for the one before it', function () {
+    global $DUMP;
+    // A restore while the schedule runs, the device would drop both.
+    tb_both('-http,mqtt');
+    $other = fopen(TB_TMP.'/data/mqtt.lock', 'c');
+    assertTrue(flock($other, LOCK_EX | LOCK_NB));
+    $d = tbMqttDevice('lamp');
+    $d->seconds['wait'] = 1;
+    ini_set('error_log', TB_TMP.'/wait.log');
+    assertFalse(mqttTransfer('backup', array($d, 'download'), $d));
+    ini_restore('error_log');
+    assertSame('another transfer is still running', $d->why);
+    assertSame(array(), tb_asked());
+    fclose($other);
+    assertSame($DUMP, mqttTransfer('backup', array($d, 'download'), $d));
+    $d->close();
+    $other = fopen(TB_TMP.'/data/mqtt.lock', 'c');
+    assertTrue(flock($other, LOCK_EX | LOCK_NB), 'the lock was kept');
+    fclose($other);
+});
+
+test('what another transfer has left is not an answer', function () {
+    global $DUMP;
+    // Everybody on the topic gets the answers of the first one.
+    foreach (array(array(), array('stray' => true)) as $conf) {
+        tb_both('-http,mqtt', array(), $conf);
+        $second = tbMqttDevice('lamp');
+        $first = tbMqttDevice('lamp');
+        assertSame($DUMP, mqttTransfer('backup', array($first, 'download'),
+            $first));
+        $first->close();
+        assertSame($DUMP, mqttTransfer('backup', array($second, 'download'),
+            $second));
+        $second->close();
+    }
+});
+
+test('a transfer ends, whatever the device does', function () {
+    tb_both('-http,mqtt', array(), array('drip' => true));
+    $d = tbMqttDevice('lamp');
+    $d->seconds['down'] = 3;
+    $at = microtime(true);
+    assertFalse($d->download('secret'));
+    $d->close();
+    assertSame('it took too long', $d->why);
+    assertTrue(microtime(true) - $at < 15);
+});
+
+test('a broker that is down is asked once', function () {
+    $id = tb_both('mqtt,http');
+    $s = stream_socket_server('tcp://127.0.0.1:0');
+    $port = substr(strrchr(stream_socket_get_name($s, false), ':'), 1);
+    dbSettingsUpdate('mqtt_port', $port);
+    fclose($s);
+    ini_set('error_log', TB_TMP.'/down.log');
+    foreach (array(1, 2, 3) as $n)
+        assertTrue(tb_back_up($id), 'it has http too');
+    ini_restore('error_log');
+    assertCount(1, preg_grep('/no login at the broker/',
+        file(TB_TMP.'/down.log')));
+});
+
+tb_test_exit();

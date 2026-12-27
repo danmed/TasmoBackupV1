@@ -47,8 +47,8 @@ $auto = isset($settings['autoadd_scan']) && $settings['autoadd_scan']=='Y';
 $before = count(dbDevices());
 $rows = '';
 $new = 0;
-$types = array(); // address => what the scan saw there, and if it asked
-    // for the password
+$types = array(); // address => what the scan saw there, if it asked for the
+    // password, and its topic
 
 // Show the page before the search, which can take minutes.
 if (!headers_sent())
@@ -100,10 +100,16 @@ if ($task === 'scan' && $error === '') {
 
 if ($task === 'mqtt' && $error === '' && isset($mqtt)) {
     if(!isset($mqtt_topic)) $mqtt_topic=mqttGroupTopic();
-    foreach (getTasmotaMQTTScan($mqtt,$mqtt_topic,$user,$password,false) as $d)
+    foreach (getTasmotaMQTTScan($mqtt,$mqtt_topic,$user,$password,false) as $d) {
+        $types[$d['ip']] = array(null, true, $d['topic']);
+        // One of the list needs nothing else from this.
+        $id = dbDeviceFind(NULL, isset($d['mac']) ? $d['mac'] : '');
+        if ($id !== false)
+            tbKeepTopic($id, $d['topic']);
         tbFound($d['ip'], isset($d['name']) ? $d['name'] : '', 0,
             isset($d['version']) ? $d['version'] : '',
             isset($d['mac']) ? $d['mac'] : '', '');
+    }
 }
 
 if ($error === '' && $task !== '') {

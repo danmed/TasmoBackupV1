@@ -6,12 +6,13 @@ require_once(__DIR__.'/phpMQTT2.php');
 GLOBAL $mqtt_found;
 $mqtt_found=[];
 
-function setupMQTT($server, $port, $user, $password, &$answered=false)
+function setupMQTT($server, $port, $user, $password, &$answered=false, $keepalive=10)
 {
     // A broker drops the older of two clients with the same name, a scan
     // by hand would end the scheduled one.
     $mqtt = new phpMQTT($server, $port, 'TasmoBackup-'.
         bin2hex(random_bytes(4)));
+    $mqtt->keepalive = $keepalive;
 
     $connected = $mqtt->connect(true, NULL, $user, $password);
     $answered = $mqtt->answered;
@@ -24,7 +25,7 @@ function setupMQTT($server, $port, $user, $password, &$answered=false)
     return $mqtt;
 }
 
-function mqttFromSettings()
+function mqttFromSettings($keepalive=10)
 {
     global $settings;
 
@@ -32,7 +33,8 @@ function mqttFromSettings()
     $settings['mqtt_port'] = intval($settings['mqtt_port']) ?: 1883;
     return setupMQTT($settings['mqtt_host'], $settings['mqtt_port'],
         isset($settings['mqtt_user']) ? $settings['mqtt_user'] : '',
-        isset($settings['mqtt_password']) ? $settings['mqtt_password'] : '');
+        isset($settings['mqtt_password']) ? $settings['mqtt_password'] : '',
+        $answered, $keepalive);
 }
 
 /* The topic every device listens to. */
@@ -74,6 +76,25 @@ function mqttAddressAllowed($ip)
 }
 
 /*
+ * The address in the StatusNET block of an answer, or '' when it may not be
+ * contacted. An ipv6 only esp32 reports IPAddress 0.0.0.0 and has its address in
+ * IP6Global. One with only a cable has it in the Ethernet block.
+ *   src: tasmota_support/support_command.ino:1053-1064 @v15.1.0 and :1111
+ *        @v16.1.0
+ */
+function mqttAddress($net)
+{
+    $eth = isset($net['Ethernet']) ? $net['Ethernet'] : null;
+    foreach (array(tbStatusValue($net, array('IPAddress','IP')),
+            tbStatusValue($net, array('IP6Global')),
+            tbStatusValue($eth, array('IPAddress'))) as $v) {
+        if (mqttAddressAllowed($v))
+            return inet_ntop(inet_pton($v));
+    }
+    return '';
+}
+
+/*
  * Turns one device's collected STATUS replies into the ip / mac / name
  * triple the scan needs. Split out of getTasmotaMQTTScan so it can be
  * tested without a broker; $status is filled in by reference because
@@ -96,19 +117,8 @@ function mqttDeviceIdentity($found, $topic, &$status)
     $tmp = array();
     $status = $status + jsonTasmotaDecode($found['status5']);
     $net = isset($status['StatusNET']) ? $status['StatusNET'] : null;
-    // An ipv6 only esp32 reports IPAddress 0.0.0.0 and has its address
-    // in IP6Global. One with only a cable has it in the Ethernet block.
-    //   src: tasmota_support/support_command.ino:1053-1064 @v15.1.0
-    //        and :1111 @v16.1.0
-    $eth = isset($net['Ethernet']) ? $net['Ethernet'] : null;
-    foreach (array(tbStatusValue($net, array('IPAddress','IP')),
-            tbStatusValue($net, array('IP6Global')),
-            tbStatusValue($eth, array('IPAddress'))) as $v) {
-        if (mqttAddressAllowed($v)) {
-            $tmp['ip']=inet_ntop(inet_pton($v));
-            break;
-        }
-    }
+    if (($v=mqttAddress($net)) !== '')
+        $tmp['ip']=$v;
     if (($v=tbStatusValue($net, array('Mac'))) !== '')
         $tmp['mac']=$v;
     if(isset($found['status'])) {
@@ -214,6 +224,11 @@ function getTasmotaMQTTScan($mqtt,$topic,$user=false,$password=false,$slim=false
         (count($mqtt_found)?implode(', ', array_keys($mqtt_found)):'none'));
     $results=[];
     $seen=array();
+    // The broker keeps the answers of an old topic. The one that has just
+    // answered comes first, and is the one that counts.
+    uasort($mqtt_found, function ($a, $b) {
+        return (int)!empty($b['live']) - (int)!empty($a['live']);
+    });
     $end=time()+600;
     foreach($mqtt_found as $topic => $found) {
         // Reset per device. Without this one device's ip and mac leak
@@ -231,6 +246,7 @@ function getTasmotaMQTTScan($mqtt,$topic,$user=false,$password=false,$slim=false
             if (isset($seen[$tmp['ip']]))
                 continue;
             $seen[$tmp['ip']]=true;
+            $tmp['topic']=empty($found['live'])?'':mqttTopicPart($topic);
             tbDebug('mqtt', $topic.': usable, ip='.$tmp['ip'].' mac='.
                 (isset($tmp['mac'])?$tmp['mac']:'(none)').' name='.
                 (isset($tmp['name'])?$tmp['name']:'(none)'));
@@ -242,7 +258,8 @@ function getTasmotaMQTTScan($mqtt,$topic,$user=false,$password=false,$slim=false
                     break;
                 }
                 try {
-                    addTasmotaDevice($tmp['ip'], $user, $password,false,$status);
+                    addTasmotaDevice($tmp['ip'], $user, $password,false,$status,
+                        null,$ok,null,$tmp['topic']);
                 } catch (Throwable $e) {
                     // One message must not end the scheduled run.
                     tbLog('mqtt', $tmp['ip'].': '.$e->getMessage());
@@ -255,7 +272,7 @@ function getTasmotaMQTTScan($mqtt,$topic,$user=false,$password=false,$slim=false
             // device that answered STATUS but never STATUS5 is dropped
             // here without a word. STATUS5 is what carries the ip.
             tbDebug('mqtt', $topic.': answered ('.
-                implode('+', array_keys($found)).
+                implode('+', array_diff(array_keys($found), array('live'))).
                 ') but no STATUS5, so no ip address, skipping');
         }
     }
@@ -268,26 +285,312 @@ function getTasmotaMQTTScan($mqtt,$topic,$user=false,$password=false,$slim=false
  * One reply of a device, by its topic without the last part. A thousand
  * devices is more than anybody has, and a flood must not fill the memory.
  */
-function mqttCollect($topic, $msg, $part)
+function mqttCollect($topic, $msg, $part, $retained)
 {
     GLOBAL $mqtt_found;
 
     $name=substr($topic,0,(int)strrpos($topic,'/'));
-    if($name!=='' && (isset($mqtt_found[$name]) || count($mqtt_found)<1000))
-        $mqtt_found[$name][$part]=$msg;
+    if($name==='' || (!isset($mqtt_found[$name]) && count($mqtt_found)>=1000))
+        return;
+    // An answer from now replaces what the broker has kept, never the other way.
+    $live=!empty($mqtt_found[$name]['live']);
+    if($retained && $live)
+        return;
+    if(!$retained && !$live)
+        $mqtt_found[$name]=array('live'=>true);
+    $mqtt_found[$name][$part]=$msg;
 }
 
-function collectMQTTStatus($topic, $msg)
+function collectMQTTStatus($topic, $msg, $retained=false)
 {
-    mqttCollect($topic, $msg, 'status');
+    mqttCollect($topic, $msg, 'status', $retained);
 }
 
-function collectMQTTStatus2($topic, $msg)
+function collectMQTTStatus2($topic, $msg, $retained=false)
 {
-    mqttCollect($topic, $msg, 'status2');
+    mqttCollect($topic, $msg, 'status2', $retained);
 }
 
-function collectMQTTStatus5($topic, $msg)
+function collectMQTTStatus5($topic, $msg, $retained=false)
 {
-    mqttCollect($topic, $msg, 'status5');
+    mqttCollect($topic, $msg, 'status5', $retained);
+}
+
+/* The layouts a topic can have, the one of the settings and the usual two. */
+function mqttFormats()
+{
+    global $settings;
+
+    return array_values(array_unique(array_filter(array(
+        isset($settings['mqtt_topic_format']) ? $settings['mqtt_topic_format']
+            : '', '%prefix%/%topic%', '%topic%/%prefix%'), 'strlen')));
+}
+
+/* The topic of a device out of the one it has answered on, or ''. */
+function mqttTopicPart($stat)
+{
+    foreach (mqttFormats() as $format)
+        if (preg_match('/^'.str_replace(array('%prefix%', '%topic%'),
+                array('stat', '([^\/+#]+)'), preg_quote($format, '/')).'$/D',
+                $stat, $m))
+            return $m[1];
+    return '';
+}
+
+/*
+ * One Tasmota on the broker. It is asked in every layout a topic can have until
+ * it has answered in one of them.
+ */
+class tbMqttTasmota
+{
+    const TWO = 'two devices answer on this topic';
+
+    public $topic;
+    public $why = ''; // what the device or the broker said against it
+    // For a transfer, and for the one before it.
+    public $seconds = array('down' => 120, 'up' => 300, 'wait' => 120);
+    private $mqtt;
+    private $cmnd = array(); // where to ask, by where the answer comes
+    private $inbox = array();
+    private $deadline = INF; // for all steps of a transfer together
+
+    public function __construct($mqtt, $topic)
+    {
+        $this->mqtt = $mqtt;
+        $this->topic = $topic;
+        $listen = array();
+        foreach (mqttFormats() as $format) {
+            $at = function ($prefix) use ($format, $topic) {
+                return str_replace(array('%prefix%', '%topic%'),
+                    array($prefix, $topic), $format).'/';
+            };
+            $this->cmnd[$at('stat')] = $at('cmnd');
+            // What the broker has kept can be from another device.
+            $listen[$at('stat').'+'] = array('qos' => 0,
+                'function' => function ($topic, $msg, $retained=false) {
+                    if (!$retained)
+                        $this->inbox[] = array($topic, $msg);
+                });
+        }
+        $mqtt->subscribe($listen);
+    }
+
+    public function close()
+    {
+        $this->mqtt->close();
+    }
+
+    /* The whole topic it answers on, as discovery has it. */
+    public function at()
+    {
+        return rtrim((string)key($this->cmnd), '/');
+    }
+
+    /*
+     * Sends a command and gives every message that comes to $take, with the
+     * last part of its topic, until that returns something. Then it listens for
+     * $more seconds, for a second device. Null when time is up.
+     */
+    private function ask($command, $payload, $seconds, $take, $more=0)
+    {
+        // The broker may have hung up while the files went over http. The
+        // first call notices, the second one connects again. What is waiting
+        // here is from the transfer of somebody else, that is read away.
+        for ($i = 0; $i < 2 || !$this->mqtt->idle && $i < 1000; $i++)
+            if ($this->mqtt->proc(false) === false) {
+                $this->why = 'the broker is gone';
+                return null;
+            }
+        $this->inbox = array();
+        foreach ($this->cmnd as $to)
+            $this->mqtt->publish($to.$command, $payload);
+        $end = min(microtime(true) + $seconds, $this->deadline);
+        $got = null;
+        while (true) {
+            while ($this->inbox) {
+                list($topic, $msg) = array_shift($this->inbox);
+                $at = strrpos($topic, '/') + 1;
+                $new = $take(substr($topic, $at), $msg);
+                if ($new === null)
+                    continue;
+                if ($more <= 0)
+                    $this->inbox = array();
+                else if ($got === null)
+                    $end = microtime(true) + $more;
+                $got = $new;
+                $this->cmnd = array_intersect_key($this->cmnd,
+                    array(substr($topic, 0, $at) => true));
+            }
+            if ($got !== null && ($more <= 0 || microtime(true) > $end))
+                return $got;
+            if (microtime(true) > $end) {
+                $this->why = microtime(true) > $this->deadline
+                    ? 'it took too long' : 'no answer to '.$command;
+                return null;
+            }
+            if ($this->mqtt->proc(false) === false) {
+                $this->why = 'the broker is gone';
+                return null;
+            }
+            if ($this->mqtt->idle && !$this->inbox)
+                usleep(20000);
+        }
+    }
+
+    /* The same as getTasmotaStatus() has over http, or false. */
+    public function status($seconds=10)
+    {
+        $this->deadline = INF;
+        $got = $macs = array();
+        $done = $this->ask('STATUS', '0', $seconds, function ($part, $msg) use (&$got,
+                &$macs) {
+            if (!in_array($part, array('STATUS', 'STATUS2', 'STATUS5')))
+                return null;
+            $got[$part] = (array)jsonTasmotaDecode($msg);
+            if ($part === 'STATUS5')
+                $macs[tbStatusValue(isset($got[$part]['StatusNET'])
+                    ? $got[$part]['StatusNET'] : null, array('Mac'))] = true;
+            return count($macs) > 1 ? self::TWO
+                : (count($got) === 3 ? true : null);
+        }, 2);
+        if ($done !== true) {
+            if (is_string($done)) {
+                $this->why = $done;
+                tbLog('mqtt', $this->topic.': '.$done);
+            } else
+                tbDebug('mqtt', $this->topic.': '.$this->why);
+            return false;
+        }
+        $status = array_merge(array(), ...array_values($got));
+        return isset($status['Status'], $status['StatusFWR'],
+            $status['StatusNET']) ? $status : false;
+    }
+
+    /*
+     * One step of a transfer. Returns the answer that has all of $keys, true
+     * for the one word $done, or false with the reason in $why. The first step
+     * waits for a second device that takes it too.
+     */
+    private function step($command, $payload, $keys, $done='', $first=false)
+    {
+        $started = 0;
+        $got = $this->ask($command, $payload, 15, function ($part, $msg) use (
+                $command, $payload, $keys, $done, &$started) {
+            $a = json_decode($msg, true);
+            if (!is_array($a))
+                return null;
+            if (isset($a['Command']) && $part === 'RESULT')
+                return 'it does not know the command'; // Unknown, or Error
+            if (strcasecmp($part, $command) !== 0)
+                return null;
+            $word = tbStatusValue($a, array($command));
+            if (strcasecmp($word, 'Started') === 0)
+                return ++$started > 1 ? self::TWO : null;
+            // The last word of the transfer before can come after the 0.
+            if ($word !== '')
+                return strcasecmp($word, $done) === 0 ? true
+                    : ($payload === '0' ? null : $word);
+            return $keys && $started < 2 && count(array_intersect_key($a,
+                array_flip($keys))) === count($keys) ? $a : null;
+        }, $first ? 1 : 0);
+        if ($got === null)
+            return false;
+        if (is_string($got)) {
+            $this->why = $got;
+            return false;
+        }
+        return $got;
+    }
+
+    private function start($command, $password, $more)
+    {
+        // One that was cut off is still open on the device, and it answers
+        // the next start with the rest of that.
+        if (!$this->step($command, '0', array(), 'Aborted'))
+            return false;
+        $a = $this->step($command, json_encode(array('Password' => $password,
+            'Type' => 2) + $more, JSON_UNESCAPED_SLASHES |
+            JSON_UNESCAPED_UNICODE), array('Id', $more ? 'MaxSize' : 'Size'),
+            '', true);
+        if ($a === false && $this->why === self::TWO)
+            foreach ($this->cmnd as $to)
+                $this->mqtt->publish($to.$command, '0');
+        return $a;
+    }
+
+    /* The settings, as in a .dmp file, or false. */
+    public function download($password)
+    {
+        $this->deadline = microtime(true) + $this->seconds['down'];
+        $file = $this->start('FILEDOWNLOAD', $password, array());
+        if ($file === false)
+            return false;
+        $size = intval($file['Size']);
+        $data = '';
+        while ($size > 0 && $size <= TB_MAX_FILE && strlen($data) < $size) {
+            $a = $this->step('FILEDOWNLOAD', '', array('Id', 'Data'));
+            if ($a === false)
+                return false;
+            $part = base64_decode((string)$a['Data'], true);
+            if ($a['Id'] !== $file['Id'] || (string)$part === '')
+                break;
+            $data .= $part;
+        }
+        $a = $this->step('FILEDOWNLOAD', '', array('Id', 'Md5'));
+        if ($a === false)
+            return false;
+        if (strlen($data) === $size && $size > 0 &&
+                strcasecmp((string)$a['Md5'], md5($data)) === 0)
+            return $data;
+        $this->why = 'the settings did not arrive as a whole';
+        return false;
+    }
+
+    /* Restores them. The device checks the sum before it takes them. */
+    public function upload($password, $data)
+    {
+        $this->deadline = microtime(true) + $this->seconds['up'];
+        $id = random_int(1, 255);
+        $a = $this->start('FILEUPLOAD', $password, array('File' => 'config.dmp',
+            'Id' => $id, 'Size' => strlen($data)));
+        for ($at = 0; $a !== false && $at < strlen($data); $at += $max) {
+            // Not too long for the topic, and never nothing.
+            $max = min(max(intval($a['MaxSize']), 16), 4096);
+            $a = $this->step('FILEUPLOAD', json_encode(array('Id' => $id,
+                'Data' => base64_encode(substr($data, $at, $max))),
+                JSON_UNESCAPED_SLASHES), array('Id', 'MaxSize'));
+        }
+        return $a !== false && $this->step('FILEUPLOAD', json_encode(array(
+            'Id' => $id, 'Md5' => md5($data))), array(), 'Done') === true;
+    }
+}
+
+/*
+ * Runs a transfer with the password the devices have on the broker, and then
+ * without one, a broker that lets everybody in does not need it. A device can do
+ * one at a time and drops it when the next one starts, so they take turns.
+ */
+function mqttTransfer($what, $run, $device)
+{
+    global $settings;
+
+    $password = '';
+    foreach (array('mqtt_password', 'mqtt_device_password') as $name)
+        if (isset($settings[$name]) && $settings[$name] !== '')
+            $password = $settings[$name];
+    $got = false;
+    if (tbLock('mqtt', true, $device->seconds['wait'])) {
+        try {
+            $got = $run($password);
+            if ($got === false && $password !== '' && $device->why === 'Error 1')
+                $got = $run('');
+        } finally {
+            tbLock('mqtt', false);
+        }
+    } else
+        $device->why = 'another transfer is still running';
+    if ($got === false)
+        tbLog($what, $device->topic.' over mqtt: '.($device->why === 'Error 1'
+            ? 'the device has another mqtt password' : $device->why));
+    return $got;
 }

@@ -405,6 +405,26 @@ function tbRunBackup($devices)
     return array($ok, $lines ? $lines : t('This device is not in the list.'));
 }
 
+/*
+ * Whether this is the second Restore within ten minutes while the same
+ * unknown device answers. The first one only asks.
+ */
+function tbRestoreConfirmed($id, $mac)
+{
+    global $settings;
+
+    $want = intval($id).' '.dbNormalizeMac($mac);
+    $asked = explode(' ', isset($settings['restore_asked'])
+        ? $settings['restore_asked'] : '0', 2);
+    if (isset($asked[1]) && $asked[1] === $want &&
+            abs(time() - intval($asked[0])) < 600) {
+        dbSettingsUpdate('restore_asked', '');
+        return true;
+    }
+    dbSettingsUpdate('restore_asked', time().' '.$want);
+    return false;
+}
+
 function tbMovedText($id, $ip)
 {
     return sprintf(t('%1$s now has the address %2$s, so nothing was done.'),

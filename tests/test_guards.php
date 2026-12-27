@@ -280,8 +280,28 @@ test('a new board is this device when the user says so', function () {
     $file = TB_TMP.'/data/backups/board.dmp';
     file_put_contents($file, 'config');
     dbNewBackup($id, 'Tasmota', '1.0', '2026-01-01 00:00:00', 1, $file);
-    tb_web('listbackups.php', array('id' => $id, 'task' => 'restorebackup',
-        'backupid' => dbBackupList($id)[0]['id']));
+    $restore = array('id' => $id, 'task' => 'restorebackup',
+        'backupid' => dbBackupList($id)[0]['id']);
+    // The first one asks, it can be somebody else's device.
+    foreach (array(0, 700) as $ago) {
+        if ($ago)
+            dbSettingsUpdate('restore_asked', (time() - $ago).' '.$id.
+                ' 02:00:00:00:00:01');
+        tb_stub_clear_requests();
+        $html = tb_web('listbackups.php', $restore);
+        assertTrue(strpos($html, 'choose Restore again') !== false);
+        assertTrue(strpos($html, 'MAC address: 02:00:00:00:00:01') !== false);
+        assertCount(0, preg_grep('#/(rs|u2)#', tb_stub_requests()));
+        assertSame('02:00:00:00:00:09', dbDeviceId($id)['mac']);
+    }
+    // Yet another device answers now.
+    tb_stub_set(array('mac' => '02:00:00:00:00:07', 'hostname' => 'x'));
+    assertTrue(strpos(tb_web('listbackups.php', $restore),
+        'choose Restore again') !== false);
+    tb_stub_set(array('mac' => '02:00:00:00:00:01', 'hostname' => 'first'));
+    tb_web('listbackups.php', $restore);
+    assertSame('02:00:00:00:00:09', dbDeviceId($id)['mac']);
+    tb_web('listbackups.php', $restore);
     assertSame('02:00:00:00:00:01', dbDeviceId($id)['mac']);
     assertSame(array(0, 1, array()), backupAll());
 

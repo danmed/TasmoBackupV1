@@ -1846,8 +1846,9 @@ function tbMakeFolder($dir)
 
 /*
  * Who answers at the address of a device: its mac, hostname and version, and
- * in 'other' its row when that is another one of the list. False when nobody
- * answers.
+ * in 'other' its row when that is another one of the list. 'unknown' says that
+ * it is in no list and has neither the mac nor a name of this device. False
+ * when nobody answers.
  */
 function tbWhoAnswers($device)
 {
@@ -1867,7 +1868,11 @@ function tbWhoAnswers($device)
     statusIdentity($status, $device['type'], $name, $version, $mac, $hostname);
     $id = tbOwner($device, $mac, $hostname);
     return array('mac' => $mac, 'hostname' => $hostname,
-        'version' => $version, 'other' => $id === false ||
+        'version' => $version,
+        'unknown' => $id === false && dbNormalizeMac($mac) !== '' &&
+            (string)$device['mac'].$device['hostname'] !== '' &&
+            !tbSameName($name, $device),
+        'other' => $id === false ||
         $id === intval($device['id']) ? false : dbDeviceId($id));
 }
 

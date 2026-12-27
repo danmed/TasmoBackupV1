@@ -102,9 +102,7 @@ test('redaction leaves a credential-free url untouched', function () {
     assertSame($clean, tbRedact($clean));
 });
 
-test('a real logged request never contains the password', function () {
-    // The end to end property: not just that tbRedact works, but that
-    // the logging path actually applies it.
+test('the line about a request goes through the redaction', function () {
     global $settings;
     $settings['debug'] = 'Y';
     $out = tb_capture_log(function () {

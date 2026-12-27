@@ -430,9 +430,13 @@ class tbMqttTasmota
                 $this->cmnd = array_intersect_key($this->cmnd,
                     array(substr($topic, 0, $at) => true));
             }
-            if ($got !== null && ($more <= 0 || microtime(true) > $end))
+            // Not while there is something to read. A busy machine can be late,
+            // and the answer of a second device waits there.
+            $late = microtime(true) - $end;
+            $over = $late > 0 && $this->mqtt->idle || $late > 10;
+            if ($got !== null && ($more <= 0 || $over))
                 return $got;
-            if (microtime(true) > $end) {
+            if ($over) {
                 $this->why = microtime(true) > $this->deadline
                     ? 'it took too long' : 'no answer to '.$command;
                 return null;

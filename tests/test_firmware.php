@@ -553,6 +553,21 @@ function () {
     });
     assertSame('.json', substr($file, -5));
     assertTrue(strpos($said, 'more than 1000 files') !== false, $said);
+    // It does not push out the last one that has files.
+    $d = dbDevices()[0];
+    foreach (array('*' => 1, '' => 1, 'none' => 0) as $where => $keeps) {
+        tb_obk(array('obk_mac' => '02:00:00:00:00:02', 'obk_files' => array(),
+            'obk_lists' => $where === 'none' ? array() : array($where =>
+            base64_encode($where === '' ? '{"dir":"","content":[{"error":-5}]}'
+            : json_encode($list)))));
+        $d = dbDevices()[0];
+        $zip = TB_TMP.'/data/backups/obk.zip';
+        file_put_contents($zip, 'x');
+        dbNewBackup($d['id'], 'obk', '1', '2026-01-01 00:00:00', 1, $zip, '', 2);
+        assertFalse(backupSingle($d['id'], $d['name'], $d['ip'], 'admin', '', 2,
+            $other, $info));
+        assertSame($keeps, (int)($info['full'] > 0), $where);
+    }
     assertTrue(count(tb_paths()) < 510, count(tb_paths()).' requests');
 });
 

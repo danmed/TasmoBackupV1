@@ -399,9 +399,11 @@ function tbRunBackup($devices)
             $lines[] = tbStrangerText($d, $at);
         else
             $lines[] = sprintf($failed ? t('%s: backup failed')
-                : ($info['full'] && $info['over'] === 'mqtt'
+                : (!$info['full'] ? t('%s: backed up')
+                : ($info['over'] === 'mqtt'
                 ? t('%s: backed up without its files, they need HTTP')
-                : t('%s: backed up')), $d['name']).($failed && $info['why']
+                : t('%s: backed up without its files'))),
+                $d['name']).($failed && $info['why']
                 ? ' ('.implode('; ', $info['why']).')' : '');
         $ok = $ok && !$failed;
     }
@@ -481,12 +483,13 @@ function tbRestoreBy($device, $backup, $mqtt, &$again, &$stranger, &$yes)
         return array(false, tbMovedText($who['other']['id'], $device['ip'],
             $at));
     $mac = $who === false ? '' : dbNormalizeMac($who['mac']);
-    $asked = $who !== false && $who['unknown'] &&
-        in_array($mac, tbRestoreAsked($id), true);
+    $unknown = $who === false ? $mqtt === null : $who['unknown'];
+    $asked = $unknown && in_array($mac, tbRestoreAsked($id), true);
     if ($asked)
         $yes[] = $mac;
-    if ($who !== false && $who['unknown'] && !$asked) {
-        // A new board, or a device that got the address by chance.
+    if ($unknown && !$asked) {
+        // A new board, or a device that got the address by chance. Or one that
+        // does not say who it is, a restore can still be what it needs.
         $stranger = $mac;
         return array(false, array_merge($mac === ''
             ? array(sprintf(t('%s: Device not responding to status '.

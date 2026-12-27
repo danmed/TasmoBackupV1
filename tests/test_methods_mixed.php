@@ -104,6 +104,9 @@ test('nor does one over http whose list of files did not come', function () {
             "update devices set lastbackup = '2026-01-03 00:00:00'");
         assertSame(array(0, 1, array()), backupAll());
         assertCount($http ? 2 : 1, dbBackupList($id));
+        assertSame('good: '.dbDeviceId($id)['name'].': backed up'.
+            ($http ? ' without its files' : ''), tb_note_kind(tb_web(
+            'index.php', array('task' => 'singlebackup', 'id' => $id))));
     }
     // A locked one is not counted anyway.
     $id = tb_both('-http,mqtt');
@@ -165,6 +168,14 @@ test('who has the address of another device is still found', function () {
             'x');
         assertSame(array(1, 2, array('Lamp')), backupAll(), $order);
         assertSame($addr, dbDeviceId(dbDeviceFind(null, $OTHER['mac']))['ip']);
+    }
+    // The lamp has moved to the address of X, and its own backup goes over MQTT.
+    foreach (array('http,mqtt', 'mqtt,http') as $order) {
+        $id = tb_both($order, array(), array(), array('ip' => '127.0.0.1:1'));
+        dbDeviceAdd('X', $addr, '15.1.0(tasmota)', '', $OTHER['mac'], 0, 'x');
+        assertSame(array(1, 2, array('X')), backupAll(), $order);
+        assertSame($addr, dbDeviceId($id)['ip'], $order);
+        assertCount(1, dbBackupList($id));
     }
     // Old firmware leaves the end of a long answer out.
     tb_both('mqtt,http', array('truncate' => true) + $OTHER);

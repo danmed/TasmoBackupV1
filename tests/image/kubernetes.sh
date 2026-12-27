@@ -50,6 +50,8 @@ kubeadmConfigPatches:
     kind: KubeletConfiguration
     localStorageCapacityIsolation: false
 YAML
+    # One of a run that could not take it away.
+    "$KIND" delete cluster --name "$name" >> "$log" 2>&1 || true
     if ! "$KIND" create cluster --name "$name" --config "$OUT/$name.yaml" --wait 120s >> "$log" 2>&1 ||
             ! "$KIND" load docker-image "$IMAGE" --name "$name" >> "$log" 2>&1; then
         fail "the cluster did not start"; tail -5 "$log"

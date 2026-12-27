@@ -1,8 +1,23 @@
 ##v2.00.01
+* Back up and restore a Tasmota over MQTT too, off by default, with HTTP and MQTT in the order you want
+* Add access rules under Settings > Advanced, off by default, that only let the proxy in, by its address or a header, and in Home Assistant only some user groups
+* The theme keeps working in Home Assistant 2027.12, which no longer sends the header it used
+* A backup that fails says why, on the page and in the log
+* A backup that had to do without the files of the device says so
 * A scan sends the device password only to something that asks for it like a Tasmota or an OpenBeken, before it went to every address in the range
 * A device that still answers at its old address stays there, and the old address is asked without the password first
 * A device that is listed by its name keeps it when a scan or a backup of all devices finds its address
-* Ask before a restore to a device that is not in the list
+* Ask before a restore to a device that is not in the list, or does not say who it is
+* The browser keeps the order of the lists again
+* With Add new devices automatically on, a search lists what it found and which devices have a new address
+* An old message on the broker no longer changes the saved password of a device
+* An OpenBeken backup without its files no longer pushes out the last one that has them
+* A restore sends nothing when the temporary folder is full, it could send half of it
+* Two backups of a device in the same second get a file each
+* Fix the update of the database on systems with an SQLite older than 3.27, such as RHEL 8 and its clones
+* Show which choice has the keyboard focus
+* A request with a list where a text belongs no longer ends in an empty error page
+* No request to GitHub for each device page when the backup folder cannot be written
 * Keep the saved PIN of a WLED when a scan finds it again
 * Show the row at work while a backup or a restore from its menu runs
 * Refuse an address that cannot be one, and use 1883 when the MQTT port is empty
@@ -11,10 +26,7 @@
 * Fix every page staying English on systems without an installed locale, such as Debian 13, Ubuntu 24.04, Fedora and Arch
 * The gettext extension of PHP is not needed any more
 * Close the whole data folder in the .htaccess, the backup folder can have another name
-* Back up and restore a Tasmota over MQTT too, off by default, with HTTP and MQTT in the order you want
-* Add access rules under Settings > Advanced, off by default, that only let the proxy in, by its address or a header, and in Home Assistant only some user groups
-* The theme keeps working in Home Assistant 2027.12, which no longer sends the header it used
-* Most of these are from Michael Geiger
+* Michael Geiger found the scan problem and many of the others, and sent the fixes
 ##v2.00.00
 * New interface, simpler and made for phones too, with new light and dark colors
 * Follow the Home Assistant theme when running as its app, custom themes included

@@ -68,4 +68,25 @@ test('devices are added over mqtt when http is off', function () {
         assertSame($topic, mqttTopicPart($at), $at);
 });
 
+test('a device that does not say who it is gets no restore by itself',
+function () {
+    // It answers nothing for a moment, and takes an upload a second later.
+    $sent = function () {
+        return preg_grep('#(/rs|/u2)#', tb_stub_requests());
+    };
+    $id = tb_both('http,-mqtt', array('status' => 500, 'u2' => 200));
+    $said = tb_restore($id);
+    assertTrue(strpos($said, 'bad: Lamp: Device not responding to status '.
+        'request.') === 0 && strpos($said, 'choose Restore again') !== false,
+        $said);
+    assertCount(0, $sent());
+    // It can still be what a broken one needs.
+    assertTrue(strpos(tb_restore($id), 'good: Restore sent') === 0);
+    assertCount(2, $sent());
+    // The other method needs no question when it knows who is there.
+    $id = tb_both('http,mqtt', array('status' => 500, 'u2' => 200));
+    assertTrue(strpos(tb_restore($id), 'good: Restore sent') === 0);
+    assertCount(0, $sent());
+});
+
 tb_test_exit();

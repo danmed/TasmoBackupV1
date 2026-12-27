@@ -463,7 +463,8 @@ test('a message about a device in the list asks it only when needed',
 function () {
     global $addr, $db_handle;
     $status = json_decode(tb_status(array('DeviceName' => 'New')), true);
-    foreach (array('' => 0, 'old' => 1) as $saved => $asked) {
+    // The page, and who it is before its password in the list changes.
+    foreach (array('' => 0, 'old' => 2) as $saved => $asked) {
         $id = tb_device();
         $db_handle->prepare('update devices set mac = ?, password = ?')
             ->execute(array('02:00:00:00:00:01', $saved));

@@ -111,6 +111,20 @@ use ($ip) {
             'has moved here from 127.0.0.1:1.</div>') !== false, $range);
         assertSame($ip, dbDevices()[0]['ip']);
     }
+    // Other web servers are no devices, also not when they name one.
+    foreach (array(array('redirect' => '/index.html'), array('body' => 'x'))
+            as $conf) {
+        tb_reset_devices();
+        $html = tb_scan(preg_replace('/15$/', '14-16', $ip), $conf)[2];
+        assertFalse(strpos($html, 'class="note'), json_encode($conf));
+        assertCount(0, dbDevices());
+    }
+    // One device is one, whatever it is called.
+    tb_reset_devices();
+    list($title, , $html) = tb_scan(preg_replace('/15$/', '14-16', $ip),
+        array('called' => 'WLED strip'));
+    assertSame('1 device added', $title);
+    assertSame(1, substr_count($html, '15: Kitchen Light'));
     dbSettingsUpdate('autoadd_scan', 'N');
 });
 

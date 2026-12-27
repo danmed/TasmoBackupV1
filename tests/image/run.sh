@@ -221,8 +221,11 @@ upgrade() {
         $GLOBALS["settings"]["amount"] === "33" &&
         $GLOBALS["settings"]["schema_version"] == TB_SCHEMA_VERSION ? 0 : 1);'
     check "the old backup downloads" downloads "$at" "$new"
+    # Before 2.00.00 the database had no number.
+    local schema=0
+    [ "$tag" != 2.00.00 ] || schema=6
     [ "$kind" = mysql ] || check "a copy of the old database was kept" docker exec "$RUN-$new" sh -c \
-        'ls /var/www/html/data/ | grep -q -- "-schema0-.*sqlite3$"'
+        "ls /var/www/html/data/ | grep -q -- '-schema$schema-.*sqlite3\$'"
     check "a new backup works" php "$new" '$d = dbDevices();
         exit(backupSingle($d[0]["id"], $d[0]["name"], $d[0]["ip"], "admin", "") ? 1 : 0);'
     docker restart -t 5 "$RUN-$new" >/dev/null
@@ -241,6 +244,9 @@ up_106_mysql() { upgrade 1.06 mysql; }
 up_108_mysql() { upgrade 1.08 mysql; }
 up_106_ha()    { upgrade 1.06 ha; }
 up_108_ha()    { upgrade 1.08 ha; }
+up_200()       { upgrade 2.00.00 sqlite; }
+up_200_mysql() { upgrade 2.00.00 mysql; }
+up_200_ha()    { upgrade 2.00.00 ha; }
 
 # --- start modes -----------------------------------------------------
 
@@ -324,6 +330,9 @@ start_late_mysql() {
     sleep 20
     start "$s" --network "$RUN-v4" --network-alias "$s" -e MARIADB_ROOT_PASSWORD="$PW" -e MARIADB_DATABASE=late \
         "$DB" --innodb-buffer-pool-size=16M
+    # On a busy machine mysql alone can take minutes. While it sets itself up it
+    # listens on no port.
+    until_ok 100 docker exec "$RUN-$s" mariadb-admin -h 127.0.0.1 -uroot "-p$PW" ping || fail "mysql did not start"
     check "healthy once mysql is there" until_ok 40 healthy "$CASE"
     check "the log says what it waits for" logged "$CASE" 'waiting up to 60 seconds for mysql'
     check "the web page" page "$CASE"

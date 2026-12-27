@@ -21,6 +21,8 @@
  *   password     when set, everything but the right http login gets 401
  *   delay        seconds before / and /cm are answered
  *   gzip         when true, / comes compressed, as WLED always sends it
+ *   redirect     where / sends everybody, as other web servers do
+ *   called       more text on that page
  *   raw_name     a friendly name put into the reply as it is
  *   truncate     when true, the Status 0 reply ends in the middle
  *   kind         'wled' or 'openbeken' switches / and /json away from
@@ -416,6 +418,11 @@ if ($path === '/') {
         header('Location: /index');
         return;
     }
+    if (isset($conf['redirect'])) {
+        http_response_code(302);
+        header('Location: '.$conf['redirect']);
+        return;
+    }
     // what a scan sees, it only looks for the marker word
     if ($conf['status'] != 200)
         return tb_stub_fail($conf['status']);
@@ -443,6 +450,7 @@ if ($path === '/') {
     $kind = isset($conf['kind']) && $conf['kind'] === 'wled'
         ? 'WLED' : 'Tasmota';
     echo '<html><head><title>'.$kind.'</title></head><body>'.
+        (isset($conf['called']) ? $conf['called'] : '').
         $kind.'</body></html>';
     return;
 }

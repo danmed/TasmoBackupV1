@@ -383,4 +383,37 @@ test('#106 the pictures in the readme are ours and are there', function () {
     }
 });
 
+test('a list in place of a text is no error', function () {
+    // name[]=x, php makes a list of it.
+    $id = tb_device();
+    foreach (array('index.php', 'listbackups.php?id='.$id, 'scan.php',
+            'settings.php') as $page)
+        foreach (array('task', 'ip', 'name', 'password', 'user', 'range',
+                'command', 'id', 'mqtt_host', 'backup_folder') as $field) {
+            tb_web($page, array($field => array('x')) + ($field === 'task'
+                ? array() : array('task' => $page === 'scan.php' ? 'scan'
+                : 'discover')), array(), $code);
+            assertSame(200, $code, $page.' '.$field);
+        }
+    tb_web('listbackups.php?id[]='.$id, null, array(), $code);
+    assertTrue($code < 500, 'code '.$code);
+    // What is picked in a list still comes as one.
+    tb_web('index.php', array('task' => 'deleteselected', 'ids' => array($id)));
+    assertCount(0, dbDevices());
+});
+
+test('the versions of Tasmota are only asked for when they can be kept',
+function () {
+    if (function_exists('posix_getuid') && posix_getuid() === 0) {
+        echo "       root can write everywhere, not tested\n";
+        return;
+    }
+    $GLOBALS['settings']['backup_folder'] = $dir = TB_TMP.'/locked/';
+    mkdir($dir, 0555);
+    $start = microtime(true);
+    assertSame(array(), getGithubTasmotaReleaseData());
+    assertTrue(microtime(true) - $start < 0.5);
+    rmdir($dir);
+});
+
 tb_test_exit();

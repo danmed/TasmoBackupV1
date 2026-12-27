@@ -134,7 +134,7 @@ table.t { width: 100%; border-collapse: collapse; margin: 0 !important; }
 .sw:checked { background: var(--tb-accent); border-color: var(--tb-accent); } .sw:checked::after { inset-inline-start: 21px; background: var(--tb-on-accent); }
 .seg { display: flex; width: 100%; border: 1px solid var(--tb-line); border-radius: 8px; padding: 3px; background: var(--tb-bg); }
 .seg label { flex: 1; text-align: center; border-radius: 6px; padding: 5px 4px; color: var(--tb-muted); cursor: pointer; font-size: 14px; }
-.seg input { position: absolute; opacity: 0; } .seg label:has(:checked) { background: var(--tb-surface); color: var(--tb-text); box-shadow: 0 0 0 1px var(--tb-line); }
+.seg input { position: absolute; opacity: 0; } .seg label:has(:focus-visible) { outline: 2px solid var(--tb-accent); outline-offset: 2px; } .seg label:has(:checked) { background: var(--tb-surface); color: var(--tb-text); box-shadow: 0 0 0 1px var(--tb-line); }
 .unit { display: flex; align-items: center; gap: 9px; color: var(--tb-muted); } .unit .in { width: 84px; }
 
 dialog { width: min(480px, calc(100vw - 24px)); padding: 0; border: 1px solid var(--tb-line); border-radius: 14px; background: var(--tb-solid); color: var(--tb-text); box-shadow: 0 24px 70px rgb(0 0 0 / .35); }

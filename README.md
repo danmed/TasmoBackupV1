@@ -2,61 +2,13 @@
 Backup the configs of all your Tasmota devices
 
 # Latest Changes
-* a backup that fails says why, on the page and in the log
-* the browser keeps the order of the lists again
-* a search that adds devices by itself lists what it found, and which ones have a new address
-* a scan sends the device password only to something that asks for it like a tasmota or an openbeken, it went to every address before
-* every language works without an installed locale and without the gettext extension
-* new interface for 2.0, made for phones too, light and dark, one page per device
-* new small image with alpine and php 8.5, no 32-bit arm and i386, see Upgrading to 2.0 below
-* works with only ipv4, only ipv6 or both, as any user, read only, and in kubernetes
-* all 28 languages are on
-* add a device by its address or name, ipv6 too
-* back up the led maps and palettes of wled, the files, flags and channel types of openbeken, and more files of tasmota32
-* fix tasmota 16.1 and wled 16.1 refusing devices that are listed by a full dns name
-* an openbeken restore brings the startup command back and reboots the device
-* fix restores with berry scripts always failing on tasmota 9.3 to 13.3
-* the firmware upgrade link of a tasmota opens the upgrade page, it used to start the upgrade
-* fix saving and backing up while a run over all devices is going, it said database is locked
-* fix security problems reported by Michael Geiger, scripts in device names, backup files outside the backup folder, passwords sent to any address from mqtt
-* stop serving the data directory and block posts from other web sites
-* mqtt discovery only contacts private and link-local addresses, add a setting to allow public ones
-* add ipv6 device addresses
-* remove google analytics
-* fix delete, edit and backup acting on the wrong device when two share an ip
-* fix wled backups of 0.13.0 and 0.13.1, and empty answers stored as good backups
-* fix ip scan missing tasmota before 5.10.0
-* add openbeken support, discovered by scan and backed up via its own api
-* backup and restore tasmota32 berry scripts alongside the config
-* add checkboxes with select-all for bulk delete, download and send-command
-* bulk download produces one zip holding the latest backup of each device
-* add backup locking, a locked backup is never deleted until unlocked
-* scheduled pruning skips locked backups
-* add debug logging setting, logs http, mqtt, scan, backup and restore
-* fix downloads always named .dmp, now follows the stored file type
-* fix duplicate devices created when a device's ip changed (now matched by mac, then hostname, then ip)
-* add hostname column, toggle it like the mac column
-* fix failed backups being reported as successful (and pruning good backups afterward)
-* fix scheduled backups doing nothing until backup-all min hours had been saved once
-* fix dark mode settings/lock icons not showing
-* restore now reports success or failure instead of no feedback
-* fix restore silently failing on tasmota v15.5+ (referer check now enforced by default)
-* verified compatible with tasmota v13/v14/v15 http and mqtt api
-* add multi-language interface, auto-detects from browser
-* add docker buildx build option, cross builds without qemu binaries
-* add automated test suite, see Development below
-* fixup sorting/datatables
-* fixed restores
-* added wled backups
-* fix zero size backup bug
-* Add referer for tasmota new security feature
-* fixed mqtt overscanning
-* changed backup downloads to use device name, version, and date
-* added alert if device isn't getting backed up visually
-* fixed sorting on ip and version
-* fix bug when doing mqtt scanning
-* tasmota 9.0 status change
-* recording mac addresses
+* 2.00.01: back up and restore a Tasmota over MQTT too, see HTTP or MQTT below
+* 2.00.01: rules for who may open the pages, only the sidebar of Home Assistant or your proxy
+* 2.00.01: a scan no longer sends the device password to every address in the range
+* 2.00.00: new interface, for phones too, with a page for each device
+* 2.00.00: new small image, no 32-bit systems any more, see Upgrading to 2.0 below
+
+Every change is in [changelog.log](changelog.log).
 
 # Features
 * Add single devices
@@ -234,7 +186,8 @@ any 1.x version, and the first start brings the database up to date.
 
 # Install via Raw PHP
 You need PHP 8.0 or newer with the extensions curl, intl, zip and pdo_sqlite, or
-pdo_mysql for a mysql database.
+pdo_mysql for a mysql database. With an SQLite older than 3.27, as on RHEL 8, it
+takes the sqlite3 extension as well.
 
 ```
 git clone https://github.com/danmed/TasmoBackupV1
@@ -360,7 +313,8 @@ off. A scan and MQTT discovery find it anywhere.
 After you replace a board, switch it on, then change the address with Edit or
 restore a backup to it. TasmoBackup asks the board who it is and goes on with
 the same list of backups. Without that it refuses the backup and says that a
-device that is not in the list answers.
+device that is not in the list answers. A restore to a device that does not say
+who it is asks first too, choose Restore again to do it anyway.
 
 # Screenshots
 

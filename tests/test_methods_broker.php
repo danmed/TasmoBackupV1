@@ -24,6 +24,38 @@ test('two devices on one topic get no backup and no restore', function () {
     assertFalse(is_file($MQ.'/restored.dmp') || is_file($MQ.'/twin.dmp'));
 });
 
+test('a second device is seen by a machine that is busy as well', function () {
+    // The answers of both are here, and then nothing runs for a while.
+    $busy = new class {
+        public $idle = true;
+        public $waiting = array();
+        private $take;
+        public function subscribe($t) { $this->take = current($t)['function']; }
+        public function publish($t, $m) {
+            if (strpos($t, 'cmnd/lamp/') !== 0 || $this->waiting)
+                return;
+            foreach (array('01', '09') as $mac)
+                foreach (array('STATUS' => '{"Status":{"Topic":"lamp"}}',
+                        'STATUS2' => '{"StatusFWR":{"Version":"15.1.0"}}',
+                        'STATUS5' => '{"StatusNET":{"Mac":"02:00:00:00:00:'.
+                        $mac.'"}}') as $part => $msg)
+                    $this->waiting[] = array('stat/lamp/'.$part, $msg);
+        }
+        public function proc($loop) {
+            $this->idle = !$this->waiting;
+            if ($this->idle)
+                return true;
+            if (count($this->waiting) === 3)
+                usleep(2200000);
+            call_user_func_array($this->take, array_shift($this->waiting));
+            return true;
+        }
+    };
+    $lamp = new tbMqttTasmota($busy, 'lamp');
+    assertFalse($lamp->status());
+    assertSame('two devices answer on this topic', $lamp->why);
+});
+
 test('a scan over mqtt leaves the password alone', function () {
     global $addr;
     // It has one of its own, and the default one does not open its page.
@@ -34,6 +66,26 @@ test('a scan over mqtt leaves the password alone', function () {
     assertTrue($ok);
     assertCount(1, dbDevices());
     assertSame('own', dbDeviceId($id)['password']);
+    // Nor does an old answer of a device that is gone. Whoever has its address
+    // now opens the page to everybody.
+    $old = array('Topic' => 'stat/lamp', 'StatusNET' => array('IPAddress' =>
+        $addr, 'Mac' => '02:00:00:00:00:01', 'Hostname' => 'lamp-1'));
+    foreach (array('wled', '') as $kind) {
+        $id = tb_both('http,mqtt', array('kind' => $kind, 'hostname' => 'x',
+            'mac' => '02:00:00:00:00:09'));
+        dbDeviceUpdate($id, null, null, null, 'own');
+        addTasmotaDevice($addr, 'admin', 'default', false, $old, null, $ok,
+            null, 'lamp');
+        $row = dbDeviceId($id);
+        assertSame(array(true, 'own', '0'), array($ok, $row['password'],
+            (string)$row['type']));
+    }
+    // It is still there, and takes the new default one.
+    $id = tb_both('http,mqtt', array('password' => 'default'));
+    dbDeviceUpdate($id, null, null, null, 'before');
+    addTasmotaDevice($addr, 'admin', 'default', false, $old, null, $ok, null,
+        'lamp');
+    assertSame('default', dbDeviceId($id)['password']);
 });
 
 test('what the broker has kept is not an answer', function () {

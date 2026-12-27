@@ -1,6 +1,6 @@
 # 2.00.01
 
-Michael Geiger found most of these and sent the fixes. Thank you.
+Michael Geiger found the security problem and many of the others, and sent the fixes. Thank you.
 
 ## Security
 
@@ -8,22 +8,23 @@ Michael Geiger found most of these and sent the fixes. Thank you.
 
 ## New
 
-- Backups and restores of a Tasmota over MQTT, for devices whose web server is off or cannot be reached. It is off by default. Settings > Backup methods sets the order of HTTP and MQTT and names the devices that cannot use one
+- Backups and restores of a Tasmota over MQTT, for devices whose web server is off or cannot be reached. It is off by default. Settings > Backups > Backup methods sets the order of HTTP and MQTT and names the devices that cannot use one
 - Settings > Advanced > Access can refuse everybody who does not come through the sidebar, such as other apps, and can look at the user group too. It is off by default. The option Switch off the access rules is the way back in
 
 ## Changes
 
 - The theme keeps working in Home Assistant 2027.12, which no longer sends the header it used
-- A restore to a device that is not in the list asks first. Choose Restore again to do it anyway
+- A restore to a device that is not in the list, or does not say who it is, asks first. Choose Restore again to do it anyway
 - A device that still answers at its old address stays there when another one says to be it
-- A backup that fails says why, on the page and in the log
+- A backup that fails says why, on the page and in the log. One that had to do without the files of the device says so too
 - A device that is listed by its name keeps it when a scan or a backup of all devices finds its address
 
 ## Fixes
 
 - The lists of devices and backups keep their order again. Since 2.00.00 the devices lost it when the tab was closed, and the backups whenever the page was opened
 - With Add new devices automatically on, a search lists what it found and which devices have a new address. It said 0 devices added when it had only changed an address
-- The saved PIN of a WLED stays when a scan finds it again
+- The saved PIN of a WLED stays when a scan finds it again, and an old message on the broker no longer changes the saved password of a Tasmota
+- An OpenBeken backup without its files no longer pushes out the last one that has them
 - The row shows that a backup or a restore from its menu is running
 - An address that cannot be one is refused, and an empty MQTT port means 1883
 - The zip file of a download that was stopped no longer stays on the disk

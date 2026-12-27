@@ -208,6 +208,41 @@ test('the old database is copied before it changes', function () use (
     assertCount(1, tb_copies($dir), 'a second start made another copy');
 });
 
+test('the copy is whole and keeps the lock, with an old sqlite too',
+function () {
+    global $db_file, $db_handle;
+    if ($GLOBALS['DBType'] === 'mysql')
+        return;
+    tb_reset_devices();
+    dbDeviceAdd('Kitchen', '192.0.2.5', '1', '', '');
+    foreach (array_filter(array(true, class_exists('SQLite3') ? false : null),
+            'is_bool') as $vacuum) {
+        $part = TB_TMP.'/part.sqlite3';
+        @unlink($part);
+        $old = version_compare($db_handle->query('select sqlite_version()')
+            ->fetchColumn(), '3.27', '<');
+        if ($vacuum && $old)
+            continue;
+        $db_handle->exec('begin immediate');
+        dbCopySqlite($part, $vacuum);
+        // Another process, as a second container is one.
+        exec(escapeshellarg(PHP_BINARY).' -r '.escapeshellarg('$d = new PDO('.
+            var_export('sqlite:'.$db_file, true).'); $d->setAttribute('.
+            'PDO::ATTR_TIMEOUT, 0); try { $d->exec("begin immediate"); echo '.
+            '"in"; } catch (PDOException $e) { echo "locked"; }'), $out);
+        $db_handle->exec('rollback');
+        assertSame('locked', implode($out), 'vacuum '.(int)$vacuum);
+        $out = array();
+        $copy = new PDO('sqlite:'.$part);
+        assertSame('Kitchen', $copy->query('select name from devices')
+            ->fetchColumn());
+        assertSame('ok', $copy->query('pragma integrity_check')
+            ->fetchColumn());
+        unset($copy);
+    }
+    tb_reset_devices();
+});
+
 test('a new database leaves no copy behind', function () {
     $dir = tb_old_app('select 1', array());
     list($rc, $out) = tb_run_in($dir, 'echo count(dbDevices());');

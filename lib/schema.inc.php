@@ -99,14 +99,39 @@ function dbKeepCopy($version)
     $part = $db_file.'-copy';
     @unlink($part);
     try {
-        $db = new PDO('sqlite:'.$db_file);
-        $db->exec('vacuum into '.$db->quote($part));
-    } catch (PDOException $e) {
+        dbCopySqlite($part, version_compare($db_handle->query(
+            'select sqlite_version()')->fetchColumn(), '3.27', '>='));
+    } catch (Exception $e) {
         @unlink($part);
         throw $e;
     }
     rename($part, $copy);
     return $copy;
+}
+
+/*
+ * Sqlite has "vacuum into" since 3.27, RHEL 8 has 3.26. Not with copy(), closing
+ * the file would end the lock that keeps the other writers out.
+ */
+function dbCopySqlite($part, $vacuum)
+{
+    global $db_file;
+
+    if ($vacuum) {
+        $db = new PDO('sqlite:'.$db_file);
+        $db->exec('vacuum into '.$db->quote($part));
+        return;
+    }
+    if (!class_exists('SQLite3'))
+        throw new Exception('it needs SQLite 3.27, or the sqlite3 extension '.
+            'of PHP');
+    $from = new SQLite3($db_file, SQLITE3_OPEN_READONLY);
+    $to = new SQLite3($part);
+    $done = $from->backup($to);
+    $to->close();
+    $from->close();
+    if (!$done)
+        throw new Exception('the copy did not work');
 }
 
 function dbAddColumn($mysql, $table, $column, $type)

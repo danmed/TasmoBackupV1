@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-27 15:14+0000\n"
+"POT-Creation-Date: 2026-12-27 17:11+0000\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -168,7 +168,7 @@ msgstr "名前"
 msgid "IP address"
 msgstr "IP アドレス"
 
-#: index.php:194 lib/ui.inc.php:494 listbackups.php:116
+#: index.php:194 lib/ui.inc.php:497 listbackups.php:116
 msgid "MAC address"
 msgstr "MAC アドレス"
 
@@ -269,58 +269,58 @@ msgstr ""
 "このリクエストは TasmoBackup のページから送信されたものではありません。ページ"
 "を再読み込みして、もう一度お試しください。"
 
-#: lib/functions.inc.php:2081
+#: lib/functions.inc.php:2101
 msgid "the device has another MQTT password"
 msgstr "デバイスの MQTT パスワードが異なります"
 
-#: lib/functions.inc.php:2546
+#: lib/functions.inc.php:2575
 #, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s: %2$s の情報を更新しました！"
 
-#: lib/functions.inc.php:2547
+#: lib/functions.inc.php:2576
 #, php-format
 msgid "%1$s: %2$s has moved here from %3$s."
 msgstr "%1$s: %2$s は %3$s からここに移動しました。"
 
-#: lib/functions.inc.php:2598 lib/functions.inc.php:2684
-#: lib/functions.inc.php:2695 lib/functions.inc.php:2733
-#: lib/functions.inc.php:2742
+#: lib/functions.inc.php:2627 lib/functions.inc.php:2666
+#: lib/functions.inc.php:2721 lib/functions.inc.php:2732
+#: lib/functions.inc.php:2770 lib/functions.inc.php:2779
 #, php-format
 msgid "%1$s: %2$s already exists in the database!"
 msgstr "%1$s: %2$s はすでにデータベースに存在します！"
 
-#: lib/functions.inc.php:2617
+#: lib/functions.inc.php:2646
 #, php-format
 msgid "%s: Device not found."
 msgstr "%s: デバイスが見つかりません。"
 
-#: lib/functions.inc.php:2637 lib/functions.inc.php:2711 lib/ui.inc.php:492
+#: lib/functions.inc.php:2674 lib/functions.inc.php:2748 lib/ui.inc.php:495
 #, php-format
 msgid "%s: Device not responding to status request."
 msgstr "%s: デバイスがステータス要求に応答しません。"
 
-#: lib/functions.inc.php:2665
+#: lib/functions.inc.php:2702
 #, php-format
 msgid "%s: Device not responding to status5 request."
 msgstr "%s: デバイスが status5 要求に応答しません。"
 
-#: lib/functions.inc.php:2674
+#: lib/functions.inc.php:2711
 #, php-format
 msgid "%s: Device not responding to status2 request."
 msgstr "%s: デバイスが status2 要求に応答しません。"
 
-#: lib/functions.inc.php:2704 lib/functions.inc.php:2753
+#: lib/functions.inc.php:2741 lib/functions.inc.php:2790
 #, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s: %2$s を追加しました！"
 
-#: lib/functions.inc.php:2708
+#: lib/functions.inc.php:2745
 #, php-format
 msgid "%1$s: Error adding %2$s to the database."
 msgstr "%1$s: %2$s をデータベースに追加できませんでした。"
 
-#: lib/functions.inc.php:2758
+#: lib/functions.inc.php:2795
 #, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s: このデバイスはすでにデータベースに存在します！"
@@ -449,7 +449,7 @@ msgstr "ブローカーが応答しませんでした。"
 msgid "Connected."
 msgstr "接続しました。"
 
-#: lib/ui.inc.php:388 lib/ui.inc.php:435
+#: lib/ui.inc.php:388 lib/ui.inc.php:437
 #, php-format
 msgid "%s: no backup method that is on works with this device."
 msgstr ""
@@ -460,37 +460,42 @@ msgstr ""
 msgid "%s: backup failed"
 msgstr "%s: バックアップに失敗しました"
 
-#: lib/ui.inc.php:403
-#, php-format
-msgid "%s: backed up without its files, they need HTTP"
-msgstr "%s: ファイルを除いてバックアップしました。ファイルには HTTP が必要です"
-
-#: lib/ui.inc.php:404
+#: lib/ui.inc.php:402
 #, php-format
 msgid "%s: backed up"
 msgstr "%s: バックアップしました"
 
-#: lib/ui.inc.php:408 lib/ui.inc.php:586 listbackups.php:80
+#: lib/ui.inc.php:404
+#, php-format
+msgid "%s: backed up without its files, they need HTTP"
+msgstr "%s: ファイルを除いてバックアップしました。ファイルには HTTP が必要です"
+
+#: lib/ui.inc.php:405
+#, php-format
+msgid "%s: backed up without its files"
+msgstr "%s: ファイルを除いてバックアップしました"
+
+#: lib/ui.inc.php:410 lib/ui.inc.php:589 listbackups.php:80
 msgid "This device is not in the list."
 msgstr "このデバイスはリストにありません。"
 
-#: lib/ui.inc.php:446 lib/ui.inc.php:529
+#: lib/ui.inc.php:448 lib/ui.inc.php:532
 #, php-format
 msgid "Restore to %s failed, the device did not accept the upload"
 msgstr "%s の復元に失敗しました。デバイスがアップロードを受け付けませんでした"
 
-#: lib/ui.inc.php:495 lib/ui.inc.php:504
+#: lib/ui.inc.php:498 lib/ui.inc.php:507
 msgid "Nothing was restored yet, choose Restore again to do it anyway."
 msgstr ""
 "まだ何も復元されていません。それでも復元する場合は、もう一度「復元」を選んで"
 "ください。"
 
-#: lib/ui.inc.php:521
+#: lib/ui.inc.php:524
 #, php-format
 msgid "Restore sent to %s, the device reboots to apply it"
 msgstr "%s に復元データを送信しました。適用のためデバイスが再起動します"
 
-#: lib/ui.inc.php:524
+#: lib/ui.inc.php:527
 #, php-format
 msgid "%d file of the backup was left out, files need HTTP."
 msgid_plural "%d files of the backup were left out, files need HTTP."
@@ -498,71 +503,71 @@ msgstr[0] ""
 "バックアップ内の %d 個のファイルを除外しました。ファイルには HTTP が必要で"
 "す。"
 
-#: lib/ui.inc.php:536
+#: lib/ui.inc.php:539
 #, php-format
 msgid "%1$s: a device that is not in the list answers on the topic %2$s."
 msgstr "%1$s: トピック %2$s では一覧にないデバイスが応答しています。"
 
-#: lib/ui.inc.php:538
+#: lib/ui.inc.php:541
 #, php-format
 msgid "%1$s: a device that is not in the list answers at %2$s."
 msgstr "%1$s: %2$s で応答しているのは一覧にないデバイスです。"
 
-#: lib/ui.inc.php:545
+#: lib/ui.inc.php:548
 #, php-format
 msgid "%1$s answers on the topic %2$s, so nothing was done."
 msgstr "トピック %2$s では %1$s が応答しているため、何も行いませんでした。"
 
-#: lib/ui.inc.php:547
+#: lib/ui.inc.php:550
 #, php-format
 msgid "%1$s now has the address %2$s, so nothing was done."
 msgstr "アドレス %2$s は現在 %1$s が使用しているため、何も実行しませんでした。"
 
-#: lib/ui.inc.php:554
+#: lib/ui.inc.php:557
 msgid "All devices are already being backed up."
 msgstr "すべてのデバイスはすでにバックアップ中です。"
 
-#: lib/ui.inc.php:557
+#: lib/ui.inc.php:560
 msgid "All backups are up to date"
 msgstr "すべてのバックアップは最新です"
 
-#: lib/ui.inc.php:560
+#: lib/ui.inc.php:563
 #, php-format
 msgid "%d backup completed successfully!"
 msgid_plural "All %d backups completed successfully!"
 msgstr[0] "%d 件のバックアップが正常に完了しました！"
 
-#: lib/ui.inc.php:563
+#: lib/ui.inc.php:566
 #, php-format
 msgid "%1$d of %2$d backups failed."
 msgstr "%2$d 件のバックアップのうち %1$d 件が失敗しました。"
 
-#: lib/ui.inc.php:580
+#: lib/ui.inc.php:583
 #, php-format
 msgid "%s deleted successfully from the database."
 msgstr "%s をデータベースから削除しました。"
 
-#: lib/ui.inc.php:582
+#: lib/ui.inc.php:585
 #, php-format
 msgid "%s has locked backups. Unlock them first."
 msgstr ""
 "%s にはロック済みのバックアップがあります。先にロックを解除してください。"
 
-#: lib/ui.inc.php:583
+#: lib/ui.inc.php:586
 #, php-format
 msgid "Error deleting %s"
 msgstr "%s を削除できませんでした"
 
-#: lib/ui.inc.php:617
+#: lib/ui.inc.php:620
 msgid "A device needs an address."
 msgstr "デバイスにはアドレスが必要です。"
 
-#: lib/ui.inc.php:631
+#: lib/ui.inc.php:634
 #, php-format
 msgid "%s updated successfully"
 msgstr "%s を更新しました"
 
-#: lib/ui.inc.php:633
+#: lib/ui.inc.php:636
 #, php-format
 msgid "Error updating record for %1$s %2$s"
 msgstr "%1$s %2$s の情報を更新できませんでした"

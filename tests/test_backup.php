@@ -429,4 +429,29 @@ test('a proxy in the environment is not for devices', function () {
     }
 });
 
+test('two backups in one second have a file each', function () use ($addr) {
+    tb_reset_devices();
+    tb_stub_set(array('status' => 200, 'dl' => 200));
+    dbDeviceAdd('Twice', $addr, '1', '', '');
+    $id = (int)dbDevices()[0]['id'];
+    assertFalse(backupSingle($id, 'Twice', $addr, 'admin', '', 0));
+    // The names the next one would take belong to somebody else.
+    $first = dbBackupList($id)[0]['filename'];
+    $taken = array();
+    for ($i = 0; $i < 4; $i++) {
+        $name = str_replace(date('Y-m-d_H_i_s', strtotime(
+            dbBackupList($id)[0]['date'])), date('Y-m-d_H_i_s', time() + $i),
+            $first);
+        if (!file_exists($name)) {
+            file_put_contents($name, 'mine');
+            $taken[] = $name;
+        }
+    }
+    assertTrue(count($taken) > 2, 'the names have changed');
+    assertFalse(backupSingle($id, 'Twice', $addr, 'admin', '', 0));
+    foreach ($taken as $name)
+        assertSame('mine', file_get_contents($name));
+    assertCount(2, array_unique(array_column(dbBackupList($id), 'filename')));
+});
+
 tb_test_exit();

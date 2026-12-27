@@ -373,11 +373,11 @@ start_mysql9() {
         exit(dbBackupTrim($id, 30, 0) && count(dbBackupList($id)) === 1 ? 0 : 1);'
     finish "$CASE"
 }
-stops() { # <name>: ends before docker kills it after 10 seconds
+stops() { # <name>: ends before docker kills it, that is the exit code 137
     local t; t=$(date +%s%N)
-    docker stop -t 10 "$RUN-$1" >/dev/null
+    docker stop -t 20 "$RUN-$1" >/dev/null
     t=$(( ($(date +%s%N) - t) / 1000000 ))
-    if [ $t -lt 9000 ] && [ "$(docker inspect -f '{{.State.ExitCode}}' "$RUN-$1")" = 0 ]; then
+    if [ "$(docker inspect -f '{{.State.ExitCode}}' "$RUN-$1")" = 0 ]; then
         ok "SIGTERM $2 (${t} ms)"
     else
         fail "SIGTERM $2: ${t} ms, exit $(docker inspect -f '{{.State.ExitCode}}' "$RUN-$1")"

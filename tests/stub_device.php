@@ -98,6 +98,12 @@ function tb_stub_start($conf = array(), $listen = null)
         return $GLOBALS['tb_stub']['addr'];
 
     tb_stub_set($conf);
+    // The test files run side by side, and there is one 127.0.0.1:80.
+    if ($listen === '127.0.0.1:80' || $listen === '[::1]:80') {
+        static $turn = null;
+        $turn = $turn ?: fopen(sys_get_temp_dir().'/tasmobackup-port80', 'c');
+        flock($turn, LOCK_EX);
+    }
     $php = PHP_BINARY;
     $env = array(
         'TB_STUB_CONF' => tb_stub_conf_file(),
@@ -124,6 +130,8 @@ function tb_stub_start($conf = array(), $listen = null)
 
         for ($i = 0; $i < 100; $i++) {
             usleep(50000);
+            if (!proc_get_status($proc)['running'])
+                break; // port taken, try another
             $s = @fsockopen($host, $port, $e1, $e2, 0.2);
             if ($s) {
                 fclose($s);
@@ -133,9 +141,6 @@ function tb_stub_start($conf = array(), $listen = null)
                 register_shutdown_function('tb_stub_stop');
                 return $GLOBALS['tb_stub']['addr'];
             }
-            $st = proc_get_status($proc);
-            if (!$st['running'])
-                break; // port taken, try another
         }
         proc_terminate($proc);
         proc_close($proc);

@@ -99,11 +99,19 @@ allow_anonymous true' >> "$log" 2>&1
     check "a wrong broker is told apart" has 'Cannot reach' post tasmobackup settings.php 'testmqtt=1&mqtt_host=broker&mqtt_port=1'
     check "the database is not served" has '403\|404' php "@file_get_contents('http://tasmobackup/data/tasmobackup.sqlite3'); echo \$http_response_header[0];"
 
-    # Kubernetes kills it after 30 seconds when it does not stop. This also
-    # counts the cleanup of the pod, which takes a while on a busy machine.
-    start=$(date +%s)
+    # Kubernetes kills what does not stop, the exit code is 137 then. The time
+    # says nothing, it has the cleanup of the pod in it, which can take longer
+    # than our container on a busy machine.
+    kubectl -n tb get pod -l app=tasmobackup -w -o json > "$OUT/$name-stop.txt" 2>> "$log" &
+    watch=$!
+    for try in $(seq 60); do [ -s "$OUT/$name-stop.txt" ] && break; sleep 1; done
     k delete pod -l app=tasmobackup --wait >> "$log" 2>&1
-    [ $(($(date +%s) - start)) -lt 25 ] && ok "it stops before it is killed" || fail "it took $(($(date +%s) - start)) s to stop"
+    for try in $(seq 60); do
+        code=$(grep -o '"exitCode": [0-9]*' "$OUT/$name-stop.txt" | head -1 | tr -dc 0-9)
+        [ -z "$code" ] || break; sleep 1
+    done
+    kill $watch; wait $watch 2> /dev/null
+    [ "$code" = 0 ] && ok "it stops before it is killed" || fail "it stopped with the exit code '$code'"
     k rollout status deploy/tasmobackup --timeout=90s >> "$log" 2>&1
     up tasmobackup
     check "the backup is still there in a new pod" has '1 backup' post tasmobackup listbackups.php 'id=1'

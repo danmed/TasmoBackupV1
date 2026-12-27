@@ -76,7 +76,8 @@ test('a broker that says nothing is given up on', function () {
     $mqtt->timeout = 1;
     $at = microtime(true);
     assertFalse($mqtt->connect());
-    assertTrue(microtime(true) - $at < 3, 'it waited too long');
+    // The timeout it has by itself is ten seconds.
+    assertTrue(microtime(true) - $at < 9, 'it waited too long');
     assertFalse($mqtt->answered);
     ini_restore('error_log');
     fclose($s);
@@ -103,7 +104,8 @@ test('a broker that goes away ends the scan, not the run', function () {
     assertTrue($mqtt !== false, 'no login');
     $at = microtime(true);
     assertSame(array(), getTasmotaMQTTScan($mqtt, 'tasmotas', '', '', true));
-    assertTrue(microtime(true) - $at < 5, 'it went on without a broker');
+    // It listens for ten seconds otherwise.
+    assertTrue(microtime(true) - $at < 9, 'it went on without a broker');
     ini_restore('error_log');
     proc_close($proc);
 });

@@ -1,0 +1,7 @@
+# Raises the pinned actions in the workflows.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

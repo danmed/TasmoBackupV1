@@ -103,6 +103,14 @@ use ($ip) {
             }
         }
     }
+    // One of the list that has a new address is no new device, but it was found.
+    foreach (array($ip, preg_replace('/15$/', '14-16', $ip)) as $range) {
+        tb_reset_devices();
+        dbDeviceAdd('Lamp', '127.0.0.1:1', '1', '', '02:00:00:00:00:01');
+        assertTrue(strpos(tb_scan($range)[2], '<div>'.$ip.': Kitchen Light '.
+            'has moved here from 127.0.0.1:1.</div>') !== false, $range);
+        assertSame($ip, dbDevices()[0]['ip']);
+    }
     dbSettingsUpdate('autoadd_scan', 'N');
 });
 

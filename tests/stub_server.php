@@ -29,6 +29,7 @@
  *                build with no USE_UFILESYS (any esp8266 device)
  *   ufs_files    path => contents for the /ufsd listing and downloads
  *   ufs_status   http status for /ufsd, when its list does not come
+ *   ufs_get      http status for each of its files
  *   ufsu_status  http status for the /ufsu berry script upload
  *   obk_info_status / obk_pins_status  http status for /api/info and
  *                GET+POST /api/pins (default 200)
@@ -660,8 +661,8 @@ if ($path === '/ufsd') {
 
     if (isset($_GET['download'])) {
         $want = $_GET['download'];
-        if (!isset($files[$want]))
-            return tb_stub_fail(404);
+        if (!isset($files[$want]) || isset($conf['ufs_get']))
+            return tb_stub_fail(isset($conf['ufs_get']) ? $conf['ufs_get'] : 404);
         header('Content-Type: application/octet-stream');
         echo $files[$want];
         return;

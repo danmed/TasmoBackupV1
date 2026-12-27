@@ -401,7 +401,8 @@ function tbRunBackup($devices)
             $lines[] = sprintf($failed ? t('%s: backup failed')
                 : ($info['full'] && $info['over'] === 'mqtt'
                 ? t('%s: backed up without its files, they need HTTP')
-                : t('%s: backed up')), $d['name']);
+                : t('%s: backed up')), $d['name']).($failed && $info['why']
+                ? ' ('.implode('; ', $info['why']).')' : '');
         $ok = $ok && !$failed;
     }
     return array($ok, $lines ? $lines : t('This device is not in the list.'));
@@ -437,7 +438,7 @@ function tbRunRestore($device, $backup)
     $shown = null; // the mac in it, when it is the question about a stranger
     $yes = array(); // those that this click has answered it for
     foreach ($methods as $n => $method) {
-        $mqtt = $method === 'mqtt' ? tbMqttDevice($device['topic']) : null;
+        $mqtt = $method === 'mqtt' ? tbMqttDevice(tbTopicOf($device)) : null;
         if ($method === 'http' || $mqtt !== null)
             $result = tbRestoreBy($device, $backup, $mqtt, $again, $stranger, $yes);
         else {

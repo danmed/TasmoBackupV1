@@ -12,7 +12,9 @@
  * "twin" there is a second one on the same topic, with that in its place. "kept"
  * is what the broker has kept, and "hangup" ends a connection so many seconds
  * after STATUS, like a broker that has not heard from us for too long. "stray" is
- * the last word of another transfer, before the answer to a 0.
+ * the last word of another transfer, before the answer to a 0. A "tight" one has
+ * no memory for base64, the data is missing in that answer then. A "stolen"
+ * transfer is ended by somebody else.
  */
 
 class tbFakeTasmota
@@ -21,6 +23,7 @@ class tbFakeTasmota
     private $twin;
     private $id = 0;     // 0 is no transfer
     private $what = '';
+    private $binary = false;
     private $data = '';
     private $size = 0;
     private $at = 0;
@@ -75,6 +78,8 @@ class tbFakeTasmota
         $word = function ($w) use ($say, $names, $command) {
             return $say(array($names[$command] => $w));
         };
+        if (isset($c['group']))
+            return array($word('Error 5'));
         $a = json_decode($msg, true);
         $a = is_array($a) ? array_change_key_case($a) : array();
         $out = $command === 'FILEDOWNLOAD'
@@ -88,15 +93,18 @@ class tbFakeTasmota
     private function download($c, $msg, $a, $say, $word)
     {
         $out = array();
+        if (isset($c['stolen']) && $msg === '')
+            $this->id = 0; // somebody else has ended it
         if ($this->id && $this->what === 'down') {
             if ($this->at < $this->size) {
                 $part = substr($this->data, $this->at,
-                    isset($c['drip']) ? 1 : 2980);
+                    isset($c['drip']) ? 1 : ($this->binary ? 4096 : 2980));
                 $this->at += strlen($part);
                 if (isset($c['cut']))
                     return array();
-                $out[] = $say(array('Id' => $this->id,
-                    'Data' => base64_encode($part)));
+                $out[] = $this->binary ? array('FILEDOWNLOAD', $part)
+                    : $say(array('Id' => $this->id, 'Data' =>
+                    isset($c['tight']) ? '' : base64_encode($part)));
                 if ($msg !== '0')
                     return $out;
             } else {
@@ -111,6 +119,7 @@ class tbFakeTasmota
             if (!isset($a['password']) || $a['password'] !== $c['password'])
                 return array($word('Error 1'));
             $this->what = 'down';
+            $this->binary = !empty($a['binary']);
             $this->id = 117;
             $this->data = base64_decode($c['dump64']);
             $this->size = strlen($this->data);
@@ -119,6 +128,8 @@ class tbFakeTasmota
                 $c['name'].'_15.1.0.dmp', 'Id' => 117, 'Type' => 2,
                 'Size' => $this->size)));
         }
+        if ($msg !== '0')
+            return array(array('FILEDOWNLOAD', '_1'));
         $this->id = 0;
         $out[] = $word('Aborted');
         return $out;
@@ -137,6 +148,8 @@ class tbFakeTasmota
             $this->data = '';
             return array($word('Started'), $max);
         }
+        if ($this->id === 0 && $msg !== '0')
+            return array(array('FILEUPLOAD', '_1'));
         if ($this->id === 0 || $this->id !== $id) {
             $this->id = 0;
             return array($word('Aborted'));

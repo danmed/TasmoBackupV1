@@ -409,7 +409,11 @@ function looksLikeOldTasmota($ip, $user, $password)
     return true;
 }
 
-function getTasmotaScanRange($iprange, $user, $password)
+/*
+ * $said gets for those that go into the list by themselves whether it worked,
+ * and what to tell about it.
+ */
+function getTasmotaScanRange($iprange, $user, $password, &$said=null)
 {
     global $settings;
 
@@ -505,10 +509,11 @@ function getTasmotaScanRange($iprange, $user, $password)
     }
     // Not while the others are still answering, it takes seconds for each.
     foreach ($found as list($host, $type, $login)) {
-        if (isset($settings['autoadd_scan']) && $settings['autoadd_scan']=='Y')
-            addTasmotaDevice($host, $user, $password, true, false, $type, $ok,
-                $login);
-        else
+        if (isset($settings['autoadd_scan']) && $settings['autoadd_scan']=='Y') {
+            $text = addTasmotaDevice($host, $user, $password, true, false,
+                $type, $ok, $login);
+            $said[] = array($ok, $text);
+        } else
             $result[] = array($host, $type, $login);
     }
     tbDebug('scan', 'range scan finished, '.count($result).' device(s) found');
@@ -1477,7 +1482,11 @@ function tbIsPin($password)
  */
 function lockWled($ip, $user, $password)
 {
+    global $tb_http;
+
+    $why = $tb_http;
     askDevice($ip, $user, $password, '/settings/lock');
+    $tb_http = $why; // it is not what the backup failed on
 }
 
 /*
@@ -1674,12 +1683,23 @@ function tbZipFiles($zip, $ip, $paths, $get)
     return true;
 }
 
+/* The reason of a backup that failed here and not at the device. */
+define('TB_NOT_STORED', 'it could not be stored');
+
+function tbNotStored()
+{
+    global $tb_http;
+
+    $tb_http = TB_NOT_STORED;
+    return false;
+}
+
 /* The settings of a Tasmota over http, into a file. */
 function getTasmotaDump($ip, $user, $password, $dmpfile)
 {
     $fp = fopen($dmpfile, 'w+');
     if ($fp === false)
-        return false;
+        return tbNotStored();
     $url = 'http://'.rawurlencode($user).':'.rawurlencode($password)."@".$ip.'/dl';
     $options = array(
         CURLOPT_FOLLOWLOCATION => false,
@@ -1725,8 +1745,8 @@ function getTasmotaBackup($ip, $user, $password, $filename, $type=0, $files=arra
 
         if ($mqtt !== null) {
             $data = mqttTransfer('backup', array($mqtt, 'download'), $mqtt);
-            $got = $data !== false &&
-                file_put_contents($dmpfile, $data) === strlen($data);
+            $got = $data !== false && (file_put_contents($dmpfile, $data) ===
+                strlen($data) || tbNotStored());
         } else
             $got = getTasmotaDump($ip, $user, $password, $dmpfile);
         if (!$got) {
@@ -1764,7 +1784,7 @@ function getTasmotaBackup($ip, $user, $password, $filename, $type=0, $files=arra
         $zip = new ZipArchive();
         if ($zip->open($filename, ZipArchive::CREATE|ZipArchive::OVERWRITE) !== true) {
             @unlink($dmpfile);
-            return false;
+            return tbNotStored();
         }
         $zip->addFile($dmpfile, 'config.dmp');
         if (!tbZipFiles($zip, $ip, $files, function ($path, $max) use ($ip,
@@ -1781,7 +1801,7 @@ function getTasmotaBackup($ip, $user, $password, $filename, $type=0, $files=arra
         @unlink($dmpfile);
         if (!$stored) {
             @unlink($filename);
-            return false;
+            return tbNotStored();
         }
         tbDebug('berry', $ip.': bundled config.dmp plus '.count($files).
             ' file(s) into '.basename($filename));
@@ -1818,12 +1838,12 @@ function getTasmotaBackup($ip, $user, $password, $filename, $type=0, $files=arra
 
         $zip = new ZipArchive;
         if($zip->open($filename, ZipArchive::CREATE|ZipArchive::OVERWRITE) !== true)
-            return false;
+            return tbNotStored();
         foreach ($got as $file => $body) {
             if($zip->addFromString($file, $body) === FALSE)
-                return false;
+                return tbNotStored();
         }
-        return $zip->close();
+        return $zip->close() || tbNotStored();
     } else if(intval($type)===2) { // OpenBeken
         // No Tasmota-dl/WLED-cfg.json equivalent exists: no single
         // portable settings blob. The status is api/info, it carries
@@ -1857,11 +1877,12 @@ function getTasmotaBackup($ip, $user, $password, $filename, $type=0, $files=arra
                 'not in the backup');
         $json = json_encode($backup, JSON_UNESCAPED_SLASHES);
         if (count($files) < 1)
-            return (file_put_contents($filename, $json) !== false);
+            return file_put_contents($filename, $json) !== false ||
+                tbNotStored();
 
         $zip = new ZipArchive();
         if ($zip->open($filename, ZipArchive::CREATE|ZipArchive::OVERWRITE) !== true)
-            return false;
+            return tbNotStored();
         $zip->addFromString('backup.json', $json);
         $whole = tbZipFiles($zip, $ip, array_keys($files), function ($path,
                 $max) use ($ip, $user, $password, $files) {
@@ -1871,7 +1892,7 @@ function getTasmotaBackup($ip, $user, $password, $filename, $type=0, $files=arra
             return $content === false || strlen($content) < $files[$path]
                 ? false : $content;
         });
-        return $zip->close() && $whole;
+        return ($zip->close() || tbNotStored()) && $whole;
     }
 
     return false;
@@ -2003,14 +2024,15 @@ function tbNewestWithFiles($id)
 /*
  * True when it failed. $other is then the id of the device that answered,
  * when it is another one from the list, and 0 when it is in no list. $info says
- * more: 'over' is how that one answered, 'there' who has the address, and 'full'
- * the newest backup with files when this one had to do without them. $only is the
- * one method to use.
+ * more: 'over' is how that one answered, 'there' who has the address, 'full'
+ * the newest backup with files when this one had to do without them, and 'why'
+ * what was wrong with each method. $only is the one method to use.
  */
 function backupSingle($id, $name, $ip, $user, $password, $type=0, &$other=null, &$info=null, $only=null)
 {
     $other = null;
-    $info = array('over' => 'http', 'there' => null, 'full' => 0);
+    $info = array('over' => 'http', 'there' => null, 'full' => 0,
+        'why' => array());
     $row = dbDeviceId($id);
     $methods = tbMethodsFor(($row === false ? array('version' => '') : $row) +
         array('type' => $type));
@@ -2019,9 +2041,17 @@ function backupSingle($id, $name, $ip, $user, $password, $type=0, &$other=null, 
     if (!$methods)
         tbLog('backup', $ip.': no method that is on works with this device');
     foreach ($methods as $n => $method) {
-        $mqtt = $method === 'mqtt' ? tbMqttDevice($row['topic']) : null;
-        if ($method === 'mqtt' && $mqtt === null)
+        $next = isset($methods[$n + 1]) ? ', trying '.$methods[$n + 1] : '';
+        $topic = $method === 'mqtt' ? tbTopicOf($row) : '';
+        $mqtt = $method === 'mqtt' ? tbMqttDevice($topic) : null;
+        if ($method === 'mqtt' && $mqtt === null) {
+            $why = $topic === '' ? 'no answer that has its topic'
+                : 'the broker is down, or refuses the login';
+            $info['why'][] = 'MQTT: '.$why;
+            tbLog('backup', $ip.': no backup over mqtt ('.$why.')'.$next);
             continue;
+        }
+        $GLOBALS['tb_http'] = '';
         // Its files come over http, unless that has just failed.
         $failed = backupBy($id, $name, $ip, $user, $password, $type, $at, $mqtt,
             !in_array('http', array_slice($methods, 0, $n)),
@@ -2041,9 +2071,19 @@ function backupSingle($id, $name, $ip, $user, $password, $type=0, &$other=null, 
             $other = $at;
             $info['over'] = $method;
         }
-        if (isset($methods[$n + 1]))
-            tbLog('backup', $ip.': no backup over '.$method.', trying '.
-                $methods[$n + 1]);
+        $why = $GLOBALS['tb_http'] === 'status 200'
+            ? 'not the answer it should be' : $GLOBALS['tb_http'];
+        if ($mqtt !== null && $mqtt->why !== '')
+            $why = $mqtt->why;
+        else if ($mqtt !== null && $why !== '' && $why !== TB_NOT_STORED)
+            $why = 'its files over HTTP, '.$why;
+        if ($at !== null) // backupBy() has said it
+            $why = '';
+        if ($why !== '')
+            $info['why'][] = strtoupper($method).': '.($why === 'Error 1'
+                ? t('the device has another MQTT password') : $why);
+        tbLog('backup', $ip.': no backup over '.$method.
+            ($why === '' ? '' : ' ('.$why.')').$next);
     }
     return true;
 }
@@ -2260,6 +2300,7 @@ function backupBy($id, $name, $ip, $user, $password, $type, &$other, $mqtt, $fil
             tbLog('backup', $ip.': downloaded but not stored, the database '.
                 'refused it');
             unlink($saveto); // no page would ever show it
+            tbNotStored();
             return true;
         }
         if (intval($type)===0) {
@@ -2498,6 +2539,18 @@ function tbNewAddress($id, $ip)
     return $row !== false && tbSameAddress($row['ip'], $ip) ? NULL : $ip;
 }
 
+/* What to say about a device of the list that was found at $ip. */
+function tbFoundText($id, $ip, $name)
+{
+    $row = dbDeviceId($id);
+    if ((string)$name === '') // it has only said who it is
+        $name = $row['name'];
+    return tbSameAddress($row['ip'], $ip)
+        ? sprintf(t('%1$s: %2$s information has been updated!'), $ip, $name)
+        : sprintf(t('%1$s: %2$s has moved here from %3$s.'), $ip, $name,
+            $row['ip']);
+}
+
 /*
  * True when a device of the list still answers at its old address. Whoever
  * says to be it at another one is not, or there are two with one mac. Something
@@ -2636,11 +2689,11 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
                 $keep($id, $status);
                 tbDebug('discover', $ip.': matched existing device id '.
                     $id.', updating it');
+                $text = tbFoundText($id, $ip, $name);
                 if (!isset($settings['autoupdate_name']) || (isset($settings['autoupdate_name']) && $settings['autoupdate_name']=='Y'))
                     $newname=$name;
                 if(($ok=dbDeviceUpdate($id,$newname,tbNewAddress($id,$ip),$version,$asked?NULL:tbScanPassword($id,$type,$password),$mac,$type,$hostname)))
-                    return sprintf(t('%1$s: %2$s information has been '.
-                        'updated!'), $ip, $name);
+                    return $text;
                 else
                     return sprintf(t('%1$s: %2$s already exists in the '.
                         'database!'), $ip, $name);
@@ -2683,11 +2736,11 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
                     return sprintf(t('%1$s: %2$s already exists in the '.
                         'database!'), $ip, dbDeviceId($id)['name']);
                 $keep($id, $status);
+                $text = tbFoundText($id, $ip, isset($name)?$name:'');
                 if (!isset($settings['autoupdate_name']) || (isset($settings['autoupdate_name']) && $settings['autoupdate_name']=='Y') && isset($name))
                     $newname=$name;
                 if(($ok=dbDeviceUpdate($id,isset($newname)?$newname:NULL,tbNewAddress($id,$ip),isset($version)?$version:NULL,$asked?NULL:tbScanPassword($id,$type,$password),isset($mac)?$mac:NULL,$type,$hostname)))
-                    return sprintf(t('%1$s: %2$s information has been '.
-                        'updated!'), $ip, isset($name)?$name:'');
+                    return $text;
                 else
                     return sprintf(t('%1$s: %2$s already exists in the '.
                         'database!'), $ip, isset($name)?$name:'');

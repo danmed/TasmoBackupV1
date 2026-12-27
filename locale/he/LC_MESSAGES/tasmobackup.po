@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-27 08:33+0000\n"
+"POT-Creation-Date: 2026-12-27 15:14+0000\n"
 "Language: he\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -57,7 +57,7 @@ msgstr "%s: הפקודה נשלחה"
 msgid "%s: command failed"
 msgstr "%s: הפקודה נכשלה"
 
-#: index.php:157 index.php:174 index.php:225 scan.php:132
+#: index.php:157 index.php:174 index.php:225 scan.php:136
 msgid "Add devices"
 msgstr "הוספת מכשירים"
 
@@ -125,7 +125,7 @@ msgid "%d selected"
 msgstr "נבחרו: %d"
 
 #: index.php:183 index.php:192 listbackups.php:132 listbackups.php:141
-#: scan.php:137
+#: scan.php:145
 msgid "Select all"
 msgstr "בחירת הכול"
 
@@ -158,20 +158,20 @@ msgstr "גם הגיבויים שלהם יימחקו."
 msgid "Clear selection"
 msgstr "ניקוי הבחירה"
 
-#: index.php:192 listbackups.php:189 scan.php:137 settings.php:295
+#: index.php:192 listbackups.php:189 scan.php:145 settings.php:295
 msgid "Name"
 msgstr "שם"
 
-#: index.php:193 listbackups.php:112 listbackups.php:190 scan.php:137
+#: index.php:193 listbackups.php:112 listbackups.php:190 scan.php:145
 #: settings.php:295 settings.php:381
 msgid "IP address"
 msgstr "כתובת IP"
 
-#: index.php:194 lib/ui.inc.php:493 listbackups.php:116
+#: index.php:194 lib/ui.inc.php:494 listbackups.php:116
 msgid "MAC address"
 msgstr "כתובת MAC"
 
-#: index.php:195 listbackups.php:118 scan.php:137 settings.php:295
+#: index.php:195 listbackups.php:118 scan.php:145 settings.php:295
 msgid "Firmware"
 msgstr "קושחה"
 
@@ -242,7 +242,7 @@ msgstr "יש להשאיר ריק כדי להשתמש בסיסמת ברירת ה�
 msgid "Find devices"
 msgstr "חיפוש מכשירים"
 
-#: index.php:239 scan.php:62
+#: index.php:239 scan.php:63
 msgid "Searching..."
 msgstr "מתבצע חיפוש..."
 
@@ -266,49 +266,58 @@ msgid ""
 msgstr ""
 "הבקשה הזו לא הגיעה מדף של TasmoBackup. יש לטעון מחדש את הדף ולנסות שוב."
 
-#: lib/functions.inc.php:2548 lib/functions.inc.php:2634
-#: lib/functions.inc.php:2645 lib/functions.inc.php:2683
-#: lib/functions.inc.php:2692
-#, php-format
-msgid "%1$s: %2$s already exists in the database!"
-msgstr "%1$s: %2$s כבר קיים במסד הנתונים!"
+#: lib/functions.inc.php:2081
+msgid "the device has another MQTT password"
+msgstr "למכשיר יש סיסמת MQTT אחרת"
 
-#: lib/functions.inc.php:2567
-#, php-format
-msgid "%s: Device not found."
-msgstr "%s: המכשיר לא נמצא."
-
-#: lib/functions.inc.php:2587 lib/functions.inc.php:2661 lib/ui.inc.php:491
-#, php-format
-msgid "%s: Device not responding to status request."
-msgstr "%s: המכשיר אינו מגיב לבקשת הסטטוס."
-
-#: lib/functions.inc.php:2615
-#, php-format
-msgid "%s: Device not responding to status5 request."
-msgstr "%s: המכשיר אינו מגיב לבקשת status5."
-
-#: lib/functions.inc.php:2624
-#, php-format
-msgid "%s: Device not responding to status2 request."
-msgstr "%s: המכשיר אינו מגיב לבקשת status2."
-
-#: lib/functions.inc.php:2642 lib/functions.inc.php:2689
+#: lib/functions.inc.php:2546
 #, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s: המידע של %2$s עודכן!"
 
-#: lib/functions.inc.php:2654 lib/functions.inc.php:2703
+#: lib/functions.inc.php:2547
+#, php-format
+msgid "%1$s: %2$s has moved here from %3$s."
+msgstr "%1$s: %2$s עבר לכאן מ-%3$s."
+
+#: lib/functions.inc.php:2598 lib/functions.inc.php:2684
+#: lib/functions.inc.php:2695 lib/functions.inc.php:2733
+#: lib/functions.inc.php:2742
+#, php-format
+msgid "%1$s: %2$s already exists in the database!"
+msgstr "%1$s: %2$s כבר קיים במסד הנתונים!"
+
+#: lib/functions.inc.php:2617
+#, php-format
+msgid "%s: Device not found."
+msgstr "%s: המכשיר לא נמצא."
+
+#: lib/functions.inc.php:2637 lib/functions.inc.php:2711 lib/ui.inc.php:492
+#, php-format
+msgid "%s: Device not responding to status request."
+msgstr "%s: המכשיר אינו מגיב לבקשת הסטטוס."
+
+#: lib/functions.inc.php:2665
+#, php-format
+msgid "%s: Device not responding to status5 request."
+msgstr "%s: המכשיר אינו מגיב לבקשת status5."
+
+#: lib/functions.inc.php:2674
+#, php-format
+msgid "%s: Device not responding to status2 request."
+msgstr "%s: המכשיר אינו מגיב לבקשת status2."
+
+#: lib/functions.inc.php:2704 lib/functions.inc.php:2753
 #, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s: %2$s נוסף בהצלחה!"
 
-#: lib/functions.inc.php:2658
+#: lib/functions.inc.php:2708
 #, php-format
 msgid "%1$s: Error adding %2$s to the database."
 msgstr "%1$s: שגיאה בהוספת %2$s למסד הנתונים."
 
-#: lib/functions.inc.php:2708
+#: lib/functions.inc.php:2758
 #, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s: המכשיר הזה כבר קיים במסד הנתונים!"
@@ -318,7 +327,7 @@ msgstr "%s: המכשיר הזה כבר קיים במסד הנתונים!"
 msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
-#: lib/ui.inc.php:67 listbackups.php:82 listbackups.php:103 scan.php:58
+#: lib/ui.inc.php:67 listbackups.php:82 listbackups.php:103 scan.php:59
 #: settings.php:314
 msgid "Devices"
 msgstr "מכשירים"
@@ -444,7 +453,7 @@ msgstr "הברוקר לא ענה."
 msgid "Connected."
 msgstr "מחובר."
 
-#: lib/ui.inc.php:388 lib/ui.inc.php:434
+#: lib/ui.inc.php:388 lib/ui.inc.php:435
 #, php-format
 msgid "%s: no backup method that is on works with this device."
 msgstr "%s: אף שיטת גיבוי מופעלת לא עובדת עם המכשיר הזה."
@@ -464,25 +473,25 @@ msgstr "%s: גובה ללא הקבצים שלו, הם דורשים HTTP"
 msgid "%s: backed up"
 msgstr "%s: הגיבוי הושלם"
 
-#: lib/ui.inc.php:407 lib/ui.inc.php:585 listbackups.php:80
+#: lib/ui.inc.php:408 lib/ui.inc.php:586 listbackups.php:80
 msgid "This device is not in the list."
 msgstr "המכשיר הזה אינו ברשימה."
 
-#: lib/ui.inc.php:445 lib/ui.inc.php:528
+#: lib/ui.inc.php:446 lib/ui.inc.php:529
 #, php-format
 msgid "Restore to %s failed, the device did not accept the upload"
 msgstr "השחזור של %s נכשל, המכשיר לא קיבל את ההעלאה"
 
-#: lib/ui.inc.php:494 lib/ui.inc.php:503
+#: lib/ui.inc.php:495 lib/ui.inc.php:504
 msgid "Nothing was restored yet, choose Restore again to do it anyway."
 msgstr "עדיין לא שוחזר דבר, יש לבחור שוב שחזור כדי לעשות זאת בכל זאת."
 
-#: lib/ui.inc.php:520
+#: lib/ui.inc.php:521
 #, php-format
 msgid "Restore sent to %s, the device reboots to apply it"
 msgstr "השחזור נשלח אל %s, המכשיר מופעל מחדש כדי להחיל אותו"
 
-#: lib/ui.inc.php:523
+#: lib/ui.inc.php:524
 #, php-format
 msgid "%d file of the backup was left out, files need HTTP."
 msgid_plural "%d files of the backup were left out, files need HTTP."
@@ -490,35 +499,35 @@ msgstr[0] "קובץ %d מהגיבוי הושמט, קבצים דורשים HTTP."
 msgstr[1] "%d קבצים מהגיבוי הושמטו, קבצים דורשים HTTP."
 msgstr[2] "%d קבצים מהגיבוי הושמטו, קבצים דורשים HTTP."
 
-#: lib/ui.inc.php:535
+#: lib/ui.inc.php:536
 #, php-format
 msgid "%1$s: a device that is not in the list answers on the topic %2$s."
 msgstr "%1$s: בנושא %2$s עונה מכשיר שאינו ברשימה."
 
-#: lib/ui.inc.php:537
+#: lib/ui.inc.php:538
 #, php-format
 msgid "%1$s: a device that is not in the list answers at %2$s."
 msgstr "%1$s: בכתובת %2$s עונה מכשיר שאינו ברשימה."
 
-#: lib/ui.inc.php:544
+#: lib/ui.inc.php:545
 #, php-format
 msgid "%1$s answers on the topic %2$s, so nothing was done."
 msgstr "%1$s עונה בנושא %2$s, לכן לא נעשה דבר."
 
-#: lib/ui.inc.php:546
+#: lib/ui.inc.php:547
 #, php-format
 msgid "%1$s now has the address %2$s, so nothing was done."
 msgstr "הכתובת %2$s שייכת כעת ל-%1$s, ולכן לא בוצעה שום פעולה."
 
-#: lib/ui.inc.php:553
+#: lib/ui.inc.php:554
 msgid "All devices are already being backed up."
 msgstr "כבר מתבצע גיבוי של כל המכשירים."
 
-#: lib/ui.inc.php:556
+#: lib/ui.inc.php:557
 msgid "All backups are up to date"
 msgstr "כל הגיבויים מעודכנים"
 
-#: lib/ui.inc.php:559
+#: lib/ui.inc.php:560
 #, php-format
 msgid "%d backup completed successfully!"
 msgid_plural "All %d backups completed successfully!"
@@ -526,36 +535,36 @@ msgstr[0] "גיבוי אחד הושלם בהצלחה!"
 msgstr[1] "שני הגיבויים הושלמו בהצלחה!"
 msgstr[2] "כל %d הגיבויים הושלמו בהצלחה!"
 
-#: lib/ui.inc.php:562
+#: lib/ui.inc.php:563
 #, php-format
 msgid "%1$d of %2$d backups failed."
 msgstr "גיבויים שנכשלו: %1$d מתוך %2$d."
 
-#: lib/ui.inc.php:579
+#: lib/ui.inc.php:580
 #, php-format
 msgid "%s deleted successfully from the database."
 msgstr "%s נמחק ממסד הנתונים."
 
-#: lib/ui.inc.php:581
+#: lib/ui.inc.php:582
 #, php-format
 msgid "%s has locked backups. Unlock them first."
 msgstr "ל-%s יש גיבויים נעולים. יש לבטל את הנעילה שלהם תחילה."
 
-#: lib/ui.inc.php:582
+#: lib/ui.inc.php:583
 #, php-format
 msgid "Error deleting %s"
 msgstr "שגיאה במחיקת %s"
 
-#: lib/ui.inc.php:616
+#: lib/ui.inc.php:617
 msgid "A device needs an address."
 msgstr "למכשיר חייבת להיות כתובת."
 
-#: lib/ui.inc.php:630
+#: lib/ui.inc.php:631
 #, php-format
 msgid "%s updated successfully"
 msgstr "%s עודכן בהצלחה"
 
-#: lib/ui.inc.php:632
+#: lib/ui.inc.php:633
 #, php-format
 msgid "Error updating record for %1$s %2$s"
 msgstr "שגיאה בעדכון הרשומה של %1$s %2$s"
@@ -688,11 +697,11 @@ msgstr "סריקה מוגבלת ל-%d כתובות לכל היותר."
 msgid "Could not connect to the MQTT broker %s"
 msgstr "לא ניתן להתחבר לברוקר MQTT %s"
 
-#: scan.php:56
+#: scan.php:57
 msgid "Scan results"
 msgstr "תוצאות הסריקה"
 
-#: scan.php:118
+#: scan.php:122
 #, php-format
 msgid "%d device added"
 msgid_plural "%d devices added"
@@ -700,11 +709,11 @@ msgstr[0] "נוסף מכשיר אחד"
 msgstr[1] "נוספו שני מכשירים"
 msgstr[2] "נוספו %d מכשירים"
 
-#: scan.php:121
+#: scan.php:125
 msgid "No new devices found"
 msgstr "לא נמצאו מכשירים חדשים"
 
-#: scan.php:122
+#: scan.php:126
 #, php-format
 msgid "%d new device found"
 msgid_plural "%d new devices found"
@@ -712,12 +721,12 @@ msgstr[0] "נמצא מכשיר חדש אחד"
 msgstr[1] "נמצאו שני מכשירים חדשים"
 msgstr[2] "נמצאו %d מכשירים חדשים"
 
-#: scan.php:132
+#: scan.php:136
 #, php-format
 msgid "Add %d selected"
 msgstr "הוספת הנבחרים (%d)"
 
-#: scan.php:132
+#: scan.php:136
 msgid "Adding..."
 msgstr "מתבצעת הוספה..."
 
@@ -758,11 +767,11 @@ msgstr "%1$d מתוך %2$d מכשירים לא יכולים להשתמש בה: %
 #: settings.php:213
 #, php-format
 msgid ""
-"%1$d of %2$d devices have no topic yet, a backup over HTTP or a search over "
+"%1$d of %2$d devices have no topic yet, the next backup or a search over "
 "MQTT finds it: %3$s"
 msgstr ""
-"ל-%1$d מתוך %2$d מכשירים עדיין אין נושא, גיבוי דרך HTTP או חיפוש דרך MQTT "
-"ימצאו אותו: %3$s"
+"ל-%1$d מתוך %2$d מכשירים עדיין אין נושא, הגיבוי הבא או חיפוש דרך MQTT ימצאו "
+"אותו: %3$s"
 
 #: settings.php:224
 #, php-format

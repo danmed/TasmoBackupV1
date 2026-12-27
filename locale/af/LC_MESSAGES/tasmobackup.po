@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-27 08:33+0000\n"
+"POT-Creation-Date: 2026-12-27 15:14+0000\n"
 "Language: af\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -57,7 +57,7 @@ msgstr "%s: bevel is gestuur"
 msgid "%s: command failed"
 msgstr "%s: bevel het misluk"
 
-#: index.php:157 index.php:174 index.php:225 scan.php:132
+#: index.php:157 index.php:174 index.php:225 scan.php:136
 msgid "Add devices"
 msgstr "Voeg toestelle by"
 
@@ -126,7 +126,7 @@ msgid "%d selected"
 msgstr "%d gekies"
 
 #: index.php:183 index.php:192 listbackups.php:132 listbackups.php:141
-#: scan.php:137
+#: scan.php:145
 msgid "Select all"
 msgstr "Kies alles"
 
@@ -159,20 +159,20 @@ msgstr "Dit vee ook hul rugsteune uit."
 msgid "Clear selection"
 msgstr "Ontkies alles"
 
-#: index.php:192 listbackups.php:189 scan.php:137 settings.php:295
+#: index.php:192 listbackups.php:189 scan.php:145 settings.php:295
 msgid "Name"
 msgstr "Naam"
 
-#: index.php:193 listbackups.php:112 listbackups.php:190 scan.php:137
+#: index.php:193 listbackups.php:112 listbackups.php:190 scan.php:145
 #: settings.php:295 settings.php:381
 msgid "IP address"
 msgstr "IP-adres"
 
-#: index.php:194 lib/ui.inc.php:493 listbackups.php:116
+#: index.php:194 lib/ui.inc.php:494 listbackups.php:116
 msgid "MAC address"
 msgstr "MAC-adres"
 
-#: index.php:195 listbackups.php:118 scan.php:137 settings.php:295
+#: index.php:195 listbackups.php:118 scan.php:145 settings.php:295
 msgid "Firmware"
 msgstr "Firmware"
 
@@ -242,7 +242,7 @@ msgstr "Laat leeg om die verstekwagwoord uit die instellings te gebruik."
 msgid "Find devices"
 msgstr "Soek toestelle"
 
-#: index.php:239 scan.php:62
+#: index.php:239 scan.php:63
 msgid "Searching..."
 msgstr "Soek tans..."
 
@@ -268,49 +268,58 @@ msgstr ""
 "Hierdie versoek het nie van 'n TasmoBackup-bladsy af gekom nie. Herlaai die "
 "bladsy en probeer weer."
 
-#: lib/functions.inc.php:2548 lib/functions.inc.php:2634
-#: lib/functions.inc.php:2645 lib/functions.inc.php:2683
-#: lib/functions.inc.php:2692
-#, php-format
-msgid "%1$s: %2$s already exists in the database!"
-msgstr "%1$s: %2$s is reeds in die databasis!"
+#: lib/functions.inc.php:2081
+msgid "the device has another MQTT password"
+msgstr "die toestel het 'n ander MQTT-wagwoord"
 
-#: lib/functions.inc.php:2567
-#, php-format
-msgid "%s: Device not found."
-msgstr "%s: Toestel nie gevind nie."
-
-#: lib/functions.inc.php:2587 lib/functions.inc.php:2661 lib/ui.inc.php:491
-#, php-format
-msgid "%s: Device not responding to status request."
-msgstr "%s: Toestel reageer nie op die statusversoek nie."
-
-#: lib/functions.inc.php:2615
-#, php-format
-msgid "%s: Device not responding to status5 request."
-msgstr "%s: Toestel reageer nie op die status5-versoek nie."
-
-#: lib/functions.inc.php:2624
-#, php-format
-msgid "%s: Device not responding to status2 request."
-msgstr "%s: Toestel reageer nie op die status2-versoek nie."
-
-#: lib/functions.inc.php:2642 lib/functions.inc.php:2689
+#: lib/functions.inc.php:2546
 #, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s: inligting van %2$s is bygewerk!"
 
-#: lib/functions.inc.php:2654 lib/functions.inc.php:2703
+#: lib/functions.inc.php:2547
+#, php-format
+msgid "%1$s: %2$s has moved here from %3$s."
+msgstr "%1$s: %2$s het van %3$s hierheen verskuif."
+
+#: lib/functions.inc.php:2598 lib/functions.inc.php:2684
+#: lib/functions.inc.php:2695 lib/functions.inc.php:2733
+#: lib/functions.inc.php:2742
+#, php-format
+msgid "%1$s: %2$s already exists in the database!"
+msgstr "%1$s: %2$s is reeds in die databasis!"
+
+#: lib/functions.inc.php:2617
+#, php-format
+msgid "%s: Device not found."
+msgstr "%s: Toestel nie gevind nie."
+
+#: lib/functions.inc.php:2637 lib/functions.inc.php:2711 lib/ui.inc.php:492
+#, php-format
+msgid "%s: Device not responding to status request."
+msgstr "%s: Toestel reageer nie op die statusversoek nie."
+
+#: lib/functions.inc.php:2665
+#, php-format
+msgid "%s: Device not responding to status5 request."
+msgstr "%s: Toestel reageer nie op die status5-versoek nie."
+
+#: lib/functions.inc.php:2674
+#, php-format
+msgid "%s: Device not responding to status2 request."
+msgstr "%s: Toestel reageer nie op die status2-versoek nie."
+
+#: lib/functions.inc.php:2704 lib/functions.inc.php:2753
 #, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s: %2$s is bygevoeg!"
 
-#: lib/functions.inc.php:2658
+#: lib/functions.inc.php:2708
 #, php-format
 msgid "%1$s: Error adding %2$s to the database."
 msgstr "%1$s: Kon %2$s nie by die databasis voeg nie."
 
-#: lib/functions.inc.php:2708
+#: lib/functions.inc.php:2758
 #, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s: Hierdie toestel is reeds in die databasis!"
@@ -320,7 +329,7 @@ msgstr "%s: Hierdie toestel is reeds in die databasis!"
 msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
-#: lib/ui.inc.php:67 listbackups.php:82 listbackups.php:103 scan.php:58
+#: lib/ui.inc.php:67 listbackups.php:82 listbackups.php:103 scan.php:59
 #: settings.php:314
 msgid "Devices"
 msgstr "Toestelle"
@@ -443,7 +452,7 @@ msgstr "Die broker het nie geantwoord nie."
 msgid "Connected."
 msgstr "Gekoppel."
 
-#: lib/ui.inc.php:388 lib/ui.inc.php:434
+#: lib/ui.inc.php:388 lib/ui.inc.php:435
 #, php-format
 msgid "%s: no backup method that is on works with this device."
 msgstr "%s: geen rugsteunmetode wat aan is, werk met hierdie toestel nie."
@@ -463,97 +472,97 @@ msgstr "%s: gerugsteun sonder sy lêers, hulle het HTTP nodig"
 msgid "%s: backed up"
 msgstr "%s: rugsteun is gemaak"
 
-#: lib/ui.inc.php:407 lib/ui.inc.php:585 listbackups.php:80
+#: lib/ui.inc.php:408 lib/ui.inc.php:586 listbackups.php:80
 msgid "This device is not in the list."
 msgstr "Hierdie toestel is nie in die lys nie."
 
-#: lib/ui.inc.php:445 lib/ui.inc.php:528
+#: lib/ui.inc.php:446 lib/ui.inc.php:529
 #, php-format
 msgid "Restore to %s failed, the device did not accept the upload"
 msgstr "Herstel van %s het misluk, die toestel het nie die oplaai aanvaar nie"
 
-#: lib/ui.inc.php:494 lib/ui.inc.php:503
+#: lib/ui.inc.php:495 lib/ui.inc.php:504
 msgid "Nothing was restored yet, choose Restore again to do it anyway."
 msgstr "Nog niks is herstel nie, kies weer Herstel om dit tog te doen."
 
-#: lib/ui.inc.php:520
+#: lib/ui.inc.php:521
 #, php-format
 msgid "Restore sent to %s, the device reboots to apply it"
 msgstr "Rugsteun is na %s gestuur, die toestel herbegin om dit toe te pas"
 
-#: lib/ui.inc.php:523
+#: lib/ui.inc.php:524
 #, php-format
 msgid "%d file of the backup was left out, files need HTTP."
 msgid_plural "%d files of the backup were left out, files need HTTP."
 msgstr[0] "%d lêer van die rugsteun is weggelaat, lêers het HTTP nodig."
 msgstr[1] "%d lêers van die rugsteun is weggelaat, lêers het HTTP nodig."
 
-#: lib/ui.inc.php:535
+#: lib/ui.inc.php:536
 #, php-format
 msgid "%1$s: a device that is not in the list answers on the topic %2$s."
 msgstr ""
 "%1$s: 'n toestel wat nie in die lys is nie, antwoord op die onderwerp %2$s."
 
-#: lib/ui.inc.php:537
+#: lib/ui.inc.php:538
 #, php-format
 msgid "%1$s: a device that is not in the list answers at %2$s."
 msgstr "%1$s: 'n toestel wat nie in die lys is nie, antwoord by %2$s."
 
-#: lib/ui.inc.php:544
+#: lib/ui.inc.php:545
 #, php-format
 msgid "%1$s answers on the topic %2$s, so nothing was done."
 msgstr "%1$s antwoord op die onderwerp %2$s, dus is niks gedoen nie."
 
-#: lib/ui.inc.php:546
+#: lib/ui.inc.php:547
 #, php-format
 msgid "%1$s now has the address %2$s, so nothing was done."
 msgstr "%1$s het nou die adres %2$s, daarom is niks gedoen nie."
 
-#: lib/ui.inc.php:553
+#: lib/ui.inc.php:554
 msgid "All devices are already being backed up."
 msgstr "Alle toestelle word reeds gerugsteun."
 
-#: lib/ui.inc.php:556
+#: lib/ui.inc.php:557
 msgid "All backups are up to date"
 msgstr "Alle rugsteune is op datum"
 
-#: lib/ui.inc.php:559
+#: lib/ui.inc.php:560
 #, php-format
 msgid "%d backup completed successfully!"
 msgid_plural "All %d backups completed successfully!"
 msgstr[0] "%d rugsteun is suksesvol voltooi!"
 msgstr[1] "Al %d rugsteune is suksesvol voltooi!"
 
-#: lib/ui.inc.php:562
+#: lib/ui.inc.php:563
 #, php-format
 msgid "%1$d of %2$d backups failed."
 msgstr "%1$d van %2$d rugsteune het misluk."
 
-#: lib/ui.inc.php:579
+#: lib/ui.inc.php:580
 #, php-format
 msgid "%s deleted successfully from the database."
 msgstr "%s is uit die databasis uitgevee."
 
-#: lib/ui.inc.php:581
+#: lib/ui.inc.php:582
 #, php-format
 msgid "%s has locked backups. Unlock them first."
 msgstr "%s het geslote rugsteune. Ontsluit hulle eers."
 
-#: lib/ui.inc.php:582
+#: lib/ui.inc.php:583
 #, php-format
 msgid "Error deleting %s"
 msgstr "Kon nie %s uitvee nie"
 
-#: lib/ui.inc.php:616
+#: lib/ui.inc.php:617
 msgid "A device needs an address."
 msgstr "'n Toestel het 'n adres nodig."
 
-#: lib/ui.inc.php:630
+#: lib/ui.inc.php:631
 #, php-format
 msgid "%s updated successfully"
 msgstr "%s is bygewerk"
 
-#: lib/ui.inc.php:632
+#: lib/ui.inc.php:633
 #, php-format
 msgid "Error updating record for %1$s %2$s"
 msgstr "Kon nie die rekord vir %1$s %2$s bywerk nie"
@@ -686,34 +695,34 @@ msgstr "'n Skandering neem hoogstens %d adresse."
 msgid "Could not connect to the MQTT broker %s"
 msgstr "Kon nie aan die MQTT-broker %s koppel nie"
 
-#: scan.php:56
+#: scan.php:57
 msgid "Scan results"
 msgstr "Skandeerresultate"
 
-#: scan.php:118
+#: scan.php:122
 #, php-format
 msgid "%d device added"
 msgid_plural "%d devices added"
 msgstr[0] "%d toestel bygevoeg"
 msgstr[1] "%d toestelle bygevoeg"
 
-#: scan.php:121
+#: scan.php:125
 msgid "No new devices found"
 msgstr "Geen nuwe toestelle gevind nie"
 
-#: scan.php:122
+#: scan.php:126
 #, php-format
 msgid "%d new device found"
 msgid_plural "%d new devices found"
 msgstr[0] "%d nuwe toestel gevind"
 msgstr[1] "%d nuwe toestelle gevind"
 
-#: scan.php:132
+#: scan.php:136
 #, php-format
 msgid "Add %d selected"
 msgstr "Voeg %d gekose by"
 
-#: scan.php:132
+#: scan.php:136
 msgid "Adding..."
 msgstr "Voeg tans by..."
 
@@ -754,10 +763,10 @@ msgstr "%1$d van %2$d toestelle kan dit nie gebruik nie: %3$s"
 #: settings.php:213
 #, php-format
 msgid ""
-"%1$d of %2$d devices have no topic yet, a backup over HTTP or a search over "
+"%1$d of %2$d devices have no topic yet, the next backup or a search over "
 "MQTT finds it: %3$s"
 msgstr ""
-"%1$d van %2$d toestelle het nog geen onderwerp nie, 'n rugsteun oor HTTP of "
+"%1$d van %2$d toestelle het nog geen onderwerp nie, die volgende rugsteun of "
 "'n soektog oor MQTT vind dit: %3$s"
 
 #: settings.php:224

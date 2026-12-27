@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-27 08:33+0000\n"
+"POT-Creation-Date: 2026-12-27 15:14+0000\n"
 "Language: pl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -58,7 +58,7 @@ msgstr "%s: wysłano polecenie"
 msgid "%s: command failed"
 msgstr "%s: polecenie nie powiodło się"
 
-#: index.php:157 index.php:174 index.php:225 scan.php:132
+#: index.php:157 index.php:174 index.php:225 scan.php:136
 msgid "Add devices"
 msgstr "Dodaj urządzenia"
 
@@ -127,7 +127,7 @@ msgid "%d selected"
 msgstr "Wybrane: %d"
 
 #: index.php:183 index.php:192 listbackups.php:132 listbackups.php:141
-#: scan.php:137
+#: scan.php:145
 msgid "Select all"
 msgstr "Wybierz wszystko"
 
@@ -160,20 +160,20 @@ msgstr "Zostaną też usunięte ich kopie zapasowe."
 msgid "Clear selection"
 msgstr "Wyczyść wybór"
 
-#: index.php:192 listbackups.php:189 scan.php:137 settings.php:295
+#: index.php:192 listbackups.php:189 scan.php:145 settings.php:295
 msgid "Name"
 msgstr "Nazwa"
 
-#: index.php:193 listbackups.php:112 listbackups.php:190 scan.php:137
+#: index.php:193 listbackups.php:112 listbackups.php:190 scan.php:145
 #: settings.php:295 settings.php:381
 msgid "IP address"
 msgstr "Adres IP"
 
-#: index.php:194 lib/ui.inc.php:493 listbackups.php:116
+#: index.php:194 lib/ui.inc.php:494 listbackups.php:116
 msgid "MAC address"
 msgstr "Adres MAC"
 
-#: index.php:195 listbackups.php:118 scan.php:137 settings.php:295
+#: index.php:195 listbackups.php:118 scan.php:145 settings.php:295
 msgid "Firmware"
 msgstr "Firmware"
 
@@ -244,7 +244,7 @@ msgstr "Pozostaw puste, aby użyć domyślnego hasła z ustawień."
 msgid "Find devices"
 msgstr "Znajdź urządzenia"
 
-#: index.php:239 scan.php:62
+#: index.php:239 scan.php:63
 msgid "Searching..."
 msgstr "Wyszukiwanie..."
 
@@ -269,49 +269,58 @@ msgstr ""
 "To żądanie nie pochodzi ze strony TasmoBackup. Odśwież stronę i spróbuj "
 "ponownie."
 
-#: lib/functions.inc.php:2548 lib/functions.inc.php:2634
-#: lib/functions.inc.php:2645 lib/functions.inc.php:2683
-#: lib/functions.inc.php:2692
-#, php-format
-msgid "%1$s: %2$s already exists in the database!"
-msgstr "%1$s: %2$s już istnieje w bazie danych!"
+#: lib/functions.inc.php:2081
+msgid "the device has another MQTT password"
+msgstr "urządzenie ma inne hasło MQTT"
 
-#: lib/functions.inc.php:2567
-#, php-format
-msgid "%s: Device not found."
-msgstr "%s: Nie znaleziono urządzenia."
-
-#: lib/functions.inc.php:2587 lib/functions.inc.php:2661 lib/ui.inc.php:491
-#, php-format
-msgid "%s: Device not responding to status request."
-msgstr "%s: Urządzenie nie odpowiada na żądanie status."
-
-#: lib/functions.inc.php:2615
-#, php-format
-msgid "%s: Device not responding to status5 request."
-msgstr "%s: Urządzenie nie odpowiada na żądanie status5."
-
-#: lib/functions.inc.php:2624
-#, php-format
-msgid "%s: Device not responding to status2 request."
-msgstr "%s: Urządzenie nie odpowiada na żądanie status2."
-
-#: lib/functions.inc.php:2642 lib/functions.inc.php:2689
+#: lib/functions.inc.php:2546
 #, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s: zaktualizowano informacje o %2$s!"
 
-#: lib/functions.inc.php:2654 lib/functions.inc.php:2703
+#: lib/functions.inc.php:2547
+#, php-format
+msgid "%1$s: %2$s has moved here from %3$s."
+msgstr "%1$s: %2$s ma teraz ten adres, wcześniej %3$s."
+
+#: lib/functions.inc.php:2598 lib/functions.inc.php:2684
+#: lib/functions.inc.php:2695 lib/functions.inc.php:2733
+#: lib/functions.inc.php:2742
+#, php-format
+msgid "%1$s: %2$s already exists in the database!"
+msgstr "%1$s: %2$s już istnieje w bazie danych!"
+
+#: lib/functions.inc.php:2617
+#, php-format
+msgid "%s: Device not found."
+msgstr "%s: Nie znaleziono urządzenia."
+
+#: lib/functions.inc.php:2637 lib/functions.inc.php:2711 lib/ui.inc.php:492
+#, php-format
+msgid "%s: Device not responding to status request."
+msgstr "%s: Urządzenie nie odpowiada na żądanie status."
+
+#: lib/functions.inc.php:2665
+#, php-format
+msgid "%s: Device not responding to status5 request."
+msgstr "%s: Urządzenie nie odpowiada na żądanie status5."
+
+#: lib/functions.inc.php:2674
+#, php-format
+msgid "%s: Device not responding to status2 request."
+msgstr "%s: Urządzenie nie odpowiada na żądanie status2."
+
+#: lib/functions.inc.php:2704 lib/functions.inc.php:2753
 #, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s: dodano %2$s!"
 
-#: lib/functions.inc.php:2658
+#: lib/functions.inc.php:2708
 #, php-format
 msgid "%1$s: Error adding %2$s to the database."
 msgstr "%1$s: Błąd podczas dodawania %2$s do bazy danych."
 
-#: lib/functions.inc.php:2708
+#: lib/functions.inc.php:2758
 #, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s: To urządzenie już istnieje w bazie danych!"
@@ -321,7 +330,7 @@ msgstr "%s: To urządzenie już istnieje w bazie danych!"
 msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
-#: lib/ui.inc.php:67 listbackups.php:82 listbackups.php:103 scan.php:58
+#: lib/ui.inc.php:67 listbackups.php:82 listbackups.php:103 scan.php:59
 #: settings.php:314
 msgid "Devices"
 msgstr "Urządzenia"
@@ -448,7 +457,7 @@ msgstr "Broker nie odpowiedział."
 msgid "Connected."
 msgstr "Połączono."
 
-#: lib/ui.inc.php:388 lib/ui.inc.php:434
+#: lib/ui.inc.php:388 lib/ui.inc.php:435
 #, php-format
 msgid "%s: no backup method that is on works with this device."
 msgstr "%s: żadna włączona metoda kopii nie działa z tym urządzeniem."
@@ -468,31 +477,31 @@ msgstr "%s: wykonano kopię bez plików, wymagają one HTTP"
 msgid "%s: backed up"
 msgstr "%s: utworzono kopię zapasową"
 
-#: lib/ui.inc.php:407 lib/ui.inc.php:585 listbackups.php:80
+#: lib/ui.inc.php:408 lib/ui.inc.php:586 listbackups.php:80
 msgid "This device is not in the list."
 msgstr "Tego urządzenia nie ma na liście."
 
-#: lib/ui.inc.php:445 lib/ui.inc.php:528
+#: lib/ui.inc.php:446 lib/ui.inc.php:529
 #, php-format
 msgid "Restore to %s failed, the device did not accept the upload"
 msgstr ""
 "Przywracanie na %s nie powiodło się, urządzenie nie przyjęło przesłanego "
 "pliku"
 
-#: lib/ui.inc.php:494 lib/ui.inc.php:503
+#: lib/ui.inc.php:495 lib/ui.inc.php:504
 msgid "Nothing was restored yet, choose Restore again to do it anyway."
 msgstr ""
 "Nic jeszcze nie przywrócono, wybierz ponownie Przywróć, aby zrobić to mimo "
 "wszystko."
 
-#: lib/ui.inc.php:520
+#: lib/ui.inc.php:521
 #, php-format
 msgid "Restore sent to %s, the device reboots to apply it"
 msgstr ""
 "Wysłano kopię zapasową do %s, urządzenie uruchomi się ponownie, aby ją "
 "zastosować"
 
-#: lib/ui.inc.php:523
+#: lib/ui.inc.php:524
 #, php-format
 msgid "%d file of the backup was left out, files need HTTP."
 msgid_plural "%d files of the backup were left out, files need HTTP."
@@ -500,35 +509,35 @@ msgstr[0] "Pominięto %d plik z kopii, pliki wymagają HTTP."
 msgstr[1] "Pominięto %d pliki z kopii, pliki wymagają HTTP."
 msgstr[2] "Pominięto %d plików z kopii, pliki wymagają HTTP."
 
-#: lib/ui.inc.php:535
+#: lib/ui.inc.php:536
 #, php-format
 msgid "%1$s: a device that is not in the list answers on the topic %2$s."
 msgstr "%1$s: w temacie %2$s odpowiada urządzenie, którego nie ma na liście."
 
-#: lib/ui.inc.php:537
+#: lib/ui.inc.php:538
 #, php-format
 msgid "%1$s: a device that is not in the list answers at %2$s."
 msgstr "%1$s: pod adresem %2$s odpowiada urządzenie, którego nie ma na liście."
 
-#: lib/ui.inc.php:544
+#: lib/ui.inc.php:545
 #, php-format
 msgid "%1$s answers on the topic %2$s, so nothing was done."
 msgstr "W temacie %2$s odpowiada %1$s, więc nic nie zrobiono."
 
-#: lib/ui.inc.php:546
+#: lib/ui.inc.php:547
 #, php-format
 msgid "%1$s now has the address %2$s, so nothing was done."
 msgstr "Adres %2$s ma teraz %1$s, dlatego nic nie zrobiono."
 
-#: lib/ui.inc.php:553
+#: lib/ui.inc.php:554
 msgid "All devices are already being backed up."
 msgstr "Kopia zapasowa wszystkich urządzeń jest już tworzona."
 
-#: lib/ui.inc.php:556
+#: lib/ui.inc.php:557
 msgid "All backups are up to date"
 msgstr "Wszystkie kopie zapasowe są aktualne"
 
-#: lib/ui.inc.php:559
+#: lib/ui.inc.php:560
 #, php-format
 msgid "%d backup completed successfully!"
 msgid_plural "All %d backups completed successfully!"
@@ -536,36 +545,36 @@ msgstr[0] "Pomyślnie utworzono %d kopię zapasową!"
 msgstr[1] "Pomyślnie utworzono wszystkie %d kopie zapasowe!"
 msgstr[2] "Pomyślnie utworzono wszystkie %d kopii zapasowych!"
 
-#: lib/ui.inc.php:562
+#: lib/ui.inc.php:563
 #, php-format
 msgid "%1$d of %2$d backups failed."
 msgstr "Nieudane kopie zapasowe: %1$d z %2$d."
 
-#: lib/ui.inc.php:579
+#: lib/ui.inc.php:580
 #, php-format
 msgid "%s deleted successfully from the database."
 msgstr "Usunięto %s z bazy danych."
 
-#: lib/ui.inc.php:581
+#: lib/ui.inc.php:582
 #, php-format
 msgid "%s has locked backups. Unlock them first."
 msgstr "%s ma zablokowane kopie zapasowe. Najpierw je odblokuj."
 
-#: lib/ui.inc.php:582
+#: lib/ui.inc.php:583
 #, php-format
 msgid "Error deleting %s"
 msgstr "Błąd podczas usuwania %s"
 
-#: lib/ui.inc.php:616
+#: lib/ui.inc.php:617
 msgid "A device needs an address."
 msgstr "Urządzenie musi mieć adres."
 
-#: lib/ui.inc.php:630
+#: lib/ui.inc.php:631
 #, php-format
 msgid "%s updated successfully"
 msgstr "Zaktualizowano %s"
 
-#: lib/ui.inc.php:632
+#: lib/ui.inc.php:633
 #, php-format
 msgid "Error updating record for %1$s %2$s"
 msgstr "Błąd podczas aktualizacji wpisu %1$s %2$s"
@@ -700,11 +709,11 @@ msgstr "Skanowanie obejmuje najwyżej %d adresów."
 msgid "Could not connect to the MQTT broker %s"
 msgstr "Nie można połączyć się z brokerem MQTT %s"
 
-#: scan.php:56
+#: scan.php:57
 msgid "Scan results"
 msgstr "Wyniki skanowania"
 
-#: scan.php:118
+#: scan.php:122
 #, php-format
 msgid "%d device added"
 msgid_plural "%d devices added"
@@ -712,11 +721,11 @@ msgstr[0] "Dodano %d urządzenie"
 msgstr[1] "Dodano %d urządzenia"
 msgstr[2] "Dodano %d urządzeń"
 
-#: scan.php:121
+#: scan.php:125
 msgid "No new devices found"
 msgstr "Nie znaleziono nowych urządzeń"
 
-#: scan.php:122
+#: scan.php:126
 #, php-format
 msgid "%d new device found"
 msgid_plural "%d new devices found"
@@ -724,12 +733,12 @@ msgstr[0] "Znaleziono %d nowe urządzenie"
 msgstr[1] "Znaleziono %d nowe urządzenia"
 msgstr[2] "Znaleziono %d nowych urządzeń"
 
-#: scan.php:132
+#: scan.php:136
 #, php-format
 msgid "Add %d selected"
 msgstr "Dodaj wybrane (%d)"
 
-#: scan.php:132
+#: scan.php:136
 msgid "Adding..."
 msgstr "Dodawanie..."
 
@@ -770,10 +779,10 @@ msgstr "%1$d z %2$d urządzeń nie może jej użyć: %3$s"
 #: settings.php:213
 #, php-format
 msgid ""
-"%1$d of %2$d devices have no topic yet, a backup over HTTP or a search over "
+"%1$d of %2$d devices have no topic yet, the next backup or a search over "
 "MQTT finds it: %3$s"
 msgstr ""
-"%1$d z %2$d urządzeń nie ma jeszcze tematu, znajdzie go kopia przez HTTP lub "
+"%1$d z %2$d urządzeń nie ma jeszcze tematu, znajdzie go następna kopia lub "
 "wyszukiwanie przez MQTT: %3$s"
 
 #: settings.php:224

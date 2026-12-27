@@ -176,4 +176,28 @@ test('a broker that is down is asked once', function () {
         file(TB_TMP.'/down.log')));
 });
 
+test('a search says what it has done to the list', function () {
+    // It said that nothing was found, and had just changed the address.
+    dbSettingsUpdate('autoadd_scan', 'Y');
+    foreach (array('10.0.0.7' => 'has moved here from 10.0.0.7.',
+            '10.0.0.80' => 'already exists in the database!') as $old => $says) {
+        $id = tb_both('-http,mqtt', array(), array('ip' => '10.0.0.80'),
+            array('ip' => $old));
+        assertSame('good: 10.0.0.80: Lamp '.$says, tb_note_kind(tb_web(
+            'scan.php', array('task' => 'mqtt', 'usedefault' => '1'))));
+        assertSame('10.0.0.80', dbDeviceId($id)['ip']);
+    }
+    // One that is gone, the broker has kept its last answer.
+    tb_both('http,-mqtt', array(), array('mute' => array('STATUS'), 'kept' =>
+        array('stat/old/STATUS5' => '{"StatusNET":{"IPAddress":"169.254.0.1",'.
+        '"Mac":"02:00:00:00:00:09"}}')));
+    assertSame('bad: 169.254.0.1: Device not found.', tb_note_kind(tb_web(
+        'scan.php', array('task' => 'mqtt', 'usedefault' => '1'))));
+    dbSettingsUpdate('autoadd_scan', 'N');
+    // It has a name in the list, also when it says none.
+    $id = tb_both('http,-mqtt');
+    assertSame('10.0.0.80: Lamp has moved here from '.dbDeviceId($id)['ip'].'.',
+        tbFoundText($id, '10.0.0.80', null));
+});
+
 tb_test_exit();

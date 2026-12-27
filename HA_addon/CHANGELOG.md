@@ -16,10 +16,12 @@ Michael Geiger found most of these and sent the fixes. Thank you.
 - The theme keeps working in Home Assistant 2027.12, which no longer sends the header it used
 - A restore to a device that is not in the list asks first. Choose Restore again to do it anyway
 - A device that still answers at its old address stays there when another one says to be it
+- A backup that fails says why, on the page and in the log
 - A device that is listed by its name keeps it when a scan or a backup of all devices finds its address
 
 ## Fixes
 
+- With Add new devices automatically on, a search lists what it found and which devices have a new address. It said 0 devices added when it had only changed an address
 - The saved PIN of a WLED stays when a scan finds it again
 - The row shows that a backup or a restore from its menu is running
 - An address that cannot be one is refused, and an empty MQTT port means 1883

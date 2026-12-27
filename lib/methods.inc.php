@@ -40,15 +40,53 @@ function tbMethodLacks($method, $row)
     return isset($row['topic']) && (string)$row['topic'] !== '' ? '' : 'topic';
 }
 
-/* The methods for this device, the first one first. */
+/*
+ * The methods for this device, the first one first. One without a topic counts,
+ * tbTopicOf() looks for that when it is needed.
+ */
 function tbMethodsFor($row)
 {
     $out = array();
     foreach (tbMethods() as $method => $on)
         if ($on && ($method !== 'mqtt' || tbUseMqtt()) &&
-                tbMethodLacks($method, $row) === '')
+                tbMethodLacks($method, $row) !== 'firmware')
             $out[] = $method;
     return $out;
+}
+
+/*
+ * The topic of a device of the list, or ''. When it has none yet, all devices
+ * are asked at once who they are, at most every five minutes. Null when the
+ * broker did not let us.
+ */
+function tbTopicOf($row)
+{
+    global $settings;
+    static $asked = array(); // until when, and what to say until then
+
+    if ($row === false || (string)$row['topic'] !== '' || !tbUseMqtt())
+        return $row === false ? '' : (string)$row['topic'];
+    require_once(__DIR__.'/mqtt.inc.php');
+    $broker = $settings['mqtt_host'].' '.$settings['mqtt_port'];
+    if (isset($asked[$broker]) && time() < $asked[$broker][0])
+        return $asked[$broker][1];
+    $mqtt = mqttFromSettings();
+    $asked[$broker] = array(time() + 300, $mqtt === false ? null : '');
+    if ($mqtt === false)
+        return null;
+    $topics = array();
+    foreach (getTasmotaMQTTScan($mqtt, mqttGroupTopic(), '', '', true, false)
+            as $d)
+        // What the broker has kept comes last, and without a topic.
+        if (isset($d['mac']) && $d['topic'] !== '')
+            $topics += array(dbNormalizeMac($d['mac']) => $d['topic']);
+    unset($topics['']); // that could be any device
+    // One that has a topic keeps it, tbKeepTopic() is for those.
+    foreach (dbDevices() as $d)
+        if ((string)$d['topic'] === '' &&
+                isset($topics[dbNormalizeMac($d['mac'])]))
+            dbDeviceTopic($d['id'], $topics[dbNormalizeMac($d['mac'])]);
+    return (string)dbDeviceId($row['id'])['topic'];
 }
 
 /*

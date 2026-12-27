@@ -54,9 +54,13 @@ function tbDebug($area, $message)
 /*
  * The common "finished an http call" line, so every caller reports the
  * same fields in the same order and nobody has to remember to redact.
+ * $tb_http has how the last one went, for whoever has to say why it failed.
  */
 function tbDebugHttp($area, $url, $statusCode, $errno, $extra='')
 {
+    global $tb_http;
+
+    $tb_http = $errno ? curl_strerror($errno) : 'status '.intval($statusCode);
     if (!tbDebugEnabled())
         return;
     $msg = $url.' -> http '.intval($statusCode);

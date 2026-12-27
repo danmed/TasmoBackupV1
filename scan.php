@@ -47,6 +47,7 @@ $auto = isset($settings['autoadd_scan']) && $settings['autoadd_scan']=='Y';
 $before = count(dbDevices());
 $rows = '';
 $new = 0;
+$said = array(); // those that are added by themselves, if it worked and a text
 $types = array(); // address => what the scan saw there, if it asked for the
     // password, and its topic
 
@@ -68,9 +69,11 @@ if ($error !== '') {
 
 if ($task === 'scan' && $error === '' && $host !== false) {
     $type = getTasmotaScan($host, $user, $password, 12, $login);
-    if ($type !== false && $auto)
-        addTasmotaDevice($host, $user, $password, true, false, $type, $ok,
-            $login);
+    if ($type !== false && $auto) {
+        $text = addTasmotaDevice($host, $user, $password, true, false, $type,
+            $ok, $login);
+        $said[] = array($ok, $text);
+    }
     $devices = $type === false || $auto ? array()
         : array(array($host, $type, $login));
 } else if ($task === 'scan' && $error === '') {
@@ -84,7 +87,7 @@ if ($task === 'scan' && $error === '' && $host !== false) {
             }
         }
     }
-    $devices = getTasmotaScanRange($iprange, $user, $password);
+    $devices = getTasmotaScanRange($iprange, $user, $password, $said);
 }
 if ($task === 'scan' && $error === '') {
     foreach ($devices as $found) {
@@ -100,7 +103,8 @@ if ($task === 'scan' && $error === '') {
 
 if ($task === 'mqtt' && $error === '' && isset($mqtt)) {
     if(!isset($mqtt_topic)) $mqtt_topic=mqttGroupTopic();
-    foreach (getTasmotaMQTTScan($mqtt,$mqtt_topic,$user,$password,false) as $d) {
+    foreach (getTasmotaMQTTScan($mqtt,$mqtt_topic,$user,$password,false,null,
+            $said) as $d) {
         $types[$d['ip']] = array(null, true, $d['topic']);
         // One of the list needs nothing else from this.
         $id = dbDeviceFind(NULL, isset($d['mac']) ? $d['mac'] : '');
@@ -132,7 +136,11 @@ if ($error === '' && $task !== '') {
 ?><button class="b main" data-needs-pick data-busy><?php echo tbIcon('plus-lg'); ?><span class="swap"><span data-count="<?php echo tbHtml(t('Add %d selected')); ?>"><?php echo t('Add devices'); ?></span><span><?php echo t('Adding...'); ?></span></span></button></form>
 <?php } ?>
 </div>
-<?php if ($rows !== '') { ?>
+<?php
+    if ($said)
+        echo tbNote(array_column($said, 1),
+            !in_array(false, array_column($said, 0), true));
+    if ($rows !== '') { ?>
 <div class="box"><table class="t" data-list>
 <thead><tr><th class="c"><input type="checkbox" aria-label="<?php echo tbHtml(t('Select all')); ?>"></th><?php echo tbSortable(t('Name'), 'ascending').tbSortable(t('IP address')).tbSortable(t('Firmware')); ?></tr></thead>
 <tbody>

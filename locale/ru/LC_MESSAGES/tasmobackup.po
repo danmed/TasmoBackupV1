@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-27 08:33+0000\n"
+"POT-Creation-Date: 2026-12-27 15:14+0000\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -58,7 +58,7 @@ msgstr "%s: команда отправлена"
 msgid "%s: command failed"
 msgstr "%s: не удалось выполнить команду"
 
-#: index.php:157 index.php:174 index.php:225 scan.php:132
+#: index.php:157 index.php:174 index.php:225 scan.php:136
 msgid "Add devices"
 msgstr "Добавить устройства"
 
@@ -127,7 +127,7 @@ msgid "%d selected"
 msgstr "Выбрано: %d"
 
 #: index.php:183 index.php:192 listbackups.php:132 listbackups.php:141
-#: scan.php:137
+#: scan.php:145
 msgid "Select all"
 msgstr "Выбрать все"
 
@@ -160,20 +160,20 @@ msgstr "Их резервные копии тоже будут удалены."
 msgid "Clear selection"
 msgstr "Снять выделение"
 
-#: index.php:192 listbackups.php:189 scan.php:137 settings.php:295
+#: index.php:192 listbackups.php:189 scan.php:145 settings.php:295
 msgid "Name"
 msgstr "Имя"
 
-#: index.php:193 listbackups.php:112 listbackups.php:190 scan.php:137
+#: index.php:193 listbackups.php:112 listbackups.php:190 scan.php:145
 #: settings.php:295 settings.php:381
 msgid "IP address"
 msgstr "IP-адрес"
 
-#: index.php:194 lib/ui.inc.php:493 listbackups.php:116
+#: index.php:194 lib/ui.inc.php:494 listbackups.php:116
 msgid "MAC address"
 msgstr "MAC-адрес"
 
-#: index.php:195 listbackups.php:118 scan.php:137 settings.php:295
+#: index.php:195 listbackups.php:118 scan.php:145 settings.php:295
 msgid "Firmware"
 msgstr "Прошивка"
 
@@ -244,7 +244,7 @@ msgstr "Оставьте пустым, чтобы использовать па�
 msgid "Find devices"
 msgstr "Найти устройства"
 
-#: index.php:239 scan.php:62
+#: index.php:239 scan.php:63
 msgid "Searching..."
 msgstr "Поиск..."
 
@@ -269,49 +269,58 @@ msgstr ""
 "Этот запрос пришёл не со страницы TasmoBackup. Обновите страницу и "
 "попробуйте ещё раз."
 
-#: lib/functions.inc.php:2548 lib/functions.inc.php:2634
-#: lib/functions.inc.php:2645 lib/functions.inc.php:2683
-#: lib/functions.inc.php:2692
-#, php-format
-msgid "%1$s: %2$s already exists in the database!"
-msgstr "%1$s: устройство %2$s уже есть в базе данных!"
+#: lib/functions.inc.php:2081
+msgid "the device has another MQTT password"
+msgstr "у устройства другой пароль MQTT"
 
-#: lib/functions.inc.php:2567
-#, php-format
-msgid "%s: Device not found."
-msgstr "%s: устройство не найдено."
-
-#: lib/functions.inc.php:2587 lib/functions.inc.php:2661 lib/ui.inc.php:491
-#, php-format
-msgid "%s: Device not responding to status request."
-msgstr "%s: устройство не отвечает на запрос состояния."
-
-#: lib/functions.inc.php:2615
-#, php-format
-msgid "%s: Device not responding to status5 request."
-msgstr "%s: устройство не отвечает на запрос status5."
-
-#: lib/functions.inc.php:2624
-#, php-format
-msgid "%s: Device not responding to status2 request."
-msgstr "%s: устройство не отвечает на запрос status2."
-
-#: lib/functions.inc.php:2642 lib/functions.inc.php:2689
+#: lib/functions.inc.php:2546
 #, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s: сведения об устройстве %2$s обновлены!"
 
-#: lib/functions.inc.php:2654 lib/functions.inc.php:2703
+#: lib/functions.inc.php:2547
+#, php-format
+msgid "%1$s: %2$s has moved here from %3$s."
+msgstr "%1$s: %2$s теперь здесь, прежний адрес %3$s."
+
+#: lib/functions.inc.php:2598 lib/functions.inc.php:2684
+#: lib/functions.inc.php:2695 lib/functions.inc.php:2733
+#: lib/functions.inc.php:2742
+#, php-format
+msgid "%1$s: %2$s already exists in the database!"
+msgstr "%1$s: устройство %2$s уже есть в базе данных!"
+
+#: lib/functions.inc.php:2617
+#, php-format
+msgid "%s: Device not found."
+msgstr "%s: устройство не найдено."
+
+#: lib/functions.inc.php:2637 lib/functions.inc.php:2711 lib/ui.inc.php:492
+#, php-format
+msgid "%s: Device not responding to status request."
+msgstr "%s: устройство не отвечает на запрос состояния."
+
+#: lib/functions.inc.php:2665
+#, php-format
+msgid "%s: Device not responding to status5 request."
+msgstr "%s: устройство не отвечает на запрос status5."
+
+#: lib/functions.inc.php:2674
+#, php-format
+msgid "%s: Device not responding to status2 request."
+msgstr "%s: устройство не отвечает на запрос status2."
+
+#: lib/functions.inc.php:2704 lib/functions.inc.php:2753
 #, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s: устройство %2$s добавлено!"
 
-#: lib/functions.inc.php:2658
+#: lib/functions.inc.php:2708
 #, php-format
 msgid "%1$s: Error adding %2$s to the database."
 msgstr "%1$s: ошибка добавления устройства %2$s в базу данных."
 
-#: lib/functions.inc.php:2708
+#: lib/functions.inc.php:2758
 #, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s: это устройство уже есть в базе данных!"
@@ -321,7 +330,7 @@ msgstr "%s: это устройство уже есть в базе данных
 msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
-#: lib/ui.inc.php:67 listbackups.php:82 listbackups.php:103 scan.php:58
+#: lib/ui.inc.php:67 listbackups.php:82 listbackups.php:103 scan.php:59
 #: settings.php:314
 msgid "Devices"
 msgstr "Устройства"
@@ -448,7 +457,7 @@ msgstr "Брокер не ответил."
 msgid "Connected."
 msgstr "Подключено."
 
-#: lib/ui.inc.php:388 lib/ui.inc.php:434
+#: lib/ui.inc.php:388 lib/ui.inc.php:435
 #, php-format
 msgid "%s: no backup method that is on works with this device."
 msgstr ""
@@ -470,29 +479,29 @@ msgstr "%s: резервная копия создана без файлов, д
 msgid "%s: backed up"
 msgstr "%s: резервная копия создана"
 
-#: lib/ui.inc.php:407 lib/ui.inc.php:585 listbackups.php:80
+#: lib/ui.inc.php:408 lib/ui.inc.php:586 listbackups.php:80
 msgid "This device is not in the list."
 msgstr "Этого устройства нет в списке."
 
-#: lib/ui.inc.php:445 lib/ui.inc.php:528
+#: lib/ui.inc.php:446 lib/ui.inc.php:529
 #, php-format
 msgid "Restore to %s failed, the device did not accept the upload"
 msgstr "Не удалось восстановить %s: устройство не приняло загрузку"
 
-#: lib/ui.inc.php:494 lib/ui.inc.php:503
+#: lib/ui.inc.php:495 lib/ui.inc.php:504
 msgid "Nothing was restored yet, choose Restore again to do it anyway."
 msgstr ""
 "Пока ничего не восстановлено, выберите Восстановить ещё раз, чтобы всё равно "
 "это сделать."
 
-#: lib/ui.inc.php:520
+#: lib/ui.inc.php:521
 #, php-format
 msgid "Restore sent to %s, the device reboots to apply it"
 msgstr ""
 "Резервная копия отправлена на %s, устройство перезагрузится, чтобы применить "
 "её"
 
-#: lib/ui.inc.php:523
+#: lib/ui.inc.php:524
 #, php-format
 msgid "%d file of the backup was left out, files need HTTP."
 msgid_plural "%d files of the backup were left out, files need HTTP."
@@ -500,35 +509,35 @@ msgstr[0] "%d файл из копии пропущен, для файлов н�
 msgstr[1] "%d файла из копии пропущено, для файлов нужен HTTP."
 msgstr[2] "%d файлов из копии пропущено, для файлов нужен HTTP."
 
-#: lib/ui.inc.php:535
+#: lib/ui.inc.php:536
 #, php-format
 msgid "%1$s: a device that is not in the list answers on the topic %2$s."
 msgstr "%1$s: в топике %2$s отвечает устройство, которого нет в списке."
 
-#: lib/ui.inc.php:537
+#: lib/ui.inc.php:538
 #, php-format
 msgid "%1$s: a device that is not in the list answers at %2$s."
 msgstr "%1$s: по адресу %2$s отвечает устройство, которого нет в списке."
 
-#: lib/ui.inc.php:544
+#: lib/ui.inc.php:545
 #, php-format
 msgid "%1$s answers on the topic %2$s, so nothing was done."
 msgstr "В топике %2$s отвечает %1$s, поэтому ничего не сделано."
 
-#: lib/ui.inc.php:546
+#: lib/ui.inc.php:547
 #, php-format
 msgid "%1$s now has the address %2$s, so nothing was done."
 msgstr "Адрес %2$s теперь у %1$s, поэтому ничего не сделано."
 
-#: lib/ui.inc.php:553
+#: lib/ui.inc.php:554
 msgid "All devices are already being backed up."
 msgstr "Резервное копирование всех устройств уже выполняется."
 
-#: lib/ui.inc.php:556
+#: lib/ui.inc.php:557
 msgid "All backups are up to date"
 msgstr "Все резервные копии актуальны"
 
-#: lib/ui.inc.php:559
+#: lib/ui.inc.php:560
 #, php-format
 msgid "%d backup completed successfully!"
 msgid_plural "All %d backups completed successfully!"
@@ -536,36 +545,36 @@ msgstr[0] "Успешно создана %d резервная копия!"
 msgstr[1] "Успешно созданы все %d резервные копии!"
 msgstr[2] "Успешно созданы все %d резервных копий!"
 
-#: lib/ui.inc.php:562
+#: lib/ui.inc.php:563
 #, php-format
 msgid "%1$d of %2$d backups failed."
 msgstr "Не удалось создать резервных копий: %1$d из %2$d."
 
-#: lib/ui.inc.php:579
+#: lib/ui.inc.php:580
 #, php-format
 msgid "%s deleted successfully from the database."
 msgstr "Устройство %s удалено из базы данных."
 
-#: lib/ui.inc.php:581
+#: lib/ui.inc.php:582
 #, php-format
 msgid "%s has locked backups. Unlock them first."
 msgstr "%s: есть заблокированные резервные копии. Сначала разблокируйте их."
 
-#: lib/ui.inc.php:582
+#: lib/ui.inc.php:583
 #, php-format
 msgid "Error deleting %s"
 msgstr "Ошибка удаления %s"
 
-#: lib/ui.inc.php:616
+#: lib/ui.inc.php:617
 msgid "A device needs an address."
 msgstr "Устройству нужен адрес."
 
-#: lib/ui.inc.php:630
+#: lib/ui.inc.php:631
 #, php-format
 msgid "%s updated successfully"
 msgstr "Устройство %s обновлено"
 
-#: lib/ui.inc.php:632
+#: lib/ui.inc.php:633
 #, php-format
 msgid "Error updating record for %1$s %2$s"
 msgstr "Ошибка обновления записи %1$s %2$s"
@@ -700,11 +709,11 @@ msgstr "Сканирование охватывает не более %d адр�
 msgid "Could not connect to the MQTT broker %s"
 msgstr "Не удалось подключиться к брокеру MQTT %s"
 
-#: scan.php:56
+#: scan.php:57
 msgid "Scan results"
 msgstr "Результаты сканирования"
 
-#: scan.php:118
+#: scan.php:122
 #, php-format
 msgid "%d device added"
 msgid_plural "%d devices added"
@@ -712,11 +721,11 @@ msgstr[0] "Добавлено %d устройство"
 msgstr[1] "Добавлено %d устройства"
 msgstr[2] "Добавлено %d устройств"
 
-#: scan.php:121
+#: scan.php:125
 msgid "No new devices found"
 msgstr "Новых устройств не найдено"
 
-#: scan.php:122
+#: scan.php:126
 #, php-format
 msgid "%d new device found"
 msgid_plural "%d new devices found"
@@ -724,12 +733,12 @@ msgstr[0] "Найдено %d новое устройство"
 msgstr[1] "Найдено %d новых устройства"
 msgstr[2] "Найдено %d новых устройств"
 
-#: scan.php:132
+#: scan.php:136
 #, php-format
 msgid "Add %d selected"
 msgstr "Добавить выбранные (%d)"
 
-#: scan.php:132
+#: scan.php:136
 msgid "Adding..."
 msgstr "Добавление..."
 
@@ -770,11 +779,11 @@ msgstr "Не могут использовать %1$d из %2$d устройст
 #: settings.php:213
 #, php-format
 msgid ""
-"%1$d of %2$d devices have no topic yet, a backup over HTTP or a search over "
+"%1$d of %2$d devices have no topic yet, the next backup or a search over "
 "MQTT finds it: %3$s"
 msgstr ""
-"У %1$d из %2$d устройств топик ещё неизвестен, его найдёт копия по HTTP или "
-"поиск по MQTT: %3$s"
+"У %1$d из %2$d устройств топик ещё неизвестен, его найдёт следующая копия "
+"или поиск по MQTT: %3$s"
 
 #: settings.php:224
 #, php-format

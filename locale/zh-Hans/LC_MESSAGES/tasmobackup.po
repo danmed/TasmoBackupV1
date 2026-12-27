@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-27 08:33+0000\n"
+"POT-Creation-Date: 2026-12-27 15:14+0000\n"
 "Language: zh-Hans\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -57,7 +57,7 @@ msgstr "%s：命令已发送"
 msgid "%s: command failed"
 msgstr "%s：命令失败"
 
-#: index.php:157 index.php:174 index.php:225 scan.php:132
+#: index.php:157 index.php:174 index.php:225 scan.php:136
 msgid "Add devices"
 msgstr "添加设备"
 
@@ -124,7 +124,7 @@ msgid "%d selected"
 msgstr "已选择 %d 项"
 
 #: index.php:183 index.php:192 listbackups.php:132 listbackups.php:141
-#: scan.php:137
+#: scan.php:145
 msgid "Select all"
 msgstr "全选"
 
@@ -157,20 +157,20 @@ msgstr "这些设备的备份也会被删除。"
 msgid "Clear selection"
 msgstr "清除选择"
 
-#: index.php:192 listbackups.php:189 scan.php:137 settings.php:295
+#: index.php:192 listbackups.php:189 scan.php:145 settings.php:295
 msgid "Name"
 msgstr "名称"
 
-#: index.php:193 listbackups.php:112 listbackups.php:190 scan.php:137
+#: index.php:193 listbackups.php:112 listbackups.php:190 scan.php:145
 #: settings.php:295 settings.php:381
 msgid "IP address"
 msgstr "IP 地址"
 
-#: index.php:194 lib/ui.inc.php:493 listbackups.php:116
+#: index.php:194 lib/ui.inc.php:494 listbackups.php:116
 msgid "MAC address"
 msgstr "MAC 地址"
 
-#: index.php:195 listbackups.php:118 scan.php:137 settings.php:295
+#: index.php:195 listbackups.php:118 scan.php:145 settings.php:295
 msgid "Firmware"
 msgstr "固件"
 
@@ -239,7 +239,7 @@ msgstr "留空则使用设置中的默认密码。"
 msgid "Find devices"
 msgstr "查找设备"
 
-#: index.php:239 scan.php:62
+#: index.php:239 scan.php:63
 msgid "Searching..."
 msgstr "正在搜索..."
 
@@ -262,49 +262,58 @@ msgid ""
 "again."
 msgstr "此请求并非来自 TasmoBackup 页面。请重新加载页面后重试。"
 
-#: lib/functions.inc.php:2548 lib/functions.inc.php:2634
-#: lib/functions.inc.php:2645 lib/functions.inc.php:2683
-#: lib/functions.inc.php:2692
-#, php-format
-msgid "%1$s: %2$s already exists in the database!"
-msgstr "%1$s：%2$s 已存在于数据库中！"
+#: lib/functions.inc.php:2081
+msgid "the device has another MQTT password"
+msgstr "设备的 MQTT 密码不同"
 
-#: lib/functions.inc.php:2567
-#, php-format
-msgid "%s: Device not found."
-msgstr "%s：未找到设备。"
-
-#: lib/functions.inc.php:2587 lib/functions.inc.php:2661 lib/ui.inc.php:491
-#, php-format
-msgid "%s: Device not responding to status request."
-msgstr "%s：设备未响应状态请求。"
-
-#: lib/functions.inc.php:2615
-#, php-format
-msgid "%s: Device not responding to status5 request."
-msgstr "%s：设备未响应 status5 请求。"
-
-#: lib/functions.inc.php:2624
-#, php-format
-msgid "%s: Device not responding to status2 request."
-msgstr "%s：设备未响应 status2 请求。"
-
-#: lib/functions.inc.php:2642 lib/functions.inc.php:2689
+#: lib/functions.inc.php:2546
 #, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s：%2$s 的信息已更新！"
 
-#: lib/functions.inc.php:2654 lib/functions.inc.php:2703
+#: lib/functions.inc.php:2547
+#, php-format
+msgid "%1$s: %2$s has moved here from %3$s."
+msgstr "%1$s：%2$s 已从 %3$s 移到这里。"
+
+#: lib/functions.inc.php:2598 lib/functions.inc.php:2684
+#: lib/functions.inc.php:2695 lib/functions.inc.php:2733
+#: lib/functions.inc.php:2742
+#, php-format
+msgid "%1$s: %2$s already exists in the database!"
+msgstr "%1$s：%2$s 已存在于数据库中！"
+
+#: lib/functions.inc.php:2617
+#, php-format
+msgid "%s: Device not found."
+msgstr "%s：未找到设备。"
+
+#: lib/functions.inc.php:2637 lib/functions.inc.php:2711 lib/ui.inc.php:492
+#, php-format
+msgid "%s: Device not responding to status request."
+msgstr "%s：设备未响应状态请求。"
+
+#: lib/functions.inc.php:2665
+#, php-format
+msgid "%s: Device not responding to status5 request."
+msgstr "%s：设备未响应 status5 请求。"
+
+#: lib/functions.inc.php:2674
+#, php-format
+msgid "%s: Device not responding to status2 request."
+msgstr "%s：设备未响应 status2 请求。"
+
+#: lib/functions.inc.php:2704 lib/functions.inc.php:2753
 #, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s：%2$s 添加成功！"
 
-#: lib/functions.inc.php:2658
+#: lib/functions.inc.php:2708
 #, php-format
 msgid "%1$s: Error adding %2$s to the database."
 msgstr "%1$s：将 %2$s 添加到数据库时出错。"
 
-#: lib/functions.inc.php:2708
+#: lib/functions.inc.php:2758
 #, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s：此设备已存在于数据库中！"
@@ -314,7 +323,7 @@ msgstr "%s：此设备已存在于数据库中！"
 msgid "TasmoBackup: %s"
 msgstr "TasmoBackup：%s"
 
-#: lib/ui.inc.php:67 listbackups.php:82 listbackups.php:103 scan.php:58
+#: lib/ui.inc.php:67 listbackups.php:82 listbackups.php:103 scan.php:59
 #: settings.php:314
 msgid "Devices"
 msgstr "设备"
@@ -432,7 +441,7 @@ msgstr "Broker 没有响应。"
 msgid "Connected."
 msgstr "已连接。"
 
-#: lib/ui.inc.php:388 lib/ui.inc.php:434
+#: lib/ui.inc.php:388 lib/ui.inc.php:435
 #, php-format
 msgid "%s: no backup method that is on works with this device."
 msgstr "%s：已启用的备份方式都不适用于此设备。"
@@ -452,94 +461,94 @@ msgstr "%s：已备份，但不含其文件，文件需要 HTTP"
 msgid "%s: backed up"
 msgstr "%s：已备份"
 
-#: lib/ui.inc.php:407 lib/ui.inc.php:585 listbackups.php:80
+#: lib/ui.inc.php:408 lib/ui.inc.php:586 listbackups.php:80
 msgid "This device is not in the list."
 msgstr "此设备不在列表中。"
 
-#: lib/ui.inc.php:445 lib/ui.inc.php:528
+#: lib/ui.inc.php:446 lib/ui.inc.php:529
 #, php-format
 msgid "Restore to %s failed, the device did not accept the upload"
 msgstr "还原 %s 失败，设备未接受上传"
 
-#: lib/ui.inc.php:494 lib/ui.inc.php:503
+#: lib/ui.inc.php:495 lib/ui.inc.php:504
 msgid "Nothing was restored yet, choose Restore again to do it anyway."
 msgstr "尚未还原任何内容，如果仍要还原，请再次选择“还原”。"
 
-#: lib/ui.inc.php:520
+#: lib/ui.inc.php:521
 #, php-format
 msgid "Restore sent to %s, the device reboots to apply it"
 msgstr "已将备份发送到 %s，设备正在重启以应用备份"
 
-#: lib/ui.inc.php:523
+#: lib/ui.inc.php:524
 #, php-format
 msgid "%d file of the backup was left out, files need HTTP."
 msgid_plural "%d files of the backup were left out, files need HTTP."
 msgstr[0] "备份中有 %d 个文件被略过，文件需要 HTTP。"
 
-#: lib/ui.inc.php:535
+#: lib/ui.inc.php:536
 #, php-format
 msgid "%1$s: a device that is not in the list answers on the topic %2$s."
 msgstr "%1$s：在主题 %2$s 上应答的设备不在列表中。"
 
-#: lib/ui.inc.php:537
+#: lib/ui.inc.php:538
 #, php-format
 msgid "%1$s: a device that is not in the list answers at %2$s."
 msgstr "%1$s：在 %2$s 应答的设备不在列表中。"
 
-#: lib/ui.inc.php:544
+#: lib/ui.inc.php:545
 #, php-format
 msgid "%1$s answers on the topic %2$s, so nothing was done."
 msgstr "在主题 %2$s 上应答的是 %1$s，因此未执行任何操作。"
 
-#: lib/ui.inc.php:546
+#: lib/ui.inc.php:547
 #, php-format
 msgid "%1$s now has the address %2$s, so nothing was done."
 msgstr "地址 %2$s 现在属于 %1$s，因此未执行任何操作。"
 
-#: lib/ui.inc.php:553
+#: lib/ui.inc.php:554
 msgid "All devices are already being backed up."
 msgstr "所有设备已在备份中。"
 
-#: lib/ui.inc.php:556
+#: lib/ui.inc.php:557
 msgid "All backups are up to date"
 msgstr "所有备份均为最新"
 
-#: lib/ui.inc.php:559
+#: lib/ui.inc.php:560
 #, php-format
 msgid "%d backup completed successfully!"
 msgid_plural "All %d backups completed successfully!"
 msgstr[0] "已成功完成 %d 个备份！"
 
-#: lib/ui.inc.php:562
+#: lib/ui.inc.php:563
 #, php-format
 msgid "%1$d of %2$d backups failed."
 msgstr "%2$d 个备份中有 %1$d 个失败。"
 
-#: lib/ui.inc.php:579
+#: lib/ui.inc.php:580
 #, php-format
 msgid "%s deleted successfully from the database."
 msgstr "%s 已从数据库中删除。"
 
-#: lib/ui.inc.php:581
+#: lib/ui.inc.php:582
 #, php-format
 msgid "%s has locked backups. Unlock them first."
 msgstr "%s 有已锁定的备份。请先解锁。"
 
-#: lib/ui.inc.php:582
+#: lib/ui.inc.php:583
 #, php-format
 msgid "Error deleting %s"
 msgstr "删除 %s 时出错"
 
-#: lib/ui.inc.php:616
+#: lib/ui.inc.php:617
 msgid "A device needs an address."
 msgstr "设备必须有地址。"
 
-#: lib/ui.inc.php:630
+#: lib/ui.inc.php:631
 #, php-format
 msgid "%s updated successfully"
 msgstr "%s 更新成功"
 
-#: lib/ui.inc.php:632
+#: lib/ui.inc.php:633
 #, php-format
 msgid "Error updating record for %1$s %2$s"
 msgstr "更新 %1$s %2$s 的记录时出错"
@@ -670,32 +679,32 @@ msgstr "每次最多扫描 %d 个地址。"
 msgid "Could not connect to the MQTT broker %s"
 msgstr "无法连接到 MQTT Broker %s"
 
-#: scan.php:56
+#: scan.php:57
 msgid "Scan results"
 msgstr "扫描结果"
 
-#: scan.php:118
+#: scan.php:122
 #, php-format
 msgid "%d device added"
 msgid_plural "%d devices added"
 msgstr[0] "已添加 %d 台设备"
 
-#: scan.php:121
+#: scan.php:125
 msgid "No new devices found"
 msgstr "未找到新设备"
 
-#: scan.php:122
+#: scan.php:126
 #, php-format
 msgid "%d new device found"
 msgid_plural "%d new devices found"
 msgstr[0] "找到 %d 台新设备"
 
-#: scan.php:132
+#: scan.php:136
 #, php-format
 msgid "Add %d selected"
 msgstr "添加所选的 %d 台"
 
-#: scan.php:132
+#: scan.php:136
 msgid "Adding..."
 msgstr "正在添加..."
 
@@ -735,10 +744,10 @@ msgstr "%2$d 台设备中有 %1$d 台无法使用：%3$s"
 #: settings.php:213
 #, php-format
 msgid ""
-"%1$d of %2$d devices have no topic yet, a backup over HTTP or a search over "
+"%1$d of %2$d devices have no topic yet, the next backup or a search over "
 "MQTT finds it: %3$s"
 msgstr ""
-"%2$d 台设备中有 %1$d 台尚无主题，通过 HTTP 备份或通过 MQTT 搜索即可找到：%3$s"
+"%2$d 台设备中有 %1$d 台尚无主题，下次备份或通过 MQTT 搜索即可找到：%3$s"
 
 #: settings.php:224
 #, php-format

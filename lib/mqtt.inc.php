@@ -137,9 +137,16 @@ function mqttDeviceIdentity($found, $topic, &$status)
     return $tmp;
 }
 
-function getTasmotaMQTTScan($mqtt,$topic,$user=false,$password=false,$slim=false)
+/*
+ * With $add null the setting decides whether the devices go into the list. $said
+ * gets for each of them then whether it worked, and what to tell about it.
+ */
+function getTasmotaMQTTScan($mqtt,$topic,$user=false,$password=false,$slim=false,$add=null,&$said=null)
 {
     GLOBAL $mqtt_found,$settings;
+
+    if ($add === null)
+        $add = isset($settings['autoadd_scan']) && $settings['autoadd_scan']=='Y';
 
     $format = isset($settings['mqtt_topic_format'])
         ? $settings['mqtt_topic_format'] : '';
@@ -250,7 +257,7 @@ function getTasmotaMQTTScan($mqtt,$topic,$user=false,$password=false,$slim=false
             tbDebug('mqtt', $topic.': usable, ip='.$tmp['ip'].' mac='.
                 (isset($tmp['mac'])?$tmp['mac']:'(none)').' name='.
                 (isset($tmp['name'])?$tmp['name']:'(none)'));
-            if (isset($settings['autoadd_scan']) && $settings['autoadd_scan']=='Y') {
+            if ($add) {
                 // Addresses nobody answers at must not hold up the backups.
                 if (time() > $end) {
                     tbLog('mqtt', 'stopped after 10 minutes, '.
@@ -258,8 +265,9 @@ function getTasmotaMQTTScan($mqtt,$topic,$user=false,$password=false,$slim=false
                     break;
                 }
                 try {
-                    addTasmotaDevice($tmp['ip'], $user, $password,false,$status,
+                    $text = addTasmotaDevice($tmp['ip'], $user, $password,false,$status,
                         null,$ok,null,$tmp['topic']);
+                    $said[] = array($ok, $text);
                 } catch (Throwable $e) {
                     // One message must not end the scheduled run.
                     tbLog('mqtt', $tmp['ip'].': '.$e->getMessage());
@@ -353,6 +361,7 @@ class tbMqttTasmota
     private $cmnd = array(); // where to ask, by where the answer comes
     private $inbox = array();
     private $deadline = INF; // for all steps of a transfer together
+    private $open = ''; // the command of a transfer that has not ended
 
     public function __construct($mqtt, $topic)
     {
@@ -469,16 +478,22 @@ class tbMqttTasmota
     /*
      * One step of a transfer. Returns the answer that has all of $keys, true
      * for the one word $done, or false with the reason in $why. The first step
-     * waits for a second device that takes it too.
+     * waits for a second device that takes it too. With $left it is for so many
+     * bytes at most, they come in Data.
      */
-    private function step($command, $payload, $keys, $done='', $first=false)
+    private function step($command, $payload, $keys, $done='', $first=false, $left=0)
     {
         $started = 0;
         $got = $this->ask($command, $payload, 15, function ($part, $msg) use (
-                $command, $payload, $keys, $done, &$started) {
+                $command, $payload, $keys, $done, $left, &$started) {
             $a = json_decode($msg, true);
+            // Newer ones say _1 when there is no transfer.
+            //   src: CommandHandler(), support_command.ino:441 @v15.1.0
             if (!is_array($a))
-                return null;
+                return $msg === '' || strlen($msg) > $left ||
+                    strcasecmp($part, $command) !== 0 ? null
+                    : ($msg === '_1' ? 'something else has ended the transfer'
+                    : array('Data' => $msg));
             if (isset($a['Command']) && $part === 'RESULT')
                 return 'it does not know the command'; // Unknown, or Error
             if (strcasecmp($part, $command) !== 0)
@@ -486,10 +501,11 @@ class tbMqttTasmota
             $word = tbStatusValue($a, array($command));
             if (strcasecmp($word, 'Started') === 0)
                 return ++$started > 1 ? self::TWO : null;
-            // The last word of the transfer before can come after the 0.
+            // The last word of the transfer before can come after the 0. Error
+            // 5 is the answer to everything.
             if ($word !== '')
                 return strcasecmp($word, $done) === 0 ? true
-                    : ($payload === '0' ? null : $word);
+                    : ($payload === '0' && $word !== 'Error 5' ? null : $word);
             return $keys && $started < 2 && count(array_intersect_key($a,
                 array_flip($keys))) === count($keys) ? $a : null;
         }, $first ? 1 : 0);
@@ -497,48 +513,71 @@ class tbMqttTasmota
             return false;
         if (is_string($got)) {
             $this->why = $got;
+            $this->open = ''; // with a word like this the device has ended it
             return false;
         }
         return $got;
     }
 
-    private function start($command, $password, $more)
+    private function start($command, $password, $more, $answer)
     {
+        $this->open = $command;
         // One that was cut off is still open on the device, and it answers
         // the next start with the rest of that.
         if (!$this->step($command, '0', array(), 'Aborted'))
             return false;
         $a = $this->step($command, json_encode(array('Password' => $password,
             'Type' => 2) + $more, JSON_UNESCAPED_SLASHES |
-            JSON_UNESCAPED_UNICODE), array('Id', $more ? 'MaxSize' : 'Size'),
-            '', true);
+            JSON_UNESCAPED_UNICODE), array('Id', $answer), '', true);
         if ($a === false && $this->why === self::TWO)
             foreach ($this->cmnd as $to)
                 $this->mqtt->publish($to.$command, '0');
         return $a;
     }
 
-    /* The settings, as in a .dmp file, or false. */
+    /*
+     * Ends a transfer that the device still has open, until then it keeps the
+     * whole file in its memory. Waits for the answer, or the next one who is
+     * waiting for a transfer takes it for its own.
+     */
+    public function stop()
+    {
+        $why = $this->why;
+        if ($this->open !== '' && $why !== 'the broker is gone') {
+            $this->deadline = microtime(true) + 2;
+            $this->step($this->open, '0', array(), 'Aborted');
+        }
+        $this->open = '';
+        $this->why = $why;
+    }
+
+    /*
+     * The settings, as in a .dmp file, or false. They come as bytes. For base64
+     * an esp8266 with TLS has not enough memory, it leaves the data out of its
+     * answer then and goes on with the next part.
+     *   src: CmndFileDownload(), xdrv_02_1_mqtt_file.ino @v9.5.0 to @v16.1.0,
+     *        ResponseAppend_P(), support.ino @v12.0.2
+     */
     public function download($password)
     {
         $this->deadline = microtime(true) + $this->seconds['down'];
-        $file = $this->start('FILEDOWNLOAD', $password, array());
+        $file = $this->start('FILEDOWNLOAD', $password, array('Binary' => 1),
+            'Size');
         if ($file === false)
             return false;
         $size = intval($file['Size']);
         $data = '';
         while ($size > 0 && $size <= TB_MAX_FILE && strlen($data) < $size) {
-            $a = $this->step('FILEDOWNLOAD', '', array('Id', 'Data'));
+            $a = $this->step('FILEDOWNLOAD', '', array(), '', false,
+                $size - strlen($data));
             if ($a === false)
                 return false;
-            $part = base64_decode((string)$a['Data'], true);
-            if ($a['Id'] !== $file['Id'] || (string)$part === '')
-                break;
-            $data .= $part;
+            $data .= $a['Data'];
         }
         $a = $this->step('FILEDOWNLOAD', '', array('Id', 'Md5'));
         if ($a === false)
             return false;
+        $this->open = '';
         if (strlen($data) === $size && $size > 0 &&
                 strcasecmp((string)$a['Md5'], md5($data)) === 0)
             return $data;
@@ -552,7 +591,7 @@ class tbMqttTasmota
         $this->deadline = microtime(true) + $this->seconds['up'];
         $id = random_int(1, 255);
         $a = $this->start('FILEUPLOAD', $password, array('File' => 'config.dmp',
-            'Id' => $id, 'Size' => strlen($data)));
+            'Id' => $id, 'Size' => strlen($data)), 'MaxSize');
         for ($at = 0; $a !== false && $at < strlen($data); $at += $max) {
             // Not too long for the topic, and never nothing.
             $max = min(max(intval($a['MaxSize']), 16), 4096);
@@ -584,11 +623,19 @@ function mqttTransfer($what, $run, $device)
             $got = $run($password);
             if ($got === false && $password !== '' && $device->why === 'Error 1')
                 $got = $run('');
+            if ($got === false)
+                $device->stop();
         } finally {
             tbLock('mqtt', false);
         }
     } else
         $device->why = 'another transfer is still running';
+    // It looks for each of its group topics anywhere in the topic.
+    //   src: CommandHandler(), support_command.ino @v12.0.2 and @v15.1.0
+    if ($got !== false)
+        $device->why = '';
+    else if ($device->why === 'Error 5')
+        $device->why = 'Error 5, a group topic is a part of its topic';
     if ($got === false)
         tbLog($what, $device->topic.' over mqtt: '.($device->why === 'Error 1'
             ? 'the device has another mqtt password' : $device->why));

@@ -210,8 +210,8 @@ function tbMethodRows()
                 count($not['firmware']), count($devices),
                 tbNames($not['firmware']));
         if ($not['topic'])
-            $warn[] = sprintf(t('%1$d of %2$d devices have no topic yet, a '.
-                'backup over HTTP or a search over MQTT finds it: %3$s'),
+            $warn[] = sprintf(t('%1$d of %2$d devices have no topic yet, the '.
+                'next backup or a search over MQTT finds it: %3$s'),
                 count($not['topic']), count($devices),
                 tbNames($not['topic']));
         $out .= '<div class="row1 line way" data-way="'.$name.'"><div>'.

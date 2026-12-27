@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TasmoBackup\n"
 "Report-Msgid-Bugs-To: https://github.com/danmed/TasmoBackupV1/issues\n"
-"POT-Creation-Date: 2026-12-27 08:33+0000\n"
+"POT-Creation-Date: 2026-12-27 15:14+0000\n"
 "Language: vi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -57,7 +57,7 @@ msgstr "%s: đã gửi lệnh"
 msgid "%s: command failed"
 msgstr "%s: lệnh không thành công"
 
-#: index.php:157 index.php:174 index.php:225 scan.php:132
+#: index.php:157 index.php:174 index.php:225 scan.php:136
 msgid "Add devices"
 msgstr "Thêm thiết bị"
 
@@ -126,7 +126,7 @@ msgid "%d selected"
 msgstr "Đã chọn %d"
 
 #: index.php:183 index.php:192 listbackups.php:132 listbackups.php:141
-#: scan.php:137
+#: scan.php:145
 msgid "Select all"
 msgstr "Chọn tất cả"
 
@@ -159,20 +159,20 @@ msgstr "Các bản sao lưu của chúng cũng bị xóa."
 msgid "Clear selection"
 msgstr "Bỏ chọn"
 
-#: index.php:192 listbackups.php:189 scan.php:137 settings.php:295
+#: index.php:192 listbackups.php:189 scan.php:145 settings.php:295
 msgid "Name"
 msgstr "Tên"
 
-#: index.php:193 listbackups.php:112 listbackups.php:190 scan.php:137
+#: index.php:193 listbackups.php:112 listbackups.php:190 scan.php:145
 #: settings.php:295 settings.php:381
 msgid "IP address"
 msgstr "Địa chỉ IP"
 
-#: index.php:194 lib/ui.inc.php:493 listbackups.php:116
+#: index.php:194 lib/ui.inc.php:494 listbackups.php:116
 msgid "MAC address"
 msgstr "Địa chỉ MAC"
 
-#: index.php:195 listbackups.php:118 scan.php:137 settings.php:295
+#: index.php:195 listbackups.php:118 scan.php:145 settings.php:295
 msgid "Firmware"
 msgstr "Firmware"
 
@@ -241,7 +241,7 @@ msgstr "Để trống để dùng mật khẩu mặc định trong phần cài �
 msgid "Find devices"
 msgstr "Tìm thiết bị"
 
-#: index.php:239 scan.php:62
+#: index.php:239 scan.php:63
 msgid "Searching..."
 msgstr "Đang tìm..."
 
@@ -267,49 +267,58 @@ msgid ""
 msgstr ""
 "Yêu cầu này không đến từ trang của TasmoBackup. Hãy tải lại trang và thử lại."
 
-#: lib/functions.inc.php:2548 lib/functions.inc.php:2634
-#: lib/functions.inc.php:2645 lib/functions.inc.php:2683
-#: lib/functions.inc.php:2692
-#, php-format
-msgid "%1$s: %2$s already exists in the database!"
-msgstr "%1$s: %2$s đã có trong cơ sở dữ liệu!"
+#: lib/functions.inc.php:2081
+msgid "the device has another MQTT password"
+msgstr "thiết bị có mật khẩu MQTT khác"
 
-#: lib/functions.inc.php:2567
-#, php-format
-msgid "%s: Device not found."
-msgstr "%s: Không tìm thấy thiết bị."
-
-#: lib/functions.inc.php:2587 lib/functions.inc.php:2661 lib/ui.inc.php:491
-#, php-format
-msgid "%s: Device not responding to status request."
-msgstr "%s: Thiết bị không phản hồi yêu cầu trạng thái."
-
-#: lib/functions.inc.php:2615
-#, php-format
-msgid "%s: Device not responding to status5 request."
-msgstr "%s: Thiết bị không phản hồi yêu cầu status5."
-
-#: lib/functions.inc.php:2624
-#, php-format
-msgid "%s: Device not responding to status2 request."
-msgstr "%s: Thiết bị không phản hồi yêu cầu status2."
-
-#: lib/functions.inc.php:2642 lib/functions.inc.php:2689
+#: lib/functions.inc.php:2546
 #, php-format
 msgid "%1$s: %2$s information has been updated!"
 msgstr "%1$s: Đã cập nhật thông tin của %2$s!"
 
-#: lib/functions.inc.php:2654 lib/functions.inc.php:2703
+#: lib/functions.inc.php:2547
+#, php-format
+msgid "%1$s: %2$s has moved here from %3$s."
+msgstr "%1$s: %2$s đã chuyển đến đây từ %3$s."
+
+#: lib/functions.inc.php:2598 lib/functions.inc.php:2684
+#: lib/functions.inc.php:2695 lib/functions.inc.php:2733
+#: lib/functions.inc.php:2742
+#, php-format
+msgid "%1$s: %2$s already exists in the database!"
+msgstr "%1$s: %2$s đã có trong cơ sở dữ liệu!"
+
+#: lib/functions.inc.php:2617
+#, php-format
+msgid "%s: Device not found."
+msgstr "%s: Không tìm thấy thiết bị."
+
+#: lib/functions.inc.php:2637 lib/functions.inc.php:2711 lib/ui.inc.php:492
+#, php-format
+msgid "%s: Device not responding to status request."
+msgstr "%s: Thiết bị không phản hồi yêu cầu trạng thái."
+
+#: lib/functions.inc.php:2665
+#, php-format
+msgid "%s: Device not responding to status5 request."
+msgstr "%s: Thiết bị không phản hồi yêu cầu status5."
+
+#: lib/functions.inc.php:2674
+#, php-format
+msgid "%s: Device not responding to status2 request."
+msgstr "%s: Thiết bị không phản hồi yêu cầu status2."
+
+#: lib/functions.inc.php:2704 lib/functions.inc.php:2753
 #, php-format
 msgid "%1$s: %2$s Added Successfully!"
 msgstr "%1$s: Đã thêm %2$s thành công!"
 
-#: lib/functions.inc.php:2658
+#: lib/functions.inc.php:2708
 #, php-format
 msgid "%1$s: Error adding %2$s to the database."
 msgstr "%1$s: Lỗi khi thêm %2$s vào cơ sở dữ liệu."
 
-#: lib/functions.inc.php:2708
+#: lib/functions.inc.php:2758
 #, php-format
 msgid "%s: This device already exists in the database!"
 msgstr "%s: Thiết bị này đã có trong cơ sở dữ liệu!"
@@ -319,7 +328,7 @@ msgstr "%s: Thiết bị này đã có trong cơ sở dữ liệu!"
 msgid "TasmoBackup: %s"
 msgstr "TasmoBackup: %s"
 
-#: lib/ui.inc.php:67 listbackups.php:82 listbackups.php:103 scan.php:58
+#: lib/ui.inc.php:67 listbackups.php:82 listbackups.php:103 scan.php:59
 #: settings.php:314
 msgid "Devices"
 msgstr "Thiết bị"
@@ -438,7 +447,7 @@ msgstr "Broker không trả lời."
 msgid "Connected."
 msgstr "Đã kết nối."
 
-#: lib/ui.inc.php:388 lib/ui.inc.php:434
+#: lib/ui.inc.php:388 lib/ui.inc.php:435
 #, php-format
 msgid "%s: no backup method that is on works with this device."
 msgstr ""
@@ -459,94 +468,94 @@ msgstr "%s: đã sao lưu nhưng không có tệp, tệp cần HTTP"
 msgid "%s: backed up"
 msgstr "%s: đã sao lưu"
 
-#: lib/ui.inc.php:407 lib/ui.inc.php:585 listbackups.php:80
+#: lib/ui.inc.php:408 lib/ui.inc.php:586 listbackups.php:80
 msgid "This device is not in the list."
 msgstr "Thiết bị này không có trong danh sách."
 
-#: lib/ui.inc.php:445 lib/ui.inc.php:528
+#: lib/ui.inc.php:446 lib/ui.inc.php:529
 #, php-format
 msgid "Restore to %s failed, the device did not accept the upload"
 msgstr "Khôi phục %s không thành công, thiết bị không chấp nhận tệp tải lên"
 
-#: lib/ui.inc.php:494 lib/ui.inc.php:503
+#: lib/ui.inc.php:495 lib/ui.inc.php:504
 msgid "Nothing was restored yet, choose Restore again to do it anyway."
 msgstr "Chưa có gì được khôi phục, hãy chọn lại Khôi phục nếu vẫn muốn làm."
 
-#: lib/ui.inc.php:520
+#: lib/ui.inc.php:521
 #, php-format
 msgid "Restore sent to %s, the device reboots to apply it"
 msgstr "Đã gửi bản sao lưu tới %s, thiết bị khởi động lại để áp dụng"
 
-#: lib/ui.inc.php:523
+#: lib/ui.inc.php:524
 #, php-format
 msgid "%d file of the backup was left out, files need HTTP."
 msgid_plural "%d files of the backup were left out, files need HTTP."
 msgstr[0] "Đã bỏ qua %d tệp của bản sao lưu, tệp cần HTTP."
 
-#: lib/ui.inc.php:535
+#: lib/ui.inc.php:536
 #, php-format
 msgid "%1$s: a device that is not in the list answers on the topic %2$s."
 msgstr "%1$s: một thiết bị không có trong danh sách trả lời trên chủ đề %2$s."
 
-#: lib/ui.inc.php:537
+#: lib/ui.inc.php:538
 #, php-format
 msgid "%1$s: a device that is not in the list answers at %2$s."
 msgstr "%1$s: một thiết bị không có trong danh sách trả lời tại %2$s."
 
-#: lib/ui.inc.php:544
+#: lib/ui.inc.php:545
 #, php-format
 msgid "%1$s answers on the topic %2$s, so nothing was done."
 msgstr "%1$s trả lời trên chủ đề %2$s nên không có gì được thực hiện."
 
-#: lib/ui.inc.php:546
+#: lib/ui.inc.php:547
 #, php-format
 msgid "%1$s now has the address %2$s, so nothing was done."
 msgstr "%1$s hiện có địa chỉ %2$s, nên không có gì được thực hiện."
 
-#: lib/ui.inc.php:553
+#: lib/ui.inc.php:554
 msgid "All devices are already being backed up."
 msgstr "Đang sao lưu tất cả thiết bị rồi."
 
-#: lib/ui.inc.php:556
+#: lib/ui.inc.php:557
 msgid "All backups are up to date"
 msgstr "Tất cả thiết bị đều đã có bản sao lưu mới"
 
-#: lib/ui.inc.php:559
+#: lib/ui.inc.php:560
 #, php-format
 msgid "%d backup completed successfully!"
 msgid_plural "All %d backups completed successfully!"
 msgstr[0] "Đã hoàn tất thành công %d bản sao lưu!"
 
-#: lib/ui.inc.php:562
+#: lib/ui.inc.php:563
 #, php-format
 msgid "%1$d of %2$d backups failed."
 msgstr "%1$d trong số %2$d bản sao lưu không thành công."
 
-#: lib/ui.inc.php:579
+#: lib/ui.inc.php:580
 #, php-format
 msgid "%s deleted successfully from the database."
 msgstr "Đã xóa %s khỏi cơ sở dữ liệu."
 
-#: lib/ui.inc.php:581
+#: lib/ui.inc.php:582
 #, php-format
 msgid "%s has locked backups. Unlock them first."
 msgstr "%s có bản sao lưu đã khóa. Hãy mở khóa chúng trước."
 
-#: lib/ui.inc.php:582
+#: lib/ui.inc.php:583
 #, php-format
 msgid "Error deleting %s"
 msgstr "Lỗi khi xóa %s"
 
-#: lib/ui.inc.php:616
+#: lib/ui.inc.php:617
 msgid "A device needs an address."
 msgstr "Thiết bị cần có địa chỉ."
 
-#: lib/ui.inc.php:630
+#: lib/ui.inc.php:631
 #, php-format
 msgid "%s updated successfully"
 msgstr "Đã cập nhật %s"
 
-#: lib/ui.inc.php:632
+#: lib/ui.inc.php:633
 #, php-format
 msgid "Error updating record for %1$s %2$s"
 msgstr "Lỗi khi cập nhật bản ghi của %1$s %2$s"
@@ -679,32 +688,32 @@ msgstr "Mỗi lần quét tối đa %d địa chỉ."
 msgid "Could not connect to the MQTT broker %s"
 msgstr "Không thể kết nối tới MQTT broker %s"
 
-#: scan.php:56
+#: scan.php:57
 msgid "Scan results"
 msgstr "Kết quả quét"
 
-#: scan.php:118
+#: scan.php:122
 #, php-format
 msgid "%d device added"
 msgid_plural "%d devices added"
 msgstr[0] "Đã thêm %d thiết bị"
 
-#: scan.php:121
+#: scan.php:125
 msgid "No new devices found"
 msgstr "Không tìm thấy thiết bị mới nào"
 
-#: scan.php:122
+#: scan.php:126
 #, php-format
 msgid "%d new device found"
 msgid_plural "%d new devices found"
 msgstr[0] "Đã tìm thấy %d thiết bị mới"
 
-#: scan.php:132
+#: scan.php:136
 #, php-format
 msgid "Add %d selected"
 msgstr "Thêm %d mục đã chọn"
 
-#: scan.php:132
+#: scan.php:136
 msgid "Adding..."
 msgstr "Đang thêm..."
 
@@ -745,11 +754,11 @@ msgstr "%1$d trong %2$d thiết bị không dùng được: %3$s"
 #: settings.php:213
 #, php-format
 msgid ""
-"%1$d of %2$d devices have no topic yet, a backup over HTTP or a search over "
+"%1$d of %2$d devices have no topic yet, the next backup or a search over "
 "MQTT finds it: %3$s"
 msgstr ""
-"%1$d trong %2$d thiết bị chưa có chủ đề, một bản sao lưu qua HTTP hoặc tìm "
-"kiếm qua MQTT sẽ tìm ra: %3$s"
+"%1$d trong %2$d thiết bị chưa có chủ đề, bản sao lưu tiếp theo hoặc tìm kiếm "
+"qua MQTT sẽ tìm ra: %3$s"
 
 #: settings.php:224
 #, php-format

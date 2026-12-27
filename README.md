@@ -2,6 +2,8 @@
 Backup the configs of all your Tasmota devices
 
 # Latest Changes
+* a backup that fails says why, on the page and in the log
+* a search that adds devices by itself lists what it found, and which ones have a new address
 * a scan sends the device password only to something that asks for it like a tasmota or an openbeken, it went to every address before
 * every language works without an installed locale and without the gettext extension
 * new interface for 2.0, made for phones too, light and dark, one page per device
@@ -327,9 +329,21 @@ the devices, or its own when that is empty.
 
 With only MQTT on, TasmoBackup finds, adds, backs up and restores a Tasmota
 without its web server. The page lists the devices that cannot use a method. One
-that has no topic yet gets it from its next backup over HTTP or from a search
-over MQTT. Give every device a topic of its own. When two answer on the same one,
+that has no topic yet gets it from its next backup or from a search over MQTT.
+Give every device a topic of its own. When two answer on the same one,
 TasmoBackup backs up and restores neither of them over MQTT.
+
+A backup that fails says why on the page, and for Back up all and the scheduled
+ones in the log:
+
+* `no answer to STATUS` means that nothing came back on the topic. Look at
+  `Status 6` in the console of the device, it has to be on the same broker, and at
+  `FullTopic`. A layout of your own goes into Settings > Advanced > MQTT topic
+  format as well.
+* `the device has another MQTT password` wants the one of the device under
+  Password of the devices.
+* `Error 5` comes from a Tasmota that finds one of its group topics in its own
+  topic, like `tasmota` in `tasmota_1234`. Give it another group topic.
 
 A Tasmota in a WireGuard VPN needs nothing of its own here. Add an ESP32 with its
 VPN address, when the machine with TasmoBackup is in the VPN too. The web server

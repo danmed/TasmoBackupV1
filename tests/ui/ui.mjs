@@ -192,6 +192,13 @@ async function menus() {
   await picture('menu');
   await check('wled has no console', () => page(`!$('.menu', row('Porch')).textContent.includes('console') &&
     !!$('a[href$="/update"]', row('Porch'))`));
+  // Without the submit the page stays as it is while the device answers.
+  await page(`($('#tb_act').submit = () => {}, $('.menu:popover-open [data-task=singlebackup]').click())`);
+  await check('the row shows a backup that runs', () => page(`[visible('.menu:popover-open'),
+    $('.last', row('Garage')).innerText, $('[popovertarget]', row('Garage')).matches('.busy:disabled')]`),
+    [false, 'Backing up...', true]);
+  await picture('busy');
+  await open('index.php');
 }
 
 async function adding() {
@@ -334,6 +341,8 @@ async function still() {
     await page(`$('[data-task=backupall]').classList.add('busy')`);
     await check(name + ': nor does a button at work', await moved(), []);
     await page(`$('.busy').classList.remove('busy')`);
+    await page(`($('#tb_act').submit = () => {}, $('tbody [data-task=singlebackup]').click())`);
+    await check(name + ': nor does a row at work', await moved(), []);
     if (name === 'desktop') {
       const head = () => page(`$$('thead th').map(t => Math.round(t.getBoundingClientRect().left))`);
       const before = await head();

@@ -198,7 +198,7 @@ if (count($devices) === 0) {
         $menu = array_merge(array(
             tbItem('arrow-repeat', t('Back up now'), array(
                 'data-task' => 'singlebackup', 'data-id' => $d['id'],
-                'data-busy' => true)),
+                'data-busy' => t('Backing up...'))),
             tbItem('pencil', t('Edit'), array('href' => $page.'&edit=1')),
             '<hr>'), tbDeviceLinks($d), array('<hr>', tbDeleteItem($d)));
 ?>

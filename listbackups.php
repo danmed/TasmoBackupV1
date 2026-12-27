@@ -78,12 +78,15 @@ switch ($task) {
         } else if ($who !== false && $who['unknown'] &&
                 !tbRestoreConfirmed($id, $who['mac'])) {
             // A new board, or a device that got the address by chance.
-            $result = array(false, array(
-                sprintf(t('%1$s: a device that is not in the list answers '.
-                    'at %2$s.'), $device['name'], $device['ip']),
-                t('MAC address').': '.dbNormalizeMac($who['mac']),
-                t('Nothing was restored yet, choose Restore again to do '.
-                    'it anyway.')));
+            $mac = dbNormalizeMac($who['mac']);
+            $result = array(false, array_merge($mac === ''
+                ? array(sprintf(t('%s: Device not responding to status '.
+                    'request.'), $device['name']))
+                : array(sprintf(t('%1$s: a device that is not in the list '.
+                    'answers at %2$s.'), $device['name'], $device['ip']),
+                    t('MAC address').': '.$mac),
+                array(t('Nothing was restored yet, choose Restore again to '.
+                    'do it anyway.'))));
         } else if ($who !== false && !tbWrongPins($backup, $device) &&
                 tbWrongPins($backup, $who + $device)) {
             // It was updated after its last backup, so the question before

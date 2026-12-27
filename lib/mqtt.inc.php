@@ -28,6 +28,8 @@ function mqttFromSettings()
 {
     global $settings;
 
+    // Before 2.00.01 an empty field was saved as 0.
+    $settings['mqtt_port'] = intval($settings['mqtt_port']) ?: 1883;
     return setupMQTT($settings['mqtt_host'], $settings['mqtt_port'],
         isset($settings['mqtt_user']) ? $settings['mqtt_user'] : '',
         isset($settings['mqtt_password']) ? $settings['mqtt_password'] : '');

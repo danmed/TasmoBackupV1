@@ -9,7 +9,7 @@ if (isset($_POST['testmqtt'])) {
     header('Content-Type: application/json');
     echo json_encode(tbTestMqtt(
         isset($_POST['mqtt_host']) ? trim($_POST['mqtt_host']) : '',
-        isset($_POST['mqtt_port']) ? intval($_POST['mqtt_port']) : 1883,
+        (isset($_POST['mqtt_port']) ? intval($_POST['mqtt_port']) : 0) ?: 1883,
         isset($_POST['mqtt_user']) ? $_POST['mqtt_user'] : '',
         !isset($_POST['mqtt_password']) ? ''
         : ($_POST['mqtt_password'] !== TB_SAVED ? $_POST['mqtt_password']

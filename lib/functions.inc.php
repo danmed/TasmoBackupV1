@@ -1876,7 +1876,7 @@ function tbMakeFolder($dir)
 /*
  * Who answers at the address of a device: its mac, hostname and version, and
  * in 'other' its row when that is another one of the list. 'unknown' says that
- * it is in no list and has neither the mac nor a name of this device. False
+ * nothing it says is about this device, one with WebLog 0 says nothing. False
  * when nobody answers.
  */
 function tbWhoAnswers($device)
@@ -1898,9 +1898,7 @@ function tbWhoAnswers($device)
     $id = tbOwner($device, $mac, $hostname);
     return array('mac' => $mac, 'hostname' => $hostname,
         'version' => $version,
-        'unknown' => $id === false && dbNormalizeMac($mac) !== '' &&
-            (string)$device['mac'].$device['hostname'] !== '' &&
-            !tbSameName($name, $device),
+        'unknown' => $id === false && tbIsStranger($device, $name, $hostname),
         'other' => $id === false ||
         $id === intval($device['id']) ? false : dbDeviceId($id));
 }
@@ -1939,6 +1937,19 @@ function tbSameName($said, $row)
     return trim($said) !== '' && $same($row['name']) &&
         !preg_match('/^(tasmota|sonoff|wled)\d?$/i', trim($said)) &&
         count(array_filter(array_column(dbDevices(), 'name'), $same)) === 1;
+}
+
+/*
+ * A new board in an old device has another mac. It still is the device of the
+ * row when the hostname or the name is the same.
+ */
+function tbIsStranger($row, $said, $hostname)
+{
+    $hostname = dbNormalizeHostname($hostname);
+    return (string)$row['mac'].$row['hostname'] !== '' &&
+        ($hostname === '' ||
+            $hostname !== dbNormalizeHostname($row['hostname'])) &&
+        !tbSameName($said, $row);
 }
 
 /*
@@ -2058,14 +2069,8 @@ function backupSingle($id, $name, $ip, $user, $password, $type=0, &$other=null)
         $other = $owner;
         return true;
     }
-    // A new board in an old device has another mac. The hostname or the
-    // name is still the one of this row then.
     if ($owner === false && $row !== false &&
-            (string)$row['mac'].$row['hostname'] !== '' &&
-            (dbNormalizeHostname($hostname) === '' ||
-             dbNormalizeHostname($hostname) !==
-             dbNormalizeHostname($row['hostname'])) &&
-            !tbSameName($said, $row)) {
+            tbIsStranger($row, $said, $hostname)) {
         tbLog('backup', $ip.': a device that is not in the list answers '.
             'here, '.($mac !== '' ? $mac : 'without a mac').', and not '.
             $row['name']);
@@ -2339,6 +2344,34 @@ function statusIdentity($status, $type, &$name, &$version, &$mac, &$hostname)
 }
 
 /*
+ * Whether two addresses are the same. The list can have a name, or another
+ * spelling of an IPv6 address.
+ */
+function tbSameAddress($listed, $ip)
+{
+    if ($listed === $ip)
+        return true;
+    if (filter_var($ip, FILTER_VALIDATE_IP) === false)
+        return false;
+    // Not a name with a port, that is another web server at the address.
+    // Php itself only looks up IPv4, for the other one curl has to connect.
+    if (filter_var($listed, FILTER_VALIDATE_IP) === false &&
+            tbParseHost($listed) === $listed) {
+        require_once(__DIR__.'/connect.inc.php');
+        $listed = strpos($ip, ':') === false ? gethostbyname($listed)
+            : tbReachableIp($listed, 80);
+    }
+    return @inet_pton($listed) === inet_pton($ip);
+}
+
+/* The address to store, NULL keeps the name that the list has for it. */
+function tbNewAddress($id, $ip)
+{
+    $row = dbDeviceId($id);
+    return $row !== false && tbSameAddress($row['ip'], $ip) ? NULL : $ip;
+}
+
+/*
  * True when a device of the list still answers at its old address. Whoever
  * says to be it at another one is not, or there are two with one mac. Something
  * else can have the old address by now, so it is looked at before it gets the
@@ -2347,7 +2380,7 @@ function statusIdentity($status, $type, &$name, &$version, &$mac, &$hostname)
 function tbStillThere($id, $ip)
 {
     $row = dbDeviceId($id);
-    if ($row === false || $row['ip'] === $ip ||
+    if ($row === false || tbSameAddress($row['ip'], $ip) ||
             dbNormalizeMac($row['mac']) === '' ||
             getTasmotaScan($row['ip'], 'admin', $row['password'], 5,
                 $login) === false)
@@ -2378,7 +2411,8 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
         statusIdentity($status,0,$name,$version,$mac,$hostname);
         $id=dbDeviceFind(NULL,$mac,$hostname);
         $row=($id===false)?false:dbDeviceId($id);
-        if ($row!==false && $row['ip']===$ip && intval($row['type'])===0 &&
+        if ($row!==false && tbSameAddress($row['ip'],$ip) &&
+                intval($row['type'])===0 &&
                 (string)$row['password']===(string)$password) {
             $ok = true;
             return sprintf(t('%1$s: %2$s already exists in the database!'),
@@ -2449,14 +2483,14 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
                 ($mac!==''?$mac:'(none)').' hostname='.
                 ($hostname!==''?$hostname:'(none)').' type='.$type);
             if (($id=dbDeviceFind($ip,$mac,$hostname))>0) {
-                if (tbStillThere($id, $ip))
+                if (($ok=tbStillThere($id, $ip)))
                     return sprintf(t('%1$s: %2$s already exists in the '.
                         'database!'), $ip, dbDeviceId($id)['name']);
                 tbDebug('discover', $ip.': matched existing device id '.
                     $id.', updating it');
                 if (!isset($settings['autoupdate_name']) || (isset($settings['autoupdate_name']) && $settings['autoupdate_name']=='Y'))
                     $newname=$name;
-                if(($ok=dbDeviceUpdate($id,$newname,$ip,$version,tbScanPassword($id,$type,$password),$mac,$type,$hostname)))
+                if(($ok=dbDeviceUpdate($id,$newname,tbNewAddress($id,$ip),$version,tbScanPassword($id,$type,$password),$mac,$type,$hostname)))
                     return sprintf(t('%1$s: %2$s information has been '.
                         'updated!'), $ip, $name);
                 else
@@ -2496,12 +2530,12 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
                 ($hostname!==''?$hostname:'(none)'));
             $id=dbDeviceFind($ip,$mac,$hostname);
             if ($id>0) {
-                if (tbStillThere($id, $ip))
+                if (($ok=tbStillThere($id, $ip)))
                     return sprintf(t('%1$s: %2$s already exists in the '.
                         'database!'), $ip, dbDeviceId($id)['name']);
                 if (!isset($settings['autoupdate_name']) || (isset($settings['autoupdate_name']) && $settings['autoupdate_name']=='Y') && isset($name))
                     $newname=$name;
-                if(($ok=dbDeviceUpdate($id,isset($newname)?$newname:NULL,$ip,isset($version)?$version:NULL,tbScanPassword($id,$type,$password),isset($mac)?$mac:NULL,$type,$hostname)))
+                if(($ok=dbDeviceUpdate($id,isset($newname)?$newname:NULL,tbNewAddress($id,$ip),isset($version)?$version:NULL,tbScanPassword($id,$type,$password),isset($mac)?$mac:NULL,$type,$hostname)))
                     return sprintf(t('%1$s: %2$s information has been '.
                         'updated!'), $ip, isset($name)?$name:'');
                 else
@@ -2554,10 +2588,11 @@ function tbParseHost($text)
     if (filter_var(explode('%', $host)[0], FILTER_VALIDATE_IP,
             FILTER_FLAG_IPV6) !== false)
         return $host;
-    // 192.0.2.x and 192.0.2.1.1 are typing errors, not names. The column
-    // in the database takes 64 characters.
+    // 192.0.2.x and 192.0.2.1.1 are typing errors, not names, but
+    // 192.0.2.1.example.com is one. The column in the database takes 64
+    // characters.
     return strlen($host) <= 64 && preg_match('/[a-z]/i', $host) &&
-        preg_match('/^(?!\d+\.\d+\.\d+\.)\w([\w.-]*\w)?\.?$/D', $host)
+        preg_match('/^(?!(\d+\.){3}[^.]*$)\w([\w.-]*\w)?\.?$/D', $host)
         ? $host : false;
 }
 

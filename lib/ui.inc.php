@@ -316,7 +316,7 @@ function tbFound($ip, $name, $type, $version, $mac, $hostname)
 
     $id = dbDeviceFind($ip, $mac, $hostname);
     $row = $id === false ? false : dbDeviceId($id);
-    $known = $row !== false && $row['ip'] === $ip;
+    $known = $row !== false && tbSameAddress($row['ip'], $ip);
     if ($known)
         $where = t('Already in the list');
     else {
@@ -406,7 +406,7 @@ function tbRunBackup($devices)
 }
 
 /*
- * Whether this is the second Restore within ten minutes while the same
+ * Whether this is not the first Restore within ten minutes while the same
  * unknown device answers. The first one only asks.
  */
 function tbRestoreConfirmed($id, $mac)
@@ -417,10 +417,8 @@ function tbRestoreConfirmed($id, $mac)
     $asked = explode(' ', isset($settings['restore_asked'])
         ? $settings['restore_asked'] : '0', 2);
     if (isset($asked[1]) && $asked[1] === $want &&
-            abs(time() - intval($asked[0])) < 600) {
-        dbSettingsUpdate('restore_asked', '');
+            abs(time() - intval($asked[0])) < 600)
         return true;
-    }
     dbSettingsUpdate('restore_asked', time().' '.$want);
     return false;
 }
@@ -474,9 +472,15 @@ function tbIsAddress($ip)
 {
     if (!is_string($ip) || strlen($ip) > 64)
         return false;
-    $host = preg_replace('/^([^:]+|\[.*\]):\d+$/D', '$1', $ip);
+    if (preg_match('/^([^:]+|\[.*\]):(\d+)$/D', $ip, $m)) {
+        if ($m[2] < 1 || $m[2] > 65535)
+            return false;
+        $ip = $m[1];
+    }
+    // Only an IPv6 address may be in brackets.
+    $host = preg_replace('/^\[(.*:.*)\]$/D', '$1', $ip);
     return filter_var($host, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) !== false ||
-        tbParseHost($host) !== false;
+        tbParseHost($host) === $host;
 }
 
 /*
@@ -487,10 +491,12 @@ function tbRunEdit($id, $old_ip, $name, $ip, $password)
 {
     if ($password === TB_SAVED)
         $password = NULL;
-    if (!tbIsAddress($ip))
+    $row = $id > 0 ? dbDeviceId($id) : false;
+    // The one it has can stay, it may be a path on another web server.
+    if ($ip === '' || $ip !== ($row === false ? $old_ip : $row['ip']) &&
+            !tbIsAddress($ip))
         return array(false, t('A device needs an address.'));
     if ($id > 0) {
-        $row = dbDeviceId($id);
         $done = $row !== false &&
             dbDeviceUpdate($id, $name, $ip, NULL, $password);
         // Whoever is at the new address is this device from now on, unless

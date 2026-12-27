@@ -301,6 +301,13 @@ test('a new board is this device when the user says so', function () {
     tb_stub_set(array('mac' => '02:00:00:00:00:01', 'hostname' => 'first'));
     tb_web('listbackups.php', $restore);
     assertSame('02:00:00:00:00:09', dbDeviceId($id)['mac']);
+    // Another question can come in between, each one is asked once.
+    tb_stub_set(array('mac' => '02:00:00:00:00:01', 'hostname' => 'first',
+        'version' => '16.1.0(tasmota)'));
+    dbDeviceUpdate($id, null, null, '8.5.1(tasmota)');
+    $GLOBALS['db_handle']->exec("update backups set version = '8.5.1(tasmota)'");
+    assertTrue(strpos(tb_web('listbackups.php', $restore), 'before '.
+        'Tasmota 9.1') !== false);
     tb_web('listbackups.php', $restore);
     assertSame('02:00:00:00:00:01', dbDeviceId($id)['mac']);
     assertSame(array(0, 1, array()), backupAll());
@@ -488,6 +495,26 @@ test('a scan and adding send no password to what did not ask', function () {
     }
 });
 
+test('a device that is listed by its name stays there', function () {
+    tb_device(); // at 127.0.0.1:80
+    tb_reset_devices();
+    dbDeviceAdd('Lamp', 'localhost', '1', '', '02:00:00:00:00:01');
+    $html = tb_web('scan.php', array('task' => 'scan',
+        'range' => '127.0.0.1', 'password' => ''));
+    assertTrue(strpos($html, 'Already in the list') !== false);
+    assertTrue(strpos($html, 'No new devices found') !== false);
+    tb_stub_clear_requests();
+    addTasmotaDevice('127.0.0.1', 'admin', 'new', false, false, null, $ok);
+    assertTrue($ok);
+    assertCount(1, preg_grep('#^GET / #', tb_stub_requests()), 'asked twice');
+    assertSame('localhost new', dbDevices()[0]['ip'].' '.
+        dbDevices()[0]['password']);
+    // Another spelling of an IPv6 address, and what is not the same.
+    assertTrue(tbSameAddress('2001:DB8:0:0::5', '2001:db8::5'));
+    foreach (array('localhost:81', '127.0.0.2', '::1', '', 'a/b') as $other)
+        assertFalse(tbSameAddress($other, '127.0.0.1'), $other);
+});
+
 test('a new folder has the rights of the one it is in', function () {
     global $addr;
     // Also when the folder for all backups is new.
@@ -671,6 +698,34 @@ function () {
         assertSame($there, tbStillThere($id, '192.0.2.9'));
         assertSame($sent, is_file(TB_TMP.'/stub.log.login'));
     }
+});
+
+test('a new board with the old hostname is restored to at once', function () {
+    global $addr;
+    $id = tb_device(array('hostname' => 'lamp-1', 'name' => 'New'));
+    dbDeviceUpdate($id, null, null, null, null, '02:00:00:00:00:09', null,
+        'lamp-1');
+    assertFalse(tbWhoAnswers(dbDeviceId($id))['unknown']);
+    tb_stub_set(array('hostname' => 'lamp-2', 'name' => 'New',
+        'mac' => '02:00:00:00:00:01'));
+    assertTrue(tbWhoAnswers(dbDeviceId($id))['unknown']);
+});
+
+test('a restore asks when the device does not say who it is', function () {
+    global $addr;
+    $id = tb_device(array('weblog0' => true));
+    dbDeviceUpdate($id, null, null, null, null, '02:00:00:00:00:01');
+    $file = TB_TMP.'/data/backups/quiet.dmp';
+    file_put_contents($file, 'config');
+    dbNewBackup($id, 'Lamp', '1.0', '2026-01-01 00:00:00', 1, $file);
+    $restore = array('id' => $id, 'task' => 'restorebackup',
+        'backupid' => dbBackupList($id)[0]['id']);
+    $html = tb_web('listbackups.php', $restore);
+    assertTrue(strpos($html, 'Lamp: Device not responding to status') !== false);
+    assertTrue(strpos($html, 'choose Restore again') !== false);
+    assertCount(0, preg_grep('#/(rs|u2)#', tb_stub_requests()));
+    assertTrue(strpos(tb_web('listbackups.php', $restore),
+        'Restore sent') !== false);
 });
 
 tb_test_exit();

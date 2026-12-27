@@ -518,6 +518,9 @@ test('the mqtt test tells a wrong address from a wrong login', function () {
     assertFalse($r['ok']);
     assertTrue(strpos($r['text'], 'Cannot reach 127.0.0.1:1') === 0, $r['text']);
     assertFalse($ask('', 1883)['ok']);
+    $r = $ask('127.0.0.1', '');
+    assertTrue(strpos($r['text'], 'Cannot reach 127.0.0.1:1883') === 0,
+        $r['text']);
     assertTrue(strpos(tb_web('settings.php'), 'value="u"') === false,
         'the test saved the settings');
     tb_web('settings.php', array('sortoption' => '1'));
@@ -545,10 +548,12 @@ test('backupall prints what it did', function () {
 test('only an address is saved as one, and no port is the usual one',
 function () {
     foreach (array('192.0.2.5', '192.0.2.5:8080', 'lamp', 'lamp.lan:81',
-            'fe80::1%eth0', '2001:db8::5', '[2001:db8::5]:80') as $good)
+            'fe80::1%eth0', '2001:db8::5', '[2001:db8::5]:80', '[2001:db8::5]',
+            '192.0.2.5.example.com') as $good)
         assertTrue(tbIsAddress($good), $good);
     foreach (array('', 'http://192.0.2.5/', '192.0.2', '192.0.2.300', 'a/b',
-            'a b', str_repeat('a', 65)) as $bad)
+            'a b', str_repeat('a', 65), '[lamp', '[lamp]', '[2001:db8::5',
+            ' lamp', '192.0.2.5:99999', 'lamp:0') as $bad)
         assertFalse(tbIsAddress($bad), $bad);
     tb_reset_devices();
     dbDeviceAdd('Lamp', '127.0.0.1:1', '1', '', '');
@@ -558,6 +563,11 @@ function () {
         'A device needs an address.') !== false);
     assertSame('Lamp 127.0.0.1:1', dbDevices()[0]['name'].' '.
         dbDevices()[0]['ip']);
+    // One that is there already can stay, and the rest is saved.
+    $GLOBALS['db_handle']->exec("update devices set ip = 'proxy.example/lamp'");
+    tb_web('listbackups.php', array('id' => $id, 'task' => 'edit',
+        'name' => 'New', 'ip' => 'proxy.example/lamp'));
+    assertSame('New', dbDevices()[0]['name']);
     foreach (array('' => '1883', '1884' => '1884') as $typed => $port) {
         tb_web('settings.php', array('mqtt_port' => $typed));
         assertSame($port, (string)dbLoadSettings()['mqtt_port']);

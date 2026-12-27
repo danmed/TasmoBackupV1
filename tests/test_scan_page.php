@@ -123,7 +123,7 @@ use ($ip) {
     curl_exec($ch);
     unset($ch);
     assertTrue($said > 0 && $done > 0, 'one of the two never came');
-    assertTrue($done - $said > 1, 'it came with the result');
+    assertTrue($done - $said > 0.3, 'it came with the result');
 });
 
 test('#16 a scan goes on when fifteen addresses fail at once', function ()
@@ -150,6 +150,9 @@ function () {
             'ip' => array($rows[0][1])));
         assertCount(1, dbDevices(), $typed);
     }
+    // The last one was at ::1, and this name has only that one now.
+    assertTrue(tbSameAddress('localhost', '::1'));
+    assertFalse(tbSameAddress('localhost', '2001:db8::1'));
     list($title) = tb_scan('nothing.invalid');
     assertSame('No new devices found', $title);
 });

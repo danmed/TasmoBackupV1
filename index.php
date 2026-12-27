@@ -188,7 +188,7 @@ if (count($devices) === 0) {
 <button type="button" class="b icon" data-clear aria-label="<?php echo tbHtml(t('Clear selection')); ?>"><?php echo tbIcon('x-lg'); ?></button>
 </form>
 </div>
-<div class="box"><table class="t" data-list>
+<div class="box"><table class="t" data-list="devices">
 <thead><tr><th class="c"><input type="checkbox" aria-label="<?php echo tbHtml(t('Select all')); ?>"></th><?php echo tbSortable(t('Name'), $sorted(0)).
     tbSortable(t('IP address'), $sorted(1)).
     ($show_mac ? tbSortable(t('MAC address')) : '').

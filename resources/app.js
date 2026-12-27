@@ -237,6 +237,18 @@
   // "Lamp 9" before "Lamp 10", 9.4.0 before 15.1.0, 192.0.2.9 before .10
   var order = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
+  function saved(store, name) {
+    try {
+      return JSON.parse(window[store].getItem(name));
+    } catch (e) { return null; } // storage is off, nothing was kept
+  }
+
+  function save(store, name, value) {
+    try {
+      window[store].setItem(name, JSON.stringify(value));
+    } catch (e) { /* same */ }
+  }
+
   document.querySelectorAll('table[data-list]').forEach(function (el) {
     var bulk = document.getElementById('tb_bulk');
     var tools = document.getElementById('tb_tools');
@@ -315,52 +327,50 @@
       count();
     }
 
-    // The device list keeps its search and sorting for this visit. A
-    // changed sort setting starts over.
-    var start = sorting().join();
+    // The browser keeps the order of every list, by the names of the columns,
+    // the one with the mac can come and go. A changed sort setting starts over.
+    var start = heads[sorting()[0]].textContent;
+    var kept = saved('localStorage', 'tb_sort_' + el.dataset.list);
+    if (kept && kept[0] !== start)
+      save('localStorage', 'tb_sort_' + el.dataset.list, kept = null);
+    var by = kept ? heads.findIndex(function (th) {
+      return th.hasAttribute('aria-sort') && th.textContent === kept[1];
+    }) : -1;
+    if (by >= 0)
+      sort(by, kept[2]);
+    else
+      sort.apply(null, sorting());
 
-    function save() {
-      if (!find)
-        return;
-      try {
-        sessionStorage.setItem('tb_list', JSON.stringify([start, sorting(), find.value, state]));
-      } catch (e) { /* storage is off, nothing to keep */ }
+    // The search is only for this visit, or devices would seem to be missing
+    // the next time.
+    function saveSearch() {
+      save('sessionStorage', 'tb_search', [find.value, state]);
     }
 
     if (find) {
-      var kept = null;
-      try {
-        kept = JSON.parse(sessionStorage.getItem('tb_list'));
-      } catch (e) { /* same */ }
-      if (kept && kept[0] === start) {
-        find.value = kept[2];
+      var search = saved('sessionStorage', 'tb_search');
+      if (search) {
+        find.value = search[0];
         // The last late device may be gone, and its filter with it.
-        if ([].some.call(groups, function (g) { return g.dataset.state === kept[3]; }))
-          state = kept[3];
-        if (heads[kept[1][0]] && heads[kept[1][0]].hasAttribute('aria-sort'))
-          sort(kept[1][0], kept[1][1]);
-        else
-          sort.apply(null, sorting());
-      } else {
-        sort.apply(null, sorting());
+        if ([].some.call(groups, function (g) { return g.dataset.state === search[1]; }))
+          state = search[1];
       }
-      find.addEventListener('input', function () { filter(); save(); });
-    } else {
-      sort.apply(null, sorting());
+      find.addEventListener('input', function () { filter(); saveSearch(); });
     }
 
     heads.forEach(function (th, i) {
       if (th.hasAttribute('aria-sort'))
         th.querySelector('button').addEventListener('click', function () {
           sort(i, th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending');
-          save();
+          save('localStorage', 'tb_sort_' + el.dataset.list,
+            [start, th.textContent, th.getAttribute('aria-sort')]);
         });
     });
     groups.forEach(function (b) {
       b.addEventListener('click', function () {
         state = b.dataset.state;
         filter();
-        save();
+        saveSearch();
       });
     });
 

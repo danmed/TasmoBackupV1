@@ -136,7 +136,46 @@ async function list() {
   await sortBy('IP address');
   await check('a second click turns it around', () => last(), byNumber.toReversed());
   await open('index.php');
-  await check('the sorting is remembered', () => page(`$('th[aria-sort=descending]').textContent`), 'IP address');
+  const sorted = () => page(`$('th[aria-sort$=ending]').textContent + ' ' + $('th[aria-sort$=ending]').ariaSort`);
+  await check('the sorting is remembered', sorted, 'IP address descending');
+  // A new visit has no session. The search of the last one would hide devices.
+  await type('#tb_find', 'wled');
+  await page(`(sessionStorage.clear(), 1)`);
+  await open('index.php');
+  await check('on the next visit too', async () => [await sorted(), await rows()], ['IP address descending', 11]);
+  const setting = (name, value) => page(`fetch('settings.php', { method: 'POST', body: new URLSearchParams({ ${name}: '${value}',
+    csrf: $('[name=csrf]').value }) }).then(r => r.status)`);
+  await sortBy('Firmware');
+  await check('a column that comes or goes', () => setting('hide_mac_column', 'N'), 200);
+  await open('index.php');
+  await check('does not change it', sorted, 'Firmware ascending');
+  await setting('hide_mac_column', 'Y');
+  await setting('sortoption', 4);
+  await open('index.php');
+  await check('a changed sort setting starts over', sorted, 'Last backup ascending');
+  await setting('sortoption', 0);
+  await open('index.php');
+  await check('a setting that is back brings no old order', sorted, 'Name ascending');
+  await setting('sortoption', 4);
+  await open('index.php');
+  await sortBy('IP address');
+  await setting('hide_mac_column', 'N'); // moves the column of the setting
+  await open('index.php');
+  await check('and the other column does not start over', sorted, 'IP address ascending');
+  await setting('hide_mac_column', 'Y');
+  await setting('sortoption', 0);
+  await open('index.php');
+  await sortBy('Firmware');
+  const garage = () => next(() => page(`row('Garage').querySelector('a.dev').click()`));
+  await open('index.php');
+  await garage();
+  await sortBy('Version');
+  await open('index.php');
+  await check('the list of backups has an order of its own', sorted, 'Firmware ascending');
+  await garage();
+  await check('which it keeps', sorted, 'Version ascending');
+  await page(`(localStorage.clear(), 1)`);
+  await open('index.php');
   await sortBy('Last backup');
   await check('the last backup sorts by time', async () => (await column(4)).slice(0, 2), ['Never', '23 days ago']);
   await sortBy('Name');

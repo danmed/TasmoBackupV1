@@ -3,6 +3,7 @@ Backup the configs of all your Tasmota devices
 
 # Latest Changes
 * a backup that fails says why, on the page and in the log
+* the browser keeps the order of the lists again
 * a search that adds devices by itself lists what it found, and which ones have a new address
 * a scan sends the device password only to something that asks for it like a tasmota or an openbeken, it went to every address before
 * every language works without an installed locale and without the gettext extension

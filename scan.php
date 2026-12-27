@@ -141,7 +141,7 @@ if ($error === '' && $task !== '') {
         echo tbNote(array_column($said, 1),
             !in_array(false, array_column($said, 0), true));
     if ($rows !== '') { ?>
-<div class="box"><table class="t" data-list>
+<div class="box"><table class="t" data-list="found">
 <thead><tr><th class="c"><input type="checkbox" aria-label="<?php echo tbHtml(t('Select all')); ?>"></th><?php echo tbSortable(t('Name'), 'ascending').tbSortable(t('IP address')).tbSortable(t('Firmware')); ?></tr></thead>
 <tbody>
 <?php echo $rows; ?>

@@ -137,7 +137,7 @@ if ($result !== null)
 <button type="button" class="b icon" data-clear aria-label="<?php echo tbHtml(t('Clear selection')); ?>"><?php echo tbIcon('x-lg'); ?></button>
 </form>
 </div>
-<div class="box"><table class="t" data-list>
+<div class="box"><table class="t" data-list="backups">
 <thead><tr><th class="c"><input type="checkbox" aria-label="<?php echo tbHtml(t('Select all')); ?>"></th><?php echo tbSortable(t('Backup'), 'descending').tbSortable(t('Version')); ?><th class="r"></th></tr></thead>
 <tbody>
 <?php

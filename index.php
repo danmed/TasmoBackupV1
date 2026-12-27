@@ -32,15 +32,17 @@ switch ($task) {
         $result = $none;
         if (is_array($ip) && count($ip) > 0) {
             $result = array(true, array());
-            // The scan has seen what each one is, no need to ask again.
+            // The scan has seen what each one is and whether it wants the
+            // password, no need to ask again.
             $types = isset($_POST['types'])
                 ? json_decode((string)$_POST['types'], true) : null;
             foreach ($ip as $i) {
-                $type = isset($types[$i]) &&
-                    in_array($types[$i], array(0, 1, 2), true)
-                    ? $types[$i] : null;
+                $type = isset($types[$i][0], $types[$i][1]) &&
+                    in_array($types[$i][0], array(0, 1, 2), true)
+                    ? $types[$i][0] : null;
                 $result[1][] = addTasmotaDevice($i, $user, $password,
-                    $type !== null, false, $type, $ok);
+                    $type !== null, false, $type, $ok,
+                    $type === null || $types[$i][1] ? null : '');
                 $result[0] = $result[0] && $ok;
             }
         }

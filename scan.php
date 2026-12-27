@@ -47,7 +47,8 @@ $auto = isset($settings['autoadd_scan']) && $settings['autoadd_scan']=='Y';
 $before = count(dbDevices());
 $rows = '';
 $new = 0;
-$types = array(); // address => what the scan saw there
+$types = array(); // address => what the scan saw there, and if it asked
+    // for the password
 
 // Show the page before the search, which can take minutes.
 if (!headers_sent())
@@ -66,10 +67,12 @@ if ($error !== '') {
 }
 
 if ($task === 'scan' && $error === '' && $host !== false) {
-    $type = getTasmotaScan($host, $user, $password);
+    $type = getTasmotaScan($host, $user, $password, 12, $login);
     if ($type !== false && $auto)
-        addTasmotaDevice($host, $user, $password, true, false, $type);
-    $devices = $type === false || $auto ? array() : array(array($host, $type));
+        addTasmotaDevice($host, $user, $password, true, false, $type, $ok,
+            $login);
+    $devices = $type === false || $auto ? array()
+        : array(array($host, $type, $login));
 } else if ($task === 'scan' && $error === '') {
     $iprange = array();
     for ($octet1=$range[0][0]; $octet1<=$range[0][1]; $octet1++) {
@@ -85,9 +88,9 @@ if ($task === 'scan' && $error === '' && $host !== false) {
 }
 if ($task === 'scan' && $error === '') {
     foreach ($devices as $found) {
-        list($ip, $type) = $found;
-        if ($status=getTasmotaStatus($ip, $user, $password, $type)) {
-            $types[$ip] = $type;
+        list($ip, $type, $login) = $found;
+        if ($status=getTasmotaStatus($ip, $user, $login, $type)) {
+            $types[$ip] = array($type, $login !== '');
             $name=$version=$mac=$hostname='';
             statusIdentity($status, $type, $name, $version, $mac, $hostname);
             tbFound($ip, $name, $type, $version, $mac, $hostname);

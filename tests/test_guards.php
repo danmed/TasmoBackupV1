@@ -434,7 +434,7 @@ function () {
     $GLOBALS['addr'] = $addr = tb_stub_start(array('status' => 200),
         '127.0.0.1:80');
     $types = $scan('localhost');
-    assertSame('{"localhost":0}', $types);
+    assertSame('{"localhost":[0,false]}', $types);
     foreach (array($types => 0, 'x' => 1) as $post => $pages) {
         tb_reset_devices();
         tb_stub_clear_requests();
@@ -442,6 +442,49 @@ function () {
             'ip' => array('localhost'), 'types' => $post));
         assertCount(1, dbDevices());
         assertCount($pages, preg_grep('#^GET / #', tb_stub_requests()));
+    }
+});
+
+test('a scan and adding send no password to what did not ask', function () {
+    // Still at 127.0.0.1:80, the scan page takes no port.
+    global $addr;
+    $got = TB_TMP.'/stub.log.login';
+    $ways = array(
+        function () { // Discover, MQTT
+            addTasmotaDevice('127.0.0.1', 'admin', 'secret');
+        },
+        function () { // a range scan that adds what it finds
+            global $settings;
+            $settings['autoadd_scan'] = 'Y';
+            getTasmotaScanRange(array('127.0.0.1'), 'admin', 'secret');
+            $settings['autoadd_scan'] = 'N';
+        },
+        function () { // the scan page, and Add there
+            $html = tb_web('scan.php', array('task' => 'scan',
+                'range' => '127.0.0.1', 'password' => 'secret'));
+            preg_match('/name="types" value="([^"]*)"/', $html, $m);
+            tb_web('index.php', array('task' => 'discoverall',
+                'ip' => array('127.0.0.1'), 'password' => 'secret',
+                'types' => html_entity_decode($m[1])));
+        });
+    foreach (array('tasmota', 'wled', 'openbeken') as $kind) {
+        foreach ($kind === 'wled' ? array(null) : array(null, 'secret') as $has) {
+            foreach ($ways as $n => $way) {
+                $conf = array('kind' => $kind, 'realm' => $kind === 'openbeken'
+                    ? 'OpenBeken HTTP Server' : 'Login Required');
+                tb_device($has === null ? $conf : $conf + array(
+                    'password' => $has));
+                tb_reset_devices();
+                @unlink($got);
+                $way();
+                $what = $kind.' '.$has.' '.$n;
+                assertCount(1, dbDevices(), $what);
+                assertSame('secret', dbDevices()[0]['password'], $what);
+                assertSame($has !== null, is_file($got), $what);
+                assertSame($has !== null && $kind === 'tasmota',
+                    count(preg_grep('/=secret/', tb_stub_requests())) > 0, $what);
+            }
+        }
     }
 });
 
@@ -607,6 +650,26 @@ test('a device only moves when it is gone from its old address', function () {
                 dbDeviceId($id)['ip'], dbDeviceId($id)['password']), $old);
             assertCount($known ? 2 : 1, dbDevices());
         }
+    }
+});
+
+test('the old address of a device is asked without its password first',
+function () {
+    global $addr;
+    tb_reset_devices();
+    dbDeviceAdd('Lamp', $addr, '1', 'secret', '02:00:00:00:00:01');
+    $id = dbDevices()[0]['id'];
+    $me = array('mac' => '02:00:00:00:00:01');
+    // It is there, without and with a login, or a NAS has the address now.
+    foreach (array(array($me, true, false),
+            array($me + array('password' => 'secret'), true, true),
+            array(array('password' => 'x', 'realm' => 'My NAS'), false, false),
+            array(array('bomb' => '/'), false, false))
+            as list($conf, $there, $sent)) {
+        tb_stub_set($conf);
+        @unlink(TB_TMP.'/stub.log.login');
+        assertSame($there, tbStillThere($id, '192.0.2.9'));
+        assertSame($sent, is_file(TB_TMP.'/stub.log.login'));
     }
 });
 

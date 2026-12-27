@@ -299,7 +299,7 @@ function tbCurlExec($ch, $max=TB_MAX_PAGE, $fp=null)
  *   src: requestAuthentication(), ESP8266WebServer-impl.h and WebServer.cpp
  *        of the Arduino cores, http_basic_auth.c @1.18.331
  */
-function tbScanHandle($host, $user, $login, &$asks)
+function tbScanHandle($host, $user, $login, &$asks, $wait=12)
 {
     $asks = false;
     $ch = curl_init('http://'.($login === '' ? '' : rawurlencode($user).':'.
@@ -308,7 +308,7 @@ function tbScanHandle($host, $user, $login, &$asks)
         CURLOPT_FOLLOWLOCATION => false,
         CURLOPT_PROXY => '',
         CURLOPT_TIMEOUT => 30,
-        CURLOPT_CONNECTTIMEOUT => 12,
+        CURLOPT_CONNECTTIMEOUT => $wait,
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_USERAGENT => 'TasmoBackup '.$GLOBALS['VERSION'],
         CURLOPT_ENCODING => "",
@@ -324,12 +324,18 @@ function tbScanHandle($host, $user, $login, &$asks)
     return $ch;
 }
 
-function getTasmotaScan($ip, $user, $password)
+/*
+ * What a device is, or false. $login is the password it got, empty when it
+ * did not ask. Tasmota and OpenBeken ask for it on the start page as soon as
+ * they have one, in every version, so whoever did not does not need it for
+ * its status either.
+ */
+function getTasmotaScan($ip, $user, $password, $wait=12, &$login=null)
 {
     $ip = tbUrlHost($ip);
     $login = '';
     while (true) {
-        $ch = tbScanHandle($ip, $user, $login, $asks);
+        $ch = tbScanHandle($ip, $user, $login, $asks, $wait);
         $data = tbCurlExec($ch);
         $err = curl_errno($ch);
         $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
@@ -404,7 +410,7 @@ function getTasmotaScanRange($iprange, $user, $password)
 {
     global $settings;
 
-    $result=array();
+    $result = $found = array(); // address, type and the password it got
     $range=15;
     if($range > count($iprange)) $range=count($iprange);
     tbDebug('scan', 'range scan starting over '.count($iprange).
@@ -447,30 +453,18 @@ function getTasmotaScanRange($iprange, $user, $password)
             if (looksLikeOpenBeken($done['handle'], $data, $statusCode)) {
                 tbDebug('scan', $url['host'].': http '.$statusCode.
                     ', detected OpenBeken (type 2)');
-                if (isset($settings['autoadd_scan']) && $settings['autoadd_scan']=='Y') {
-                    addTasmotaDevice($url['host'], $user, $password, true, false, 2);
-                } else {
-                    array_push($result,array($url['host'],2));
-                }
+                $found[] = array($url['host'], 2, $login);
             }
             if ($statusCode == 200) {
                 if (strpos($data, 'Tasmota') !== false) {
                     tbDebug('scan', $url['host'].
                         ': http 200, detected Tasmota (type 0)');
-                    if (isset($settings['autoadd_scan']) && $settings['autoadd_scan']=='Y') {
-                        addTasmotaDevice($url['host'], $user, $password, true, false, 0);
-                    } else {
-                        array_push($result,array($url['host'],0));
-                    }
+                    $found[] = array($url['host'], 0, $login);
                 }
                 if (strpos($data, 'WLED') !== false) {
                     tbDebug('scan', $url['host'].
                         ': http 200, detected WLED (type 1)');
-                    if (isset($settings['autoadd_scan']) && $settings['autoadd_scan']=='Y') {
-                        addTasmotaDevice($url['host'], $user, $password, true, false, 1);
-                    } else {
-                        array_push($result,array($url['host'],1));
-                    }
+                    $found[] = array($url['host'], 1, $login);
                 }
                 if (strpos($data, 'Tasmota') === false &&
                         strpos($data, 'WLED') === false &&
@@ -504,11 +498,15 @@ function getTasmotaScanRange($iprange, $user, $password)
         if (!looksLikeOldTasmota($host, $user, $login))
             continue;
         tbDebug('scan', $host.': pre-5.10.0 Tasmota (type 0)');
-        if (isset($settings['autoadd_scan']) && $settings['autoadd_scan']=='Y') {
-            addTasmotaDevice($host, $user, $password, true, false, 0);
-        } else {
-            array_push($result,array($host,0));
-        }
+        $found[] = array($host, 0, $login);
+    }
+    // Not while the others are still answering, it takes seconds for each.
+    foreach ($found as list($host, $type, $login)) {
+        if (isset($settings['autoadd_scan']) && $settings['autoadd_scan']=='Y')
+            addTasmotaDevice($host, $user, $password, true, false, $type, $ok,
+                $login);
+        else
+            $result[] = array($host, $type, $login);
     }
     tbDebug('scan', 'range scan finished, '.count($result).' device(s) found');
     return $result;
@@ -2342,15 +2340,19 @@ function statusIdentity($status, $type, &$name, &$version, &$mac, &$hostname)
 
 /*
  * True when a device of the list still answers at its old address. Whoever
- * says to be it at another one is not, or there are two with one mac.
+ * says to be it at another one is not, or there are two with one mac. Something
+ * else can have the old address by now, so it is looked at before it gets the
+ * password. It is often gone, five seconds are enough for three tries.
  */
 function tbStillThere($id, $ip)
 {
     $row = dbDeviceId($id);
     if ($row === false || $row['ip'] === $ip ||
-            dbNormalizeMac($row['mac']) === '')
+            dbNormalizeMac($row['mac']) === '' ||
+            getTasmotaScan($row['ip'], 'admin', $row['password'], 5,
+                $login) === false)
         return false;
-    $who = tbWhoAnswers($row);
+    $who = tbWhoAnswers(array('password' => $login) + $row);
     if ($who === false ||
             dbNormalizeMac($who['mac']) !== dbNormalizeMac($row['mac']))
         return false;
@@ -2359,8 +2361,11 @@ function tbStillThere($id, $ip)
     return true;
 }
 
-/* $ok tells whether the device is in the list now, the text is for people. */
-function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false, $type=null, &$ok=null)
+/*
+ * $ok tells whether the device is in the list now, the text is for people.
+ * $login is the password that a scan has given it, which can be none.
+ */
+function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false, $type=null, &$ok=null, $login=null)
 {
     global $settings;
 
@@ -2381,10 +2386,13 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
         }
     }
     if(!$verified || !isset($type)) {
-        if (($type=getTasmotaScan($ip, $user, $password))===false) {
+        if (($type=getTasmotaScan($ip, $user, $password, 12,
+                $login))===false) {
             return sprintf(t('%s: Device not found.'), $ip);
         }
     }
+    if (!isset($login))
+        $login=$password;
     if ($status!==false) {
         // From an mqtt message, which can be old or forged. It may
         // confirm a row that already has this address and no more. Who
@@ -2393,7 +2401,7 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
             $status=array('StatusNET'=>$status['StatusNET']);
         } else {
             $topic=isset($status['Topic'])?$status['Topic']:NULL;
-            $status=getTasmotaStatus($ip, $user, $password, $type);
+            $status=getTasmotaStatus($ip, $user, $login, $type);
             if (!$status)
                 return sprintf(t('%s: Device not responding to status '.
                     'request.'), $ip);
@@ -2410,7 +2418,7 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
     $newname=NULL;
     if (!dbDeviceExist($ip)) {
         if ($status===false)
-            $status=getTasmotaStatus($ip, $user, $password, $type);
+            $status=getTasmotaStatus($ip, $user, $login, $type);
         if (isset($status) && $status) {
             if(intval($type)===0) { // Tasmota
                 // The isset guards matter: a device that answers with
@@ -2419,7 +2427,7 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
                 // a row with no identity that could never be rematched.
                 if (!isset($status['StatusNET'])) {
                     sleep(1);
-                    $status5=getTasmotaStatus5($ip, $user, $password);
+                    $status5=getTasmotaStatus5($ip, $user, $login);
                     if (isset($status5['StatusNET']))
                         $status['StatusNET']=$status5['StatusNET'];
                     else
@@ -2428,7 +2436,7 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
                 }
                 if(!isset($status['StatusFWR'])) {
                     sleep(1);
-                    $status2=getTasmotaStatus2($ip, $user, $password);
+                    $status2=getTasmotaStatus2($ip, $user, $login);
                     if (isset($status2['StatusFWR']))
                         $status['StatusFWR']=$status2['StatusFWR'];
                     else
@@ -2476,7 +2484,7 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
         // is before deciding. When it was scanned over mqtt the status
         // is already in hand, so this costs no extra request there.
         if ($status===false)
-            $status=getTasmotaStatus($ip, $user, $password, $type);
+            $status=getTasmotaStatus($ip, $user, $login, $type);
         if (isset($status) && $status) {
             statusIdentity($status,$type,$name,$version,$mac,$hostname);
 

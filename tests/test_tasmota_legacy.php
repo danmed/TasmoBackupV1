@@ -42,7 +42,7 @@ test('a range scan identifies it too', function () use ($addr) {
     foreach (array('5.0', '5.7') as $fw) {
         tb_stub_set(array('status' => 200, 'dl' => 200, 'fw' => $fw,
             'nomarker' => true));
-        assertSame(array(array($addr, 0)),
+        assertSame(array(array($addr, 0, '')),
             getTasmotaScanRange(array($addr), 'admin', ''), $fw);
     }
     // Any other web server does not get the password in a url.

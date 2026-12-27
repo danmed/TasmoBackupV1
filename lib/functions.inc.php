@@ -1871,6 +1871,18 @@ function tbWhoAnswers($device)
         $id === intval($device['id']) ? false : dbDeviceId($id));
 }
 
+/*
+ * The password to store with a device that a scan found again. A WLED shows
+ * its page without its PIN, so that page does not tell that another password
+ * is right. NULL keeps the saved PIN, it changes on the page of the device.
+ */
+function tbScanPassword($id, $type, $password)
+{
+    $row = dbDeviceId($id);
+    return intval($type) === 1 && $row !== false && tbIsPin($row['password'])
+        ? NULL : $password;
+}
+
 /* The id of the row a device belongs to. Old lists can have it twice. */
 function tbOwner($row, $mac, $hostname)
 {
@@ -2378,7 +2390,7 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
                     $id.', updating it');
                 if (!isset($settings['autoupdate_name']) || (isset($settings['autoupdate_name']) && $settings['autoupdate_name']=='Y'))
                     $newname=$name;
-                if(($ok=dbDeviceUpdate($id,$newname,$ip,$version,$password,$mac,$type,$hostname)))
+                if(($ok=dbDeviceUpdate($id,$newname,$ip,$version,tbScanPassword($id,$type,$password),$mac,$type,$hostname)))
                     return sprintf(t('%1$s: %2$s information has been '.
                         'updated!'), $ip, $name);
                 else
@@ -2420,7 +2432,7 @@ function addTasmotaDevice($ip, $user, $password, $verified=false, $status=false,
             if ($id>0) {
                 if (!isset($settings['autoupdate_name']) || (isset($settings['autoupdate_name']) && $settings['autoupdate_name']=='Y') && isset($name))
                     $newname=$name;
-                if(($ok=dbDeviceUpdate($id,isset($newname)?$newname:NULL,$ip,isset($version)?$version:NULL,$password,isset($mac)?$mac:NULL,$type,$hostname)))
+                if(($ok=dbDeviceUpdate($id,isset($newname)?$newname:NULL,$ip,isset($version)?$version:NULL,tbScanPassword($id,$type,$password),isset($mac)?$mac:NULL,$type,$hostname)))
                     return sprintf(t('%1$s: %2$s information has been '.
                         'updated!'), $ip, isset($name)?$name:'');
                 else

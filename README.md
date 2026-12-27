@@ -228,8 +228,8 @@ any 1.x version, and the first start brings the database up to date.
 * The `NGINX_*` variables do nothing now, there is no nginx in the image.
 
 # Install via Raw PHP
-You need PHP 8.0 or newer with the extensions curl, gettext, intl, zip and
-pdo_sqlite, or pdo_mysql for a mysql database.
+You need PHP 8.0 or newer with the extensions curl, intl, zip and pdo_sqlite, or
+pdo_mysql for a mysql database.
 
 ```
 git clone https://github.com/danmed/TasmoBackupV1
@@ -241,9 +241,7 @@ for po in locale/*/LC_MESSAGES/*.po; do msgfmt -o "${po%.po}.mo" "$po"; done
 ```
 
 The last line makes the languages, run it again after an update. msgfmt is in
-the gettext package. Without it every page is in English. Debian 13 and other
-systems with glibc 2.39 or newer also need one installed locale besides C, such
-as en_US.UTF-8.
+the gettext package. Without it every page is in English.
 
 Edit data/config.inc.php if you wish to change to using mysql database
 instead of sqlite.

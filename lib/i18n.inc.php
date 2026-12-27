@@ -2,9 +2,8 @@
 /*
  * Localization.
  *
- * User facing strings go through t(), plurals through tn(). Both fall
- * back to the untranslated English when the gettext extension is not
- * loaded, so a bare php install without php-gettext still runs.
+ * User facing strings go through t(), plurals through tn(). Both give
+ * the untranslated English when there is no catalogue.
  *
  * Catalogues live in locale/<lang>/LC_MESSAGES/tasmobackup.po and are
  * compiled to .mo next to them. See "make pot" to refresh the template
@@ -16,8 +15,12 @@
  * and falls back to English.
  */
 
+// https://github.com/php-gettext/Translator v1.2.4, unchanged, the license is
+// in Translator.LICENSE.
+require_once(__DIR__.'/TranslatorInterface.php');
+require_once(__DIR__.'/Translator.php');
+
 define('TB_TEXTDOMAIN', 'tasmobackup');
-define('TB_HAS_GETTEXT', function_exists('gettext'));
 
 function tbLocaleDir()
 {
@@ -213,42 +216,66 @@ function tbLang()
     return isset($GLOBALS['TB_LANG']) ? $GLOBALS['TB_LANG'] : 'en';
 }
 
+/*
+ * Reads the compiled catalogue itself. The gettext of php leaves that to the
+ * C library, and glibc translates nothing since 2.39 when the system has no
+ * locale besides C and C.UTF-8. Debian, Ubuntu, Fedora, Arch and RHEL are like
+ * that until somebody installs one.
+ *   src: https://www.gnu.org/software/gettext/manual/html_node/MO-Files.html
+ */
+function tbCatalogue($file)
+{
+    $mo = is_file($file) ? file_get_contents($file) : '';
+    if (strlen($mo) < 28)
+        return new Gettext\Translator();
+    $order = substr($mo, 0, 4) === "\xde\x12\x04\x95" ? 'V' : 'N';
+    list(, , , $count, $ids, $texts) = unpack($order.'5', $mo);
+    $read = function ($table, $i) use ($mo, $order) {
+        list(, $size, $at) = unpack($order.'2', $mo, $table + 8 * $i);
+        return explode("\0", substr($mo, $at, $size));
+    };
+    $messages = array();
+    for ($i = 0; $i < $count; $i++)
+        $messages[$read($ids, $i)[0]] = $read($texts, $i);
+    preg_match('/^Plural-Forms: *(.+)$/m',
+        isset($messages['']) ? $messages[''][0] : '', $plurals);
+    $messages[''] = array('');
+    $use = function ($rule) use ($messages) {
+        $text = new Gettext\Translator();
+        $text->addTranslations(array('messages' => array('' => $messages),
+            'plural-forms' => $rule));
+        $text->ngettext('', '', 1); // the first plural compiles the rule
+        return $text;
+    };
+    try {
+        return $use(isset($plurals[1]) ? $plurals[1] : '');
+    } catch (Throwable $e) {
+        // A new language where nobody has filled in the header yet.
+        return $use('');
+    }
+}
+
 function tbSetupLocale($lang = NULL)
 {
     if ($lang === NULL)
         $lang = tbPickLanguage();
     $GLOBALS['TB_LANG'] = $lang;
 
-    if (TB_HAS_GETTEXT) {
-        // musl carries no locale data, so the env vars are what
-        // actually steer the catalogue lookup here, not setlocale.
-        putenv('LANGUAGE='.$lang);
-        putenv('LC_ALL='.$lang);
-        // The C library of Debian does not translate while the locale is C or
-        // C.UTF-8, since glibc 2.39. Any other one that is installed will
-        // do, LANGUAGE says which catalogue it is.
-        $part = explode('-', $lang);
-        setlocale(LC_ALL, $lang.'.UTF-8', $lang, $part[0].'_'.
-            strtoupper(end($part)).'.UTF-8', 'en_US.UTF-8', 'en_GB.UTF-8',
-            'de_DE.UTF-8', 'C.UTF-8', 'C');
-        bindtextdomain(TB_TEXTDOMAIN, tbLocaleDir());
-        if (function_exists('bind_textdomain_codeset'))
-            bind_textdomain_codeset(TB_TEXTDOMAIN, 'UTF-8');
-        textdomain(TB_TEXTDOMAIN);
-    }
+    $GLOBALS['TB_TEXT'] = tbCatalogue(tbLocaleDir().'/'.$lang.
+        '/LC_MESSAGES/'.TB_TEXTDOMAIN.'.mo');
+    // For basename() with the name of a device in it.
+    setlocale(LC_CTYPE, 'C.UTF-8');
     return $lang;
 }
 
 function t($msgid)
 {
-    return TB_HAS_GETTEXT ? gettext($msgid) : $msgid;
+    return $GLOBALS['TB_TEXT']->gettext($msgid);
 }
 
 function tn($singular, $plural, $count)
 {
-    if (TB_HAS_GETTEXT)
-        return ngettext($singular, $plural, $count);
-    return ($count == 1) ? $singular : $plural;
+    return $GLOBALS['TB_TEXT']->ngettext($singular, $plural, intval($count));
 }
 
 /*

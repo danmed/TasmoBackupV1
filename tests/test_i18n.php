@@ -22,9 +22,6 @@ foreach (array('de' => 'Sicherung', 'fr' => 'Sauvegarde',
         '/LC_MESSAGES/tasmobackup.mo').' '.escapeshellarg($po).' 2>&1');
 }
 
-// Point the app at them.
-function tbLocaleDirOverride() { return $GLOBALS['LOCDIR']; }
-
 // ---- accept-language parsing --------------------------------------
 
 test('accept-language is ordered by quality', function () {
@@ -110,9 +107,15 @@ test('auto uses the browser', function () {
 
 // ---- translation --------------------------------------------------
 
-test('gettext is available in this build', function () {
-    assertTrue(TB_HAS_GETTEXT,
-        'the image is supposed to ship php gettext');
+test('a language works without the gettext extension and any locale',
+function () {
+    // Like a Debian 13 or a Fedora where nobody installed a locale. -n leaves
+    // out every extension that is not built in.
+    exec('LC_ALL=C LANG= LANGUAGE= '.escapeshellarg(PHP_BINARY).' -n -r '.
+        escapeshellarg('require $argv[1]; tbSetupLocale("de"); echo '.
+        'function_exists("gettext") ? "?" : t("Backup");').' '.
+        escapeshellarg(TB_TMP.'/lib/i18n.inc.php').' 2>&1', $out);
+    assertSame('Sicherung', implode("\n", $out));
 });
 
 test('an untranslated string comes back unchanged', function () {
@@ -120,45 +123,52 @@ test('an untranslated string comes back unchanged', function () {
     assertSame('Backup', t('Backup'));
 });
 
-test('a translated string comes back translated', function () use (
-    $LOCDIR) {
-    bindtextdomain(TB_TEXTDOMAIN, $LOCDIR);
+test('a translated string comes back translated', function () {
     tbSetupLocale('de');
-    bindtextdomain(TB_TEXTDOMAIN, $LOCDIR);
     assertSame('Sicherung', t('Backup'));
 });
 
-test('switching language inside one request works', function () use (
-    $LOCDIR) {
+test('switching language inside one request works', function () {
     tbSetupLocale('fr');
-    bindtextdomain(TB_TEXTDOMAIN, $LOCDIR);
     assertSame('Sauvegarde', t('Backup'));
     tbSetupLocale('de');
-    bindtextdomain(TB_TEXTDOMAIN, $LOCDIR);
     assertSame('Sicherung', t('Backup'));
 });
 
-test('a script subtag catalogue loads', function () use ($LOCDIR) {
+test('a script subtag catalogue loads', function () {
     tbSetupLocale('zh-Hans');
-    bindtextdomain(TB_TEXTDOMAIN, $LOCDIR);
     assertSame('BEIFEN', t('Backup'),
         'a zh-Hans directory should resolve');
 });
 
 test('a missing catalogue falls back to the english source',
-function () use ($LOCDIR) {
+function () {
     tbSetupLocale('nl');
-    bindtextdomain(TB_TEXTDOMAIN, $LOCDIR);
     assertSame('Backup', t('Backup'));
     assertSame('Nothing here', t('Nothing here'));
 });
 
-test('a string missing from a catalogue falls back', function () use (
-    $LOCDIR) {
+test('a string missing from a catalogue falls back', function () {
     tbSetupLocale('de');
-    bindtextdomain(TB_TEXTDOMAIN, $LOCDIR);
     assertSame('Restore', t('Restore'),
         'an untranslated msgid should come back as english');
+});
+
+test('a catalogue with the header of the template still works', function () {
+    foreach (array('nplurals=INTEGER; plural=EXPRESSION;',
+            'nplurals=2; plural=n==;') as $rule) {
+        file_put_contents(TB_TMP.'/new.po', "msgid \"\"\nmsgstr \"\"\n".
+            "\"Content-Type: text/plain; charset=UTF-8\\n\"\n".
+            "\"Plural-Forms: ".$rule."\\n\"\n\n".
+            "msgid \"Backup\"\nmsgstr \"Neu\"\n\n".
+            "msgid \"a\"\nmsgid_plural \"b\"\n".
+            "msgstr[0] \"x\"\nmsgstr[1] \"y\"\n");
+        exec('msgfmt -o '.escapeshellarg(TB_TMP.'/new.mo').' '.
+            escapeshellarg(TB_TMP.'/new.po').' 2>&1');
+        $text = tbCatalogue(TB_TMP.'/new.mo');
+        assertSame('Neu', $text->gettext('Backup'), $rule);
+        assertSame('y', $text->ngettext('a', 'b', 2), $rule);
+    }
 });
 
 test('plurals pick the right form', function () {

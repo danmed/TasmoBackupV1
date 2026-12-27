@@ -96,6 +96,30 @@ test('every catalogue compiles', function () use ($POS) {
     }
 });
 
+test('every plural form is the one the language wants', function () {
+    // By the rules of https://cldr.unicode.org, the number and its msgstr.
+    $forms = array('de' => array(0 => 1, 1 => 0, 2 => 1),
+        'fr' => array(0 => 0, 1 => 0, 2 => 1), 'ja' => array(1 => 0, 5 => 0),
+        'cs' => array(1 => 0, 3 => 1, 5 => 2, 22 => 2),
+        'pl' => array(1 => 0, 3 => 1, 5 => 2, 12 => 2, 22 => 1),
+        'ru' => array(1 => 0, 3 => 1, 5 => 2, 11 => 2, 21 => 0),
+        'lt' => array(1 => 0, 3 => 1, 10 => 2, 11 => 2, 21 => 0),
+        'ro' => array(0 => 1, 1 => 0, 19 => 1, 20 => 2));
+    foreach ($forms as $lang => $numbers) {
+        $po = TB_TMP.'/locale/'.$lang.'/LC_MESSAGES/tasmobackup.po';
+        exec('msgfmt -o '.escapeshellarg(substr($po, 0, -2).'mo').' '.
+            escapeshellarg($po));
+        preg_match('/^msgid "%d backup"\nmsgid_plural.*\n((?:msgstr.*\n)+)/m',
+            file_get_contents($po), $m);
+        preg_match_all('/"(.*)"/', $m[1], $texts);
+        tbSetupLocale($lang);
+        foreach ($numbers as $n => $form)
+            assertSame($texts[1][$form], tn('%d backup', '%d backups', $n),
+                $lang.' '.$n);
+    }
+    tbSetupLocale('en');
+});
+
 test('no catalogue invents a string that is not in the source',
 function () use ($POS, $potids) {
     if (!$POS)

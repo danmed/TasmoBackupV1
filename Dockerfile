@@ -25,7 +25,6 @@ RUN apk upgrade --no-cache \
       php${PHP} \
       php${PHP}-apache2 \
       php${PHP}-curl \
-      php${PHP}-gettext \
       php${PHP}-intl \
       php${PHP}-openssl \
       php${PHP}-pdo_mysql \
